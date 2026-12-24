@@ -3,22 +3,26 @@ import { resolveCameraZoom } from '../domain/cameraZoom.js';
 import { FARM_ROWS } from '../domain/farmRows.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { createWorldMap } from '../domain/worldMap.js';
+import { createFarming } from '../farming/createFarming.js';
 import { Player } from '../player/Player.js';
+import { createAnnouncer } from './announcer.js';
 import { createAmbience } from './ambience.js';
 import { createPropSprites } from './propSprites.js';
 import { SceneKey } from './sceneKeys.js';
 import { createCollisionLayer, createTerrainLayers } from './terrainLayers.js';
 
 const CAMERA_SMOOTHING = 0.15;
-const CONTROLS_HINT = 'Mova-se com WASD ou as setas';
-const HINT_DURATION_MS = 6000;
+const CONTROLS_HINT = 'WASD ou setas: mover · 1 a 9: escolher item · Espaço ou E: usar';
+const HINT_DURATION_MS = 9000;
 
 export class FarmScene extends Phaser.Scene {
-  constructor({ status, createInput }) {
+  constructor({ status, hotbar, createInput }) {
     super(SceneKey.FARM);
     this.status = status;
+    this.hotbar = hotbar;
     this.createInput = createInput;
     this.player = null;
+    this.farming = null;
   }
 
   create() {
@@ -33,12 +37,21 @@ export class FarmScene extends Phaser.Scene {
     createPropSprites(this, map);
     createAmbience(this, map);
 
-    this.player = new Player(this, map.spawn, this.createInput(this));
+    const input = this.createInput(this);
+    const announcer = createAnnouncer(this.time, this.status);
+
+    this.player = new Player(this, map.spawn, input);
+    this.farming = createFarming(this, {
+      map,
+      player: this.player,
+      input,
+      hotbar: this.hotbar,
+      announcer,
+    });
     this.physics.world.setBounds(0, 0, world.width, world.height);
     this.physics.add.collider(this.player.sprite, createCollisionLayer(this, map));
     this.setUpCamera(world);
-    this.status.show(CONTROLS_HINT);
-    this.time.delayedCall(HINT_DURATION_MS, () => this.status.hide());
+    announcer.announce(CONTROLS_HINT, HINT_DURATION_MS);
   }
 
   setUpCamera(world) {
@@ -54,7 +67,8 @@ export class FarmScene extends Phaser.Scene {
     });
   }
 
-  update() {
+  update(_time, elapsedMs) {
     this.player?.update();
+    this.farming?.update(elapsedMs);
   }
 }

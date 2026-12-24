@@ -17,9 +17,10 @@ body {
 
 #status {
   position: fixed;
-  bottom: 24px;
+  bottom: 118px;
   left: 50%;
   margin: 0;
+  max-width: calc(100vw - 64px);
   padding: 10px 18px;
   transform: translateX(-50%);
   border: 3px solid #83543f;
@@ -36,4 +37,88 @@ body {
 
 #status[hidden] {
   display: none;
+}
+
+#hotbar {
+  --slot: clamp(34px, 9vw, 48px);
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  gap: 3px;
+  padding: 6px;
+  transform: translateX(-50%);
+  border: 3px solid #83543f;
+  box-shadow:
+    0 0 0 3px #3a2a3d,
+    0 6px 0 3px rgb(30 48 62 / 35%);
+  background: #cf9d62;
+  font: 700 12px/1 ui-monospace, monospace;
+}
+
+#hotbar[hidden] {
+  display: none;
+}
+
+.hotbar-slot {
+  position: relative;
+  display: grid;
+  width: var(--slot);
+  height: var(--slot);
+  padding: 0;
+  place-items: center;
+  border: 2px solid #a9744a;
+  background: #f8e8c4;
+  color: #5f3b38;
+  font: inherit;
+  cursor: pointer;
+}
+
+.hotbar-slot[aria-pressed='true'] {
+  border-color: #3a2a3d;
+  outline: 3px solid #fff8e2;
+  outline-offset: -5px;
+  background: #f3bb5d;
+}
+
+.hotbar-key {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.hotbar-quantity {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  text-shadow:
+    1px 0 #f8e8c4,
+    -1px 0 #f8e8c4,
+    0 1px #f8e8c4,
+    0 -1px #f8e8c4;
+}
+
+.hotbar-icon {
+  width: 16px;
+  height: 16px;
+  transform: scale(2);
+  background-image: var(--items);
+  image-rendering: pixelated;
+}
+
+.hotbar-caption {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff8e2;
+  font-size: 14px;
+  white-space: nowrap;
+  text-shadow:
+    2px 0 #3a2a3d,
+    -2px 0 #3a2a3d,
+    0 2px #3a2a3d,
+    0 -2px #3a2a3d;
 }

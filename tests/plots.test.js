@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { CROPS, CropId, LAST_STAGE } from '../src/domain/crops.js';
+import { MOISTURE_MS, advancePlots, isWet, resolveStage } from '../src/domain/plots.js';
+
+const { stageMs } = CROPS[CropId.TURNIP];
+const plot = (moistureMs, growthMs = 0) => ({
+  moistureMs,
+  crop: { cropId: CropId.TURNIP, growthMs },
+});
+const plotsWith = (value) => new Map([['1,1', value]]);
+const advance = (value, elapsedMs) => advancePlots(plotsWith(value), elapsedMs);
+
+test('a planta cresce somente enquanto a terra está molhada', () => {
+  const dry = advance(plot(0), stageMs);
+  const partlyWet = advance(plot(stageMs / 2), stageMs);
+
+  assert.equal(dry.plots.get('1,1').crop.growthMs, 0);
+  assert.equal(partlyWet.plots.get('1,1').crop.growthMs, stageMs / 2);
+  assert.equal(isWet(partlyWet.plots.get('1,1')), false);
+});
+
+test('a planta avança um estágio por vez até amadurecer', () => {
+  const stages = Array.from({ length: LAST_STAGE + 2 }, (_, index) =>
+    resolveStage({ cropId: CropId.TURNIP, growthMs: stageMs * index }),
+  );
+
+  assert.deepEqual(stages, [0, 1, 2, 3, LAST_STAGE]);
+  assert.equal(resolveStage({ cropId: CropId.TURNIP, growthMs: stageMs - 1 }), 0);
+});
+
+test('avisa mudança visual ao trocar de estágio ou secar, e só então', () => {
+  assert.equal(advance(plot(MOISTURE_MS), 10).changed, false);
+  assert.equal(advance(plot(MOISTURE_MS, stageMs - 5), 10).changed, true);
+  assert.equal(advance(plot(5), 10).changed, true);
+  assert.equal(advance(plot(0), 10).changed, false);
+});
+
+test('a terra molhada sem planta também seca', () => {
+  const { plots } = advance({ moistureMs: 10, crop: null }, 20);
+
+  assert.deepEqual(plots.get('1,1'), { moistureMs: 0, crop: null });
+});
+
+test('o avanço não altera o estado anterior', () => {
+  const before = plotsWith(plot(MOISTURE_MS));
+  advancePlots(before, 1000);
+
+  assert.deepEqual(before, plotsWith(plot(MOISTURE_MS)));
+});

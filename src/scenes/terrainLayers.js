@@ -10,7 +10,7 @@ const GRASS_VARIANTS = Object.freeze([0, 0, 0, 1, 1, 2, 3, 4, 5]);
 const SHEET_ROWS = Object.freeze([
   [Terrain.MEADOW, 1],
   [Terrain.PATH, 2],
-  [Terrain.SOIL, 3],
+  [Terrain.SOIL, 5],
   [Terrain.WATER, 4],
 ]);
 
@@ -34,6 +34,12 @@ const shapedTiles = (map, terrain, sheetRow) => {
     ),
   );
 };
+
+export const createEmptyLayer = (scene, map) =>
+  createLayer(
+    scene,
+    map.terrain.map((tiles) => tiles.map(() => NO_TILE)),
+  );
 
 export const createTerrainLayers = (scene, map) => {
   createLayer(scene, grassTiles(map));

@@ -1,0 +1,66 @@
+import { TextureKey } from '../assets.js';
+import { SHAPE_COUNT, resolveShape } from '../domain/autotile.js';
+import { CropId } from '../domain/crops.js';
+import { isWet, parsePlotKey, plotKey, resolveStage } from '../domain/plots.js';
+import { TILE_SIZE } from '../domain/terrain.js';
+import { createEmptyLayer } from '../scenes/terrainLayers.js';
+
+const DRY_SHEET_ROW = 3;
+const WET_SHEET_ROW = 6;
+const STAGES_PER_CROP = 4;
+const CROP_ROWS = Object.freeze({ [CropId.TURNIP]: 0, [CropId.PUMPKIN]: 1 });
+const GROWTH_POP = Object.freeze({ scaleX: 1.15, scaleY: 0.75, duration: 110, yoyo: true });
+
+const cropFrame = (crop) => CROP_ROWS[crop.cropId] * STAGES_PER_CROP + resolveStage(crop);
+
+export const createPlotsView = (scene, map) => {
+  const layer = createEmptyLayer(scene, map);
+  const sprites = new Map();
+
+  const drawSoil = (plots) => {
+    const belongs = (column, row) => plots.has(plotKey({ column, row }));
+    plots.forEach((plot, key) => {
+      const { column, row } = parsePlotKey(key);
+      const sheetRow = isWet(plot) ? WET_SHEET_ROW : DRY_SHEET_ROW;
+      layer.putTileAt(sheetRow * SHAPE_COUNT + resolveShape(belongs, column, row), column, row);
+    });
+  };
+
+  const createCropSprite = (key) => {
+    const { column, row } = parsePlotKey(key);
+    const bottom = (row + 1) * TILE_SIZE;
+    const sprite = scene.add
+      .image((column + 0.5) * TILE_SIZE, bottom, TextureKey.CROPS)
+      .setOrigin(0.5, 1)
+      .setDepth(bottom);
+    sprites.set(key, sprite);
+    return sprite;
+  };
+
+  const drawCrop = (crop, key) => {
+    const current = sprites.get(key);
+    const frame = cropFrame(crop);
+    if (current?.getData('frame') === frame) return;
+
+    const sprite = current ?? createCropSprite(key);
+    sprite.setFrame(frame).setData('frame', frame);
+    scene.tweens.killTweensOf(sprite);
+    sprite.setScale(1);
+    scene.tweens.add({ targets: sprite, ...GROWTH_POP });
+  };
+
+  const removeCrop = (key) => {
+    const sprite = sprites.get(key);
+    if (!sprite) return;
+    scene.tweens.killTweensOf(sprite);
+    sprite.destroy();
+    sprites.delete(key);
+  };
+
+  return {
+    render(plots) {
+      drawSoil(plots);
+      plots.forEach(({ crop }, key) => (crop ? drawCrop(crop, key) : removeCrop(key)));
+    },
+  };
+};

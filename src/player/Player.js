@@ -2,12 +2,14 @@ import Phaser from 'phaser';
 import { EffectFrame, TextureKey } from '../assets.js';
 import { Direction } from '../domain/direction.js';
 import { resolveMotion } from '../domain/movement.js';
+import { resolveTarget } from '../domain/targeting.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { Depth } from '../scenes/depth.js';
 import { animationKey, registerPlayerAnimations } from './playerAnimations.js';
 
 const FEET = Object.freeze({ width: 10, height: 6, offsetX: 9, offsetY: 27 });
 const SHADOW_ALPHA = 0.8;
+const REVEALING_ALPHA = 0.45;
 
 const createSprite = (scene, spawn) => {
   const x = (spawn.column + 0.5) * TILE_SIZE;
@@ -39,6 +41,14 @@ export class Player {
     this.facing = facing;
     this.sprite.setVelocity(velocity.x, velocity.y);
     this.sprite.play(animationKey(activity, facing), true);
+  }
+
+  revealBehind(isRevealing) {
+    this.sprite.setAlpha(isRevealing ? REVEALING_ALPHA : 1);
+  }
+
+  get target() {
+    return resolveTarget(this.sprite.body.center, this.facing);
   }
 
   followSprite(events) {

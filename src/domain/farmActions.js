@@ -1,0 +1,76 @@
+import { CROPS, CropId } from './crops.js';
+import { FailureReason, failure } from './failureReason.js';
+import { addItem, removeItem } from './inventory.js';
+import { ItemId } from './items.js';
+import { MOISTURE_MS, createPlot, isMature, isWet, plotKey } from './plots.js';
+
+export const FarmAction = Object.freeze({
+  TILL: 'till',
+  PLANT: 'plant',
+  WATER: 'water',
+  HARVEST: 'harvest',
+});
+
+const HARVEST_QUANTITY = 1;
+
+const success = (context, action, plot, changes = {}) => ({
+  ok: true,
+  action,
+  plots: new Map(context.plots).set(plotKey(context.target), plot),
+  inventory: context.inventory,
+  ...changes,
+});
+
+const till = (context) => {
+  const { plot, target, isTillable } = context;
+  if (!isTillable(target)) return failure(FailureReason.NOT_FARMLAND);
+  if (plot?.crop) return failure(FailureReason.STILL_GROWING);
+  if (plot) return failure(FailureReason.ALREADY_TILLED);
+  return success(context, FarmAction.TILL, createPlot());
+};
+
+const water = (context) => {
+  const { plot } = context;
+  if (!plot) return failure(FailureReason.NOT_TILLED);
+  if (isWet(plot)) return failure(FailureReason.ALREADY_WET);
+  return success(context, FarmAction.WATER, { ...plot, moistureMs: MOISTURE_MS });
+};
+
+const plant = (cropId) => (context) => {
+  const { plot, inventory, itemId } = context;
+  if (!plot) return failure(FailureReason.NOT_TILLED);
+  if (plot.crop) return failure(FailureReason.STILL_GROWING);
+
+  const removal = removeItem(inventory, itemId, 1);
+  if (!removal.ok) return removal;
+  const planted = { ...plot, crop: { cropId, growthMs: 0 } };
+  return success(context, FarmAction.PLANT, planted, { inventory: removal.inventory });
+};
+
+const harvest = (context) => {
+  const { plot, inventory } = context;
+  const { produce } = CROPS[plot.crop.cropId];
+  const addition = addItem(inventory, produce, HARVEST_QUANTITY);
+  if (!addition.ok) return addition;
+  return success(context, FarmAction.HARVEST, { ...plot, crop: null }, {
+    inventory: addition.inventory,
+    harvested: produce,
+  });
+};
+
+const ITEM_USES = Object.freeze({
+  [ItemId.HOE]: till,
+  [ItemId.WATERING_CAN]: water,
+  [ItemId.TURNIP_SEEDS]: plant(CropId.TURNIP),
+  [ItemId.PUMPKIN_SEEDS]: plant(CropId.PUMPKIN),
+});
+
+export const applyItem = ({ plots, inventory, itemId, target, isTillable }) => {
+  const plot = plots.get(plotKey(target)) ?? null;
+  const context = { plots, inventory, itemId, target, isTillable, plot };
+
+  if (plot && isMature(plot)) return harvest(context);
+  if (itemId === null) return failure(FailureReason.NOTHING_SELECTED);
+  const use = ITEM_USES[itemId];
+  return use ? use(context) : failure(FailureReason.NOT_USABLE);
+};

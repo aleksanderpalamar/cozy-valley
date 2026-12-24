@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { PLAYER_FRAME, TextureKey } from '../assets.js';
+import { ASSETS_PATH, CROP_FRAME, ITEM_FRAME, PLAYER_FRAME, TextureKey } from '../assets.js';
 import { SceneKey } from './sceneKeys.js';
 
 export class BootScene extends Phaser.Scene {
@@ -9,10 +9,12 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.setPath(`${import.meta.env.BASE_URL}assets`);
+    this.load.setPath(ASSETS_PATH);
     this.load.image(TextureKey.TERRAIN, 'terrain.png');
     this.load.atlas(TextureKey.PROPS, 'props.png', 'props.json');
     this.load.spritesheet(TextureKey.PLAYER, 'player.png', PLAYER_FRAME);
+    this.load.spritesheet(TextureKey.CROPS, 'crops.png', CROP_FRAME);
+    this.load.spritesheet(TextureKey.ITEMS, 'items.png', ITEM_FRAME);
   }
 
   create() {
