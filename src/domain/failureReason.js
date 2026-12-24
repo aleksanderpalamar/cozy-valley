@@ -9,6 +9,11 @@ export const FailureReason = Object.freeze({
   STILL_GROWING: 'still-growing',
   NOT_USABLE: 'not-usable',
   NOTHING_SELECTED: 'nothing-selected',
+  NOT_ENOUGH_COINS: 'not-enough-coins',
+  NOT_FOR_SALE: 'not-for-sale',
+  NOT_BOUGHT_HERE: 'not-bought-here',
+  QUEST_NOT_AVAILABLE: 'quest-not-available',
+  QUEST_NOT_ACTIVE: 'quest-not-active',
 });
 
 export const failure = (reason) => ({ ok: false, reason });

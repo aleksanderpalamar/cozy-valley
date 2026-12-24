@@ -1,4 +1,4 @@
-import { FailureReason } from '../domain/failureReason.js';
+import { FailureReason } from './domain/failureReason.js';
 
 export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.INVENTORY_FULL]: 'O inventário está cheio.',
@@ -11,4 +11,9 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.STILL_GROWING]: 'Já tem uma planta crescendo aqui.',
   [FailureReason.NOT_USABLE]: 'Este item não serve para isso.',
   [FailureReason.NOTHING_SELECTED]: 'Escolha um item do inventário.',
+  [FailureReason.NOT_ENOUGH_COINS]: 'Faltam moedas para isso.',
+  [FailureReason.NOT_FOR_SALE]: 'Este item não está à venda.',
+  [FailureReason.NOT_BOUGHT_HERE]: 'Ninguém compra este item aqui.',
+  [FailureReason.QUEST_NOT_AVAILABLE]: 'Esta missão não está disponível.',
+  [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

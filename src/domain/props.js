@@ -12,4 +12,12 @@ export const Prop = Object.freeze({
   FLOWERS: 'flowers',
   TALL_GRASS: 'tall-grass',
   LILY: 'lily',
+  SHOP: 'shop',
+  ROSE_COTTAGE: 'rose-cottage',
+  TEAL_COTTAGE: 'teal-cottage',
+  STALL: 'stall',
+  FOUNTAIN: 'fountain',
+  LAMP: 'lamp',
+  BENCH: 'bench',
+  SIGN: 'sign',
 });

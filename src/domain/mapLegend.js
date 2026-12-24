@@ -1,3 +1,4 @@
+import { NpcId } from './npcs.js';
 import { Prop } from './props.js';
 import { Terrain } from './terrain.js';
 
@@ -27,4 +28,17 @@ export const LEGEND = new Map([
   ['e', blocked(Terrain.GRASS, Prop.STUMP)],
   ['H', blocked(Terrain.GRASS, Prop.HOUSE)],
   ['X', blocked(Terrain.GRASS)],
+  ['c', open(Terrain.COBBLE)],
+  ['x', blocked(Terrain.COBBLE)],
+  ['O', blocked(Terrain.COBBLE, Prop.FOUNTAIN)],
+  ['L', blocked(Terrain.COBBLE, Prop.LAMP)],
+  ['B', blocked(Terrain.COBBLE, Prop.BENCH)],
+  ['M', blocked(Terrain.COBBLE, Prop.STALL)],
+  ['P', blocked(Terrain.GRASS, Prop.SIGN)],
+  ['S', blocked(Terrain.GRASS, Prop.SHOP)],
+  ['R', blocked(Terrain.GRASS, Prop.ROSE_COTTAGE)],
+  ['G', blocked(Terrain.GRASS, Prop.TEAL_COTTAGE)],
+  ['1', blocked(Terrain.COBBLE, NpcId.BENTO)],
+  ['2', blocked(Terrain.COBBLE, NpcId.AMORA)],
+  ['3', blocked(Terrain.COBBLE, NpcId.TICO)],
 ]);

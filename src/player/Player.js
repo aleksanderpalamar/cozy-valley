@@ -47,8 +47,12 @@ export class Player {
     this.sprite.setAlpha(isRevealing ? REVEALING_ALPHA : 1);
   }
 
+  get position() {
+    return this.sprite.body.center;
+  }
+
   get target() {
-    return resolveTarget(this.sprite.body.center, this.facing);
+    return resolveTarget(this.position, this.facing);
   }
 
   followSprite(events) {

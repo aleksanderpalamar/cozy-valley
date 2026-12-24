@@ -36,6 +36,13 @@ export const addItem = (inventory, itemId, quantity) => {
   return { ok: true, inventory: placed.slots };
 };
 
+export const addItems = (inventory, items) =>
+  items.reduce(
+    (result, { itemId, quantity }) =>
+      result.ok ? addItem(result.inventory, itemId, quantity) : result,
+    { ok: true, inventory },
+  );
+
 export const removeItem = (inventory, itemId, quantity) => {
   if (!isValidQuantity(quantity)) return failure(FailureReason.INVALID_QUANTITY);
   if (countItem(inventory, itemId) < quantity) return failure(FailureReason.NOT_ENOUGH_ITEMS);

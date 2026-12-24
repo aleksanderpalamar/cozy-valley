@@ -8,6 +8,12 @@ const SPARKLE_ANIMATION = 'water-sparkle';
 const SPARKLE_SPACING = 5;
 const SPARKLE_FRAME_RATE = 3;
 const SPARKLE_PAUSE_MS = 1800;
+const HOUSES = Object.freeze([
+  Prop.HOUSE,
+  Prop.SHOP,
+  Prop.ROSE_COTTAGE,
+  Prop.TEAL_COTTAGE,
+]);
 const CHIMNEY = Object.freeze({ x: 81, y: -112 });
 
 const isOpenWater = (map, column, row) =>
@@ -36,10 +42,7 @@ const createWaterSparkles = (scene, map) => {
   );
 };
 
-const createChimneySmoke = (scene, map) => {
-  const house = map.props.find(({ type }) => type === Prop.HOUSE);
-  if (!house) return;
-
+const createChimneySmoke = (scene, house) => {
   scene.add
     .particles(
       house.column * TILE_SIZE + CHIMNEY.x,
@@ -60,5 +63,7 @@ const createChimneySmoke = (scene, map) => {
 
 export const createAmbience = (scene, map) => {
   createWaterSparkles(scene, map);
-  createChimneySmoke(scene, map);
+  map.props
+    .filter(({ type }) => HOUSES.includes(type))
+    .forEach((house) => createChimneySmoke(scene, house));
 };

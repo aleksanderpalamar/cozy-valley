@@ -7,6 +7,8 @@ export const Activity = Object.freeze({
   WALKING: 'walking',
 });
 
+export const NO_INTENT = Object.freeze({ up: false, down: false, left: false, right: false });
+
 const resolveAxis = (negative, positive) => Number(positive) - Number(negative);
 
 const horizontalDirection = (x) => {

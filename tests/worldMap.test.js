@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FARM_ROWS } from '../src/domain/farmRows.js';
+import { NPCS } from '../src/domain/npcs.js';
 import { Prop } from '../src/domain/props.js';
 import { Terrain } from '../src/domain/terrain.js';
+import { WORLD_ROWS } from '../src/domain/worldRows.js';
 import { createWorldMap } from '../src/domain/worldMap.js';
 
 const reachableTiles = (map) => {
@@ -67,8 +69,8 @@ test('obstáculos bloqueiam; terreno, flores e capim não', () => {
   assert.ok(!map.solid[1].some(Boolean));
 });
 
-test('a fazenda é válida e o jogador não escapa pelas bordas', () => {
-  const { ok, map } = createWorldMap(FARM_ROWS);
+test('a fazenda e a vila formam um mundo fechado nas bordas', () => {
+  const { ok, map } = createWorldMap(WORLD_ROWS);
   assert.equal(ok, true);
 
   const onBorder = [...reachableTiles(map)].filter((key) => {
@@ -78,12 +80,12 @@ test('a fazenda é válida e o jogador não escapa pelas bordas', () => {
   assert.deepEqual(onBorder, []);
 });
 
-test('os canteiros e caminhos livres da fazenda são alcançáveis', () => {
-  const { map } = createWorldMap(FARM_ROWS);
+test('canteiros, caminhos e praça livres são alcançáveis', () => {
+  const { map } = createWorldMap(WORLD_ROWS);
   const reachable = reachableTiles(map);
   const targets = map.terrain.flatMap((tiles, row) =>
     tiles.flatMap((terrain, column) =>
-      [Terrain.SOIL, Terrain.PATH].includes(terrain) && !map.solid[row][column]
+      [Terrain.SOIL, Terrain.PATH, Terrain.COBBLE].includes(terrain) && !map.solid[row][column]
         ? [`${column},${row}`]
         : [],
     ),
@@ -91,4 +93,16 @@ test('os canteiros e caminhos livres da fazenda são alcançáveis', () => {
 
   assert.ok(targets.length > 0);
   assert.deepEqual(targets.filter((key) => !reachable.has(key)), []);
+});
+
+test('os três moradores estão na vila e podem ser alcançados a pé', () => {
+  const { map } = createWorldMap(WORLD_ROWS);
+  const reachable = reachableTiles(map);
+  const villagers = map.props.filter(({ type }) => type in NPCS);
+
+  assert.deepEqual(villagers.map(({ type }) => type).sort(), Object.keys(NPCS).sort());
+  villagers.forEach(({ column, row }) => {
+    assert.ok(column >= FARM_ROWS[0].length);
+    assert.ok(reachable.has(`${column},${row + 1}`));
+  });
 });

@@ -4,6 +4,7 @@ export const TextureKey = Object.freeze({
   PLAYER: 'player',
   CROPS: 'crops',
   ITEMS: 'items',
+  VILLAGERS: 'villagers',
 });
 
 export const EffectFrame = Object.freeze({
@@ -13,10 +14,14 @@ export const EffectFrame = Object.freeze({
   DIRT: 'dirt',
   DROP: 'drop',
   GLINT: 'glint',
+  MARK_OFFER: 'mark-offer',
+  MARK_READY: 'mark-ready',
+  MARK_TALK: 'mark-talk',
   SPARKLES: Object.freeze(['sparkle-0', 'sparkle-1', 'sparkle-2', 'sparkle-3']),
 });
 
 export const ASSETS_PATH = `${import.meta.env.BASE_URL}assets`;
+export const VILLAGER_FRAME = Object.freeze({ frameWidth: 28, frameHeight: 34 });
 export const CROP_FRAME = Object.freeze({ frameWidth: 16, frameHeight: 24 });
 export const ITEM_FRAME = Object.freeze({ frameWidth: 16, frameHeight: 16 });
 export const PLAYER_FRAME = Object.freeze({ frameWidth: 28, frameHeight: 34 });

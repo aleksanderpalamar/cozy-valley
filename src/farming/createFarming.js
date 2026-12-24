@@ -1,7 +1,7 @@
 import { Direction } from '../domain/direction.js';
+import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createActionEffects } from './actionEffects.js';
-import { FAILURE_MESSAGES } from './failureMessages.js';
 import { createFarmingSession } from './farmingSession.js';
 import { createPlotsView } from './plotsView.js';
 import { createTargetMarker } from './targetMarker.js';
@@ -30,18 +30,19 @@ const createPresenter = (scene, { map, hotbar, announcer }) => {
   };
 };
 
-export const createFarming = (scene, { map, player, input, hotbar, announcer }) => {
+export const createFarming = (scene, { map, player, hotbar, announcer, store }) => {
   const session = createFarmingSession({
     map,
+    store,
     presenter: createPresenter(scene, { map, hotbar, announcer }),
   });
   const marker = createTargetMarker(scene);
 
-  input.onUse(() => session.use(player.target));
-  input.onSelectSlot(session.selectSlot);
   hotbar.onSelect(session.selectSlot);
 
   return {
+    use: () => session.use(player.target),
+    selectSlot: session.selectSlot,
     update(elapsedMs) {
       const { target } = player;
       session.advance(elapsedMs);

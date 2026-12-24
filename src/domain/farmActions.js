@@ -63,6 +63,7 @@ const ITEM_USES = Object.freeze({
   [ItemId.WATERING_CAN]: water,
   [ItemId.TURNIP_SEEDS]: plant(CropId.TURNIP),
   [ItemId.PUMPKIN_SEEDS]: plant(CropId.PUMPKIN),
+  [ItemId.RADISH_SEEDS]: plant(CropId.RADISH),
 });
 
 export const applyItem = ({ plots, inventory, itemId, target, isTillable }) => {

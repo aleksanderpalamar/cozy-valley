@@ -8,10 +8,11 @@ const NO_TILE = -1;
 const SOLID_TILE = 0;
 const GRASS_VARIANTS = Object.freeze([0, 0, 0, 1, 1, 2, 3, 4, 5]);
 const SHEET_ROWS = Object.freeze([
-  [Terrain.MEADOW, 1],
-  [Terrain.PATH, 2],
-  [Terrain.SOIL, 5],
-  [Terrain.WATER, 4],
+  Object.freeze({ terrains: [Terrain.MEADOW], sheetRow: 1 }),
+  Object.freeze({ terrains: [Terrain.PATH, Terrain.COBBLE], sheetRow: 2 }),
+  Object.freeze({ terrains: [Terrain.COBBLE], sheetRow: 7 }),
+  Object.freeze({ terrains: [Terrain.SOIL], sheetRow: 5 }),
+  Object.freeze({ terrains: [Terrain.WATER], sheetRow: 4 }),
 ]);
 
 const createLayer = (scene, data) => {
@@ -26,11 +27,12 @@ const grassTiles = (map) =>
     tiles.map((_, column) => GRASS_VARIANTS[pickVariant(column, row, GRASS_VARIANTS.length)]),
   );
 
-const shapedTiles = (map, terrain, sheetRow) => {
-  const belongs = (column, row) => (map.terrain[row]?.[column] ?? terrain) === terrain;
+const shapedTiles = (map, { terrains, sheetRow }) => {
+  const belongs = (column, row) =>
+    terrains.includes(map.terrain[row]?.[column] ?? terrains[0]);
   return map.terrain.map((tiles, row) =>
     tiles.map((tile, column) =>
-      tile === terrain ? sheetRow * SHAPE_COUNT + resolveShape(belongs, column, row) : NO_TILE,
+      terrains.includes(tile) ? sheetRow * SHAPE_COUNT + resolveShape(belongs, column, row) : NO_TILE,
     ),
   );
 };
@@ -43,9 +45,7 @@ export const createEmptyLayer = (scene, map) =>
 
 export const createTerrainLayers = (scene, map) => {
   createLayer(scene, grassTiles(map));
-  SHEET_ROWS.forEach(([terrain, sheetRow]) =>
-    createLayer(scene, shapedTiles(map, terrain, sheetRow)),
-  );
+  SHEET_ROWS.forEach((sheet) => createLayer(scene, shapedTiles(map, sheet)));
 };
 
 export const createCollisionLayer = (scene, map) => {

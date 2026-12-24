@@ -35,7 +35,15 @@ body {
   pointer-events: none;
 }
 
-#status[hidden] {
+#panel:not([hidden]) ~ #status {
+  top: 24px;
+  bottom: auto;
+}
+
+#status[hidden],
+#panel[hidden],
+#quests[hidden],
+#wallet[hidden] {
   display: none;
 }
 
@@ -100,7 +108,7 @@ body {
     0 -1px #f8e8c4;
 }
 
-.hotbar-icon {
+.item-icon {
   width: 16px;
   height: 16px;
   transform: scale(2);

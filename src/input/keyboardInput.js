@@ -1,3 +1,5 @@
+import { NO_INTENT } from '../domain/movement.js';
+
 const MOVEMENT_KEYS = Object.freeze({
   up: ['W', 'UP'],
   down: ['S', 'DOWN'],
@@ -18,13 +20,26 @@ const SLOT_KEYS = Object.freeze([
   'NINE',
 ]);
 
-const NO_INTENT = Object.freeze({ up: false, down: false, left: false, right: false });
+const CONFIRM_KEY = 'ENTER';
+const CANCEL_KEY = 'ESC';
+
+const ignore = () => {};
+
+const DISCONNECTED_INPUT = Object.freeze({
+  readIntent: () => NO_INTENT,
+  onUse: ignore,
+  onConfirm: ignore,
+  onCancel: ignore,
+  onNavigate: ignore,
+  onSelectSlot: ignore,
+});
 
 export const createKeyboardInput = (scene) => {
   const { keyboard } = scene.input;
-  if (!keyboard) {
-    return { readIntent: () => NO_INTENT, onUse: () => {}, onSelectSlot: () => {} };
-  }
+  if (!keyboard) return DISCONNECTED_INPUT;
+
+  const onPress = (codes, listener) =>
+    codes.forEach((code) => keyboard.addKey(code).on('down', () => listener()));
 
   const bindings = Object.entries(MOVEMENT_KEYS).map(([command, codes]) => [
     command,
@@ -32,10 +47,15 @@ export const createKeyboardInput = (scene) => {
   ]);
 
   return {
-    onUse: (listener) =>
-      USE_KEYS.forEach((code) => keyboard.addKey(code).on('down', () => listener())),
+    onUse: (listener) => onPress(USE_KEYS, listener),
+    onConfirm: (listener) => onPress([CONFIRM_KEY], listener),
+    onCancel: (listener) => onPress([CANCEL_KEY], listener),
+    onNavigate(listener) {
+      onPress(MOVEMENT_KEYS.up, () => listener(-1));
+      onPress(MOVEMENT_KEYS.down, () => listener(1));
+    },
     onSelectSlot: (listener) =>
-      SLOT_KEYS.forEach((code, slot) => keyboard.addKey(code).on('down', () => listener(slot))),
+      SLOT_KEYS.forEach((code, slot) => onPress([code], () => listener(slot))),
     readIntent: () =>
       Object.fromEntries(
         bindings.map(([command, keys]) => [command, keys.some((key) => key.isDown)]),

@@ -22,7 +22,9 @@ Node.js 22.12 ou superior.
 |---|---|
 | WASD ou setas | Move o personagem |
 | 1 a 9 (ou clique) | Escolhe o item do inventário |
-| Espaço ou E | Usa o item no tile à frente |
+| Espaço ou E | Usa o item no tile à frente ou conversa com quem está perto |
+| Clique em um morador | Conversa, se você estiver perto |
+| W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos e na loja |
 
 ## Cultivo
 
@@ -30,6 +32,16 @@ Node.js 22.12 ou superior.
 2. Escolha as sementes e plante.
 3. Regue: a planta só cresce enquanto a terra está molhada. Quando ela clarear, regue de novo.
 4. Com a planta madura, use qualquer item nela para colher.
+
+## Vila
+
+Siga o caminho a leste da fazenda.
+
+- **Bento**, comerciante: vende sementes e compra a colheita.
+- **Dona Amora**, cozinheira: pede rabanetes para a sopa.
+- **Tico**, explorador: precisa de uma abóbora, depois da sopa pronta.
+
+O balão `!` indica missão nova e o `✔`, entrega pronta.
 
 O progresso ainda não é salvo ao recarregar a página.
 
@@ -39,6 +51,8 @@ O progresso ainda não é salvo ao recarregar a página.
 - `src/scenes`: cenas e montagem do mundo.
 - `src/player`: sprite, animações e movimento do personagem.
 - `src/farming`: sessão de cultivo e sua representação visual.
-- `src/hud`: barra de inventário.
+- `src/village`: moradores, conversas, loja e missões.
+- `src/hud`: inventário, carteira, missões e painel de conversa.
+- `src/gameStore.js`: estado único do jogo.
 - `src/input`: leitura dos controles.
 - `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34).

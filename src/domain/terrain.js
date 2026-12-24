@@ -6,4 +6,5 @@ export const Terrain = Object.freeze({
   PATH: 'path',
   SOIL: 'soil',
   WATER: 'water',
+  COBBLE: 'cobble',
 });

@@ -8,7 +8,7 @@ import { createEmptyLayer } from '../scenes/terrainLayers.js';
 const DRY_SHEET_ROW = 3;
 const WET_SHEET_ROW = 6;
 const STAGES_PER_CROP = 4;
-const CROP_ROWS = Object.freeze({ [CropId.TURNIP]: 0, [CropId.PUMPKIN]: 1 });
+const CROP_ROWS = Object.freeze({ [CropId.TURNIP]: 0, [CropId.PUMPKIN]: 1, [CropId.RADISH]: 2 });
 const GROWTH_POP = Object.freeze({ scaleX: 1.15, scaleY: 0.75, duration: 110, yoyo: true });
 
 const cropFrame = (crop) => CROP_ROWS[crop.cropId] * STAGES_PER_CROP + resolveStage(crop);

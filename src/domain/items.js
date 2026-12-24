@@ -5,4 +5,6 @@ export const ItemId = Object.freeze({
   PUMPKIN_SEEDS: 'pumpkin-seeds',
   TURNIP: 'turnip',
   PUMPKIN: 'pumpkin',
+  RADISH_SEEDS: 'radish-seeds',
+  RADISH: 'radish',
 });

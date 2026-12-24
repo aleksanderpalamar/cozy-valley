@@ -9,4 +9,6 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.PUMPKIN_SEEDS]: entry('Sementes de abóbora', 3),
   [ItemId.TURNIP]: entry('Nabo', 4),
   [ItemId.PUMPKIN]: entry('Abóbora', 5),
+  [ItemId.RADISH_SEEDS]: entry('Sementes de rabanete', 6),
+  [ItemId.RADISH]: entry('Rabanete', 7),
 });
