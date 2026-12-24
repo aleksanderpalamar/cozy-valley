@@ -20,9 +20,10 @@ const VIEW = Object.freeze({ column: 21, row: 13.5 });
 const DRIFT = Object.freeze({ pixels: 24, durationMs: 14_000 });
 
 export class TitleScene extends Phaser.Scene {
-  constructor({ status, chooseTrip }) {
+  constructor({ status, viewport, chooseTrip }) {
     super(SceneKey.TITLE);
     this.status = status;
+    this.viewport = viewport;
     this.chooseTrip = chooseTrip;
   }
 
@@ -58,7 +59,9 @@ export class TitleScene extends Phaser.Scene {
     const camera = this.cameras.main;
     const { x, y } = toPixels(VIEW);
     const focus = { x: x - DRIFT.pixels };
-    const updateZoom = () => camera.setZoom(resolveCameraZoom(this.scale, world));
+    const { viewport } = this;
+    const updateZoom = () =>
+      camera.setZoom(resolveCameraZoom(this.scale, world, viewport.minZoom));
 
     camera.setBounds(0, 0, world.width, world.height).fadeIn(FADE_MS);
     updateZoom();
@@ -71,8 +74,10 @@ export class TitleScene extends Phaser.Scene {
       repeat: -1,
       onUpdate: () => camera.centerOn(focus.x, y),
     });
+    const stopWatching = viewport.onChange(updateZoom);
     this.scale.on(Phaser.Scale.Events.RESIZE, updateZoom);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      stopWatching();
       this.scale.off(Phaser.Scale.Events.RESIZE, updateZoom);
     });
   }

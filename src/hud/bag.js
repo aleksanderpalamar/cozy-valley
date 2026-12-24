@@ -4,6 +4,7 @@ import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createButton, createElement } from './elements.js';
 import { SLOT_LABELS } from './hotbar.js';
 import { createOptionList } from './optionList.js';
+import { onTap } from './press.js';
 import { createSlotContent, describeSlot } from './slotContent.js';
 
 const TABS = Object.freeze([
@@ -54,10 +55,7 @@ const describeSelection = ({ slots, storage, selected }) => {
 
 export const createBag = (container, button) => {
   let handlers = null;
-  button.addEventListener('pointerdown', (event) => {
-    event.preventDefault();
-    handlers?.onToggle();
-  });
+  onTap(button, () => handlers?.onToggle());
 
   const createHeader = ({ page }) => {
     const header = createElement('div', 'bag-header');

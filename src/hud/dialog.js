@@ -20,7 +20,7 @@ const createSlotList = (slots, choose) => {
   return list;
 };
 
-export const createDialog = (element) => {
+export const createDialog = (element, { onOpen = () => {} } = {}) => {
   element.addEventListener('keydown', (event) => event.stopPropagation());
 
   const present = ({ title, text }, createChoices) =>
@@ -36,6 +36,7 @@ export const createDialog = (element) => {
         ...createChoices(choose),
       );
       element.addEventListener('close', () => resolve(answer), { once: true });
+      onOpen();
       element.showModal();
     });
 

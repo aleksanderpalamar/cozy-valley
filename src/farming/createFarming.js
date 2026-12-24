@@ -49,6 +49,7 @@ export const createFarming = (scene, { regionId, map, landscape, player, hotbar,
       return true;
     },
     selectSlot: session.selectSlot,
+    isFacingRipe: () => session.hasRipeCrop(player.target),
     update(elapsedMs) {
       const { target } = player;
       session.advance(elapsedMs);

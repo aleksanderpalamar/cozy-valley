@@ -1,15 +1,15 @@
 import Phaser from 'phaser';
 import { resolveTripArrival } from '../domain/doors.js';
-import { resolveInteraction } from '../domain/interaction.js';
 import { NO_INTENT } from '../domain/movement.js';
 import { REGIONS, createRegionMap } from '../domain/regions.js';
 import { TILE_SIZE } from '../domain/terrain.js';
+import { adaptNotice } from '../controls/controlsMessages.js';
 import { bindControls } from '../input/bindControls.js';
 import { Player } from '../player/Player.js';
-import { describeInteraction } from '../world/describeInteraction.js';
+import { createInteractions } from '../world/createInteractions.js';
 import { createLandscape } from '../world/landscape.js';
-import { performInteraction } from '../world/performInteraction.js';
 import { createTravelGate } from '../world/travelGate.js';
+import { bindWorldTaps } from '../world/worldTaps.js';
 import { createAmbience } from './ambience.js';
 import { createAnnouncer } from './announcer.js';
 import { createGameplay } from './createGameplay.js';
@@ -18,24 +18,29 @@ import { createMotes } from './motes.js';
 import { createPropSprites } from './propSprites.js';
 import { FADE_MS, setUpRegionCamera } from './regionCamera.js';
 import { createRegionGround } from './regionGround.js';
+import { createRegionHud } from './regionHud.js';
 import { SceneKey } from './sceneKeys.js';
 import { createCollisionLayer } from './terrainLayers.js';
 
 const NOTICE_DURATION_MS = 9000;
 
 export class RegionScene extends Phaser.Scene {
-  constructor(regionId, { status, hud, store, createInput }) {
+  constructor(regionId, { status, hud, store, controls, viewport, createInput }) {
     super(regionId);
     this.regionId = regionId;
     this.status = status;
     this.hud = hud;
     this.store = store;
+    this.controls = controls;
+    this.viewport = viewport;
     this.createInput = createInput;
   }
 
   init() {
     this.player = null;
     this.gameplay = null;
+    this.interactions = null;
+    this.regionHud = null;
     this.landscape = null;
     this.lights = null;
     this.gate = null;
@@ -62,15 +67,15 @@ export class RegionScene extends Phaser.Scene {
     const context = this.setUpGameplay({ map, announcer, props }, trip);
     this.lights = createLightsView(this, { ...context, world, isDark });
     this.setUpPhysics(world, props);
-    setUpRegionCamera(this, { map, world, sprite: this.player.sprite });
+    setUpRegionCamera(this, { map, world, sprite: this.player.sprite, viewport: this.viewport });
     const greeting = this.gameplay.exploration.arrive() ? welcome : '';
-    const notice = trip.notice ?? greeting;
+    const notice = adaptNotice(trip.notice, this.controls.isTouch) ?? greeting;
     if (notice) announcer.announce(notice, NOTICE_DURATION_MS);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, announcer.clear);
   }
 
   setUpGameplay({ map, announcer, props }, trip) {
-    const { regionId, buildingId, landscape, store, hud } = this;
+    const { regionId, buildingId, landscape, store, hud, controls } = this;
     const input = this.createInput(this);
     const readIntent = () => (this.gameplay.isBusy() ? NO_INTENT : input.readIntent());
     const arrival = resolveTripArrival(regionId, landscape.current, trip);
@@ -79,10 +84,13 @@ export class RegionScene extends Phaser.Scene {
     this.player = new Player(this, arrival, { readIntent });
     const { player, gate } = this;
     const world = { regionId, buildingId, map, landscape };
-    const context = { ...world, player, gate, announcer, store, hud, props };
+    const context = { ...world, player, gate, announcer, store, hud, controls, props };
     this.gameplay = createGameplay(this, context);
-    bindControls(input, { ...this.gameplay, interact: () => this.interact() });
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => hud.prompt.render(null));
+    this.interactions = createInteractions({ player, gameplay: this.gameplay });
+    const { gameplay, interactions } = this;
+    this.regionHud = createRegionHud(this, { ...context, gameplay, interactions });
+    bindControls(input, { ...gameplay, interact: interactions.interact });
+    bindWorldTaps(this, { ...context, gameplay, interactions });
     return context;
   }
 
@@ -94,26 +102,6 @@ export class RegionScene extends Phaser.Scene {
       collision.sync(current);
       props.sync(current);
       this.gameplay.doors.sync(current);
-    });
-  }
-
-  interact() {
-    const { building, isBusy } = this.gameplay;
-    if (isBusy()) return;
-    if (building.isActive()) building.confirm();
-    else performInteraction(this.findInteraction(), this.gameplay);
-  }
-
-  findInteraction() {
-    const { village, doors, exploration, homestead, building, isBusy } = this.gameplay;
-    if (isBusy() || building.isActive()) return null;
-    return resolveInteraction(this.player.position, {
-      villagers: village.villagers,
-      doors: doors.doors,
-      points: exploration.points,
-      spots: exploration.spots,
-      fixtures: homestead.fixtures,
-      animals: homestead.animals,
     });
   }
 
@@ -142,19 +130,12 @@ export class RegionScene extends Phaser.Scene {
     fishing.update(elapsedMs);
     building.update();
     homestead.update();
-    const interaction = this.findInteraction();
+    const interaction = this.interactions.find();
     village.update(elapsedMs, village.talkingTo ?? interaction?.npcId ?? null);
     doors.update(interaction);
     exploration.update(elapsedMs, interaction);
     this.lights.update();
-    this.renderPrompt(interaction);
+    this.regionHud.render(interaction);
     this.gate.check(this.player.tile);
-  }
-
-  renderPrompt(interaction) {
-    const { fishing, building, dialogs } = this.gameplay;
-    const text = fishing.prompt ?? building.prompt ?? describeInteraction(interaction);
-    const onPress = () => (dialogs.isOpen() ? dialogs.confirm() : this.interact());
-    this.hud.prompt.render(text && { text, onPress });
   }
 }

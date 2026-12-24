@@ -1,4 +1,4 @@
-import { NO_INTENT } from '../domain/movement.js';
+import { createSilentInput } from './inputEvents.js';
 
 const MOVEMENT_KEYS = Object.freeze({
   up: ['W', 'UP'],
@@ -30,20 +30,6 @@ const CANCEL_KEY = 'ESC';
 const BAG_KEYS = Object.freeze(['I', 'B']);
 const NEXT_PAGE_KEY = 'Q';
 
-const ignore = () => {};
-
-const DISCONNECTED_INPUT = Object.freeze({
-  readIntent: () => NO_INTENT,
-  onUse: ignore,
-  onConfirm: ignore,
-  onCancel: ignore,
-  onNavigate: ignore,
-  onTurn: ignore,
-  onBag: ignore,
-  onNextPage: ignore,
-  onSelectSlot: ignore,
-});
-
 const createOnceHandler = (listener) => {
   const handledEvents = new WeakSet();
   return (_key, event) => {
@@ -55,7 +41,7 @@ const createOnceHandler = (listener) => {
 
 export const createKeyboardInput = (scene) => {
   const { keyboard } = scene.input;
-  if (!keyboard) return DISCONNECTED_INPUT;
+  if (!keyboard) return createSilentInput();
 
   const onPress = (codes, listener) => {
     const handleOnce = createOnceHandler(listener);
@@ -68,6 +54,7 @@ export const createKeyboardInput = (scene) => {
   ]);
 
   return {
+    ...createSilentInput(),
     onUse: (listener) => onPress(USE_KEYS, listener),
     onConfirm: (listener) => onPress([CONFIRM_KEY], listener),
     onCancel: (listener) => onPress([CANCEL_KEY], listener),

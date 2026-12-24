@@ -1,12 +1,12 @@
 import { HOTBAR_SIZE } from '../domain/gameState.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
-import { createButton, createElement } from './elements.js';
+import { createInstantButton, createElement } from './elements.js';
 import { createSlotContent, describeSlot } from './slotContent.js';
 
 export const SLOT_LABELS = Object.freeze(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=']);
 
 const createSlotButton = (slot, index, isSelected, select) => {
-  const button = createButton('hotbar-slot', () => select(index));
+  const button = createInstantButton('hotbar-slot', () => select(index));
   button.title = describeSlot(slot);
   button.setAttribute('aria-label', describeSlot(slot));
   button.setAttribute('aria-pressed', String(isSelected));

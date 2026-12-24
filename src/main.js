@@ -1,13 +1,22 @@
 import Phaser from 'phaser';
+import { createControls } from './controls/createControls.js';
+import { createGameMenu } from './controls/gameMenu.js';
+import { watchInterruptions } from './controls/watchInterruptions.js';
 import { createGameState } from './domain/gameState.js';
 import { RegionId } from './domain/regions.js';
 import { createGameStore } from './gameStore.js';
 import { bindStatus } from './hud/bindStatus.js';
 import { createHud } from './hud/createHud.js';
+import { createDialog } from './hud/dialog.js';
+import { onTap } from './hud/press.js';
+import { createViewport } from './hud/viewport.js';
+import { combineInputs } from './input/combineInputs.js';
 import { createKeyboardInput } from './input/keyboardInput.js';
+import { createTouchInput } from './input/touchInput.js';
 import { createOffline } from './offline/createOffline.js';
 import { createSaves } from './saves/createSaves.js';
 import { BootScene } from './scenes/BootScene.js';
+import { watchCanvasSize } from './scenes/fitCanvas.js';
 import { RegionScene } from './scenes/RegionScene.js';
 import { SceneKey } from './scenes/sceneKeys.js';
 import { switchScene } from './scenes/switchScene.js';
@@ -15,11 +24,17 @@ import { TitleScene } from './scenes/TitleScene.js';
 import { TravelScene } from './scenes/TravelScene.js';
 import { createStatusDisplay } from './statusDisplay.js';
 
+const controls = createControls(window);
 const status = createStatusDisplay(document.querySelector('#status'));
 const hud = createHud(document);
+const dialog = createDialog(document.querySelector('#save-dialog'), {
+  onOpen: hud.touchControls.release,
+});
+const viewport = createViewport({ page: window, controls });
 const store = createGameStore(createGameState());
 const saves = createSaves({
   store,
+  dialog,
   page: window,
   onRestart: (trip) => switchScene(game, trip.regionId, trip),
   onLeave() {
@@ -33,10 +48,17 @@ const offline = createOffline({
   isEnabled: import.meta.env.PROD,
   isPlaying: saves.isPlaying,
 });
-const services = { status, hud, store, createInput: createKeyboardInput };
+const gameMenu = createGameMenu({ dialog, controls, leaveGame: saves.leaveGame });
+const createInput = (scene) =>
+  combineInputs([createKeyboardInput(scene), createTouchInput(hud.touchControls)]);
+const services = { status, hud, store, controls, viewport, createInput };
 
 bindStatus(store, hud);
 offline.connect();
+onTap(document.querySelector('#menu-button'), gameMenu.open);
+document.querySelector('#title-controls').addEventListener('click', gameMenu.openControls);
+controls.onChange(hud.touchControls.release);
+watchInterruptions(window, hud.touchControls.release);
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -45,17 +67,21 @@ const game = new Phaser.Game({
   pixelArt: true,
   banner: false,
   audio: { noAudio: true },
+  input: { windowEvents: false, activePointers: 3 },
   scale: { mode: Phaser.Scale.RESIZE },
   physics: { default: 'arcade' },
   scene: [
     new BootScene({ status }),
-    new TitleScene({ status, chooseTrip: saves.chooseTrip }),
+    new TitleScene({ status, viewport, chooseTrip: saves.chooseTrip }),
     new TravelScene(),
     ...Object.values(RegionId).map((regionId) => new RegionScene(regionId, services)),
   ],
 });
 
+const stopFitting = watchCanvasSize(game, document.querySelector('#game'));
+
 import.meta.hot?.dispose(() => {
+  stopFitting();
   saves.stop();
   game.destroy(true);
 });

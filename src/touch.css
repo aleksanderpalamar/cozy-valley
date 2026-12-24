@@ -1,0 +1,103 @@
+[data-controls='touch'] :is(.key-hint, .hotbar-key, .panel-hint) {
+  display: none;
+}
+
+[data-controls='touch'][data-screen='game'] #touch-controls {
+  display: block;
+}
+
+[data-controls='touch'][data-screen='game'] #hotbar {
+  --slot: var(--hotbar-slot);
+  bottom: calc(var(--edge) + var(--safe-bottom));
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+}
+
+[data-controls='touch'] .hotbar-caption {
+  display: none;
+}
+
+#stick {
+  position: fixed;
+  bottom: var(--controls-bottom);
+  left: calc(var(--edge) + var(--safe-left));
+  width: 144px;
+  height: 144px;
+  background: var(--controls) 0 0 / 486px auto no-repeat;
+  image-rendering: pixelated;
+}
+
+#stick-knob {
+  position: absolute;
+  top: 36px;
+  left: 36px;
+  width: 72px;
+  height: 72px;
+  background: var(--controls) -144px 0 / 486px auto no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.touch-action {
+  position: fixed;
+  right: calc(var(--edge) + var(--safe-right));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--controls) 0 0 / 486px auto no-repeat;
+  color: #3a2a3d;
+  font: 700 12px/1 ui-monospace, monospace;
+  image-rendering: pixelated;
+}
+
+.touch-action[hidden] {
+  display: none;
+}
+
+#touch-primary {
+  bottom: var(--controls-bottom);
+  gap: 11px;
+  width: 96px;
+  height: 96px;
+  background-position: -216px 0;
+}
+
+#touch-primary:active,
+#touch-primary[data-urgent='true'] {
+  background-position: -312px 0;
+}
+
+#touch-primary[data-ready='false'] {
+  opacity: 0.7;
+}
+
+#touch-primary[data-urgent='true'] {
+  animation: tug 160ms steps(2) infinite;
+}
+
+#touch-secondary {
+  bottom: calc(var(--controls-bottom) + 104px);
+  gap: 7px;
+  width: 78px;
+  height: 78px;
+  background-position: -408px 0;
+  font-size: 11px;
+}
+
+#touch-secondary .item-icon {
+  transform: scale(1.5);
+}
+
+@keyframes tug {
+  from {
+    transform: translateY(-3px);
+  }
+
+  to {
+    transform: translateY(3px);
+  }
+}

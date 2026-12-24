@@ -1,0 +1,39 @@
+@media (max-width: 366px) {
+  #title-menu img {
+    --scale: 1.5;
+  }
+
+  #save-dialog {
+    padding: 14px 12px;
+  }
+
+  .slot-pick {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .slot-erase {
+    padding: 0 8px;
+  }
+
+  [data-controls='touch'] :is(.bag-tab, .bag-close) {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 520px) {
+  #title-menu {
+    padding-block: 44px 12px;
+  }
+
+  #title-menu .title-options {
+    grid-template-columns: repeat(3, 1fr);
+    width: min(620px, 90vw);
+  }
+
+  [data-screen='title'] #offline {
+    top: 8px;
+    bottom: auto;
+  }
+}

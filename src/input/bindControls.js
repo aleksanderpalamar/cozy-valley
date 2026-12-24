@@ -1,9 +1,12 @@
 export const bindControls = (input, context) => {
-  const { farming, dialogs, gate, bag, building, interact } = context;
+  const { farming, dialogs, gate, bag, building, tools, interact } = context;
   input.onUse(() => {
     if (gate.isLeaving()) return;
     if (dialogs.isOpen()) dialogs.confirm();
     else interact();
+  });
+  input.onTool(() => {
+    if (!gate.isLeaving() && !dialogs.isOpen() && !building.isActive()) tools.use();
   });
   input.onSelectSlot((slot) => {
     if (!dialogs.isOpen()) farming.selectSlot(slot);

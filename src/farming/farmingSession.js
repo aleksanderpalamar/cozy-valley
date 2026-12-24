@@ -1,7 +1,7 @@
 import { applyItem } from '../domain/farmActions.js';
 import { HOTBAR_SIZE, createGameState } from '../domain/gameState.js';
 import { ItemId } from '../domain/items.js';
-import { advancePlots, plotKey } from '../domain/plots.js';
+import { advancePlots, isMature, plotKey } from '../domain/plots.js';
 import { PROPERTY_ID, createArableCheck } from '../domain/property.js';
 import { selectedItemOf } from '../domain/selection.js';
 import { Terrain } from '../domain/terrain.js';
@@ -44,6 +44,10 @@ export const createFarmingSession = ({
         store.state.plots.has(plotKey(target)) ||
         selectedItemOf(store.state) === ItemId.HOE),
     hasCrop: (target) => isHome && Boolean(store.state.plots.get(plotKey(target))?.crop),
+    hasRipeCrop(target) {
+      const plot = isHome ? store.state.plots.get(plotKey(target)) : null;
+      return Boolean(plot) && isMature(plot);
+    },
     canUse: (target) => attempt(target).ok,
     selectSlot(slot) {
       if (slot >= 0 && slot < HOTBAR_SIZE) store.update({ selectedSlot: slot });

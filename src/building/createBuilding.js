@@ -8,7 +8,7 @@ import { createBuildingSession } from './buildingSession.js';
 import { STRUCTURE_CATALOG } from './structureCatalog.js';
 
 const MESSAGE_DURATION_MS = 2600;
-const CANCEL_HINT = '(I desiste)';
+const CANCEL_HINT = '(Esc desiste)';
 const DUST_PER_TILE = 6;
 const DUST = Object.freeze({
   frame: EffectFrame.SMOKE,
@@ -46,12 +46,14 @@ export const createBuilding = (scene, { map, store, player, announcer }) => {
 
   return {
     ...session,
+    hint: CANCEL_HINT,
+    get preview() {
+      return session.preview;
+    },
     get prompt() {
       const { preview } = session;
       if (!preview) return null;
-      return preview.ok
-        ? `Construir aqui ${CANCEL_HINT}`
-        : `${FAILURE_MESSAGES[preview.reason]} ${CANCEL_HINT}`;
+      return preview.ok ? 'Construir aqui' : FAILURE_MESSAGES[preview.reason];
     },
   };
 };

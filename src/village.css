@@ -1,7 +1,11 @@
 #panel,
+#quests {
+  position: fixed;
+}
+
+#panel,
 #quests,
 #wallet {
-  position: fixed;
   border: 3px solid #83543f;
   box-shadow:
     0 0 0 3px #3a2a3d,
@@ -167,8 +171,6 @@
 }
 
 #wallet {
-  top: 16px;
-  right: 16px;
   display: flex;
   align-items: center;
   gap: 14px;

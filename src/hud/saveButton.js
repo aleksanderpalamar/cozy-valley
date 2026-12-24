@@ -1,6 +1,7 @@
+import { onTap } from './press.js';
+
 export const createSaveButton = (button, { labels, onPress }) => {
-  button.addEventListener('pointerdown', (event) => event.preventDefault());
-  button.addEventListener('click', onPress);
+  onTap(button, onPress);
 
   return {
     render(status) {

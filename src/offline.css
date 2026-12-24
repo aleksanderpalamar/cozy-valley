@@ -8,6 +8,7 @@
   box-sizing: border-box;
   width: max-content;
   max-width: calc(100vw - 24px);
+  pointer-events: none;
   padding: 4px 10px;
   transform: translateX(-50%);
   border: 2px solid #83543f;
@@ -36,6 +37,7 @@
 
 .offline-update {
   flex: none;
+  pointer-events: auto;
   padding: 4px 10px;
   border: 2px solid #a9744a;
   background: #f3bb5d;
@@ -52,13 +54,12 @@
 
 [data-screen='game'] #offline {
   display: block;
-  top: 168px;
+  top: 212px;
   right: 16px;
   bottom: auto;
   left: auto;
   max-width: 230px;
   transform: none;
-  pointer-events: none;
 }
 
 [data-screen='game'] #offline::before {

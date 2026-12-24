@@ -1,5 +1,4 @@
 import { createBrowserFiles } from '../hud/browserFiles.js';
-import { createDialog } from '../hud/dialog.js';
 import { createSaveButton } from '../hud/saveButton.js';
 import { createTitleView } from '../hud/titleView.js';
 import { createAutosave } from './autosave.js';
@@ -27,13 +26,12 @@ const saveWhenLeaving = (page, save) => {
   };
 };
 
-export const createSaves = ({ store, page, onRestart, onLeave }) => {
+export const createSaves = ({ store, page, dialog, onRestart, onLeave }) => {
   const codec = createSaveCodec();
   const database = createIndexedDbStorage({ factory: page.indexedDB });
   const autosave = createAutosave({ store });
   const shelf = createSlotShelf({ database, codec });
   const session = createGameSession({ store, shelf, autosave });
-  const dialog = createDialog(page.document.querySelector('#save-dialog'));
   const backup = createBackup({ codec, files: createBrowserFiles() });
   const picker = createSlotPicker({ shelf, session, dialog });
   const backups = createBackupFlows({ store, picker, session, dialog, backup });
@@ -51,6 +49,7 @@ export const createSaves = ({ store, page, onRestart, onLeave }) => {
 
   return {
     chooseTrip: title.chooseTrip,
+    leaveGame: menu.leaveGame,
     isPlaying: () => session.isPlaying,
     stop() {
       stopWatching();

@@ -43,6 +43,10 @@ export class Player {
     this.sprite.play(animationKey(activity, facing), true);
   }
 
+  face(direction) {
+    this.facing = direction;
+  }
+
   revealBehind(isRevealing) {
     this.sprite.setAlpha(isRevealing ? REVEALING_ALPHA : 1);
   }

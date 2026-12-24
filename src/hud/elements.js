@@ -1,3 +1,5 @@
+import { onPress, onTap } from './press.js';
+
 const ICON_SIZE = 16;
 
 export const createElement = (tag, className, text = '') => {
@@ -7,16 +9,17 @@ export const createElement = (tag, className, text = '') => {
   return element;
 };
 
-export const createButton = (className, onPress) => {
+const createButtonWith = (bind) => (className, listener) => {
   const button = createElement('button', className);
   button.type = 'button';
   button.tabIndex = -1;
-  button.addEventListener('pointerdown', (event) => {
-    event.preventDefault();
-    onPress();
-  });
+  bind(button, listener);
   return button;
 };
+
+export const createButton = createButtonWith(onTap);
+
+export const createInstantButton = createButtonWith(onPress);
 
 export const createItemIcon = (icon) => {
   const element = createElement('span', 'item-icon');

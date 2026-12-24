@@ -28,6 +28,23 @@ Node.js 22.12 ou superior.
 | Clique em um morador | Conversa, se você estiver perto |
 | W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos, na loja e na mochila |
 
+### Celulares e tablets
+
+Tudo pode ser jogado só com toque, em pé ou deitado.
+
+| Toque | Ação |
+|---|---|
+| Direcional, à esquerda | Move o personagem |
+| Botão grande, à direita | Faz a ação da vez: arar, plantar, colher, conversar, entrar, construir, fisgar |
+| Botão pequeno | Usa a ferramenta quando há algo para interagir por perto, ou desiste da construção e da pesca |
+| Toque no mapa | Age no que está ao alcance, como uma porta, um morador, um animal ou o tile ao lado |
+| Barra rápida | Escolhe o item |
+| Mochila, Salvar e Menu | Abrem cada tela; listas longas rolam com o dedo |
+
+Durante uma construção, ande ou toque nos lados da raposinha para mudar o lugar da prévia.
+
+Os controles aparecem sozinhos quando a tela de toque é a entrada principal do aparelho. Em notebooks com tela de toque, eles aparecem ao tocar e somem ao usar o mouse ou o teclado. Em **Controles**, no menu inicial e no menu da partida, dá para mostrar ou esconder sempre. A escolha fica guardada no aparelho, separada dos saves.
+
 ## Cultivo
 
 1. Prepare a terra do canteiro com a enxada.
@@ -156,5 +173,6 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/offline`: Service Worker, cache versionado e avisos de atualização.
 - `build`: plugin do Vite que gera o `sw.js` com a lista de arquivos do build.
 - `src/gameStore.js`: estado único do jogo.
-- `src/input`: leitura dos controles.
-- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34).
+- `src/controls`: detecção de toque, preferência dos controles e menu da partida.
+- `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
+- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34) e controles de toque (`controls.png`).

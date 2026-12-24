@@ -11,9 +11,12 @@ const MARK_HEIGHT = 40;
 const MARK_BOB_PIXELS = 2;
 const MARK_BOB_MS = 300;
 
-export const createDoorsView = (scene, { regionId, buildingId, landscape, store }) => {
+export const createDoorsView = (scene, { regionId, buildingId, landscape, store, controls }) => {
   let doors = [];
   let marks = new Map();
+
+  const resolveEnterFrame = () =>
+    controls.isTouch ? EffectFrame.MARK_TAKE : EffectFrame.MARK_ENTER;
 
   const createMark = ({ x, y }) =>
     scene.add
@@ -38,7 +41,7 @@ export const createDoorsView = (scene, { regionId, buildingId, landscape, store 
 
   const renderMark = (door, nearbyDoorId) => {
     const isNearby = door.doorId === nearbyDoorId;
-    const frame = isNearby ? EffectFrame.MARK_ENTER : resolveResidentMark(door);
+    const frame = isNearby ? resolveEnterFrame() : resolveResidentMark(door);
     const bob = Math.round(Math.sin(scene.time.now / MARK_BOB_MS) * MARK_BOB_PIXELS);
     const mark = marks.get(door.doorId);
     mark.setVisible(frame !== null).setY(door.y - MARK_HEIGHT + bob);

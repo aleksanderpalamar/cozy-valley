@@ -4,7 +4,12 @@ import { InteractionKind } from '../src/domain/interaction.js';
 import { bindControls } from '../src/input/bindControls.js';
 import { performInteraction } from '../src/world/performInteraction.js';
 
-const setUp = ({ isTalking = false, isLeaving = false, interaction = null } = {}) => {
+const setUp = ({
+  isTalking = false,
+  isLeaving = false,
+  isBuilding = false,
+  interaction = null,
+} = {}) => {
   const calls = [];
   const handlers = {};
   const record = (name) => (...details) => calls.push([name, ...details]);
@@ -12,6 +17,7 @@ const setUp = ({ isTalking = false, isLeaving = false, interaction = null } = {}
   bindControls(
     {
       onUse: listenTo('use'),
+      onTool: listenTo('tool'),
       onSelectSlot: listenTo('slot'),
       onConfirm: listenTo('confirm'),
       onCancel: listenTo('cancel'),
@@ -30,7 +36,8 @@ const setUp = ({ isTalking = false, isLeaving = false, interaction = null } = {}
       },
       gate: { isLeaving: () => isLeaving },
       bag: { toggle: record('bag'), turn: record('turn'), nextPage: record('page') },
-      building: { cancel: record('cancel') },
+      building: { cancel: record('cancel'), isActive: () => isBuilding },
+      tools: { use: record('tool') },
       interact: () =>
         performInteraction(interaction, {
           tools: { use: record('farm') },
@@ -102,4 +109,20 @@ test('a mochila não abre durante uma viagem', () => {
 
   assert.deepEqual(leaving.calls, []);
   assert.deepEqual(free.calls, [['bag']]);
+});
+
+test('o botão de ferramenta usa o item mesmo perto de alguém, mas não com um painel aberto', () => {
+  const talk = { kind: InteractionKind.TALK, npcId: 'tico' };
+  const calls = [
+    { interaction: talk },
+    { isTalking: true },
+    { isLeaving: true },
+    { isBuilding: true },
+  ].map((situation) => {
+    const context = setUp(situation);
+    context.handlers.tool();
+    return context.calls;
+  });
+
+  assert.deepEqual(calls, [[['tool']], [], [], []]);
 });

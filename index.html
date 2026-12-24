@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Cozy Valley</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/src/style.css" />
@@ -12,23 +12,38 @@
     <link rel="stylesheet" href="/src/slots.css" />
     <link rel="stylesheet" href="/src/title.css" />
     <link rel="stylesheet" href="/src/offline.css" />
+    <link rel="stylesheet" href="/src/controls.css" />
+    <link rel="stylesheet" href="/src/touch.css" />
+    <link rel="stylesheet" href="/src/touchLayout.css" />
+    <link rel="stylesheet" href="/src/smallScreens.css" />
   </head>
   <body data-screen="title">
     <main id="game"></main>
     <section id="quests" aria-label="Missões" hidden></section>
-    <p id="wallet" aria-label="Moedas" hidden></p>
-    <button id="save" type="button" tabindex="-1" hidden></button>
+    <div id="corner">
+      <p id="wallet" aria-label="Moedas" hidden></p>
+      <button id="save" type="button" tabindex="-1" hidden></button>
+      <button id="bag-button" type="button" tabindex="-1" hidden>
+        Mochila<span class="key-hint"> (I)</span>
+      </button>
+      <button id="menu-button" type="button" tabindex="-1">Menu</button>
+    </div>
     <section id="panel" role="dialog" aria-label="Conversa" hidden></section>
-    <button id="bag-button" type="button" tabindex="-1" hidden>Mochila (I)</button>
     <section id="bag" role="dialog" aria-label="Mochila" hidden></section>
     <button id="prompt" type="button" tabindex="-1" hidden></button>
     <p id="status" role="status">Carregando…</p>
     <section id="hotbar" aria-label="Inventário" hidden></section>
+    <section id="touch-controls" aria-label="Controles de toque">
+      <div id="stick" aria-label="Direcional"><span id="stick-knob"></span></div>
+      <button id="touch-secondary" class="touch-action" type="button" tabindex="-1" hidden></button>
+      <button id="touch-primary" class="touch-action" type="button" tabindex="-1" hidden></button>
+    </section>
     <nav id="title-menu" aria-label="Menu inicial" hidden>
       <h1><img src="/assets/logo.png" alt="Cozy Valley" /></h1>
       <div class="title-options">
         <button id="new-game" type="button">Novo jogo</button>
         <button id="continue-game" type="button">Continuar</button>
+        <button id="title-controls" type="button">Controles</button>
       </div>
     </nav>
     <aside id="offline" role="status" hidden></aside>

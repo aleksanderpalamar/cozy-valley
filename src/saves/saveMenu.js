@@ -31,7 +31,7 @@ export const createSaveMenu = ({
     }
   };
 
-  const goToTitle = async () => {
+  const leaveGame = async () => {
     if (!(await isSafeToLeave())) return true;
     await session.close();
     onLeave();
@@ -49,13 +49,14 @@ export const createSaveMenu = ({
       case SaveChoice.IMPORT:
         return importBackup();
       case SaveChoice.TITLE:
-        return goToTitle();
+        return leaveGame();
       default:
         return false;
     }
   };
 
   return {
+    leaveGame,
     async open() {
       if (isOpen) return;
       isOpen = true;
