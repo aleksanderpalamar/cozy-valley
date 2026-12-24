@@ -55,4 +55,7 @@ export const LEGEND = new Map([
   ['^', open(Terrain.PATH)],
   ['!', open(Terrain.PATH)],
   ['Z', blocked(Terrain.GRASS, Prop.MARKER)],
+  ['t', open(Terrain.GRASS, Prop.TWIG)],
+  ['r', open(Terrain.GRASS, Prop.PEBBLES)],
+  ['f', open(Terrain.GRASS, Prop.FIBER_GRASS)],
 ]);

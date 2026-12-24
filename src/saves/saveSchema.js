@@ -1,8 +1,6 @@
 import { CropId } from '../domain/crops.js';
 import { Direction } from '../domain/direction.js';
-import { INVENTORY_CAPACITY } from '../domain/gameState.js';
-import { MAX_STACK } from '../domain/inventory.js';
-import { ItemId } from '../domain/items.js';
+import { HOTBAR_SIZE, INVENTORY_CAPACITY } from '../domain/gameState.js';
 import { FactId } from '../domain/lore/facts.js';
 import { Activity } from '../domain/movement.js';
 import { NpcId } from '../domain/npcs.js';
@@ -10,26 +8,12 @@ import { plotKey } from '../domain/plots.js';
 import { PointId } from '../domain/points.js';
 import { QuestId, QuestStatus } from '../domain/quests.js';
 import { RegionId } from '../domain/regions.js';
+import { isHomestead, isLand } from './homesteadSchema.js';
+import { isCount, isDuration, isKnown, isRecord, isSlotList } from './schemaChecks.js';
+
+export { isRecord };
 
 const STORED_QUEST_STATUSES = Object.freeze([QuestStatus.ACTIVE, QuestStatus.COMPLETED]);
-
-export const isRecord = (value) =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
-const isKnown = (catalog, value) => Object.values(catalog).includes(value);
-const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
-const isDuration = (value) => Number.isFinite(value) && value >= 0;
-
-const isSlot = (slot) =>
-  slot === null ||
-  (isRecord(slot) &&
-    isKnown(ItemId, slot.itemId) &&
-    isCount(slot.quantity) &&
-    slot.quantity > 0 &&
-    slot.quantity <= MAX_STACK);
-
-const isInventory = (inventory) =>
-  Array.isArray(inventory) && inventory.length === INVENTORY_CAPACITY && inventory.every(isSlot);
 
 const isCrop = (crop) =>
   crop === null || (isRecord(crop) && isKnown(CropId, crop.cropId) && isDuration(crop.growthMs));
@@ -89,13 +73,15 @@ const isExploration = (exploration) =>
 export const isValidSaveData = (data) =>
   isRecord(data) &&
   isLocation(data.location) &&
-  isInventory(data.inventory) &&
+  isSlotList(data.inventory, INVENTORY_CAPACITY) &&
   isCount(data.selectedSlot) &&
-  data.selectedSlot < INVENTORY_CAPACITY &&
+  data.selectedSlot < HOTBAR_SIZE &&
   isCount(data.balance) &&
   isPlotList(data.plots) &&
   isQuestLog(data.quests) &&
   Array.isArray(data.metNpcs) &&
   data.metNpcs.every((npcId) => isKnown(NpcId, npcId)) &&
   isRoutineBook(data.routines) &&
-  isExploration(data.exploration);
+  isExploration(data.exploration) &&
+  isLand(data.land) &&
+  isHomestead(data.homestead);

@@ -9,11 +9,13 @@ const BURSTS = Object.freeze({
   [FarmAction.TILL]: Object.freeze({ frame: EffectFrame.DIRT, count: 9 }),
   [FarmAction.PLANT]: Object.freeze({ frame: EffectFrame.DIRT, count: 4 }),
   [FarmAction.WATER]: Object.freeze({ frame: EffectFrame.DROP, count: 14 }),
+  [FarmAction.LEVEL]: Object.freeze({ frame: EffectFrame.DIRT, count: 9 }),
   [FarmAction.HARVEST]: Object.freeze({ frame: EffectFrame.GLINT, count: 10 }),
 });
 
 const TOOLS = Object.freeze({
   [FarmAction.TILL]: Object.freeze({ itemId: ItemId.HOE, from: 50, to: -45 }),
+  [FarmAction.LEVEL]: Object.freeze({ itemId: ItemId.PICKAXE, from: 50, to: -45 }),
   [FarmAction.WATER]: Object.freeze({ itemId: ItemId.WATERING_CAN, from: 0, to: -35 }),
 });
 
@@ -39,7 +41,7 @@ const createBursts = (scene) =>
 const addItemImage = (scene, x, y, itemId) =>
   scene.add.image(x, y, TextureKey.ITEMS, ITEM_CATALOG[itemId].icon).setDepth(Depth.AIR);
 
-const swingTool = (scene, x, y, { itemId, from, to }) => {
+export const swingTool = (scene, x, y, { itemId, from, to }) => {
   const tool = addItemImage(scene, x + TILE_SIZE / 2, y, itemId).setOrigin(0.7, 0.9).setAngle(from);
   scene.tweens.add({
     targets: tool,
@@ -51,7 +53,7 @@ const swingTool = (scene, x, y, { itemId, from, to }) => {
   });
 };
 
-const liftProduce = (scene, x, y, itemId) => {
+export const liftProduce = (scene, x, y, itemId) => {
   const produce = addItemImage(scene, x, y - TILE_SIZE / 2, itemId);
   scene.tweens.add({
     targets: produce,

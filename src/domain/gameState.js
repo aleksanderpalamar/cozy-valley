@@ -1,9 +1,12 @@
 import { createEconomy } from './commerce.js';
 import { createExploration } from './exploration.js';
+import { createHomestead } from './homestead.js';
 import { createInventory } from './inventory.js';
 import { ItemId } from './items.js';
+import { createLand } from './land.js';
 
-export const INVENTORY_CAPACITY = 12;
+export const HOTBAR_SIZE = 12;
+export const INVENTORY_CAPACITY = 2 * HOTBAR_SIZE;
 
 const STARTING_ITEMS = Object.freeze([
   Object.freeze({ itemId: ItemId.HOE, quantity: 1 }),
@@ -21,5 +24,7 @@ export const createGameState = () => ({
   metNpcs: [],
   routines: {},
   exploration: createExploration(),
+  land: createLand(),
+  homestead: createHomestead(),
   location: null,
 });

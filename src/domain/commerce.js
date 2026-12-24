@@ -1,6 +1,7 @@
 import { FailureReason, failure } from './failureReason.js';
 import { addItem, removeItem } from './inventory.js';
 import { ItemId } from './items.js';
+import { isAlreadyOwned } from './tools.js';
 
 const STARTING_BALANCE = 30;
 
@@ -10,6 +11,14 @@ export const createEconomy = () => ({
     [ItemId.RADISH_SEEDS]: 6,
     [ItemId.TURNIP_SEEDS]: 10,
     [ItemId.PUMPKIN_SEEDS]: 25,
+    [ItemId.FISHING_ROD]: 70,
+    [ItemId.AXE]: 90,
+    [ItemId.PICKAXE]: 110,
+    [ItemId.PLANK]: 6,
+    [ItemId.BRICK]: 8,
+    [ItemId.ROPE]: 8,
+    [ItemId.NAILS]: 9,
+    [ItemId.FEED]: 4,
   },
   sellPrices: {
     [ItemId.RADISH]: 12,
@@ -19,6 +28,21 @@ export const createEconomy = () => ({
     [ItemId.SEA_LAVENDER]: 6,
     [ItemId.GLOW_CAP]: 8,
     [ItemId.DEW_CRYSTAL]: 15,
+    [ItemId.STICK]: 1,
+    [ItemId.FIBER]: 1,
+    [ItemId.STONE]: 2,
+    [ItemId.WOOD]: 3,
+    [ItemId.COPPER_ORE]: 9,
+    [ItemId.EGG]: 14,
+    [ItemId.DEW_MINNOW]: 7,
+    [ItemId.TIDE_SARDINE]: 8,
+    [ItemId.STRIPED_DASHER]: 10,
+    [ItemId.WHISKER_FISH]: 16,
+    [ItemId.MOSS_TROUT]: 22,
+    [ItemId.SHELL_FISH]: 26,
+    [ItemId.ECHO_FISH]: 34,
+    [ItemId.LANTERN_CARP]: 45,
+    [ItemId.MOON_RAY]: 60,
   },
 });
 
@@ -33,6 +57,7 @@ const settle = (state, inventory, price, coins) => ({
 export const buyItem = (state, itemId) => {
   const price = state.economy.buyPrices[itemId];
   if (price === undefined) return failure(FailureReason.NOT_FOR_SALE);
+  if (isAlreadyOwned(state.inventory, itemId)) return failure(FailureReason.ALREADY_OWNED);
   if (state.economy.balance < price) return failure(FailureReason.NOT_ENOUGH_COINS);
 
   const addition = addItem(state.inventory, itemId, 1);

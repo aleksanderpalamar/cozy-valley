@@ -1,0 +1,77 @@
+import {
+  build,
+  checkCosts,
+  checkPlacement,
+  moveBuilding,
+  resolveAnchor,
+} from '../domain/construction.js';
+import { STRUCTURES } from '../domain/structures.js';
+
+export const createBuildingSession = ({ map, store, player, presenter }) => {
+  let plan = null;
+  let preview = null;
+  let checked = null;
+
+  const placementOf = ({ kind, buildingId }) => ({
+    map,
+    kind,
+    buildingId: buildingId ?? undefined,
+    ...resolveAnchor(kind, player.target, player.facing),
+    playerTiles: player.tiles,
+  });
+
+  const stop = () => {
+    plan = null;
+    preview = null;
+    checked = null;
+    presenter.renderPreview(null);
+  };
+
+  const isUnchanged = (key) => {
+    const { homestead, land, plots } = store.state;
+    const next = { key, homestead, land, plotCount: plots.size };
+    const isSame = Object.keys(next).every((field) => checked?.[field] === next[field]);
+    checked = next;
+    return isSame;
+  };
+
+  const update = () => {
+    if (!plan) return;
+    const placement = placementOf(plan);
+    const { column, row, playerTiles } = placement;
+    if (isUnchanged(JSON.stringify([column, row, playerTiles]))) return;
+    preview = { kind: plan.kind, column, row, ...checkPlacement(store.state, placement) };
+    presenter.renderPreview(preview);
+  };
+
+  const canRepeat = ({ kind, buildingId }) =>
+    buildingId === null &&
+    STRUCTURES[kind].interiorId === null &&
+    checkCosts(store.state, kind).ok;
+
+  return {
+    isActive: () => plan !== null,
+    get preview() {
+      return preview;
+    },
+    start(nextPlan) {
+      plan = nextPlan;
+      checked = null;
+    },
+    cancel: () => {
+      if (plan) stop();
+    },
+    update,
+    confirm() {
+      const place = plan.buildingId === null ? build : moveBuilding;
+      const result = place(store.state, placementOf(plan));
+      if (!result.ok) {
+        presenter.showFailure(result.reason);
+        return;
+      }
+      store.update(result.state);
+      if (!canRepeat(plan)) stop();
+      presenter.showBuilt(result.building);
+    },
+  };
+};

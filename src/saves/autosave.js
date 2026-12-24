@@ -1,4 +1,6 @@
 import { haveDiscoveriesChanged } from '../domain/exploration.js';
+import { hasHomesteadChanged } from '../domain/husbandry.js';
+import { hasLandChanged } from '../domain/land.js';
 import { havePlotsChanged } from '../domain/plots.js';
 import { captureSaveData } from './saveData.js';
 import { SaveOutcome } from './saveVault.js';
@@ -26,6 +28,8 @@ const isMilestone = (state, previous) =>
   MILESTONE_FIELDS.some((field) => state[field] !== previous[field]) ||
   state.location?.regionId !== previous.location?.regionId ||
   haveDiscoveriesChanged(previous.exploration, state.exploration) ||
+  hasLandChanged(previous.land, state.land) ||
+  hasHomesteadChanged(previous.homestead, state.homestead) ||
   havePlotsChanged(previous.plots, state.plots);
 
 export const createAutosave = ({ store }) => {

@@ -11,17 +11,22 @@ const MARK_HEIGHT = 40;
 const MARK_BOB_PIXELS = 2;
 const MARK_BOB_MS = 300;
 
-export const createDoorsView = (scene, { regionId, map, store }) => {
-  const doors = findDoors(regionId, map);
-  const marks = new Map(
-    doors.map(({ doorId, x, y }) => [
-      doorId,
-      scene.add
-        .image(x, y - MARK_HEIGHT, TextureKey.PROPS, EffectFrame.MARK_ENTER)
-        .setOrigin(0.5, 1)
-        .setDepth(Depth.AIR),
-    ]),
-  );
+export const createDoorsView = (scene, { regionId, buildingId, landscape, store }) => {
+  let doors = [];
+  let marks = new Map();
+
+  const createMark = ({ x, y }) =>
+    scene.add
+      .image(x, y - MARK_HEIGHT, TextureKey.PROPS, EffectFrame.MARK_ENTER)
+      .setOrigin(0.5, 1)
+      .setDepth(Depth.AIR);
+
+  const sync = (map) => {
+    marks.forEach((mark) => mark.destroy());
+    doors = findDoors(regionId, map, buildingId);
+    marks = new Map(doors.map((door) => [door.doorId, createMark(door)]));
+  };
+  sync(landscape.current);
 
   const resolveResidentMark = ({ destination }) => {
     if (!REGIONS[destination.regionId].interior) return null;
@@ -41,7 +46,10 @@ export const createDoorsView = (scene, { regionId, map, store }) => {
   };
 
   return {
-    doors,
+    sync,
+    get doors() {
+      return doors;
+    },
     update(interaction) {
       const nearby = interaction?.kind === InteractionKind.DOOR ? interaction : null;
       doors.forEach((door) => renderMark(door, nearby?.doorId ?? null));

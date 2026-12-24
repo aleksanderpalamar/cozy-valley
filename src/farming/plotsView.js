@@ -16,6 +16,7 @@ const cropFrame = (crop) => CROP_ROWS[crop.cropId] * STAGES_PER_CROP + resolveSt
 export const createPlotsView = (scene, map) => {
   const layer = createEmptyLayer(scene, map);
   const sprites = new Map();
+  let shown = new Set();
 
   const drawSoil = (plots) => {
     const belongs = (column, row) => plots.has(plotKey({ column, row }));
@@ -24,6 +25,15 @@ export const createPlotsView = (scene, map) => {
       const sheetRow = isWet(plot) ? WET_SHEET_ROW : DRY_SHEET_ROW;
       layer.putTileAt(sheetRow * SHAPE_COUNT + resolveShape(belongs, column, row), column, row);
     });
+  };
+
+  const clearMissing = (plots) => {
+    [...shown].filter((key) => !plots.has(key)).forEach((key) => {
+      const { column, row } = parsePlotKey(key);
+      layer.removeTileAt(column, row);
+      removeCrop(key);
+    });
+    shown = new Set(plots.keys());
   };
 
   const createCropSprite = (key) => {
@@ -59,6 +69,7 @@ export const createPlotsView = (scene, map) => {
 
   return {
     render(plots) {
+      clearMissing(plots);
       drawSoil(plots);
       plots.forEach(({ crop }, key) => (crop ? drawCrop(crop, key) : removeCrop(key)));
     },

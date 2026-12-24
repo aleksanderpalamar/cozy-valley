@@ -1,11 +1,18 @@
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
-const ADDED_SLOTS = Object.freeze([null, null, null]);
+const emptySlots = (count) => Array(count).fill(null);
 
 const addExploration = (data) => ({
   ...data,
-  inventory: [...data.inventory, ...ADDED_SLOTS],
+  inventory: [...data.inventory, ...emptySlots(3)],
   exploration: { visited: [], inspected: [], facts: [], gathered: {} },
 });
 
-export const SAVE_MIGRATIONS = Object.freeze({ 1: addExploration });
+const addHomestead = (data) => ({
+  ...data,
+  inventory: [...data.inventory, ...emptySlots(12)],
+  land: { cleared: {} },
+  homestead: { buildings: [], animals: [], lastId: 0 },
+});
+
+export const SAVE_MIGRATIONS = Object.freeze({ 1: addExploration, 2: addHomestead });

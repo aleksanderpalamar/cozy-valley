@@ -58,9 +58,9 @@ const rejects = (name, change) =>
 rejects('moedas negativas', { balance: -1 });
 rejects('moedas fracionadas', { balance: 1.5 });
 rejects('inventário curto', { inventory: [] });
-rejects('item desconhecido', { inventory: [{ itemId: 'x', quantity: 1 }, ...Array(11).fill(null)] });
+rejects('item desconhecido', { inventory: [{ itemId: 'x', quantity: 1 }, ...Array(23).fill(null)] });
 rejects('pilha acima do limite', {
-  inventory: [{ itemId: 'hoe', quantity: 100 }, ...Array(11).fill(null)],
+  inventory: [{ itemId: 'hoe', quantity: 100 }, ...Array(23).fill(null)],
 });
 rejects('espaço selecionado inexistente', { selectedSlot: 12 });
 rejects('planta desconhecida', {
@@ -119,3 +119,58 @@ test('uma rotina que não cabe mais na rota recomeça, sem invalidar o save', ()
   assert.equal(opened.ok, true);
   assert.deepEqual(restoreGameState(opened.save.data).routines, {});
 });
+
+const housed = () => ({
+  land: { cleared: { 'farm:18,13': null, 'cave:0,0': 5 } },
+  homestead: {
+    lastId: 3,
+    buildings: [
+      {
+        buildingId: 'b1',
+        kind: 'shed',
+        column: 22,
+        row: 26,
+        storage: [{ itemId: 'wood', quantity: 40 }, ...Array(23).fill(null)],
+        feed: 0,
+      },
+      { buildingId: 'b2', kind: 'coop', column: 30, row: 26, storage: [], feed: 5 },
+    ],
+    animals: [
+      { animalId: 'a3', speciesId: 'hen', name: 'Pipoca', homeId: 'b2', fedMs: 12.5, hasProduct: false },
+    ],
+  },
+});
+
+test('árvores derrubadas, construções, baús e animais sobrevivem ao salvar e abrir', () => {
+  const location = { regionId: 'coop', buildingId: 'b2', column: 5, row: 6, facing: 'up' };
+  const state = { ...createAdvancedState(), ...housed(), location };
+  const opened = codec.open(viaJson(codec.seal({ data: captureSaveData(state), revision: 1, savedAt: 1 })));
+  const restored = restoreGameState(opened.save.data);
+  assert.deepEqual(restored.homestead, housed().homestead);
+  assert.deepEqual(restored.land, { cleared: { 'farm:18,13': null } });
+  assert.deepEqual(restored.location, location);
+});
+
+test('quem salvou dentro de uma construção que não existe volta para a fazenda', () => {
+  const location = { regionId: 'coop', buildingId: 'b9', column: 5, row: 6, facing: 'up' };
+  const data = captureSaveData({ ...createAdvancedState(), ...housed(), location });
+  assert.equal(restoreGameState(data).location, null);
+});
+
+const withHomestead = (change) => {
+  const { homestead } = housed();
+  return { homestead: { ...homestead, ...change(homestead) } };
+};
+rejects('terreno ausente', { land: null });
+rejects('tempo de crescimento inválido', { land: { cleared: { 'farm:18,13': -1 } } });
+rejects('construção desconhecida', withHomestead(({ buildings }) => ({ buildings: [{ ...buildings[0], kind: 'x' }] })));
+rejects('construções sobrepostas', withHomestead(({ buildings }) => ({
+  buildings: [buildings[0], { ...buildings[1], column: 23 }],
+})));
+rejects('baú com tamanho errado', withHomestead(({ buildings }) => ({
+  buildings: [{ ...buildings[0], storage: [] }, buildings[1]],
+})));
+rejects('animal sem casa', withHomestead(({ animals }) => ({ animals: [{ ...animals[0], homeId: 'b1' }] })));
+rejects('comedouro acima do limite', withHomestead(({ buildings }) => ({
+  buildings: [buildings[0], { ...buildings[1], feed: 99 }],
+})));

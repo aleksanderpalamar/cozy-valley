@@ -60,6 +60,13 @@ export class Player {
     return { column: Math.floor(x / TILE_SIZE), row: Math.floor(y / TILE_SIZE) };
   }
 
+  get tiles() {
+    const { left, right, top, bottom } = this.sprite.body;
+    const columns = new Set([left, right - 1].map((x) => Math.floor(x / TILE_SIZE)));
+    const rows = new Set([top, bottom - 1].map((y) => Math.floor(y / TILE_SIZE)));
+    return [...rows].flatMap((row) => [...columns].map((column) => ({ column, row })));
+  }
+
   get target() {
     return resolveTarget(this.position, this.facing);
   }

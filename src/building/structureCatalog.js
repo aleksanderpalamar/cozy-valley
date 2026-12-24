@@ -1,0 +1,10 @@
+import { StructureKind } from '../domain/structures.js';
+
+const entry = (name, text, icon) => Object.freeze({ name, text, icon });
+
+export const STRUCTURE_CATALOG = Object.freeze({
+  [StructureKind.FENCE]: entry('Cerca', 'Desenha um cantinho só seu.', 37),
+  [StructureKind.GATE]: entry('Portão', 'Deixa você passar pela cerca.', 38),
+  [StructureKind.SHED]: entry('Galpão', 'Tem baú e bancada lá dentro.', 39),
+  [StructureKind.COOP]: entry('Galinheiro', 'Abriga até quatro galinhas.', 40),
+});

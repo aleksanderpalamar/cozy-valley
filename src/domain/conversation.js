@@ -10,6 +10,7 @@ export const ConversationAction = Object.freeze({
   OPEN_SHOP: 'open-shop',
   BUY: 'buy',
   SELL: 'sell',
+  ADOPT: 'adopt',
   ASK: 'ask',
   ASK_SUBJECT: 'ask-subject',
   ASK_NEIGHBOR: 'ask-neighbor',

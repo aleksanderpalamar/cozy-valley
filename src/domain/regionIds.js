@@ -11,6 +11,8 @@ export const RegionId = Object.freeze({
   RUINS: 'ruins',
   CAVE: 'cave',
   BEACH: 'beach',
+  SHED: 'shed',
+  COOP: 'coop',
 });
 
 export const InteriorTheme = Object.freeze({
@@ -20,6 +22,8 @@ export const InteriorTheme = Object.freeze({
   POST_OFFICE: 'post-office',
   LIBRARY: 'library',
   FLOWER_SHOP: 'flower-shop',
+  SHED: 'shed',
+  COOP: 'coop',
 });
 
 export const Ground = Object.freeze({

@@ -1,3 +1,5 @@
+import { ItemId } from '../items.js';
+import { SpeciesId } from '../livestock.js';
 import { NpcId } from '../npcs.js';
 import { QuestId } from '../questIds.js';
 import { RegionId } from '../regionIds.js';
@@ -22,6 +24,10 @@ export const VILLAGER_LINES = Object.freeze({
       said(
         'Desde que o sino voltou, aparece gente na praça no fim da tarde. Movimento! Se achar coisa da praia ou da gruta, eu compro.',
         after(QuestId.BELL),
+      ),
+      said(
+        'Como vão as galinhas? Ovo da fazenda some da prateleira antes do meio-dia. Se faltar ração, rabanete picado resolve.',
+        { raises: SpeciesId.HEN },
       ),
     ]),
   }),
@@ -132,6 +138,9 @@ export const VILLAGER_LINES = Object.freeze({
     idle: Object.freeze([
       said('Escuta… a água pinga em três notas. Hoje ela está contente.'),
       said('O túnel ficou bonito. Os morcegos agradeceram. Do jeito deles.', after(QuestId.TUNNEL)),
+      said('Picareta… Pode bater nas pedras com risco de cobre. Elas crescem de novo. Só peça licença antes.', {
+        carries: ItemId.PICKAXE,
+      }),
       said('É claro demais aqui fora. Mas o Nilo gosta quando eu venho. Então eu venho.', {
         regionId: RegionId.RUINS,
       }),

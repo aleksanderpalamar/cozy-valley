@@ -4,6 +4,7 @@ import { learnFacts } from './exploration.js';
 import { FailureReason, failure } from './failureReason.js';
 import { addItems, countItem, removeItem } from './inventory.js';
 import { ItemId } from './items.js';
+import { SpeciesId } from './livestock.js';
 import { FactId } from './lore/facts.js';
 import { NpcId } from './npcs.js';
 import { QuestId, QuestStatus } from './questIds.js';
@@ -64,6 +65,22 @@ export const QUESTS = Object.freeze({
     delivery: items(ItemId.BELL_TONGUE, 1),
     coins: 100,
     facts: [FactId.BELL_VOICE],
+  }),
+  [QuestId.CAKE]: quest({
+    title: 'Bolo de domingo',
+    giver: NpcId.AMORA,
+    requires: { completed: [QuestId.SOUP], raises: SpeciesId.HEN },
+    delivery: items(ItemId.EGG, 2),
+    coins: 70,
+    gifts: [items(ItemId.FEED, 4)],
+  }),
+  [QuestId.CATCH]: quest({
+    title: 'O peixe que brilha',
+    giver: NpcId.PINGO,
+    requires: { completed: [QuestId.NECKLACE], carries: ItemId.FISHING_ROD },
+    delivery: items(ItemId.TIDE_SARDINE, 2),
+    coins: 55,
+    gifts: [items(ItemId.ROPE, 2)],
   }),
 });
 

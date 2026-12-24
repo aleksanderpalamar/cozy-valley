@@ -88,3 +88,27 @@ export const FLOWER_SHOP_ROWS = surround([
   'lE....@.....Sl',
   '......D.......',
 ]);
+
+export const SHED_ROWS = surround([
+  'AAAAAAAAAAAA',
+  'aa3aawaa3aaa',
+  '1X..2XX..4XS',
+  '............',
+  '............',
+  '...........B',
+  '4X.........E',
+  '.....@......',
+  '.....D......',
+]);
+
+export const COOP_ROWS = surround([
+  'AAAAAAAAAAAA',
+  'aawaaaaaawaa',
+  '7X7X..7X7X.5',
+  '............',
+  '............',
+  '5...........',
+  '55......6XXS',
+  '.....@......',
+  '.....D......',
+]);

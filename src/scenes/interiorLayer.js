@@ -17,6 +17,8 @@ const THEMES = Object.freeze([
   InteriorTheme.POST_OFFICE,
   InteriorTheme.LIBRARY,
   InteriorTheme.FLOWER_SHOP,
+  InteriorTheme.SHED,
+  InteriorTheme.COOP,
 ]);
 const SIDES = Object.freeze([[0, -1], [1, 0], [0, 1], [-1, 0]]);
 const CORNERS = Object.freeze([[1, -1], [1, 1], [-1, 1], [-1, -1]]);

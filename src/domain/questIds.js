@@ -4,6 +4,8 @@ export const QuestId = Object.freeze({
   NECKLACE: 'necklace',
   TUNNEL: 'tunnel',
   BELL: 'bell',
+  CAKE: 'cake',
+  CATCH: 'catch',
 });
 
 export const QuestStatus = Object.freeze({

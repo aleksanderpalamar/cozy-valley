@@ -40,7 +40,11 @@ export const OUTDOOR_REGIONS = Object.freeze({
   [RegionId.FARM]: outdoor({
     name: 'Fazenda do Orvalho',
     rows: FARM_ROWS,
-    buildings: { [Prop.HOUSE]: RegionId.HOME },
+    buildings: {
+      [Prop.HOUSE]: RegionId.HOME,
+      [Prop.SHED]: RegionId.SHED,
+      [Prop.COOP]: RegionId.COOP,
+    },
     connections: { [ExitId.EAST]: connection(RegionId.ROAD, ExitId.WEST) },
   }),
   [RegionId.ROAD]: outdoor({

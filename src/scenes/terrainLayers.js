@@ -65,7 +65,26 @@ export const createTerrainLayers = (scene, map, ground) => {
   SHEET_ROWS.filter(occursIn(map)).forEach((sheet) => createLayer(scene, shapedTiles(map, sheet)));
 };
 
-export const createCollisionLayer = (scene, map) => {
-  const data = map.solid.map((cells) => cells.map((solid) => (solid ? SOLID_TILE : NO_TILE)));
-  return createLayer(scene, data).setCollision(SOLID_TILE).setVisible(false);
+export const createCollisionLayer = (scene, { solid }) => {
+  const toTile = (isSolid) => (isSolid ? SOLID_TILE : NO_TILE);
+  const layer = createLayer(scene, solid.map((cells) => cells.map(toTile)))
+    .setCollision(SOLID_TILE)
+    .setVisible(false);
+  let shown = solid;
+
+  const syncTile = (isSolid, column, row) => {
+    if (isSolid === shown[row][column]) return;
+    if (isSolid) layer.putTileAt(SOLID_TILE, column, row);
+    else layer.removeTileAt(column, row);
+  };
+
+  return {
+    layer,
+    sync({ solid: next }) {
+      next.forEach((cells, row) =>
+        cells.forEach((isSolid, column) => syncTile(isSolid, column, row)),
+      );
+      shown = next;
+    },
+  };
 };

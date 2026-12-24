@@ -23,8 +23,10 @@ Node.js 22.12 ou superior.
 | WASD ou setas | Move o personagem |
 | 1 a 9, 0, - e = (ou clique) | Escolhe o item do inventário |
 | Espaço ou E | Usa o item no tile à frente, conversa com quem está perto, examina, coleta ou usa a porta |
+| I ou B (ou o botão Mochila) | Abre a mochila, a fabricação e a construção; durante a construção, desiste |
+| Q | Troca de página na mochila |
 | Clique em um morador | Conversa, se você estiver perto |
-| W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos e na loja |
+| W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos, na loja e na mochila |
 
 ## Cultivo
 
@@ -32,6 +34,38 @@ Node.js 22.12 ou superior.
 2. Escolha as sementes e plante.
 3. Regue: a planta só cresce enquanto a terra está molhada. Quando ela clarear, regue de novo.
 4. Com a planta madura, use qualquer item nela para colher.
+
+## Pesca
+
+Com a **vara de pesca** na mão, use **E** de frente para a água.
+
+1. Espere a boia afundar.
+2. Quando aparecer o `!`, use **E** para fisgar.
+3. Use **E** cada vez que o marcador passar pelo verde. Três erros soltam o peixe.
+
+São nove espécies: lagos, riacho, mar e a nascente da gruta têm peixes próprios. **Esc** recolhe a linha.
+
+## Coleta e fabricação
+
+- Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar o primeiro machado, a primeira picareta e a vara. O Bento também vende as três.
+- O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
+- Na fazenda, o que você limpa continua limpo e vira terra cultivável. Fora dela, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de alguns minutos.
+- Receitas ficam em **Mochila → Fabricar**. Faltando material ou espaço, nada é consumido.
+
+## Construção e animais
+
+- **Mochila → Construir** mostra cerca, portão, galpão e galinheiro. A prévia fica verde onde dá para construir e vermelha onde não dá, com o motivo.
+- O machado desmonta uma construção vazia e devolve o material.
+- O **galpão** tem baú e bancada. O **galinheiro** abriga até quatro galinhas, vendidas pelo Bento.
+- Galinha alimentada bota um ovo no ninho. Sem ração, ela só espera: nenhum animal adoece ou vai embora.
+
+### Ampliar o catálogo
+
+- `src/domain/recipes.js`: receitas.
+- `src/domain/structures.js`: construções, custos e tamanho.
+- `src/domain/livestock.js`: espécies, o que produzem e onde moram.
+- `src/domain/fish.js`: peixes, onde vivem e a dificuldade.
+- `src/domain/harvesting.js`: o que cada ferramenta derruba e onde é permitido.
 
 ## Regiões
 
@@ -114,6 +148,8 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/farming`: sessão de cultivo e sua representação visual.
 - `src/world`: passagem entre regiões e interações.
 - `src/exploration`: pontos de interesse, coletas e caderno.
+- `src/bag`: mochila, baú, fabricação e escolha da construção.
+- `src/fishing`, `src/harvesting`, `src/building`, `src/homestead`: pesca, coleta com ferramentas, posicionamento de construções e animais.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: inventário, carteira, missões e painel de conversa.
 - `src/saves`: formato, validação, migração e gravação da partida.

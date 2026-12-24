@@ -15,7 +15,7 @@ const startSession = () => {
   const seen = { plots: [], inventories: [], results: [] };
   const { map } = createWorldMap(['@sk']);
   const session = createFarmingSession({
-    map,
+    landscape: { current: map },
     presenter: {
       renderPlots: (plots) => seen.plots.push(plots),
       renderInventory: (inventory, selectedSlot) => seen.inventories.push({ inventory, selectedSlot }),

@@ -44,4 +44,11 @@ export const INTERIOR_LEGEND = new Map([
   ['E', furniture(Prop.PRODUCE_CRATE)],
   ['G', furniture(Prop.PARCELS)],
   ['B', furniture(Prop.BARREL)],
+  ['1', furniture(Prop.STORAGE_CHEST)],
+  ['2', furniture(Prop.WORKBENCH)],
+  ['3', wall(Terrain.WALL_BASE, Prop.TOOL_RACK)],
+  ['4', furniture(Prop.WOOD_PILE)],
+  ['5', furniture(Prop.HAY)],
+  ['6', furniture(Prop.TROUGH)],
+  ['7', furniture(Prop.NEST)],
 ]);

@@ -31,9 +31,10 @@ const createPresenter = (scene, { map, hotbar, announcer }) => {
   };
 };
 
-export const createFarming = (scene, { map, player, hotbar, announcer, store }) => {
+export const createFarming = (scene, { regionId, map, landscape, player, hotbar, announcer, store }) => {
   const session = createFarmingSession({
-    map,
+    regionId,
+    landscape,
     store,
     presenter: createPresenter(scene, { map, hotbar, announcer }),
   });
@@ -43,13 +44,16 @@ export const createFarming = (scene, { map, player, hotbar, announcer, store }) 
   hotbar.onSelect(session.selectSlot);
 
   return {
-    use: () => session.use(player.target),
+    use() {
+      session.use(player.target);
+      return true;
+    },
     selectSlot: session.selectSlot,
     update(elapsedMs) {
       const { target } = player;
       session.advance(elapsedMs);
       player.revealBehind(player.facing === Direction.UP && session.hasCrop(target));
-      if (session.isTillable(target)) marker.show(target, session.canUse(target));
+      if (session.isWorkable(target)) marker.show(target, session.canUse(target));
       else marker.hide();
     },
   };

@@ -1,4 +1,5 @@
 import { ASSETS_PATH } from '../assets.js';
+import { createBag } from './bag.js';
 import { createHotbar } from './hotbar.js';
 import { createPanel } from './panel.js';
 import { createPrompt } from './prompt.js';
@@ -11,6 +12,7 @@ export const createHud = (root) => {
   root.body.style.setProperty('--player', `url("${ASSETS_PATH}/player.png")`);
 
   return {
+    bag: createBag(root.querySelector('#bag'), root.querySelector('#bag-button')),
     hotbar: createHotbar(root.querySelector('#hotbar')),
     panel: createPanel(root.querySelector('#panel')),
     prompt: createPrompt(root.querySelector('#prompt')),

@@ -4,6 +4,7 @@ import { QUEST_LINES } from '../domain/dialogueLines.js';
 import { QuestStatus, acceptQuest, completeQuest } from '../domain/quests.js';
 import { askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
+import { adoptAnimal } from '../domain/husbandry.js';
 import { createPanelSession } from '../hud/panelSession.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createShopOptions } from './shopPanel.js';
@@ -27,8 +28,18 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
       details,
     );
 
-  const showShop = (text, details) =>
-    showNode({ text, options: createShopOptions(store.state) }, speaker(), details);
+  const findSelected = (options, action) => {
+    const isSame = (option) =>
+      option.action.type === action?.type &&
+      option.action.itemId === action.itemId &&
+      option.action.speciesId === action.speciesId;
+    return Math.max(0, options.findIndex(isSame));
+  };
+
+  const showShop = (text, { action = null, isError = false } = {}) => {
+    const options = createShopOptions(store.state, action?.itemId);
+    showNode({ text, options }, speaker(), { selected: findSelected(options, action), isError });
+  };
 
   const talk = (npcId) =>
     showNode(resolveConversation(store.state, npcId, resolveScene(npcId)), npcId);
@@ -58,18 +69,38 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
     presenter.showQuestChange(questId, status);
   };
 
-  const trade = (transaction, itemId, describe) => {
-    const { selected } = dialog.panel;
-    const result = transaction(store.state, itemId);
+  const settle = (result, action, describe) => {
     if (!result.ok) {
-      showShop(FAILURE_MESSAGES[result.reason], { selected, isError: true });
+      showShop(FAILURE_MESSAGES[result.reason], { action, isError: true });
       return;
     }
     store.update(result.state);
-    showShop(describe(ITEM_CATALOG[itemId].name, result.price), { selected });
+    showShop(describe(result), { action });
   };
 
-  const perform = ({ type, questId, itemId, factId, neighborId }) => {
+  const buy = (action) =>
+    settle(
+      buyItem(store.state, action.itemId),
+      action,
+      ({ price }) => `Comprado: ${ITEM_CATALOG[action.itemId].name} (−${price} moedas).`,
+    );
+
+  const sell = (action) =>
+    settle(
+      sellItem(store.state, action.itemId),
+      action,
+      ({ price }) => `Vendido: ${ITEM_CATALOG[action.itemId].name} (+${price} moedas).`,
+    );
+
+  const adopt = (action) =>
+    settle(
+      adoptAnimal(store.state, action.speciesId),
+      action,
+      ({ animal, price }) => `${animal.name} já está a caminho do galinheiro! (−${price} moedas)`,
+    );
+
+  const perform = (action) => {
+    const { type, questId, factId, neighborId } = action;
     switch (type) {
       case ConversationAction.CONTINUE:
         return continueTalk();
@@ -93,9 +124,11 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
       case ConversationAction.OPEN_SHOP:
         return showShop(SHOP_GREETING);
       case ConversationAction.BUY:
-        return trade(buyItem, itemId, (name, price) => `Comprado: ${name} (−${price} moedas).`);
+        return buy(action);
       case ConversationAction.SELL:
-        return trade(sellItem, itemId, (name, price) => `Vendido: ${name} (+${price} moedas).`);
+        return sell(action);
+      case ConversationAction.ADOPT:
+        return adopt(action);
       default:
         return dialog.close();
     }

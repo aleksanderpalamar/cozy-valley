@@ -11,6 +11,9 @@ export const GATHERABLES = Object.freeze({
   [Prop.SEA_LAVENDER]: gatherable(ItemId.SEA_LAVENDER, 5),
   [Prop.GLOW_CAP]: gatherable(ItemId.GLOW_CAP, 5),
   [Prop.DEW_CRYSTAL]: gatherable(ItemId.DEW_CRYSTAL, 10),
+  [Prop.TWIG]: gatherable(ItemId.STICK, 3),
+  [Prop.PEBBLES]: gatherable(ItemId.STONE, 3),
+  [Prop.FIBER_GRASS]: gatherable(ItemId.FIBER, 3),
 });
 
 export const toSpotId = (regionId, { column, row }) => `${regionId}:${column},${row}`;

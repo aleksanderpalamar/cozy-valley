@@ -17,6 +17,9 @@ export const createInventory = (capacity, items = []) =>
 export const countItem = (inventory, itemId) =>
   inventory.reduce((total, slot) => total + (slot?.itemId === itemId ? slot.quantity : 0), 0);
 
+export const countRoom = (inventory, itemId) =>
+  inventory.reduce((total, slot) => total + roomFor(slot, itemId), 0);
+
 const fillSlots = (inventory, itemId, quantity, accepts) => {
   let remaining = quantity;
   const slots = inventory.map((slot) => {
@@ -40,6 +43,13 @@ export const addItems = (inventory, items) =>
   items.reduce(
     (result, { itemId, quantity }) =>
       result.ok ? addItem(result.inventory, itemId, quantity) : result,
+    { ok: true, inventory },
+  );
+
+export const removeItems = (inventory, items) =>
+  items.reduce(
+    (result, { itemId, quantity }) =>
+      result.ok ? removeItem(result.inventory, itemId, quantity) : result,
     { ok: true, inventory },
   );
 

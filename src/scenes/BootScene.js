@@ -1,5 +1,13 @@
 import Phaser from 'phaser';
-import { ASSETS_PATH, CROP_FRAME, ITEM_FRAME, PLAYER_FRAME, TextureKey, VILLAGER_FRAME } from '../assets.js';
+import {
+  ANIMAL_FRAME,
+  ASSETS_PATH,
+  CROP_FRAME,
+  ITEM_FRAME,
+  PLAYER_FRAME,
+  TextureKey,
+  VILLAGER_FRAME,
+} from '../assets.js';
 import { SceneKey } from './sceneKeys.js';
 
 export class BootScene extends Phaser.Scene {
@@ -17,6 +25,7 @@ export class BootScene extends Phaser.Scene {
     this.load.spritesheet(TextureKey.CROPS, 'crops.png', CROP_FRAME);
     this.load.spritesheet(TextureKey.ITEMS, 'items.png', ITEM_FRAME);
     this.load.spritesheet(TextureKey.VILLAGERS, 'villagers.png', VILLAGER_FRAME);
+    this.load.spritesheet(TextureKey.ANIMALS, 'animals.png', ANIMAL_FRAME);
   }
 
   create() {

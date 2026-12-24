@@ -1,7 +1,9 @@
 import { createGameState } from '../domain/gameState.js';
 import { isGatherSpot } from '../domain/gatherSpots.js';
+import { isHarvestNode } from '../domain/harvesting.js';
 import { NPC_ROUTES } from '../domain/npcRoutes.js';
 import { isOnRoute } from '../domain/npcRoutine.js';
+import { STRUCTURES } from '../domain/structures.js';
 import { parsePlotKey, plotKey } from '../domain/plots.js';
 
 const captureRoutine = ({ x, y, stopIndex, restMs, facing, activity }) => ({
@@ -30,6 +32,8 @@ export const captureSaveData = (state) => ({
   metNpcs: state.metNpcs,
   routines: mapValues(state.routines, captureRoutine),
   exploration: state.exploration,
+  land: state.land,
+  homestead: state.homestead,
 });
 
 const restorePlots = (plots) =>
@@ -40,14 +44,24 @@ const restoreRoutines = (routines) =>
     Object.entries(routines).filter(([npcId, routine]) => isOnRoute(routine, NPC_ROUTES[npcId])),
   );
 
+const keepKeys = (record, isKnown) =>
+  Object.fromEntries(Object.entries(record).filter(([key]) => isKnown(key)));
+
 const restoreExploration = ({ gathered, ...exploration }) => ({
   ...exploration,
-  gathered: Object.fromEntries(
-    Object.entries(gathered).filter(([spotId]) => isGatherSpot(spotId)),
-  ),
+  gathered: keepKeys(gathered, isGatherSpot),
 });
 
-export const restoreGameState = ({ balance, plots, routines, exploration, ...data }) => {
+const restoreLocation = (location, { buildings }) => {
+  const kind = location && buildings.find(({ buildingId }) => buildingId === location.buildingId)?.kind;
+  const needsBuilding = Object.values(STRUCTURES).some(
+    ({ interiorId }) => interiorId !== null && interiorId === location?.regionId,
+  );
+  if (!needsBuilding) return location;
+  return kind && STRUCTURES[kind].interiorId === location.regionId ? location : null;
+};
+
+export const restoreGameState = ({ balance, plots, routines, exploration, land, ...data }) => {
   const fresh = createGameState();
   return {
     ...fresh,
@@ -56,5 +70,7 @@ export const restoreGameState = ({ balance, plots, routines, exploration, ...dat
     plots: restorePlots(plots),
     routines: restoreRoutines(routines),
     exploration: restoreExploration(exploration),
+    land: { cleared: keepKeys(land.cleared, isHarvestNode) },
+    location: restoreLocation(data.location, data.homestead),
   };
 };

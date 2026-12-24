@@ -1,0 +1,53 @@
+import { ItemId } from './items.js';
+
+export const RecipeId = Object.freeze({
+  AXE: 'axe',
+  PICKAXE: 'pickaxe',
+  FISHING_ROD: 'fishing-rod',
+  PLANK: 'plank',
+  BRICK: 'brick',
+  ROPE: 'rope',
+  NAILS: 'nails',
+  FEED: 'feed',
+});
+
+export const RecipeSection = Object.freeze({
+  TOOLS: 'Ferramentas',
+  MATERIALS: 'Materiais de construção',
+  ANIMALS: 'Criação',
+});
+
+const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
+
+const recipe = (section, product, ...ingredients) =>
+  Object.freeze({ section, product, ingredients: Object.freeze(ingredients) });
+
+const { TOOLS, MATERIALS, ANIMALS } = RecipeSection;
+
+export const RECIPES = Object.freeze({
+  [RecipeId.AXE]: recipe(
+    TOOLS,
+    items(ItemId.AXE, 1),
+    items(ItemId.STICK, 3),
+    items(ItemId.STONE, 3),
+    items(ItemId.FIBER, 2),
+  ),
+  [RecipeId.PICKAXE]: recipe(
+    TOOLS,
+    items(ItemId.PICKAXE, 1),
+    items(ItemId.STICK, 3),
+    items(ItemId.STONE, 4),
+    items(ItemId.FIBER, 2),
+  ),
+  [RecipeId.FISHING_ROD]: recipe(
+    TOOLS,
+    items(ItemId.FISHING_ROD, 1),
+    items(ItemId.STICK, 4),
+    items(ItemId.ROPE, 1),
+  ),
+  [RecipeId.PLANK]: recipe(MATERIALS, items(ItemId.PLANK, 2), items(ItemId.WOOD, 1)),
+  [RecipeId.BRICK]: recipe(MATERIALS, items(ItemId.BRICK, 1), items(ItemId.STONE, 2)),
+  [RecipeId.ROPE]: recipe(MATERIALS, items(ItemId.ROPE, 1), items(ItemId.FIBER, 3)),
+  [RecipeId.NAILS]: recipe(MATERIALS, items(ItemId.NAILS, 4), items(ItemId.COPPER_ORE, 1)),
+  [RecipeId.FEED]: recipe(ANIMALS, items(ItemId.FEED, 4), items(ItemId.RADISH, 1)),
+});

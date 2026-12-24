@@ -6,6 +6,7 @@ import { countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { MOISTURE_MS, resolveStage } from '../src/domain/plots.js';
 import { QuestId, QuestStatus, acceptQuest } from '../src/domain/quests.js';
+import { RegionId } from '../src/domain/regions.js';
 import { createWorldMap } from '../src/domain/worldMap.js';
 import { createFarmingSession } from '../src/farming/farmingSession.js';
 import { createGameStore } from '../src/gameStore.js';
@@ -15,9 +16,11 @@ const farm = createWorldMap(['@s']).map;
 const road = createWorldMap(['@.']).map;
 
 const enter = (map, store) => {
+  const regionId = map === road ? RegionId.ROAD : RegionId.FARM;
   const seen = { plots: [], inventories: 0, results: [] };
   const session = createFarmingSession({
-    map,
+    regionId,
+    landscape: { current: map },
     store,
     presenter: {
       renderPlots: (plots) => seen.plots.push(plots),

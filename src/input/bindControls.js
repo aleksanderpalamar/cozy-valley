@@ -1,4 +1,5 @@
-export const bindControls = (input, { farming, dialogs, gate, interact }) => {
+export const bindControls = (input, context) => {
+  const { farming, dialogs, gate, bag, building, interact } = context;
   input.onUse(() => {
     if (gate.isLeaving()) return;
     if (dialogs.isOpen()) dialogs.confirm();
@@ -8,6 +9,11 @@ export const bindControls = (input, { farming, dialogs, gate, interact }) => {
     if (!dialogs.isOpen()) farming.selectSlot(slot);
   });
   input.onConfirm(dialogs.confirm);
-  input.onCancel(dialogs.close);
+  input.onCancel(() => (dialogs.isOpen() ? dialogs.close() : building.cancel()));
   input.onNavigate(dialogs.navigate);
+  input.onTurn(bag.turn);
+  input.onNextPage(bag.nextPage);
+  input.onBag(() => {
+    if (!gate.isLeaving()) bag.toggle();
+  });
 };

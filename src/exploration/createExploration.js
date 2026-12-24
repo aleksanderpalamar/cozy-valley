@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { isGathered } from '../domain/exploration.js';
-import { findGatherSpots } from '../domain/gathering.js';
+import { GATHERABLES, findGatherSpots } from '../domain/gathering.js';
 import { POINTS, findPoints } from '../domain/points.js';
+import { isSameTile } from '../domain/tiles.js';
 import { REGIONS } from '../domain/regions.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { describeFind, describeItem } from './describeFind.js';
@@ -16,7 +17,7 @@ const describePanel = (panel) => {
   return { ...panel, speaker: { name: label, role: REGIONS[regionId].name } };
 };
 
-export const createExploration = (scene, { regionId, map, hud, announcer, store, props }) => {
+export const createExploration = (scene, { regionId, map, landscape, hud, announcer, store, props }) => {
   const points = findPoints(regionId);
   const spots = findGatherSpots(regionId, map);
   const view = createDiscoveriesView(scene, { points, spots, props, store });
@@ -43,7 +44,11 @@ export const createExploration = (scene, { regionId, map, hud, announcer, store,
     inspect: session.inspect,
     gather: session.gather,
     get spots() {
-      return spots.filter(({ spotId }) => !isGathered(store.state, spotId));
+      return spots.filter(
+        (spot) =>
+          !isGathered(store.state, spot.spotId) &&
+          landscape.current.props.some((prop) => prop.type in GATHERABLES && isSameTile(prop, spot)),
+      );
     },
     update(elapsedMs, interaction) {
       session.advance(elapsedMs);

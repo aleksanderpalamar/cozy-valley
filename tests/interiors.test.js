@@ -2,18 +2,33 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Direction } from '../src/domain/direction.js';
 import { findDoors, resolveTripArrival } from '../src/domain/doors.js';
+import { createGameState } from '../src/domain/gameState.js';
+import { resolveLand } from '../src/domain/land.js';
 import { REGIONS, RegionId, createRegionMap } from '../src/domain/regions.js';
+import { StructureKind } from '../src/domain/structures.js';
 import { Terrain } from '../src/domain/terrain.js';
 import { reachableTiles, tileKey } from './support/reachableTiles.js';
 
 const interiors = Object.values(RegionId).filter((regionId) => REGIONS[regionId].interior);
-const mapOf = (regionId) => createRegionMap(regionId).map;
-const doorsOf = (regionId) => findDoors(regionId, mapOf(regionId));
+const buildingFor = Object.freeze({ [RegionId.SHED]: 'b1', [RegionId.COOP]: 'b2' });
+const builtState = {
+  ...createGameState(),
+  homestead: {
+    animals: [],
+    lastId: 2,
+    buildings: [
+      { buildingId: 'b1', kind: StructureKind.SHED, column: 22, row: 26, storage: [], feed: 0 },
+      { buildingId: 'b2', kind: StructureKind.COOP, column: 31, row: 26, storage: [], feed: 0 },
+    ],
+  },
+};
+const mapOf = (regionId) => resolveLand(createRegionMap(regionId).map, regionId, builtState);
+const doorsOf = (regionId) => findDoors(regionId, mapOf(regionId), buildingFor[regionId]);
 const destinationsOf = (regionId) =>
   doorsOf(regionId).map(({ destination }) => destination.regionId);
 
-test('a casa da fazenda e as cinco casas da vila têm interiores próprios', () => {
-  assert.deepEqual(destinationsOf(RegionId.FARM), [RegionId.HOME]);
+test('a casa, as construções da fazenda e as cinco casas da vila têm interiores próprios', () => {
+  assert.deepEqual(destinationsOf(RegionId.FARM), [RegionId.HOME, RegionId.SHED, RegionId.COOP]);
   assert.deepEqual(destinationsOf(RegionId.ROAD), []);
   assert.equal(new Set(destinationsOf(RegionId.VILLAGE)).size, 5);
   assert.deepEqual(
@@ -45,7 +60,9 @@ for (const regionId of interiors) {
     assert.equal(others.length, 0);
     const outside = exit.destination.regionId;
     const entrance = doorsOf(outside).find(({ doorId }) => doorId === exit.destination.doorId);
-    assert.deepEqual(entrance.destination, { regionId, doorId: exit.doorId });
+    assert.equal(entrance.destination.regionId, regionId);
+    assert.equal(entrance.destination.doorId, exit.doorId);
+    assert.equal(entrance.destination.buildingId, buildingFor[regionId]);
 
     const inside = resolveTripArrival(regionId, mapOf(regionId), entrance.destination);
     const back = resolveTripArrival(outside, mapOf(outside), exit.destination);

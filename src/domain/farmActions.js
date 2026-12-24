@@ -9,6 +9,7 @@ export const FarmAction = Object.freeze({
   PLANT: 'plant',
   WATER: 'water',
   HARVEST: 'harvest',
+  LEVEL: 'level',
 });
 
 const HARVEST_QUANTITY = 1;
@@ -27,6 +28,14 @@ const till = (context) => {
   if (plot?.crop) return failure(FailureReason.STILL_GROWING);
   if (plot) return failure(FailureReason.ALREADY_TILLED);
   return success(context, FarmAction.TILL, createPlot());
+};
+
+const level = ({ plot, plots, target, inventory }) => {
+  if (!plot) return failure(FailureReason.NOT_TILLED);
+  if (plot.crop) return failure(FailureReason.STILL_GROWING);
+  const remaining = new Map(plots);
+  remaining.delete(plotKey(target));
+  return { ok: true, action: FarmAction.LEVEL, plots: remaining, inventory };
 };
 
 const water = (context) => {
@@ -61,6 +70,7 @@ const harvest = (context) => {
 const ITEM_USES = Object.freeze({
   [ItemId.HOE]: till,
   [ItemId.WATERING_CAN]: water,
+  [ItemId.PICKAXE]: level,
   [ItemId.TURNIP_SEEDS]: plant(CropId.TURNIP),
   [ItemId.PUMPKIN_SEEDS]: plant(CropId.PUMPKIN),
   [ItemId.RADISH_SEEDS]: plant(CropId.RADISH),

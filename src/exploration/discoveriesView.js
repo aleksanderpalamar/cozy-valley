@@ -53,7 +53,7 @@ export const createDiscoveriesView = (scene, { points, spots, props, store }) =>
     render(interaction) {
       renderMark(interaction);
       hints.forEach((hint, pointId) => hint.setVisible(!isInspected(store.state, pointId)));
-      spots.forEach((spot) => props.find(spot).setVisible(!isGathered(store.state, spot.spotId)));
+      spots.forEach((spot) => props.find(spot)?.setVisible(!isGathered(store.state, spot.spotId)));
     },
     celebrate: ({ x, y }) => burst.explode(BURST_COUNT, x, y),
   };

@@ -12,12 +12,14 @@ const FENCE_LINKS = Object.freeze([
   Object.freeze({ bit: 8, x: -1, y: 0 }),
 ]);
 
+const FENCE_TYPES = Object.freeze([Prop.FENCE, Prop.GATE]);
+
 const positionKey = (column, row) => `${column},${row}`;
 
 const createFenceFrame = (props) => {
   const fences = new Set(
     props
-      .filter(({ type }) => type === Prop.FENCE)
+      .filter(({ type }) => FENCE_TYPES.includes(type))
       .map(({ column, row }) => positionKey(column, row)),
   );
   return ({ column, row }) => {
@@ -31,25 +33,53 @@ const resolveJitter = (column, row, amount) => pickVariant(row, column, amount *
 const isHiddenForest = ({ type, column, row }) =>
   type === Prop.FOREST && (column + row) % 2 !== 0;
 
+const createSprite = (scene, prop, frame) => {
+  const { type, column, row } = prop;
+  const { columns, flat, jitter, lift } = resolveLook(type);
+  const x = (column + columns / 2) * TILE_SIZE + resolveJitter(column, row, jitter);
+  const y = (row + 1) * TILE_SIZE;
+  return scene.add
+    .image(x, y - lift, TextureKey.PROPS, frame)
+    .setOrigin(0.5, 1)
+    .setDepth(flat ? Depth.GROUND_DECORATION : y);
+};
+
+const isSameProp = (first, second) =>
+  first.type === second.type && first.buildingId === second.buildingId;
+
 export const createPropSprites = (scene, map) => {
-  const fenceFrame = createFenceFrame(map.props);
-  const sprites = new Map();
+  const figures = new Map();
 
-  map.props.forEach((prop) => {
-    const { type, column, row } = prop;
-    if (isHiddenForest(prop)) return;
-    const { variants, columns, flat, jitter, lift } = resolveLook(type);
-    const x = (column + columns / 2) * TILE_SIZE + resolveJitter(column, row, jitter);
-    const y = (row + 1) * TILE_SIZE;
-    const frame =
-      type === Prop.FENCE ? fenceFrame(prop) : `${type}-${pickVariant(column, row, variants)}`;
+  const removeMissing = (visible) => {
+    const wanted = new Map(visible.map((prop) => [positionKey(prop.column, prop.row), prop]));
+    figures.forEach(({ prop, sprite }, key) => {
+      if (wanted.has(key) && isSameProp(wanted.get(key), prop)) return;
+      sprite.destroy();
+      figures.delete(key);
+    });
+  };
 
-    const sprite = scene.add
-      .image(x, y - lift, TextureKey.PROPS, frame)
-      .setOrigin(0.5, 1)
-      .setDepth(flat ? Depth.GROUND_DECORATION : y);
-    sprites.set(positionKey(column, row), sprite);
-  });
+  const sync = ({ props }) => {
+    const visible = props.filter((prop) => !isHiddenForest(prop));
+    const fenceFrame = createFenceFrame(props);
+    removeMissing(visible);
+    visible.forEach((prop) => {
+      const { type, column, row } = prop;
+      const key = positionKey(column, row);
+      const isFence = type === Prop.FENCE;
+      const known = figures.get(key);
+      if (known && !isFence) return;
+      const frame = isFence
+        ? fenceFrame(prop)
+        : `${type}-${pickVariant(column, row, resolveLook(type).variants)}`;
+      if (known) known.sprite.setFrame(frame);
+      else figures.set(key, { prop, sprite: createSprite(scene, prop, frame) });
+    });
+  };
 
-  return { find: ({ column, row }) => sprites.get(positionKey(column, row)) ?? null };
+  sync(map);
+  return {
+    sync,
+    find: ({ column, row }) => figures.get(positionKey(column, row))?.sprite ?? null,
+  };
 };

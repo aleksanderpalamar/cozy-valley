@@ -27,6 +27,8 @@ const SLOT_KEYS = Object.freeze([
 
 const CONFIRM_KEY = 'ENTER';
 const CANCEL_KEY = 'ESC';
+const BAG_KEYS = Object.freeze(['I', 'B']);
+const NEXT_PAGE_KEY = 'Q';
 
 const ignore = () => {};
 
@@ -36,15 +38,29 @@ const DISCONNECTED_INPUT = Object.freeze({
   onConfirm: ignore,
   onCancel: ignore,
   onNavigate: ignore,
+  onTurn: ignore,
+  onBag: ignore,
+  onNextPage: ignore,
   onSelectSlot: ignore,
 });
+
+const createOnceHandler = (listener) => {
+  const handledEvents = new WeakSet();
+  return (_key, event) => {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    listener();
+  };
+};
 
 export const createKeyboardInput = (scene) => {
   const { keyboard } = scene.input;
   if (!keyboard) return DISCONNECTED_INPUT;
 
-  const onPress = (codes, listener) =>
-    codes.forEach((code) => keyboard.addKey(code).on('down', () => listener()));
+  const onPress = (codes, listener) => {
+    const handleOnce = createOnceHandler(listener);
+    codes.forEach((code) => keyboard.addKey(code).on('down', handleOnce));
+  };
 
   const bindings = Object.entries(MOVEMENT_KEYS).map(([command, codes]) => [
     command,
@@ -59,6 +75,12 @@ export const createKeyboardInput = (scene) => {
       onPress(MOVEMENT_KEYS.up, () => listener(-1));
       onPress(MOVEMENT_KEYS.down, () => listener(1));
     },
+    onTurn(listener) {
+      onPress(MOVEMENT_KEYS.left, () => listener(-1));
+      onPress(MOVEMENT_KEYS.right, () => listener(1));
+    },
+    onBag: (listener) => onPress(BAG_KEYS, listener),
+    onNextPage: (listener) => onPress([NEXT_PAGE_KEY], listener),
     onSelectSlot: (listener) =>
       SLOT_KEYS.forEach((codes, slot) => onPress([codes].flat(), () => listener(slot))),
     readIntent: () =>

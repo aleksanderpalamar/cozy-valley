@@ -1,10 +1,12 @@
 import {
   CANTINA_ROWS,
+  COOP_ROWS,
   EMPORIUM_ROWS,
   FLOWER_SHOP_ROWS,
   HOME_ROWS,
   LIBRARY_ROWS,
   POST_OFFICE_ROWS,
+  SHED_ROWS,
 } from './interiorRows.js';
 import { INTERIOR_LEGEND } from './interiorLegend.js';
 import { InteriorTheme, RegionId } from './regionIds.js';
@@ -54,4 +56,6 @@ export const INTERIOR_REGIONS = Object.freeze({
     RegionId.VILLAGE,
     InteriorTheme.FLOWER_SHOP,
   ),
+  [RegionId.SHED]: indoor('Galpão', SHED_ROWS, RegionId.FARM, InteriorTheme.SHED),
+  [RegionId.COOP]: indoor('Galinheiro', COOP_ROWS, RegionId.FARM, InteriorTheme.COOP),
 });

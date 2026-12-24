@@ -58,17 +58,27 @@ test('ao gravar depois de migrar, o save original fica guardado como cópia ante
   assert.deepEqual(storage.slots.previous, oldSave);
 });
 
+const versionTwoData = () => {
+  const { land, homestead, ...data } = captureSaveData(createAdvancedState());
+  return { ...data, inventory: data.inventory.slice(0, 12) };
+};
+
 const versionOneData = () => {
-  const { exploration, ...data } = captureSaveData(createAdvancedState());
+  const { exploration, ...data } = versionTwoData();
   return { ...data, inventory: data.inventory.slice(0, 9) };
 };
 
-test('um save da versão 1 abre com a mochila maior e a exploração em branco', () => {
-  const versionOne = createSaveCodec({ version: 1, migrations: {}, isValid: () => true });
-  const raw = versionOne.seal({ data: versionOneData(), revision: 9, savedAt: 20 });
-  const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
+for (const [version, createData] of [
+  [1, versionOneData],
+  [2, versionTwoData],
+]) {
+  test(`um save da versão ${version} abre com a mochila maior e os sistemas novos em branco`, () => {
+    const oldCodec = createSaveCodec({ version, migrations: {}, isValid: () => true });
+    const raw = oldCodec.seal({ data: createData(), revision: 9, savedAt: 20 });
+    const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
 
-  assert.equal(opened.ok, true);
-  assert.equal(opened.save.revision, 9);
-  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
-});
+    assert.equal(opened.ok, true);
+    assert.equal(opened.save.revision, 9);
+    assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+  });
+}

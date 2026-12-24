@@ -1,0 +1,37 @@
+import { ITEM_CATALOG } from '../itemCatalog.js';
+import { createButton, createElement, createItemIcon } from './elements.js';
+import { createIngredientList } from './ingredients.js';
+
+const createOptionButton = (option, isSelected, onPress) => {
+  const { label, itemId, price, owned, ingredients, isAvailable = true } = option;
+  const icon = option.icon ?? ITEM_CATALOG[itemId]?.icon;
+  const button = createButton('panel-option', onPress);
+  button.setAttribute('aria-pressed', String(isSelected));
+  button.dataset.available = String(isAvailable);
+  if (icon !== undefined) button.append(createItemIcon(icon));
+  button.append(createElement('span', 'panel-label', label));
+  if (owned !== undefined) button.append(createElement('span', 'panel-owned', `×${owned}`));
+  if (price !== undefined) button.append(createElement('span', 'panel-price', `${price}`));
+  if (ingredients) button.append(createIngredientList(ingredients));
+  return button;
+};
+
+const createOptionGroup = (section) => {
+  const group = createElement('div', 'panel-group');
+  if (section) group.append(createElement('h3', 'panel-section', section));
+  return group;
+};
+
+export const createOptionList = ({ options, selected }, choose) => {
+  const groups = new Map();
+  options.forEach((option, index) => {
+    const section = option.section ?? null;
+    if (!groups.has(section)) groups.set(section, createOptionGroup(section));
+    groups
+      .get(section)
+      .append(createOptionButton(option, index === selected, () => choose(index)));
+  });
+  const list = createElement('div', 'panel-options');
+  list.append(...groups.values());
+  return list;
+};

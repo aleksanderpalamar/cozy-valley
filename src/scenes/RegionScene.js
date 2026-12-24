@@ -1,32 +1,26 @@
 import Phaser from 'phaser';
-import { findRoomArea, resolveCameraFrame } from '../domain/cameraFrame.js';
-import { resolveCameraZoom } from '../domain/cameraZoom.js';
 import { resolveTripArrival } from '../domain/doors.js';
 import { resolveInteraction } from '../domain/interaction.js';
 import { NO_INTENT } from '../domain/movement.js';
 import { REGIONS, createRegionMap } from '../domain/regions.js';
 import { TILE_SIZE } from '../domain/terrain.js';
-import { createExploration } from '../exploration/createExploration.js';
-import { createFarming } from '../farming/createFarming.js';
-import { createDialogs } from '../hud/dialogs.js';
 import { bindControls } from '../input/bindControls.js';
 import { Player } from '../player/Player.js';
-import { createVillage } from '../village/createVillage.js';
 import { describeInteraction } from '../world/describeInteraction.js';
-import { createDoorsView } from '../world/doorsView.js';
+import { createLandscape } from '../world/landscape.js';
 import { performInteraction } from '../world/performInteraction.js';
 import { createTravelGate } from '../world/travelGate.js';
 import { createAmbience } from './ambience.js';
 import { createAnnouncer } from './announcer.js';
+import { createGameplay } from './createGameplay.js';
 import { createLightsView } from './lightsView.js';
 import { createMotes } from './motes.js';
 import { createPropSprites } from './propSprites.js';
+import { FADE_MS, setUpRegionCamera } from './regionCamera.js';
 import { createRegionGround } from './regionGround.js';
 import { SceneKey } from './sceneKeys.js';
 import { createCollisionLayer } from './terrainLayers.js';
 
-const CAMERA_SMOOTHING = 0.12;
-const FADE_MS = 280;
 const NOTICE_DURATION_MS = 9000;
 
 export class RegionScene extends Phaser.Scene {
@@ -41,12 +35,9 @@ export class RegionScene extends Phaser.Scene {
 
   init() {
     this.player = null;
-    this.farming = null;
-    this.village = null;
-    this.exploration = null;
-    this.dialogs = null;
+    this.gameplay = null;
+    this.landscape = null;
     this.lights = null;
-    this.doors = null;
     this.gate = null;
   }
 
@@ -57,70 +48,73 @@ export class RegionScene extends Phaser.Scene {
       return;
     }
     const { map } = result;
+    const { regionId, store } = this;
     const world = { width: map.columns * TILE_SIZE, height: map.rows * TILE_SIZE };
-    const { welcome, isDark, ...region } = REGIONS[this.regionId];
+    const { welcome, isDark, ...region } = REGIONS[regionId];
+    this.buildingId = trip.buildingId ?? trip.resumeAt?.buildingId ?? null;
+    this.landscape = createLandscape({ regionId, map, store });
     createRegionGround(this, map, region);
-    const props = createPropSprites(this, map);
+    const props = createPropSprites(this, this.landscape.current);
     createAmbience(this, map);
-    createMotes(this, this.regionId, world);
+    createMotes(this, regionId, world);
 
     const announcer = createAnnouncer(this.time, this.status);
-    this.setUpGameplay({ map, announcer, props }, trip);
-    this.lights = createLightsView(this, { ...this.shared, world, props, isDark });
-    this.physics.world.setBounds(0, 0, world.width, world.height);
-    this.physics.add.collider(this.player.sprite, createCollisionLayer(this, map));
-    this.setUpCamera(world, findRoomArea(map));
-    const greeting = this.exploration.arrive() ? welcome : '';
+    const context = this.setUpGameplay({ map, announcer, props }, trip);
+    this.lights = createLightsView(this, { ...context, world, isDark });
+    this.setUpPhysics(world, props);
+    setUpRegionCamera(this, { map, world, sprite: this.player.sprite });
+    const greeting = this.gameplay.exploration.arrive() ? welcome : '';
     const notice = trip.notice ?? greeting;
     if (notice) announcer.announce(notice, NOTICE_DURATION_MS);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, announcer.clear);
   }
 
   setUpGameplay({ map, announcer, props }, trip) {
-    const { regionId, store, hud } = this;
+    const { regionId, buildingId, landscape, store, hud } = this;
     const input = this.createInput(this);
-    const readIntent = () => (this.isPlayerBusy() ? NO_INTENT : input.readIntent());
-    const isBusy = () => this.isPlayerBusy();
+    const readIntent = () => (this.gameplay.isBusy() ? NO_INTENT : input.readIntent());
+    const arrival = resolveTripArrival(regionId, landscape.current, trip);
 
     this.gate = createTravelGate({ regionId, map, onLeave: (next) => this.leave(next) });
-    this.player = new Player(this, resolveTripArrival(regionId, map, trip), { readIntent });
-    this.shared = { regionId, map, player: this.player, announcer, store, hud };
-    this.farming = createFarming(this, { ...this.shared, hotbar: hud.hotbar });
-    this.village = createVillage(this, { ...this.shared, isBusy });
-    this.exploration = createExploration(this, { ...this.shared, props });
-    this.doors = createDoorsView(this, this.shared);
-    this.setUpControls(input);
+    this.player = new Player(this, arrival, { readIntent });
+    const { player, gate } = this;
+    const world = { regionId, buildingId, map, landscape };
+    const context = { ...world, player, gate, announcer, store, hud, props };
+    this.gameplay = createGameplay(this, context);
+    bindControls(input, { ...this.gameplay, interact: () => this.interact() });
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => hud.prompt.render(null));
+    return context;
   }
 
-  setUpControls(input) {
-    const { farming, gate, hud } = this;
-    this.dialogs = createDialogs([this.village.session, this.exploration.session]);
-    hud.panel.onChoose(this.dialogs.choose);
-    bindControls(input, {
-      farming,
-      gate,
-      dialogs: this.dialogs,
-      interact: () => this.interact(),
+  setUpPhysics(world, props) {
+    const collision = createCollisionLayer(this, this.landscape.current);
+    this.physics.world.setBounds(0, 0, world.width, world.height);
+    this.physics.add.collider(this.player.sprite, collision.layer);
+    this.landscape.onChange((current) => {
+      collision.sync(current);
+      props.sync(current);
+      this.gameplay.doors.sync(current);
     });
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => hud.prompt.render(null));
   }
 
   interact() {
-    if (!this.isPlayerBusy()) performInteraction(this.findInteraction(), this);
+    const { building, isBusy } = this.gameplay;
+    if (isBusy()) return;
+    if (building.isActive()) building.confirm();
+    else performInteraction(this.findInteraction(), this.gameplay);
   }
 
   findInteraction() {
-    if (this.isPlayerBusy()) return null;
+    const { village, doors, exploration, homestead, building, isBusy } = this.gameplay;
+    if (isBusy() || building.isActive()) return null;
     return resolveInteraction(this.player.position, {
-      villagers: this.village.villagers,
-      doors: this.doors.doors,
-      points: this.exploration.points,
-      spots: this.exploration.spots,
+      villagers: village.villagers,
+      doors: doors.doors,
+      points: exploration.points,
+      spots: exploration.spots,
+      fixtures: homestead.fixtures,
+      animals: homestead.animals,
     });
-  }
-
-  isPlayerBusy() {
-    return this.gate.isLeaving() || (this.dialogs?.isOpen() ?? false);
   }
 
   leave(trip) {
@@ -132,41 +126,35 @@ export class RegionScene extends Phaser.Scene {
     camera.fadeOut(FADE_MS);
   }
 
-  setUpCamera(world, area) {
-    const camera = this.cameras.main;
-    const updateFrame = () => {
-      const zoom = resolveCameraZoom(this.scale, world);
-      const view = { width: this.scale.width / zoom, height: this.scale.height / zoom };
-      const { x, y, width, height } = resolveCameraFrame(area, view);
-      camera.setZoom(zoom).setBounds(x, y, width, height);
-    };
-
-    camera.startFollow(this.player.sprite, true, CAMERA_SMOOTHING, CAMERA_SMOOTHING);
-    updateFrame();
-    camera.centerOn(this.player.sprite.x, this.player.sprite.y);
-    camera.fadeIn(FADE_MS);
-    this.scale.on(Phaser.Scale.Events.RESIZE, updateFrame);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.scale.off(Phaser.Scale.Events.RESIZE, updateFrame);
-    });
+  saveLocation() {
+    const { regionId, buildingId, player } = this;
+    const place = buildingId === null ? { regionId } : { regionId, buildingId };
+    this.store.update({ location: { ...place, ...player.location } });
   }
 
   update(_time, elapsedMs) {
     if (!this.player) return;
+    const { farming, village, exploration, fishing, building, homestead, doors } = this.gameplay;
     this.player.update();
-    this.store.update({ location: { regionId: this.regionId, ...this.player.location } });
-    this.farming.update(elapsedMs);
+    this.saveLocation();
+    this.landscape.update(elapsedMs, this.player.tiles);
+    farming.update(elapsedMs);
+    fishing.update(elapsedMs);
+    building.update();
+    homestead.update();
     const interaction = this.findInteraction();
-    this.village.update(elapsedMs, this.village.talkingTo ?? interaction?.npcId ?? null);
-    this.doors.update(interaction);
-    this.exploration.update(elapsedMs, interaction);
+    village.update(elapsedMs, village.talkingTo ?? interaction?.npcId ?? null);
+    doors.update(interaction);
+    exploration.update(elapsedMs, interaction);
     this.lights.update();
     this.renderPrompt(interaction);
     this.gate.check(this.player.tile);
   }
 
   renderPrompt(interaction) {
-    const text = describeInteraction(interaction);
-    this.hud.prompt.render(text && { text, onPress: () => this.interact() });
+    const { fishing, building, dialogs } = this.gameplay;
+    const text = fishing.prompt ?? building.prompt ?? describeInteraction(interaction);
+    const onPress = () => (dialogs.isOpen() ? dialogs.confirm() : this.interact());
+    this.hud.prompt.render(text && { text, onPress });
   }
 }

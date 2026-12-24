@@ -1,32 +1,31 @@
 import { applyItem } from '../domain/farmActions.js';
-import { createGameState } from '../domain/gameState.js';
-import { advancePlots, parsePlotKey, plotKey } from '../domain/plots.js';
+import { HOTBAR_SIZE, createGameState } from '../domain/gameState.js';
+import { ItemId } from '../domain/items.js';
+import { advancePlots, plotKey } from '../domain/plots.js';
+import { PROPERTY_ID, createArableCheck } from '../domain/property.js';
+import { selectedItemOf } from '../domain/selection.js';
 import { Terrain } from '../domain/terrain.js';
 import { createGameStore } from '../gameStore.js';
 
-const createTillableCheck =
-  (map) =>
-  ({ column, row }) =>
-    map.terrain[row]?.[column] === Terrain.SOIL && !map.solid[row][column];
-
 export const createFarmingSession = ({
-  map,
+  regionId = PROPERTY_ID,
+  landscape,
   presenter,
   store = createGameStore(createGameState()),
 }) => {
-  const isTillable = createTillableCheck(map);
+  const isTillable = (tile) => createArableCheck(regionId, landscape.current)(tile);
 
   const renderInventory = ({ inventory, selectedSlot }) =>
     presenter.renderInventory(inventory, selectedSlot);
 
-  const visiblePlots = (plots) =>
-    new Map([...plots].filter(([key]) => isTillable(parsePlotKey(key))));
-
-  const renderPlots = (plots) => presenter.renderPlots(visiblePlots(plots));
+  const isHome = regionId === PROPERTY_ID;
+  const renderPlots = (plots) => {
+    if (isHome) presenter.renderPlots(plots);
+  };
 
   const attempt = (target) => {
-    const { plots, inventory, selectedSlot } = store.state;
-    const itemId = inventory[selectedSlot]?.itemId ?? null;
+    const { plots, inventory } = store.state;
+    const itemId = selectedItemOf(store.state);
     return applyItem({ plots, inventory, itemId, target, isTillable });
   };
 
@@ -39,11 +38,15 @@ export const createFarmingSession = ({
   if (store.state.plots.size > 0) renderPlots(store.state.plots);
 
   return {
-    isTillable,
-    hasCrop: (target) => isTillable(target) && Boolean(store.state.plots.get(plotKey(target))?.crop),
+    isWorkable: (target) =>
+      isTillable(target) &&
+      (landscape.current.terrain[target.row][target.column] === Terrain.SOIL ||
+        store.state.plots.has(plotKey(target)) ||
+        selectedItemOf(store.state) === ItemId.HOE),
+    hasCrop: (target) => isHome && Boolean(store.state.plots.get(plotKey(target))?.crop),
     canUse: (target) => attempt(target).ok,
     selectSlot(slot) {
-      if (slot in store.state.inventory) store.update({ selectedSlot: slot });
+      if (slot >= 0 && slot < HOTBAR_SIZE) store.update({ selectedSlot: slot });
     },
     use(target) {
       const result = attempt(target);

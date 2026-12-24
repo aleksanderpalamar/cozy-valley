@@ -9,6 +9,9 @@ export const describeInteraction = (interaction) => {
       return `Examinar: ${interaction.label}`;
     case InteractionKind.GATHER:
       return `Pegar: ${ITEM_CATALOG[interaction.itemId].name}`;
+    case InteractionKind.FIXTURE:
+    case InteractionKind.ANIMAL:
+      return interaction.label;
     default:
       return null;
   }

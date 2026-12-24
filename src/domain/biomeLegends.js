@@ -47,6 +47,8 @@ export const BEACH_LEGEND = new Map([
   ['i', open(SAND, Prop.STARFISH)],
   ['a', blocked(SAND, Prop.CAMPFIRE)],
   ['E', open(SEA, Prop.PLANKS)],
+  ['t', open(SAND, Prop.TWIG)],
+  ['r', open(SAND, Prop.PEBBLES)],
 ]);
 
 export const CAVE_LEGEND = new Map([
@@ -69,4 +71,7 @@ export const CAVE_LEGEND = new Map([
   ['b', blocked(CAVE_FLOOR, Prop.BARREL)],
   ['g', open(CAVE_FLOOR, Prop.GLOW_CAP)],
   ['d', open(CAVE_FLOOR, Prop.DEW_CRYSTAL)],
+  ['r', open(CAVE_FLOOR, Prop.PEBBLES)],
+  ['o', blocked(CAVE_FLOOR, Prop.ORE)],
+  ['R', blocked(CAVE_FLOOR, Prop.ROCK)],
 ]);

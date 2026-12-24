@@ -16,6 +16,9 @@ const setUp = ({ isTalking = false, isLeaving = false, interaction = null } = {}
       onConfirm: listenTo('confirm'),
       onCancel: listenTo('cancel'),
       onNavigate: listenTo('navigate'),
+      onTurn: listenTo('turn'),
+      onBag: listenTo('bag'),
+      onNextPage: listenTo('page'),
     },
     {
       farming: { selectSlot: record('slot') },
@@ -26,9 +29,11 @@ const setUp = ({ isTalking = false, isLeaving = false, interaction = null } = {}
         close: record('close'),
       },
       gate: { isLeaving: () => isLeaving },
+      bag: { toggle: record('bag'), turn: record('turn'), nextPage: record('page') },
+      building: { cancel: record('cancel') },
       interact: () =>
         performInteraction(interaction, {
-          farming: { use: record('farm') },
+          tools: { use: record('farm') },
           village: { greet: record('greet') },
           exploration: { inspect: record('inspect'), gather: record('gather') },
           gate: { leaveTo: record('leave') },
@@ -77,4 +82,24 @@ test('os números não trocam de item durante a conversa', () => {
 
   assert.deepEqual(talking.calls, []);
   assert.deepEqual(free.calls, [['slot', 2]]);
+});
+
+test('Esc fecha o painel aberto ou desiste da construção', () => {
+  const talking = setUp({ isTalking: true });
+  const building = setUp();
+  talking.handlers.cancel();
+  building.handlers.cancel();
+
+  assert.deepEqual(talking.calls, [['close']]);
+  assert.deepEqual(building.calls, [['cancel']]);
+});
+
+test('a mochila não abre durante uma viagem', () => {
+  const leaving = setUp({ isLeaving: true });
+  const free = setUp();
+  leaving.handlers.bag();
+  free.handlers.bag();
+
+  assert.deepEqual(leaving.calls, []);
+  assert.deepEqual(free.calls, [['bag']]);
 });

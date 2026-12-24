@@ -48,4 +48,22 @@ export const QUEST_LINES = Object.freeze({
     delivered:
       'É ELE! Seu avô achou? E guardou para você? Me dê um minuto, entrou pó no meu olho. Escute só: hoje Alto-Lume volta a ter voz.',
   }),
+  [QuestId.CAKE]: Object.freeze({
+    offer:
+      'Ouvi um cacarejo vindo da fazenda, ou foi saudade? Com dois ovos fresquinhos eu faço o bolo de domingo do seu avô. Traz para mim?',
+    accepted: 'Que delícia! Galinha contente bota ovo bom. Deixe o comedouro cheio e tenha paciência.',
+    waiting: 'O forno espera, querida. Dois ovos, sem pressa. As galinhas têm o relógio delas.',
+    ready: 'Olhe só essas cascas! São os ovos do meu bolo?',
+    delivered:
+      'Guardo uma fatia para você. Tome estas moedas e um saquinho de ração, com um beijo meu para as meninas.',
+  }),
+  [QuestId.CATCH]: Object.freeze({
+    offer:
+      'Uma vara de pesca! De verdade! Eu quero ver uma sardinha-maré de perto, mas elas fogem do meu pé. Você pesca duas no píer?',
+    accepted: 'Oba! Quando a boia afundar, puxa! Eu fico quietinho. Bem… quase.',
+    waiting: 'Já pescou? E agora? E agora?',
+    ready: 'Elas brilham mesmo! São duas? São para mim?',
+    delivered:
+      'Vou apresentar elas para a tina da vovó Cora! Toma estas moedas e duas cordas que eu achei na maré.',
+  }),
 });
