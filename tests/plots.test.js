@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CROPS, CropId, LAST_STAGE } from '../src/domain/crops.js';
-import { MOISTURE_MS, advancePlots, isWet, resolveStage } from '../src/domain/plots.js';
+import { MOISTURE_MS, advancePlots, havePlotsChanged, isWet, resolveStage } from '../src/domain/plots.js';
 
 const { stageMs } = CROPS[CropId.TURNIP];
 const plot = (moistureMs, growthMs = 0) => ({
@@ -47,4 +47,17 @@ test('o avanço não altera o estado anterior', () => {
   advancePlots(before, 1000);
 
   assert.deepEqual(before, plotsWith(plot(MOISTURE_MS)));
+});
+
+test('só preparar, molhar, secar, plantar e mudar de estágio contam como mudança', () => {
+  const plotsWith = (plot) => new Map([['1,1', plot]]);
+  const crop = { cropId: CropId.TURNIP, growthMs: 0 };
+  const dry = plotsWith({ moistureMs: 0, crop: null });
+  const wet = plotsWith({ moistureMs: 900, crop });
+
+  assert.equal(havePlotsChanged(new Map(), dry), true);
+  assert.equal(havePlotsChanged(dry, wet), true);
+  assert.equal(havePlotsChanged(dry, new Map([['2,2', dry.get('1,1')]])), true);
+  assert.equal(havePlotsChanged(wet, plotsWith({ moistureMs: 0, crop })), true);
+  assert.equal(havePlotsChanged(wet, plotsWith({ moistureMs: 100, crop })), false);
 });

@@ -33,8 +33,13 @@ const looksDifferent = (before, after) => {
   return resolveStage(before.crop) !== resolveStage(after.crop);
 };
 
+export const havePlotsChanged = (before, after) => {
+  if (before === after) return false;
+  if (before.size !== after.size) return true;
+  return [...before].some(([key, plot]) => !after.has(key) || looksDifferent(plot, after.get(key)));
+};
+
 export const advancePlots = (plots, elapsedMs) => {
   const advanced = new Map([...plots].map(([key, plot]) => [key, advancePlot(plot, elapsedMs)]));
-  const changed = [...plots].some(([key, plot]) => looksDifferent(plot, advanced.get(key)));
-  return { plots: advanced, changed };
+  return { plots: advanced, changed: havePlotsChanged(plots, advanced) };
 };

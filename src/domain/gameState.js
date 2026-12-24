@@ -2,7 +2,7 @@ import { createEconomy } from './commerce.js';
 import { createInventory } from './inventory.js';
 import { ItemId } from './items.js';
 
-const INVENTORY_CAPACITY = 9;
+export const INVENTORY_CAPACITY = 9;
 
 const STARTING_ITEMS = Object.freeze([
   Object.freeze({ itemId: ItemId.HOE, quantity: 1 }),
@@ -19,4 +19,5 @@ export const createGameState = () => ({
   quests: {},
   metNpcs: [],
   routines: {},
+  location: null,
 });

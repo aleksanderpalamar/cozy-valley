@@ -1,22 +1,23 @@
 import Phaser from 'phaser';
-import { EffectFrame, TextureKey } from '../assets.js';
+import { EffectFrame, PLAYER_FRAME, TextureKey } from '../assets.js';
+import { FEET_CENTER_OFFSET_Y, toLocation, toPixels } from '../domain/location.js';
 import { resolveMotion } from '../domain/movement.js';
 import { resolveTarget } from '../domain/targeting.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { Depth } from '../scenes/depth.js';
 import { animationKey, registerPlayerAnimations } from './playerAnimations.js';
 
-const FEET = Object.freeze({ width: 10, height: 6, offsetX: 9, offsetY: 27 });
+const FEET = Object.freeze({ width: 10, height: 6, offsetX: 9 });
+const FEET_OFFSET_Y = (PLAYER_FRAME.frameHeight - FEET.height) / 2 + FEET_CENTER_OFFSET_Y;
 const SHADOW_ALPHA = 0.8;
 const REVEALING_ALPHA = 0.45;
 
 const createSprite = (scene, arrival) => {
-  const x = (arrival.column + 0.5) * TILE_SIZE;
-  const y = (arrival.row + 0.5) * TILE_SIZE;
+  const { x, y } = toPixels(arrival);
   const sprite = scene.physics.add.sprite(x, y, TextureKey.PLAYER);
 
   sprite.body.setSize(FEET.width, FEET.height, false);
-  sprite.body.setOffset(FEET.offsetX, FEET.offsetY);
+  sprite.body.setOffset(FEET.offsetX, FEET_OFFSET_Y);
   sprite.setCollideWorldBounds(true);
   return sprite;
 };
@@ -48,6 +49,10 @@ export class Player {
 
   get position() {
     return this.sprite.body.center;
+  }
+
+  get location() {
+    return toLocation(this.sprite, this.facing);
   }
 
   get tile() {

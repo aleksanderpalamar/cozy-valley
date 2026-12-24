@@ -1,0 +1,85 @@
+#save,
+#save-dialog {
+  border: 3px solid #83543f;
+  box-shadow:
+    0 0 0 3px #3a2a3d,
+    0 6px 0 3px rgb(30 48 62 / 35%);
+  background: #f8e8c4;
+  color: #5f3b38;
+  font: 700 14px/1.4 ui-monospace, monospace;
+}
+
+#save {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#save[hidden] {
+  display: none;
+}
+
+#save::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: #5c9a4c;
+}
+
+#save[data-status='saving']::before {
+  background: #f3bb5d;
+}
+
+#save:is([data-status='failed'], [data-status='conflict'], [data-status='off']) {
+  background: #f6cfae;
+  color: #a93b45;
+}
+
+#save:is([data-status='failed'], [data-status='conflict'], [data-status='off'])::before {
+  background: #a93b45;
+}
+
+#save-dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 32px));
+  padding: 18px 20px;
+}
+
+#save-dialog::backdrop {
+  background: rgb(35 30 50 / 55%);
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 17px;
+}
+
+.dialog-text {
+  margin: 10px 0 16px;
+}
+
+.dialog-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.dialog-option {
+  padding: 8px 12px;
+  border: 2px solid #a9744a;
+  background: #fff8e2;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dialog-option:is(:hover, :focus-visible) {
+  border-color: #3a2a3d;
+  outline: none;
+  background: #f3bb5d;
+}

@@ -12,7 +12,7 @@ Node.js 22.12 ou superior.
 |---|---|
 | `npm install` | Instala as dependências |
 | `npm run dev` | Inicia o servidor de desenvolvimento |
-| `npm test` | Executa os testes do domínio |
+| `npm test` | Executa os testes do domínio e do armazenamento |
 | `npm run build` | Gera os arquivos estáticos em `dist/` |
 | `npm run preview` | Serve o build localmente |
 
@@ -53,7 +53,20 @@ O Bento fica na barraca, a Dona Amora na cantina e o Tico entrega cartas de port
 
 O balão `!` indica missão nova e o `✔`, entrega pronta.
 
-O progresso ainda não é salvo ao recarregar a página.
+## Progresso
+
+O jogo salva sozinho no navegador, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao reabrir, a partida continua na mesma região e posição. As plantas não crescem enquanto o jogo está fechado.
+
+O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar, exportar e importar backups. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
+
+- **Cópia anterior**: se o save atual estiver danificado, o jogo recupera o anterior.
+- **Save ilegível ou de versão mais nova**: nada é apagado sem a sua confirmação.
+- **Duas abas**: só a que salvou por último continua gravando; a outra avisa.
+
+### Mudar o formato
+
+- **Save** (`src/saves/saveMigrations.js`): aumente `SAVE_VERSION` e registre em `SAVE_MIGRATIONS`, com o número da versão antiga, a função que converte os dados para a seguinte.
+- **Banco** (`src/saves/databaseSchema.js`): acrescente uma função ao fim de `DATABASE_UPGRADES`; a versão do banco é o tamanho da lista.
 
 ## Organização
 
@@ -64,6 +77,7 @@ O progresso ainda não é salvo ao recarregar a página.
 - `src/world`: passagem entre regiões.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: inventário, carteira, missões e painel de conversa.
+- `src/saves`: formato, validação, migração e gravação da partida.
 - `src/gameStore.js`: estado único do jogo.
 - `src/input`: leitura dos controles.
 - `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34).

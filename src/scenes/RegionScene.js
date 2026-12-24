@@ -21,8 +21,7 @@ import { createCollisionLayer } from './terrainLayers.js';
 
 const CAMERA_SMOOTHING = 0.12;
 const FADE_MS = 280;
-const CONTROLS_HINT = 'WASD ou setas: mover · 1 a 9: escolher item · Espaço ou E: usar e conversar';
-const HINT_DURATION_MS = 9000;
+const NOTICE_DURATION_MS = 9000;
 
 export class RegionScene extends Phaser.Scene {
   constructor(regionId, { status, hud, store, createInput }) {
@@ -59,7 +58,7 @@ export class RegionScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, world.width, world.height);
     this.physics.add.collider(this.player.sprite, createCollisionLayer(this, map));
     this.setUpCamera(world, findRoomArea(map));
-    if (!trip.regionId) announcer.announce(CONTROLS_HINT, HINT_DURATION_MS);
+    if (trip.notice) announcer.announce(trip.notice, NOTICE_DURATION_MS);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, announcer.clear);
   }
 
@@ -122,6 +121,7 @@ export class RegionScene extends Phaser.Scene {
   update(_time, elapsedMs) {
     if (!this.player) return;
     this.player.update();
+    this.store.update({ location: { regionId: this.regionId, ...this.player.location } });
     this.farming.update(elapsedMs);
     const interaction = this.findInteraction();
     this.village.update(elapsedMs, this.village.talkingTo ?? interaction?.npcId ?? null);
