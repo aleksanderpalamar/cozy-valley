@@ -1,0 +1,43 @@
+import { Direction } from './direction.js';
+
+export const WALK_SPEED = 80;
+
+export const Activity = Object.freeze({
+  IDLE: 'idle',
+  WALKING: 'walking',
+});
+
+const resolveAxis = (negative, positive) => Number(positive) - Number(negative);
+
+const horizontalDirection = (x) => {
+  if (x === 0) return null;
+  return x < 0 ? Direction.LEFT : Direction.RIGHT;
+};
+
+const verticalDirection = (y) => {
+  if (y === 0) return null;
+  return y < 0 ? Direction.UP : Direction.DOWN;
+};
+
+const resolveFacing = (x, y, currentFacing) => {
+  const horizontal = horizontalDirection(x);
+  const vertical = verticalDirection(y);
+  if (currentFacing === horizontal || currentFacing === vertical) return currentFacing;
+  return horizontal ?? vertical ?? currentFacing;
+};
+
+export const resolveMotion = (intent, currentFacing) => {
+  const x = resolveAxis(intent.left, intent.right);
+  const y = resolveAxis(intent.up, intent.down);
+  const length = Math.hypot(x, y);
+
+  if (length === 0) {
+    return { velocity: { x: 0, y: 0 }, facing: currentFacing, activity: Activity.IDLE };
+  }
+
+  return {
+    velocity: { x: (x / length) * WALK_SPEED, y: (y / length) * WALK_SPEED },
+    facing: resolveFacing(x, y, currentFacing),
+    activity: Activity.WALKING,
+  };
+};
