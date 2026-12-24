@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FARM_ROWS } from '../src/domain/farmRows.js';
-import { Tile, isSolid } from '../src/domain/tiles.js';
-import { NO_TILE, createWorldMap } from '../src/domain/worldMap.js';
+import { Prop } from '../src/domain/props.js';
+import { Terrain } from '../src/domain/terrain.js';
+import { createWorldMap } from '../src/domain/worldMap.js';
 
 const reachableTiles = (map) => {
   const visited = new Set();
@@ -10,8 +11,7 @@ const reachableTiles = (map) => {
   while (pending.length > 0) {
     const { column, row } = pending.pop();
     const key = `${column},${row}`;
-    const tile = map.ground[row]?.[column];
-    if (tile === undefined || isSolid(tile) || visited.has(key)) continue;
+    if ((map.solid[row]?.[column] ?? true) || visited.has(key)) continue;
     visited.add(key);
     pending.push(
       { column: column + 1, row },
@@ -23,20 +23,21 @@ const reachableTiles = (map) => {
   return visited;
 };
 
-test('converte símbolos em camadas e encontra o ponto inicial', () => {
-  const { ok, map } = createWorldMap(['C.', 'T@']);
+test('separa terreno, objetos, colisões e ponto inicial', () => {
+  const { ok, map } = createWorldMap(['Tp', '~@']);
 
   assert.equal(ok, true);
   assert.deepEqual(map, {
     columns: 2,
     rows: 2,
-    ground: [
-      [Tile.GRASS, Tile.GRASS],
-      [Tile.TRUNK, Tile.GRASS],
+    terrain: [
+      [Terrain.GRASS, Terrain.PATH],
+      [Terrain.WATER, Terrain.GRASS],
     ],
-    overhead: [
-      [Tile.CANOPY, NO_TILE],
-      [NO_TILE, NO_TILE],
+    props: [{ type: Prop.TREE, column: 0, row: 0 }],
+    solid: [
+      [true, false],
+      [true, false],
     ],
     spawn: { column: 1, row: 1 },
   });
@@ -59,12 +60,11 @@ for (const [description, rows] of invalidMaps) {
   });
 }
 
-test('água, troncos, cercas, pedras e casa bloqueiam; terreno não', () => {
-  const solid = [Tile.WATER, Tile.TRUNK, Tile.FENCE, Tile.ROCK, Tile.ROOF, Tile.WALL, Tile.DOOR, Tile.WINDOW, Tile.WOODS];
-  const open = [Tile.GRASS, Tile.FLOWERS, Tile.PATH, Tile.SOIL];
+test('obstáculos bloqueiam; terreno, flores e capim não', () => {
+  const { map } = createWorldMap(['~TYFoubkmeHX', '@.;ps,::::::']);
 
-  assert.ok(solid.every(isSolid));
-  assert.ok(!open.some(isSolid));
+  assert.ok(map.solid[0].every(Boolean));
+  assert.ok(!map.solid[1].some(Boolean));
 });
 
 test('a fazenda é válida e o jogador não escapa pelas bordas', () => {
@@ -78,12 +78,14 @@ test('a fazenda é válida e o jogador não escapa pelas bordas', () => {
   assert.deepEqual(onBorder, []);
 });
 
-test('todos os canteiros e caminhos da fazenda são alcançáveis', () => {
+test('os canteiros e caminhos livres da fazenda são alcançáveis', () => {
   const { map } = createWorldMap(FARM_ROWS);
   const reachable = reachableTiles(map);
-  const targets = map.ground.flatMap((tiles, row) =>
-    tiles.flatMap((tile, column) =>
-      tile === Tile.SOIL || tile === Tile.PATH ? [`${column},${row}`] : [],
+  const targets = map.terrain.flatMap((tiles, row) =>
+    tiles.flatMap((terrain, column) =>
+      [Terrain.SOIL, Terrain.PATH].includes(terrain) && !map.solid[row][column]
+        ? [`${column},${row}`]
+        : [],
     ),
   );
 

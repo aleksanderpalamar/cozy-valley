@@ -1,0 +1,15 @@
+export const Prop = Object.freeze({
+  TREE: 'tree',
+  FOREST: 'forest',
+  FENCE: 'fence',
+  ROCK: 'rock',
+  BUSH: 'bush',
+  BARREL: 'barrel',
+  SCARECROW: 'scarecrow',
+  MAILBOX: 'mailbox',
+  STUMP: 'stump',
+  HOUSE: 'house',
+  FLOWERS: 'flowers',
+  TALL_GRASS: 'tall-grass',
+  LILY: 'lily',
+});

@@ -1,4 +1,4 @@
-const MIN_VISIBLE_AREA = Object.freeze({ width: 320, height: 180 });
+const MIN_VISIBLE_AREA = Object.freeze({ width: 384, height: 216 });
 const MIN_ZOOM = 1;
 
 export const resolveCameraZoom = (viewport, world) => {

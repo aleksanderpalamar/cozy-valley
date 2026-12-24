@@ -1,10 +1,13 @@
-import { TextureKey } from '../assets.js';
+import Phaser from 'phaser';
+import { EffectFrame, TextureKey } from '../assets.js';
 import { Direction } from '../domain/direction.js';
 import { resolveMotion } from '../domain/movement.js';
-import { TILE_SIZE } from '../domain/tiles.js';
+import { TILE_SIZE } from '../domain/terrain.js';
+import { Depth } from '../scenes/depth.js';
 import { animationKey, registerPlayerAnimations } from './playerAnimations.js';
 
-const FEET = Object.freeze({ width: 10, height: 6, offsetX: 3, offsetY: 14 });
+const FEET = Object.freeze({ width: 10, height: 6, offsetX: 9, offsetY: 27 });
+const SHADOW_ALPHA = 0.8;
 
 const createSprite = (scene, spawn) => {
   const x = (spawn.column + 0.5) * TILE_SIZE;
@@ -22,7 +25,12 @@ export class Player {
     registerPlayerAnimations(scene.anims);
     this.input = input;
     this.facing = Direction.DOWN;
+    this.shadow = scene.add
+      .image(0, 0, TextureKey.PROPS, EffectFrame.SHADOW)
+      .setAlpha(SHADOW_ALPHA)
+      .setDepth(Depth.GROUND_DECORATION);
     this.sprite = createSprite(scene, spawn);
+    this.followSprite(scene.events);
   }
 
   update() {
@@ -31,5 +39,20 @@ export class Player {
     this.facing = facing;
     this.sprite.setVelocity(velocity.x, velocity.y);
     this.sprite.play(animationKey(activity, facing), true);
+  }
+
+  followSprite(events) {
+    const { POST_UPDATE, SHUTDOWN } = Phaser.Scenes.Events;
+
+    events.on(POST_UPDATE, this.syncDepth, this);
+    events.once(SHUTDOWN, () => events.off(POST_UPDATE, this.syncDepth, this));
+  }
+
+  syncDepth() {
+    const { x, y, height } = this.sprite;
+    const feet = y + height / 2;
+
+    this.sprite.setDepth(feet);
+    this.shadow.setPosition(x, feet - 1);
   }
 }

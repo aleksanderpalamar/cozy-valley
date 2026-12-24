@@ -10,7 +10,8 @@ export class BootScene extends Phaser.Scene {
 
   preload() {
     this.load.setPath(`${import.meta.env.BASE_URL}assets`);
-    this.load.image(TextureKey.TILES, 'tiles.png');
+    this.load.image(TextureKey.TERRAIN, 'terrain.png');
+    this.load.atlas(TextureKey.PROPS, 'props.png', 'props.json');
     this.load.spritesheet(TextureKey.PLAYER, 'player.png', PLAYER_FRAME);
   }
 

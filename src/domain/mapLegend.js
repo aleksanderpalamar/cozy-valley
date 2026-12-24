@@ -1,0 +1,30 @@
+import { Prop } from './props.js';
+import { Terrain } from './terrain.js';
+
+export const SPAWN_SYMBOL = '@';
+
+const open = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: false });
+const blocked = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: true });
+
+export const LEGEND = new Map([
+  ['.', open(Terrain.GRASS)],
+  [SPAWN_SYMBOL, open(Terrain.GRASS)],
+  [';', open(Terrain.MEADOW)],
+  ['p', open(Terrain.PATH)],
+  ['s', open(Terrain.SOIL)],
+  [',', open(Terrain.GRASS, Prop.FLOWERS)],
+  [':', open(Terrain.MEADOW, Prop.TALL_GRASS)],
+  ['~', blocked(Terrain.WATER)],
+  ['l', blocked(Terrain.WATER, Prop.LILY)],
+  ['T', blocked(Terrain.GRASS, Prop.TREE)],
+  ['Y', blocked(Terrain.MEADOW, Prop.FOREST)],
+  ['F', blocked(Terrain.GRASS, Prop.FENCE)],
+  ['o', blocked(Terrain.GRASS, Prop.ROCK)],
+  ['u', blocked(Terrain.GRASS, Prop.BUSH)],
+  ['b', blocked(Terrain.GRASS, Prop.BARREL)],
+  ['k', blocked(Terrain.SOIL, Prop.SCARECROW)],
+  ['m', blocked(Terrain.GRASS, Prop.MAILBOX)],
+  ['e', blocked(Terrain.GRASS, Prop.STUMP)],
+  ['H', blocked(Terrain.GRASS, Prop.HOUSE)],
+  ['X', blocked(Terrain.GRASS)],
+]);

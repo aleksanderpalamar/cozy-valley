@@ -5,8 +5,8 @@ import { resolveCameraZoom } from '../src/domain/cameraZoom.js';
 const world = { width: 640, height: 480 };
 
 test('usa o maior zoom inteiro que preserva a área mínima visível', () => {
-  assert.equal(resolveCameraZoom({ width: 1920, height: 1080 }, world), 6);
-  assert.equal(resolveCameraZoom({ width: 1366, height: 768 }, world), 4);
+  assert.equal(resolveCameraZoom({ width: 1920, height: 1080 }, world), 5);
+  assert.equal(resolveCameraZoom({ width: 1366, height: 768 }, world), 3);
 });
 
 test('amplia o mundo o bastante para cobrir telas estreitas', () => {

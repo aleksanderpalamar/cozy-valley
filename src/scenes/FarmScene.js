@@ -1,14 +1,17 @@
 import Phaser from 'phaser';
 import { resolveCameraZoom } from '../domain/cameraZoom.js';
 import { FARM_ROWS } from '../domain/farmRows.js';
-import { TILE_SIZE } from '../domain/tiles.js';
+import { TILE_SIZE } from '../domain/terrain.js';
 import { createWorldMap } from '../domain/worldMap.js';
 import { Player } from '../player/Player.js';
+import { createAmbience } from './ambience.js';
+import { createPropSprites } from './propSprites.js';
 import { SceneKey } from './sceneKeys.js';
-import { createWorldLayers } from './worldLayers.js';
+import { createCollisionLayer, createTerrainLayers } from './terrainLayers.js';
 
 const CAMERA_SMOOTHING = 0.15;
 const CONTROLS_HINT = 'Mova-se com WASD ou as setas';
+const HINT_DURATION_MS = 6000;
 
 export class FarmScene extends Phaser.Scene {
   constructor({ status, createInput }) {
@@ -26,13 +29,16 @@ export class FarmScene extends Phaser.Scene {
     }
     const { map } = result;
     const world = { width: map.columns * TILE_SIZE, height: map.rows * TILE_SIZE };
-    const { ground } = createWorldLayers(this, map);
+    createTerrainLayers(this, map);
+    createPropSprites(this, map);
+    createAmbience(this, map);
 
     this.player = new Player(this, map.spawn, this.createInput(this));
     this.physics.world.setBounds(0, 0, world.width, world.height);
-    this.physics.add.collider(this.player.sprite, ground);
+    this.physics.add.collider(this.player.sprite, createCollisionLayer(this, map));
     this.setUpCamera(world);
     this.status.show(CONTROLS_HINT);
+    this.time.delayedCall(HINT_DURATION_MS, () => this.status.hide());
   }
 
   setUpCamera(world) {

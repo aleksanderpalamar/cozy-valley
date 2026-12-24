@@ -26,4 +26,4 @@ WASD ou setas movem o personagem.
 - `src/scenes`: cenas e montagem do mundo.
 - `src/player`: sprite, animações e movimento do personagem.
 - `src/input`: leitura dos controles.
-- `public/assets`: tiles de 16 × 16 e sprite sheet do personagem (quadros de 16 × 20).
+- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34).

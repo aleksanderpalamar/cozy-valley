@@ -1,35 +1,18 @@
-import { Tile } from './tiles.js';
+import { LEGEND, SPAWN_SYMBOL } from './mapLegend.js';
 
-export const NO_TILE = -1;
-
-const SPAWN_SYMBOL = '@';
-
-const groundOnly = (ground) => Object.freeze({ ground, overhead: NO_TILE });
-
-const LEGEND = new Map([
-  ['.', groundOnly(Tile.GRASS)],
-  [SPAWN_SYMBOL, groundOnly(Tile.GRASS)],
-  [',', groundOnly(Tile.FLOWERS)],
-  ['p', groundOnly(Tile.PATH)],
-  ['s', groundOnly(Tile.SOIL)],
-  ['~', groundOnly(Tile.WATER)],
-  ['T', groundOnly(Tile.TRUNK)],
-  ['F', groundOnly(Tile.FENCE)],
-  ['o', groundOnly(Tile.ROCK)],
-  ['R', groundOnly(Tile.ROOF)],
-  ['W', groundOnly(Tile.WALL)],
-  ['D', groundOnly(Tile.DOOR)],
-  ['J', groundOnly(Tile.WINDOW)],
-  ['Y', groundOnly(Tile.WOODS)],
-  ['C', Object.freeze({ ground: Tile.GRASS, overhead: Tile.CANOPY })],
-]);
-
-const failure = (error) => ({ ok: false, error });
+const mapCells = (rows, project) =>
+  rows.map((symbols, row) => [...symbols].map((symbol, column) => project(symbol, column, row)));
 
 const findSpawns = (rows) =>
-  rows.flatMap((symbols, row) =>
-    [...symbols].flatMap((symbol, column) => (symbol === SPAWN_SYMBOL ? [{ column, row }] : [])),
-  );
+  mapCells(rows, (symbol, column, row) => ({ symbol, column, row }))
+    .flat()
+    .filter(({ symbol }) => symbol === SPAWN_SYMBOL)
+    .map(({ column, row }) => ({ column, row }));
+
+const findProps = (rows) =>
+  mapCells(rows, (symbol, column, row) => ({ type: LEGEND.get(symbol).prop, column, row }))
+    .flat()
+    .filter(({ type }) => type !== null);
 
 const findError = (rows, spawns) => {
   const columns = rows[0]?.length ?? 0;
@@ -43,21 +26,19 @@ const findError = (rows, spawns) => {
   return null;
 };
 
-const buildLayer = (rows, layer) =>
-  rows.map((symbols) => [...symbols].map((symbol) => LEGEND.get(symbol)[layer]));
-
 export const createWorldMap = (rows) => {
   const spawns = findSpawns(rows);
   const error = findError(rows, spawns);
-  if (error !== null) return failure(error);
+  if (error !== null) return { ok: false, error };
 
   return {
     ok: true,
     map: {
       columns: rows[0].length,
       rows: rows.length,
-      ground: buildLayer(rows, 'ground'),
-      overhead: buildLayer(rows, 'overhead'),
+      terrain: mapCells(rows, (symbol) => LEGEND.get(symbol).terrain),
+      props: findProps(rows),
+      solid: mapCells(rows, (symbol) => LEGEND.get(symbol).solid),
       spawn: spawns[0],
     },
   };
