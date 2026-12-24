@@ -28,9 +28,9 @@ const formatDate = (time) => new Date(time).toLocaleString('pt-BR');
 
 export const STATUS_LABELS = Object.freeze({
   [SaveStatus.OFF]: 'Sem salvar',
-  [SaveStatus.READY]: 'Progresso',
+  [SaveStatus.READY]: 'Salvar',
   [SaveStatus.SAVING]: 'Salvando',
-  [SaveStatus.SAVED]: 'Salvo',
+  [SaveStatus.SAVED]: 'Salvar',
   [SaveStatus.FAILED]: 'Não salvo',
   [SaveStatus.CONFLICT]: 'Outra aba',
 });
