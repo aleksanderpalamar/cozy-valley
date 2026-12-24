@@ -3,9 +3,10 @@ import { ASSETS_PATH, CROP_FRAME, ITEM_FRAME, PLAYER_FRAME, TextureKey, VILLAGER
 import { SceneKey } from './sceneKeys.js';
 
 export class BootScene extends Phaser.Scene {
-  constructor({ status }) {
+  constructor({ status, onReady }) {
     super(SceneKey.BOOT);
     this.status = status;
+    this.onReady = onReady;
   }
 
   preload() {
@@ -24,6 +25,7 @@ export class BootScene extends Phaser.Scene {
       this.status.show(`Falha ao carregar: ${missing.join(', ')}. Recarregue a página.`);
       return;
     }
+    this.onReady();
     this.scene.start(SceneKey.FARM);
   }
 }

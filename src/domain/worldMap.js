@@ -1,4 +1,4 @@
-import { LEGEND, SPAWN_SYMBOL } from './mapLegend.js';
+import { EXIT_SYMBOLS, LEGEND, SPAWN_SYMBOL } from './mapLegend.js';
 
 const mapCells = (rows, project) =>
   rows.map((symbols, row) => [...symbols].map((symbol, column) => project(symbol, column, row)));
@@ -13,6 +13,11 @@ const findProps = (rows) =>
   mapCells(rows, (symbol, column, row) => ({ type: LEGEND.get(symbol).prop, column, row }))
     .flat()
     .filter(({ type }) => type !== null);
+
+const findExits = (rows) =>
+  mapCells(rows, (symbol, column, row) => ({ exitId: EXIT_SYMBOLS.get(symbol), column, row }))
+    .flat()
+    .filter(({ exitId }) => exitId !== undefined);
 
 const findError = (rows, spawns) => {
   const columns = rows[0]?.length ?? 0;
@@ -39,6 +44,7 @@ export const createWorldMap = (rows) => {
       terrain: mapCells(rows, (symbol) => LEGEND.get(symbol).terrain),
       props: findProps(rows),
       solid: mapCells(rows, (symbol) => LEGEND.get(symbol).solid),
+      exits: findExits(rows),
       spawn: spawns[0],
     },
   };

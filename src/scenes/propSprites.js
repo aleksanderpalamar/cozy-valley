@@ -1,5 +1,4 @@
 import { TextureKey } from '../assets.js';
-import { NPCS } from '../domain/npcs.js';
 import { Prop } from '../domain/props.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
@@ -18,6 +17,11 @@ const LOOKS = Object.freeze({
   [Prop.SHOP]: look({ columns: 6 }),
   [Prop.ROSE_COTTAGE]: look({ columns: 6 }),
   [Prop.TEAL_COTTAGE]: look({ columns: 6 }),
+  [Prop.SLATE_COTTAGE]: look({ columns: 6 }),
+  [Prop.LILAC_COTTAGE]: look({ columns: 6 }),
+  [Prop.WELL]: look({ columns: 2 }),
+  [Prop.BRIDGE]: look({ columns: 6, flat: true }),
+  [Prop.MUSHROOM]: look({ variants: 2, jitter: 2 }),
   [Prop.STALL]: look({ columns: 3 }),
   [Prop.FOUNTAIN]: look({ columns: 3 }),
   [Prop.FLOWERS]: look({ variants: 4, flat: true }),
@@ -56,7 +60,7 @@ export const createPropSprites = (scene, map) => {
 
   map.props.forEach((prop) => {
     const { type, column, row } = prop;
-    if (type in NPCS || isHiddenForest(prop)) return;
+    if (isHiddenForest(prop)) return;
     const { variants, columns, flat, jitter } = LOOKS[type] ?? DEFAULT_LOOK;
     const x = (column + columns / 2) * TILE_SIZE + resolveJitter(column, row, jitter);
     const y = (row + 1) * TILE_SIZE;

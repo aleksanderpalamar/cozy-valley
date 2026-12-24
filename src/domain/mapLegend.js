@@ -1,8 +1,12 @@
-import { NpcId } from './npcs.js';
+import { ExitId } from './exits.js';
 import { Prop } from './props.js';
 import { Terrain } from './terrain.js';
 
 export const SPAWN_SYMBOL = '@';
+export const EXIT_SYMBOLS = new Map([
+  ['<', ExitId.WEST],
+  ['>', ExitId.EAST],
+]);
 
 const open = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: false });
 const blocked = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: true });
@@ -38,7 +42,12 @@ export const LEGEND = new Map([
   ['S', blocked(Terrain.GRASS, Prop.SHOP)],
   ['R', blocked(Terrain.GRASS, Prop.ROSE_COTTAGE)],
   ['G', blocked(Terrain.GRASS, Prop.TEAL_COTTAGE)],
-  ['1', blocked(Terrain.COBBLE, NpcId.BENTO)],
-  ['2', blocked(Terrain.COBBLE, NpcId.AMORA)],
-  ['3', blocked(Terrain.COBBLE, NpcId.TICO)],
+  ['N', blocked(Terrain.GRASS, Prop.SLATE_COTTAGE)],
+  ['V', blocked(Terrain.GRASS, Prop.LILAC_COTTAGE)],
+  ['W', blocked(Terrain.GRASS, Prop.WELL)],
+  ['q', open(Terrain.GRASS, Prop.MUSHROOM)],
+  ['w', open(Terrain.WATER)],
+  ['D', blocked(Terrain.GRASS, Prop.BRIDGE)],
+  ['<', open(Terrain.PATH)],
+  ['>', open(Terrain.PATH)],
 ]);

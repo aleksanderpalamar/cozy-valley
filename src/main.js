@@ -1,12 +1,19 @@
 import Phaser from 'phaser';
+import { createGameState } from './domain/gameState.js';
+import { RegionId } from './domain/regions.js';
+import { createGameStore } from './gameStore.js';
+import { bindStatus } from './hud/bindStatus.js';
 import { createHud } from './hud/createHud.js';
 import { createKeyboardInput } from './input/keyboardInput.js';
 import { BootScene } from './scenes/BootScene.js';
-import { FarmScene } from './scenes/FarmScene.js';
+import { RegionScene } from './scenes/RegionScene.js';
+import { TravelScene } from './scenes/TravelScene.js';
 import { createStatusDisplay } from './statusDisplay.js';
 
 const status = createStatusDisplay(document.querySelector('#status'));
 const hud = createHud(document);
+const store = createGameStore(createGameState());
+const services = { status, hud, store, createInput: createKeyboardInput };
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -18,8 +25,9 @@ const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.RESIZE },
   physics: { default: 'arcade' },
   scene: [
-    new BootScene({ status }),
-    new FarmScene({ status, hud, createInput: createKeyboardInput }),
+    new BootScene({ status, onReady: () => bindStatus(store, hud) }),
+    new TravelScene(),
+    ...Object.values(RegionId).map((regionId) => new RegionScene(regionId, services)),
   ],
 });
 

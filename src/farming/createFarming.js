@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { Direction } from '../domain/direction.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
@@ -38,6 +39,7 @@ export const createFarming = (scene, { map, player, hotbar, announcer, store }) 
   });
   const marker = createTargetMarker(scene);
 
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, session.destroy);
   hotbar.onSelect(session.selectSlot);
 
   return {

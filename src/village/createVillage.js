@@ -1,7 +1,7 @@
 import { resolveNpcMark } from '../domain/conversation.js';
 import { NPCS, findNearbyNpc, isWithinReach } from '../domain/npcs.js';
 import { QUESTS, QuestStatus } from '../domain/quests.js';
-import { summarizeActiveQuests } from './questSummaries.js';
+import { createVillagerCrowd } from './villagerCrowd.js';
 import { VILLAGER_ROWS } from './villagerSprites.js';
 import { createVillageSession } from './villageSession.js';
 import { createVillagersView } from './villagersView.js';
@@ -22,36 +22,23 @@ const describePanel = (panel) =>
     speaker: { ...NPCS[panel.npcId], spriteRow: VILLAGER_ROWS[panel.npcId] },
   };
 
-const bindStatus = (store, { wallet, questTracker }) => {
-  const renderWallet = ({ economy }) => wallet.render(economy.balance);
-  const renderQuests = (state) => questTracker.render(summarizeActiveQuests(state));
-
-  store.subscribe((state, previous) => {
-    if (state.economy.balance !== previous.economy.balance) renderWallet(state);
-    if (state.quests !== previous.quests || state.inventory !== previous.inventory) {
-      renderQuests(state);
-    }
-  });
-  renderWallet(store.state);
-  renderQuests(store.state);
-};
-
-export const createVillage = (scene, { map, player, hud, announcer, store }) => {
+export const createVillage = (scene, { map, npcIds, player, hud, announcer, store }) => {
+  const crowd = createVillagerCrowd(npcIds, map);
   const session = createVillageSession({
     store,
     presenter: {
       renderPanel: (panel) => hud.panel.render(describePanel(panel)),
       showQuestChange(questId, status) {
         announcer.announce(describeQuestChange(questId, status), MESSAGE_DURATION_MS);
-        if (status === QuestStatus.COMPLETED) view.celebrate(QUESTS[questId].giver);
+        const giver = crowd.find(QUESTS[questId].giver);
+        if (status === QuestStatus.COMPLETED && giver) view.celebrate(giver);
       },
     },
   });
 
   const greet = (npcId) => {
     if (session.isOpen()) return;
-    const villager = view.villagers.find((candidate) => candidate.npcId === npcId);
-    if (!isWithinReach(villager, player.position)) {
+    if (!isWithinReach(crowd.find(npcId), player.position)) {
       announcer.announce(TOO_FAR_MESSAGE, MESSAGE_DURATION_MS);
       return;
     }
@@ -59,11 +46,14 @@ export const createVillage = (scene, { map, player, hud, announcer, store }) => 
     session.talk(npcId);
   };
 
-  const view = createVillagersView(scene, map, greet);
-  const findNearby = () => findNearbyNpc(view.villagers, player.position);
+  const view = createVillagersView(scene, {
+    villagers: crowd.villagers,
+    playerSprite: player.sprite,
+    onPress: greet,
+  });
+  const findNearby = () => findNearbyNpc(crowd.villagers, player.position);
 
   hud.panel.onChoose(session.choose);
-  bindStatus(store, hud);
 
   return {
     isTalking: session.isOpen,
@@ -72,6 +62,12 @@ export const createVillage = (scene, { map, player, hud, announcer, store }) => 
     confirm: session.confirm,
     navigate: session.navigate,
     close: session.close,
-    update: () => view.showMarks((npcId) => resolveNpcMark(store.state, npcId), findNearby()),
+    update(elapsedMs) {
+      crowd.advance(elapsedMs, player.position);
+      view.render(crowd.villagers, {
+        resolveMark: (npcId) => resolveNpcMark(store.state, npcId),
+        nearbyNpcId: findNearby(),
+      });
+    },
   };
 };

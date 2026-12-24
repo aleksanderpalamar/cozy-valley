@@ -1,6 +1,6 @@
 import { applyItem } from '../domain/farmActions.js';
 import { createGameState } from '../domain/gameState.js';
-import { advancePlots, plotKey } from '../domain/plots.js';
+import { advancePlots, parsePlotKey, plotKey } from '../domain/plots.js';
 import { Terrain } from '../domain/terrain.js';
 import { createGameStore } from '../gameStore.js';
 
@@ -19,22 +19,28 @@ export const createFarmingSession = ({
   const renderInventory = ({ inventory, selectedSlot }) =>
     presenter.renderInventory(inventory, selectedSlot);
 
+  const visiblePlots = (plots) =>
+    new Map([...plots].filter(([key]) => isTillable(parsePlotKey(key))));
+
+  const renderPlots = (plots) => presenter.renderPlots(visiblePlots(plots));
+
   const attempt = (target) => {
     const { plots, inventory, selectedSlot } = store.state;
     const itemId = inventory[selectedSlot]?.itemId ?? null;
     return applyItem({ plots, inventory, itemId, target, isTillable });
   };
 
-  store.subscribe((state, previous) => {
+  const unsubscribe = store.subscribe((state, previous) => {
     const isSame =
       state.inventory === previous.inventory && state.selectedSlot === previous.selectedSlot;
     if (!isSame) renderInventory(state);
   });
   renderInventory(store.state);
+  if (store.state.plots.size > 0) renderPlots(store.state.plots);
 
   return {
     isTillable,
-    hasCrop: (target) => Boolean(store.state.plots.get(plotKey(target))?.crop),
+    hasCrop: (target) => isTillable(target) && Boolean(store.state.plots.get(plotKey(target))?.crop),
     canUse: (target) => attempt(target).ok,
     selectSlot(slot) {
       if (slot in store.state.inventory) store.update({ selectedSlot: slot });
@@ -43,14 +49,15 @@ export const createFarmingSession = ({
       const result = attempt(target);
       if (result.ok) {
         store.update({ plots: result.plots, inventory: result.inventory });
-        presenter.renderPlots(result.plots);
+        renderPlots(result.plots);
       }
       presenter.showResult(result, target);
     },
     advance(elapsedMs) {
       const { plots, changed } = advancePlots(store.state.plots, elapsedMs);
       store.update({ plots });
-      if (changed) presenter.renderPlots(plots);
+      if (changed) renderPlots(plots);
     },
+    destroy: unsubscribe,
   };
 };

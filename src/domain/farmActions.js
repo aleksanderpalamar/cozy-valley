@@ -67,7 +67,7 @@ const ITEM_USES = Object.freeze({
 });
 
 export const applyItem = ({ plots, inventory, itemId, target, isTillable }) => {
-  const plot = plots.get(plotKey(target)) ?? null;
+  const plot = isTillable(target) ? (plots.get(plotKey(target)) ?? null) : null;
   const context = { plots, inventory, itemId, target, isTillable, plot };
 
   if (plot && isMature(plot)) return harvest(context);

@@ -1,15 +1,13 @@
 import { EffectFrame, TextureKey } from '../assets.js';
 import { NpcMark } from '../domain/conversation.js';
-import { NPCS } from '../domain/npcs.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { Depth } from '../scenes/depth.js';
-import { VILLAGER_ROWS } from './villagerSprites.js';
+import { playVillagerAnimation } from './villagerAnimations.js';
 
-const FRAMES_PER_VILLAGER = 3;
-const IDLE_SEQUENCE = Object.freeze([0, 2, 0, 2, 0, 2, 1]);
-const IDLE_FRAME_RATE = 2.5;
+const FEET = Object.freeze({ width: 12, height: 6, offsetX: 8, offsetY: 27 });
 const MARK_HEIGHT = 36;
-const MARK_BOB = Object.freeze({ y: '-=2', duration: 480, yoyo: true, repeat: -1 });
+const MARK_BOB_PIXELS = 2;
+const MARK_BOB_MS = 300;
 const MARK_FRAMES = Object.freeze({
   [NpcMark.OFFER]: EffectFrame.MARK_OFFER,
   [NpcMark.READY]: EffectFrame.MARK_READY,
@@ -25,65 +23,62 @@ const CELEBRATION = Object.freeze({
 });
 const CELEBRATION_COUNT = 24;
 
-const createIdleAnimation = (scene, npcId) => {
-  const key = `villager-${npcId}`;
-  if (!scene.anims.exists(key)) {
-    const firstFrame = VILLAGER_ROWS[npcId] * FRAMES_PER_VILLAGER;
-    const frames = IDLE_SEQUENCE.map((frame) => firstFrame + frame);
-    scene.anims.create({
-      key,
-      frames: scene.anims.generateFrameNumbers(TextureKey.VILLAGERS, { frames }),
-      frameRate: IDLE_FRAME_RATE,
-      repeat: -1,
-    });
-  }
-  return key;
-};
-
-const createVillager = (scene, { type: npcId, column, row }, onPress) => {
-  const x = (column + 0.5) * TILE_SIZE;
-  const bottom = (row + 1) * TILE_SIZE;
-
-  scene.add
-    .image(x, bottom - 1, TextureKey.PROPS, EffectFrame.SHADOW)
-    .setAlpha(SHADOW_ALPHA)
-    .setDepth(Depth.GROUND_DECORATION);
-  scene.add
-    .sprite(x, bottom, TextureKey.VILLAGERS)
+const createBody = (scene, npcId, playerSprite, onPress) => {
+  const sprite = scene.physics.add
+    .sprite(0, 0, TextureKey.VILLAGERS)
     .setOrigin(0.5, 1)
-    .setDepth(bottom)
+    .setImmovable(true)
     .setInteractive({ useHandCursor: true })
-    .on('pointerdown', () => onPress(npcId))
-    .play(createIdleAnimation(scene, npcId));
-  const mark = scene.add
-    .image(x, bottom - MARK_HEIGHT, TextureKey.PROPS, EffectFrame.MARK_TALK)
-    .setOrigin(0.5, 1)
-    .setDepth(Depth.AIR)
-    .setVisible(false);
-  scene.tweens.add({ targets: mark, ...MARK_BOB });
-
-  return { npcId, x, y: bottom - TILE_SIZE / 2, mark };
+    .on('pointerdown', () => onPress(npcId));
+  sprite.body.setSize(FEET.width, FEET.height, false).setOffset(FEET.offsetX, FEET.offsetY);
+  scene.physics.add.collider(playerSprite, sprite);
+  return sprite;
 };
 
-export const createVillagersView = (scene, map, onPress) => {
-  const villagers = map.props
-    .filter(({ type }) => type in NPCS)
-    .map((prop) => createVillager(scene, prop, onPress));
+const createFigure = (scene, npcId, playerSprite, onPress) => ({
+  sprite: createBody(scene, npcId, playerSprite, onPress),
+  shadow: scene.add
+    .image(0, 0, TextureKey.PROPS, EffectFrame.SHADOW)
+    .setAlpha(SHADOW_ALPHA)
+    .setDepth(Depth.GROUND_DECORATION),
+  mark: scene.add
+    .image(0, 0, TextureKey.PROPS, EffectFrame.MARK_TALK)
+    .setOrigin(0.5, 1)
+    .setDepth(Depth.AIR),
+});
+
+const placeFigure = (scene, { sprite, shadow, mark }, { x, y }) => {
+  const left = Math.round(x);
+  const bottom = Math.round(y + TILE_SIZE / 2);
+  const bob = Math.round(Math.sin(scene.time.now / MARK_BOB_MS) * MARK_BOB_PIXELS);
+
+  sprite.setPosition(left, bottom).setDepth(bottom);
+  shadow.setPosition(left, bottom - 1);
+  mark.setPosition(left, bottom - MARK_HEIGHT + bob);
+};
+
+const showMark = (mark, frame) => {
+  mark.setVisible(frame !== undefined);
+  if (frame) mark.setFrame(frame);
+};
+
+export const createVillagersView = (scene, { villagers, playerSprite, onPress }) => {
+  const figures = new Map(
+    villagers.map(({ npcId }) => [npcId, createFigure(scene, npcId, playerSprite, onPress)]),
+  );
   const sparks = scene.add.particles(0, 0, TextureKey.PROPS, CELEBRATION).setDepth(Depth.AIR);
 
   return {
-    villagers,
-    showMarks(resolveMark, nearbyNpcId) {
-      villagers.forEach(({ npcId, mark }) => {
-        const frame =
-          npcId === nearbyNpcId ? EffectFrame.MARK_TALK : MARK_FRAMES[resolveMark(npcId)];
-        mark.setVisible(frame !== undefined);
-        if (frame) mark.setFrame(frame);
+    render(current, { resolveMark, nearbyNpcId }) {
+      current.forEach((villager) => {
+        const { npcId } = villager;
+        const figure = figures.get(npcId);
+        const isNearby = npcId === nearbyNpcId;
+        placeFigure(scene, figure, villager);
+        playVillagerAnimation(scene, figure.sprite, villager);
+        showMark(figure.mark, isNearby ? EffectFrame.MARK_TALK : MARK_FRAMES[resolveMark(npcId)]);
       });
     },
-    celebrate(npcId) {
-      const villager = villagers.find((candidate) => candidate.npcId === npcId);
-      if (villager) sparks.explode(CELEBRATION_COUNT, villager.x, villager.y - TILE_SIZE);
-    },
+    celebrate: ({ x, y }) => sparks.explode(CELEBRATION_COUNT, x, y - TILE_SIZE),
   };
 };

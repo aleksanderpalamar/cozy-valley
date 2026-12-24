@@ -1,5 +1,5 @@
 export const createGameStore = (initialState) => {
-  const listeners = [];
+  const listeners = new Set();
   let state = initialState;
 
   return {
@@ -11,6 +11,9 @@ export const createGameStore = (initialState) => {
       state = { ...state, ...changes };
       listeners.forEach((listener) => listener(state, previous));
     },
-    subscribe: (listener) => listeners.push(listener),
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
   };
 };

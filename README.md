@@ -33,9 +33,17 @@ Node.js 22.12 ou superior.
 3. Regue: a planta só cresce enquanto a terra está molhada. Quando ela clarear, regue de novo.
 4. Com a planta madura, use qualquer item nela para colher.
 
+## Regiões
+
+1. **Fazenda do Orvalho**: casa, canteiro e lago.
+2. **Estrada para Flora-Lume**: bosque, riacho e ponte.
+3. **Vila de Flora-Lume**: praça, casas e moradores.
+
+As regiões se ligam pelas saídas a leste e a oeste. Inventário, plantas, moedas e missões são mantidos nas viagens, e a plantação continua crescendo em qualquer região.
+
 ## Vila
 
-Siga o caminho a leste da fazenda.
+Os moradores circulam pela vila e param quando você chega perto.
 
 - **Bento**, comerciante: vende sementes e compra a colheita.
 - **Dona Amora**, cozinheira: pede rabanetes para a sopa.
@@ -51,6 +59,7 @@ O progresso ainda não é salvo ao recarregar a página.
 - `src/scenes`: cenas e montagem do mundo.
 - `src/player`: sprite, animações e movimento do personagem.
 - `src/farming`: sessão de cultivo e sua representação visual.
+- `src/world`: passagem entre regiões.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: inventário, carteira, missões e painel de conversa.
 - `src/gameStore.js`: estado único do jogo.

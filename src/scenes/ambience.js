@@ -13,6 +13,8 @@ const HOUSES = Object.freeze([
   Prop.SHOP,
   Prop.ROSE_COTTAGE,
   Prop.TEAL_COTTAGE,
+  Prop.SLATE_COTTAGE,
+  Prop.LILAC_COTTAGE,
 ]);
 const CHIMNEY = Object.freeze({ x: 81, y: -112 });
 

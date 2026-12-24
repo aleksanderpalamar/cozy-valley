@@ -1,4 +1,7 @@
+import { RegionId } from '../domain/regions.js';
+
 export const SceneKey = Object.freeze({
   BOOT: 'boot',
-  FARM: 'farm',
+  TRAVEL: 'travel',
+  ...RegionId,
 });

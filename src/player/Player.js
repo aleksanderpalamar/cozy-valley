@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import { EffectFrame, TextureKey } from '../assets.js';
-import { Direction } from '../domain/direction.js';
 import { resolveMotion } from '../domain/movement.js';
 import { resolveTarget } from '../domain/targeting.js';
 import { TILE_SIZE } from '../domain/terrain.js';
@@ -11,9 +10,9 @@ const FEET = Object.freeze({ width: 10, height: 6, offsetX: 9, offsetY: 27 });
 const SHADOW_ALPHA = 0.8;
 const REVEALING_ALPHA = 0.45;
 
-const createSprite = (scene, spawn) => {
-  const x = (spawn.column + 0.5) * TILE_SIZE;
-  const y = (spawn.row + 0.5) * TILE_SIZE;
+const createSprite = (scene, arrival) => {
+  const x = (arrival.column + 0.5) * TILE_SIZE;
+  const y = (arrival.row + 0.5) * TILE_SIZE;
   const sprite = scene.physics.add.sprite(x, y, TextureKey.PLAYER);
 
   sprite.body.setSize(FEET.width, FEET.height, false);
@@ -23,15 +22,15 @@ const createSprite = (scene, spawn) => {
 };
 
 export class Player {
-  constructor(scene, spawn, input) {
+  constructor(scene, arrival, input) {
     registerPlayerAnimations(scene.anims);
     this.input = input;
-    this.facing = Direction.DOWN;
+    this.facing = arrival.facing;
     this.shadow = scene.add
       .image(0, 0, TextureKey.PROPS, EffectFrame.SHADOW)
       .setAlpha(SHADOW_ALPHA)
       .setDepth(Depth.GROUND_DECORATION);
-    this.sprite = createSprite(scene, spawn);
+    this.sprite = createSprite(scene, arrival);
     this.followSprite(scene.events);
   }
 
@@ -49,6 +48,11 @@ export class Player {
 
   get position() {
     return this.sprite.body.center;
+  }
+
+  get tile() {
+    const { x, y } = this.position;
+    return { column: Math.floor(x / TILE_SIZE), row: Math.floor(y / TILE_SIZE) };
   }
 
   get target() {
