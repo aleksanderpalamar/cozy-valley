@@ -1,6 +1,10 @@
-import { DATABASE_NAME, DATABASE_UPGRADES, SAVES_STORE } from './databaseSchema.js';
-
-const SlotKey = Object.freeze({ CURRENT: 'current', PREVIOUS: 'previous', FAREWELL: 'farewell' });
+import {
+  DATABASE_NAME,
+  DATABASE_UPGRADES,
+  RecordName,
+  SAVES_STORE,
+  recordKey,
+} from './databaseSchema.js';
 
 const openDatabase = (factory, upgrades) =>
   new Promise((resolve, reject) => {
@@ -35,22 +39,20 @@ const completionOf = (transaction) =>
     transaction.onabort = () => reject(transaction.error ?? new Error('Gravação cancelada.'));
   });
 
-const readSlots = async (saves) => {
-  const [current, previous, farewell] = await Promise.all([
-    resultOf(saves.get(SlotKey.CURRENT)),
-    resultOf(saves.get(SlotKey.PREVIOUS)),
-    resultOf(saves.get(SlotKey.FAREWELL)),
-  ]);
-  return { current, previous, farewell };
+const readRecords = async (saves, slotId) => {
+  const names = Object.values(RecordName);
+  const records = await Promise.all(
+    names.map((name) => resultOf(saves.get(recordKey(slotId, name)))),
+  );
+  return Object.fromEntries(names.map((name, index) => [name, records[index]]));
 };
 
-const applyDecision = async (transaction, decide) => {
+const applyDecision = async (transaction, slotId, decide) => {
   const saves = transaction.objectStore(SAVES_STORE);
-  const next = decide(await readSlots(saves));
+  const next = decide(await readRecords(saves, slotId));
   if (next === null) return false;
   try {
-    saves.put(next.current, SlotKey.CURRENT);
-    saves.put(next.previous, SlotKey.PREVIOUS);
+    Object.entries(next).forEach(([name, record]) => saves.put(record, recordKey(slotId, name)));
   } catch (error) {
     transaction.abort();
     throw error;
@@ -86,23 +88,27 @@ export const createIndexedDbStorage = ({ factory, upgrades = DATABASE_UPGRADES }
   };
 
   return {
-    async read() {
-      return readSlots((await begin('readonly')).objectStore(SAVES_STORE));
-    },
-    async stash(farewell) {
-      const transaction = await begin('readwrite');
-      const completion = completionOf(transaction);
-      transaction.objectStore(SAVES_STORE).put(farewell, SlotKey.FAREWELL);
-      transaction.commit?.();
-      await completion;
-    },
-    async write(decide) {
-      const transaction = await begin('readwrite');
-      const [isWritten] = await Promise.all([
-        applyDecision(transaction, decide),
-        completionOf(transaction),
-      ]);
-      return isWritten;
-    },
+    slot: (slotId) => ({
+      async read() {
+        return readRecords((await begin('readonly')).objectStore(SAVES_STORE), slotId);
+      },
+      async stash(farewell) {
+        const transaction = await begin('readwrite');
+        const completion = completionOf(transaction);
+        transaction
+          .objectStore(SAVES_STORE)
+          .put(farewell, recordKey(slotId, RecordName.FAREWELL));
+        transaction.commit?.();
+        await completion;
+      },
+      async write(decide) {
+        const transaction = await begin('readwrite');
+        const [isWritten] = await Promise.all([
+          applyDecision(transaction, slotId, decide),
+          completionOf(transaction),
+        ]);
+        return isWritten;
+      },
+    }),
   };
 };

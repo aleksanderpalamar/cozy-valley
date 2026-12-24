@@ -3,10 +3,9 @@ import { ASSETS_PATH, CROP_FRAME, ITEM_FRAME, PLAYER_FRAME, TextureKey, VILLAGER
 import { SceneKey } from './sceneKeys.js';
 
 export class BootScene extends Phaser.Scene {
-  constructor({ status, resumeGame }) {
+  constructor({ status }) {
     super(SceneKey.BOOT);
     this.status = status;
-    this.resumeGame = resumeGame;
   }
 
   preload() {
@@ -26,16 +25,6 @@ export class BootScene extends Phaser.Scene {
       this.status.show(`Falha ao carregar: ${missing.join(', ')}. Recarregue a página.`);
       return;
     }
-    this.startGame();
-  }
-
-  async startGame() {
-    try {
-      const trip = await this.resumeGame();
-      this.scene.start(trip.regionId, trip);
-    } catch (error) {
-      console.error(error);
-      this.status.show('Falha ao abrir a partida. Recarregue a página.');
-    }
+    this.scene.start(SceneKey.TITLE);
   }
 }

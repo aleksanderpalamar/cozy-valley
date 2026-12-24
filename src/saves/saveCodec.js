@@ -15,6 +15,8 @@ const reject = (problem) => ({ ok: false, problem });
 const signatureOf = ({ version, revision, savedAt, data }) =>
   checksumOf([version, revision, savedAt, data]);
 
+const isAbsent = (raw) => raw === null || raw === undefined || raw.erased === true;
+
 const isEnvelope = (raw) =>
   isRecord(raw) &&
   raw.format === SAVE_FORMAT &&
@@ -44,8 +46,9 @@ export const createSaveCodec = ({
     const save = { version, revision, savedAt, data };
     return { format: SAVE_FORMAT, ...save, checksum: signatureOf(save) };
   },
+  createTombstone: () => ({ erased: true, checksum: `${Date.now()}-${Math.random()}` }),
   open(raw) {
-    if (raw === null || raw === undefined) return reject(SaveProblem.ABSENT);
+    if (isAbsent(raw)) return reject(SaveProblem.ABSENT);
     if (!isEnvelope(raw)) return reject(SaveProblem.CORRUPTED);
     if (raw.version > version) return reject(SaveProblem.UNSUPPORTED);
     if (raw.checksum !== signatureOf(raw)) return reject(SaveProblem.CORRUPTED);

@@ -52,3 +52,13 @@ export const createMemoryStorage = (records = {}) => {
   };
   return storage;
 };
+
+export const createMemoryDatabase = () => {
+  const storages = new Map();
+  return {
+    slot(slotId) {
+      if (!storages.has(slotId)) storages.set(slotId, createMemoryStorage());
+      return storages.get(slotId);
+    },
+  };
+};

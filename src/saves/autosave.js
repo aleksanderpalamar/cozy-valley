@@ -26,7 +26,8 @@ const isMilestone = (state, previous) =>
   state.location?.regionId !== previous.location?.regionId ||
   havePlotsChanged(previous.plots, state.plots);
 
-export const createAutosave = ({ store, vault }) => {
+export const createAutosave = ({ store }) => {
+  let vault = null;
   let status = SaveStatus.OFF;
   let savedAt = null;
   let savedContent = null;
@@ -95,7 +96,9 @@ export const createAutosave = ({ store, vault }) => {
     onStatus(listener) {
       notify = listener;
     },
-    start(loadedAt = savedAt) {
+    start(nextVault, loadedAt = null) {
+      vault = nextVault;
+      savedContent = null;
       isActive = true;
       savedAt = loadedAt;
       setStatus(savedAt === null ? SaveStatus.READY : SaveStatus.SAVED);
@@ -106,6 +109,7 @@ export const createAutosave = ({ store, vault }) => {
       isActive = false;
       clearInterval(timer);
       await running;
+      setStatus(SaveStatus.OFF);
     },
     save,
     leave,

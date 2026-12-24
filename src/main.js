@@ -8,20 +8,24 @@ import { createKeyboardInput } from './input/keyboardInput.js';
 import { createSaves } from './saves/createSaves.js';
 import { BootScene } from './scenes/BootScene.js';
 import { RegionScene } from './scenes/RegionScene.js';
+import { SceneKey } from './scenes/sceneKeys.js';
+import { switchScene } from './scenes/switchScene.js';
+import { TitleScene } from './scenes/TitleScene.js';
 import { TravelScene } from './scenes/TravelScene.js';
 import { createStatusDisplay } from './statusDisplay.js';
 
 const status = createStatusDisplay(document.querySelector('#status'));
 const hud = createHud(document);
 const store = createGameStore(createGameState());
-const saves = createSaves({ store, page: window });
+const saves = createSaves({
+  store,
+  page: window,
+  onRestart: (trip) => switchScene(game, trip.regionId, trip),
+  onLeave: () => switchScene(game, SceneKey.TITLE),
+});
 const services = { status, hud, store, createInput: createKeyboardInput };
 
-const resumeGame = async () => {
-  const trip = await saves.resume();
-  bindStatus(store, hud);
-  return trip;
-};
+bindStatus(store, hud);
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -33,7 +37,8 @@ const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.RESIZE },
   physics: { default: 'arcade' },
   scene: [
-    new BootScene({ status, resumeGame }),
+    new BootScene({ status }),
+    new TitleScene({ status, chooseTrip: saves.chooseTrip }),
     new TravelScene(),
     ...Object.values(RegionId).map((regionId) => new RegionScene(regionId, services)),
   ],

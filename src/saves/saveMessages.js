@@ -1,21 +1,27 @@
-import { REGIONS, RegionId } from '../domain/regions.js';
 import { SaveStatus } from './autosave.js';
 import { LoadStatus } from './loadResult.js';
 import { SaveProblem } from './saveCodec.js';
+import { slotNumber } from './slots.js';
 
 export const SaveChoice = Object.freeze({
+  NEW_GAME: 'new-game',
+  CONTINUE: 'continue',
+  PICK: 'pick',
+  ERASE: 'erase',
   SAVE: 'save',
   EXPORT: 'export',
+  EXPORT_CURRENT: 'export-current',
   IMPORT: 'import',
   REPLACE: 'replace',
   RETRY: 'retry',
-  START_OVER: 'start-over',
   PLAY_UNSAVED: 'play-unsaved',
   DOWNLOAD_RAW: 'download-raw',
+  TITLE: 'title',
+  LEAVE: 'leave',
   CLOSE: 'close',
 });
 
-const option = (choice, label) => Object.freeze({ choice, label });
+export const option = (choice, label) => Object.freeze({ choice, label });
 
 export const Notice = Object.freeze({
   CONTROLS: 'WASD ou setas: mover · 1 a 9: escolher item · Espaço ou E: usar e conversar',
@@ -24,7 +30,7 @@ export const Notice = Object.freeze({
   UNSAVED: 'Jogando sem salvar. Exporte um backup se quiser guardar o progresso.',
 });
 
-const formatDate = (time) => new Date(time).toLocaleString('pt-BR');
+export const formatDate = (time) => new Date(time).toLocaleString('pt-BR');
 
 export const STATUS_LABELS = Object.freeze({
   [SaveStatus.OFF]: 'Sem salvar',
@@ -36,72 +42,68 @@ export const STATUS_LABELS = Object.freeze({
 });
 
 const STATUS_TEXTS = Object.freeze({
-  [SaveStatus.OFF]: 'O salvamento automático está desligado nesta partida.',
+  [SaveStatus.OFF]: 'Esta partida não está em nenhum slot. Use Salvar agora para guardá-la.',
   [SaveStatus.READY]: 'O salvamento automático está ligado.',
   [SaveStatus.SAVING]: 'Salvando agora.',
   [SaveStatus.FAILED]:
     'Não consegui salvar. Vou tentar de novo em instantes. Se continuar, exporte um backup.',
   [SaveStatus.CONFLICT]:
-    'O jogo foi salvo em outra aba, então esta parou de salvar. Recarregue a página para continuar de lá.',
+    'Este slot mudou em outra aba, então esta parou de salvar. Para continuar de lá, volte ao menu inicial; para guardar esta partida, salve em outro slot.',
 });
 
 const describeStatus = ({ status, savedAt }) =>
   STATUS_TEXTS[status] ?? `Último save: ${formatDate(savedAt)}.`;
 
-export const describeMenu = (autosave) => ({
-  title: 'Seu progresso',
+export const describeMenu = (autosave, slotId) => ({
+  title: slotId === null ? 'Seu progresso' : `Seu progresso: slot ${slotNumber(slotId)}`,
   text: `${describeStatus(autosave)} O jogo salva sozinho neste navegador. Limpar os dados dele apaga a partida, então vale exportar um backup de vez em quando.`,
   options: [
     option(SaveChoice.CLOSE, 'Voltar ao jogo'),
     option(SaveChoice.SAVE, 'Salvar agora'),
     option(SaveChoice.EXPORT, 'Exportar backup'),
     option(SaveChoice.IMPORT, 'Importar backup'),
+    option(SaveChoice.TITLE, 'Menu inicial'),
   ],
 });
 
 const RESCUE_TEXTS = Object.freeze({
   [LoadStatus.DAMAGED]: {
     title: 'Não consegui ler seu progresso',
-    text: 'O save e a cópia de segurança estão danificados. Nada foi apagado: escolha o que fazer.',
+    text: 'O save e a cópia de segurança estão danificados. Nada foi apagado: você pode baixar os dados, importar um backup ou usar o slot para outra partida.',
   },
   [LoadStatus.NEWER_VERSION]: {
     title: 'Save de outra versão do jogo',
     text: 'Seu progresso foi salvo por uma versão que esta não sabe ler, provavelmente mais nova. Nada foi apagado: atualize o jogo e tente de novo.',
   },
-  [LoadStatus.UNREADABLE]: {
-    title: 'Não consegui abrir o armazenamento',
-    text: 'O navegador não deixou ler seu progresso. Se houver um save, ele continua guardado. Feche outras abas do jogo e tente de novo.',
-  },
 });
-
-const RETRY = option(SaveChoice.RETRY, 'Tentar de novo');
 
 export const describeRescue = (status) => ({
   ...RESCUE_TEXTS[status],
-  options:
-    status === LoadStatus.UNREADABLE
-      ? [RETRY, option(SaveChoice.PLAY_UNSAVED, 'Jogar sem salvar')]
-      : [
-          RETRY,
-          option(SaveChoice.IMPORT, 'Importar backup'),
-          option(SaveChoice.DOWNLOAD_RAW, 'Baixar dados do save'),
-          option(SaveChoice.START_OVER, 'Começar do zero'),
-        ],
-});
-
-export const START_OVER_CONFIRMATION = Object.freeze({
-  title: 'Começar do zero?',
-  text: 'A partida nova vai ocupar o lugar do save atual, e isso não pode ser desfeito.',
   options: [
     option(SaveChoice.CLOSE, 'Voltar'),
-    option(SaveChoice.START_OVER, 'Sim, começar do zero'),
+    option(SaveChoice.DOWNLOAD_RAW, 'Baixar dados do save'),
   ],
 });
 
-export const describeImport = ({ savedAt, data }) => ({
-  title: 'Trocar pela partida do backup?',
-  text: `Backup de ${formatDate(savedAt)}, em ${REGIONS[data.location?.regionId ?? RegionId.FARM].name}, com ${data.balance} moedas. Ele substitui o progresso deste navegador. Para guardar a partida atual, exporte antes.`,
-  options: [option(SaveChoice.CLOSE, 'Cancelar'), option(SaveChoice.REPLACE, 'Trocar')],
+export const describeUnreadable = ({ isPlaying }) => ({
+  title: 'Não consegui abrir o armazenamento',
+  text: 'O navegador não deixou ler suas partidas. Se houver saves, eles continuam guardados. Feche outras abas do jogo e tente de novo.',
+  options: [
+    option(SaveChoice.RETRY, 'Tentar de novo'),
+    isPlaying
+      ? option(SaveChoice.CLOSE, 'Voltar')
+      : option(SaveChoice.PLAY_UNSAVED, 'Jogar sem salvar'),
+  ],
+});
+
+export const UNSAVED_WARNING = Object.freeze({
+  title: 'Sair sem salvar?',
+  text: 'Há progresso que não está guardado em nenhum slot. Se sair agora, ele se perde.',
+  options: [
+    option(SaveChoice.CLOSE, 'Voltar ao jogo'),
+    option(SaveChoice.SAVE, 'Salvar em um slot'),
+    option(SaveChoice.LEAVE, 'Sair sem salvar'),
+  ],
 });
 
 const ACKNOWLEDGE = [option(SaveChoice.CLOSE, 'Entendi')];
@@ -118,5 +120,11 @@ export const describeImportProblem = (problem) => ({
 export const IMPORT_FAILURE = Object.freeze({
   title: 'Backup não importado',
   text: 'O navegador não conseguiu gravar o backup. Seu progresso não mudou.',
+  options: ACKNOWLEDGE,
+});
+
+export const SAVE_FAILURE = Object.freeze({
+  title: 'Não consegui salvar',
+  text: 'O slot pode ter mudado em outra aba ou o navegador recusou a gravação. Confira os slots e tente de novo.',
   options: ACKNOWLEDGE,
 });

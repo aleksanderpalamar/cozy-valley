@@ -1,20 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { LoadStatus } from '../src/saves/loadResult.js';
-import { captureSaveData } from '../src/saves/saveData.js';
-import { createSaveCodec } from '../src/saves/saveCodec.js';
 import { SaveOutcome, createSaveVault } from '../src/saves/saveVault.js';
-import { createAdvancedState, createMemoryStorage } from './support/saveFixtures.js';
-
-const codec = createSaveCodec();
-const dataWith = (balance) => ({ ...captureSaveData(createAdvancedState()), balance });
-const sealed = (balance, revision) =>
-  codec.seal({ data: dataWith(balance), revision, savedAt: revision });
-const corrupted = (save) => ({ ...save, checksum: 'quebrado' });
-const createVault = (records) => {
-  const storage = createMemoryStorage(records);
-  return { storage, vault: createSaveVault({ storage, codec, reportError: () => {} }) };
-};
+import { createMemoryStorage } from './support/saveFixtures.js';
+import { codec, corrupted, createVault, dataWith, sealed } from './support/vaultScenario.js';
 
 test('sem nada gravado, a partida é nova', async () => {
   assert.equal((await createVault().vault.load()).status, LoadStatus.EMPTY);

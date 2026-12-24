@@ -55,13 +55,16 @@ O balão `!` indica missão nova e o `✔`, entrega pronta.
 
 ## Progresso
 
-O jogo salva sozinho no navegador, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao reabrir, a partida continua na mesma região e posição. As plantas não crescem enquanto o jogo está fechado.
+O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
-O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar, exportar e importar backups. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
+Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. As plantas não crescem enquanto o jogo está fechado.
+
+O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
 - **Cópia anterior**: se o save atual estiver danificado, o jogo recupera o anterior.
+- **Save único das versões anteriores**: vai para o primeiro slot ao abrir o jogo.
 - **Save ilegível ou de versão mais nova**: nada é apagado sem a sua confirmação.
-- **Duas abas**: só a que salvou por último continua gravando; a outra avisa.
+- **Duas abas no mesmo slot**: só a que salvou por último continua gravando; a outra avisa.
 
 ### Mudar o formato
 

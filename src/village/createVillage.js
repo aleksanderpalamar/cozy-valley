@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { EffectFrame } from '../assets.js';
 import { NPCS, isWithinReach } from '../domain/npcs.js';
 import { QUESTS, QuestStatus } from '../domain/quests.js';
@@ -64,6 +65,7 @@ export const createVillage = (scene, context) => {
   };
 
   hud.panel.onChoose(session.choose);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, session.close);
 
   return {
     isTalking: session.isOpen,

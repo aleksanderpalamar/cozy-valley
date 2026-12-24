@@ -8,8 +8,10 @@
     <link rel="stylesheet" href="/src/style.css" />
     <link rel="stylesheet" href="/src/village.css" />
     <link rel="stylesheet" href="/src/saves.css" />
+    <link rel="stylesheet" href="/src/slots.css" />
+    <link rel="stylesheet" href="/src/title.css" />
   </head>
-  <body>
+  <body data-screen="title">
     <main id="game"></main>
     <section id="quests" aria-label="Missões" hidden></section>
     <p id="wallet" aria-label="Moedas" hidden></p>
@@ -18,6 +20,13 @@
     <button id="prompt" type="button" tabindex="-1" hidden></button>
     <p id="status" role="status">Carregando…</p>
     <section id="hotbar" aria-label="Inventário" hidden></section>
+    <nav id="title-menu" aria-label="Menu inicial" hidden>
+      <h1><img src="/assets/logo.png" alt="Cozy Valley" /></h1>
+      <div class="title-options">
+        <button id="new-game" type="button">Novo jogo</button>
+        <button id="continue-game" type="button">Continuar</button>
+      </div>
+    </nav>
     <dialog id="save-dialog"></dialog>
     <script type="module" src="/src/main.js"></script>
   </body>

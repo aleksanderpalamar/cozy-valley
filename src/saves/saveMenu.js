@@ -1,26 +1,55 @@
-import { SaveChoice, describeMenu } from './saveMessages.js';
+import { SaveChoice, UNSAVED_WARNING, describeMenu } from './saveMessages.js';
 
-export const createSaveMenu = ({ store, dialog, autosave, backup, importBackup, reload }) => {
+export const createSaveMenu = ({
+  dialog,
+  session,
+  autosave,
+  games,
+  backups,
+  onRestart,
+  onLeave,
+}) => {
   let isOpen = false;
 
-  const importAndReload = async () => {
-    const { isActive } = autosave;
-    await autosave.stop();
-    if (await importBackup()) reload();
-    else if (isActive) autosave.start();
+  const importBackup = async () => {
+    const slotId = await backups.importBackup();
+    if (slotId === null || slotId !== session.activeSlotId) return true;
+    const { trip } = await session.resume(slotId);
+    if (trip !== null) onRestart(trip);
+    return false;
+  };
+
+  const isSafeToLeave = async () => {
+    if (await session.settle()) return true;
+    switch (await dialog.ask(UNSAVED_WARNING)) {
+      case SaveChoice.SAVE:
+        return games.saveNow();
+      case SaveChoice.LEAVE:
+        return true;
+      default:
+        return false;
+    }
+  };
+
+  const goToTitle = async () => {
+    if (!(await isSafeToLeave())) return true;
+    await session.close();
+    onLeave();
     return false;
   };
 
   const perform = async (choice) => {
     switch (choice) {
       case SaveChoice.SAVE:
-        await autosave.save();
+        await games.saveNow();
         return true;
       case SaveChoice.EXPORT:
-        backup.exportGame(store.state);
+        await backups.exportBackup();
         return true;
       case SaveChoice.IMPORT:
-        return importAndReload();
+        return importBackup();
+      case SaveChoice.TITLE:
+        return goToTitle();
       default:
         return false;
     }
@@ -30,7 +59,7 @@ export const createSaveMenu = ({ store, dialog, autosave, backup, importBackup, 
     async open() {
       if (isOpen) return;
       isOpen = true;
-      while (await perform(await dialog.ask(describeMenu(autosave))));
+      while (await perform(await dialog.ask(describeMenu(autosave, session.activeSlotId))));
       isOpen = false;
     },
   };

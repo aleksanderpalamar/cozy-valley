@@ -24,7 +24,10 @@ export const createBackup = ({ codec, files }) => {
     files.download(`${prefix}-${formatStamp(new Date())}.json`, JSON.stringify(content, null, 2));
 
   return {
-    exportGame(state) {
+    exportSave({ data, savedAt }, slotId) {
+      download(`cozy-valley-${slotId}`, codec.seal({ data, revision: FIRST_REVISION, savedAt }));
+    },
+    exportCurrent(state) {
       const data = captureSaveData(state);
       download('cozy-valley', codec.seal({ data, revision: FIRST_REVISION, savedAt: Date.now() }));
     },

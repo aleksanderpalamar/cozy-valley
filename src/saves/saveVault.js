@@ -22,10 +22,14 @@ export const createSaveVault = ({ storage, codec, reportError = console.error })
     return opened.ok || opened.problem === SaveProblem.UNSUPPORTED;
   };
 
-  const rotate = (records, data) => ({
+  const rotate = (data) => (records) => ({
     current: codec.seal({ data, revision: nextRevision(records), savedAt: Date.now() }),
     previous: isWorthKeeping(records.current) ? records.current : records.previous,
   });
+
+  const bury = () => ({ current: codec.createTombstone(), previous: null, farewell: null });
+
+  const isEmpty = (records) => resolveLoad(records, codec).status === LoadStatus.EMPTY;
 
   const observe = (current) => {
     observedToken = tokenOf(current);
@@ -33,12 +37,12 @@ export const createSaveVault = ({ storage, codec, reportError = console.error })
     lastRevision = revisionOf(current) ?? lastRevision;
   };
 
-  const write = async (data, canReplace) => {
+  const write = async (createNext, canReplace) => {
     let written = null;
     try {
       const isWritten = await storage.write((records) => {
         if (!canReplace(records)) return null;
-        const next = rotate(records, data);
+        const next = createNext(records);
         written = next.current;
         parentTokens = [observedToken, tokenOf(written)];
         return next;
@@ -73,7 +77,17 @@ export const createSaveVault = ({ storage, codec, reportError = console.error })
         reportError(error);
       }
     },
-    save: (data) => write(data, ({ current }) => tokenOf(current) === observedToken),
-    replace: (data) => write(data, () => true),
+    async peek() {
+      try {
+        return resolveLoad(await storage.read(), codec);
+      } catch (error) {
+        reportError(error);
+        return { status: LoadStatus.UNREADABLE };
+      }
+    },
+    save: (data) => write(rotate(data), ({ current }) => tokenOf(current) === observedToken),
+    fill: (data) => write(rotate(data), isEmpty),
+    replace: (data) => write(rotate(data), () => true),
+    erase: () => write(bury, () => true),
   };
 };

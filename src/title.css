@@ -1,0 +1,65 @@
+[data-screen='title'] :is(#quests, #wallet, #save, #panel, #prompt, #hotbar) {
+  display: none;
+}
+
+#title-menu {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  padding: 7vh 16px 9vh;
+  background: linear-gradient(rgb(35 30 50 / 35%), transparent 40%, transparent 60%, rgb(35 30 50 / 35%));
+}
+
+#title-menu[hidden] {
+  display: none;
+}
+
+#title-menu h1 {
+  margin: 0;
+}
+
+#title-menu img {
+  --scale: 2;
+  display: block;
+  width: calc(166px * var(--scale));
+  image-rendering: pixelated;
+}
+
+.title-options {
+  display: grid;
+  gap: 16px;
+  width: min(260px, 80vw);
+}
+
+.title-options button {
+  padding: 12px 18px;
+  border: 3px solid #83543f;
+  box-shadow:
+    0 0 0 3px #3a2a3d,
+    inset 0 0 0 2px #fff8e2,
+    0 6px 0 3px rgb(30 48 62 / 35%);
+  background: #f8e8c4;
+  color: #5f3b38;
+  font: 700 18px/1.2 ui-monospace, monospace;
+  cursor: pointer;
+}
+
+.title-options button:is(:hover, :focus-visible) {
+  outline: none;
+  background: #f3bb5d;
+  color: #3a2a3d;
+}
+
+@media (min-width: 560px) {
+  #title-menu img {
+    --scale: 3;
+  }
+}
+
+@media (min-width: 760px) and (min-height: 600px) {
+  #title-menu img {
+    --scale: 4;
+  }
+}

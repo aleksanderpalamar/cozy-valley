@@ -1,15 +1,19 @@
 import { createBrowserFiles } from '../hud/browserFiles.js';
 import { createDialog } from '../hud/dialog.js';
 import { createSaveButton } from '../hud/saveButton.js';
+import { createTitleView } from '../hud/titleView.js';
 import { createAutosave } from './autosave.js';
 import { createBackup } from './backup.js';
-import { createGameLoader } from './gameLoader.js';
-import { createImportFlow } from './importFlow.js';
+import { createBackupFlows } from './backupFlows.js';
+import { createGameFlows } from './gameFlows.js';
+import { createGameSession } from './gameSession.js';
 import { createIndexedDbStorage } from './indexedDbStorage.js';
 import { createSaveCodec } from './saveCodec.js';
 import { createSaveMenu } from './saveMenu.js';
 import { STATUS_LABELS } from './saveMessages.js';
-import { createSaveVault } from './saveVault.js';
+import { createSlotPicker } from './slotPicker.js';
+import { createSlotShelf } from './slotShelf.js';
+import { createTitleMenu } from './titleMenu.js';
 
 const saveWhenLeaving = (page, save) => {
   const saveIfHidden = () => {
@@ -23,30 +27,30 @@ const saveWhenLeaving = (page, save) => {
   };
 };
 
-export const createSaves = ({ store, page }) => {
+export const createSaves = ({ store, page, onRestart, onLeave }) => {
   const codec = createSaveCodec();
-  const storage = createIndexedDbStorage({ factory: page.indexedDB });
-  const vault = createSaveVault({ storage, codec });
-  const autosave = createAutosave({ store, vault });
+  const database = createIndexedDbStorage({ factory: page.indexedDB });
+  const autosave = createAutosave({ store });
+  const shelf = createSlotShelf({ database, codec });
+  const session = createGameSession({ store, shelf, autosave });
   const dialog = createDialog(page.document.querySelector('#save-dialog'));
   const backup = createBackup({ codec, files: createBrowserFiles() });
-  const importBackup = createImportFlow({ backup, dialog, vault });
-  const reload = () => page.location.reload();
-  const menu = createSaveMenu({ store, dialog, autosave, backup, importBackup, reload });
-  const loader = createGameLoader({ store, vault, autosave, dialog, backup, importBackup });
+  const picker = createSlotPicker({ shelf, session, dialog });
+  const backups = createBackupFlows({ store, picker, session, dialog, backup });
+  const games = createGameFlows({ picker, session, dialog, backup, backups });
+  const title = createTitleMenu({ view: createTitleView(page.document), games });
+  const menu = createSaveMenu({ dialog, session, autosave, games, backups, onRestart, onLeave });
   const button = createSaveButton(page.document.querySelector('#save'), {
     labels: STATUS_LABELS,
     onPress: menu.open,
   });
   const stopWatching = saveWhenLeaving(page, autosave.leave);
 
+  autosave.onStatus(button.render);
+  button.render(autosave.status);
+
   return {
-    async resume() {
-      const trip = await loader.resume();
-      autosave.onStatus(button.render);
-      button.render(autosave.status);
-      return trip;
-    },
+    chooseTrip: title.chooseTrip,
     stop() {
       stopWatching();
       return autosave.stop();

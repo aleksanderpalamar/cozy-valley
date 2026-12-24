@@ -1,56 +1,85 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createSaveMenu } from '../src/saves/saveMenu.js';
 import { SaveChoice } from '../src/saves/saveMessages.js';
-import { SaveStatus } from '../src/saves/autosave.js';
+import { createSaveMenu } from '../src/saves/saveMenu.js';
+import { SlotId } from '../src/saves/slots.js';
+import { createSlotScenario, dataWith, pick } from './support/slotScenario.js';
 
-const createScenario = (choices, { isImported = false, isActive = true } = {}) => {
-  const log = [];
-  const record = (name) => async () => void log.push(name);
+const { FIRST, SECOND } = SlotId;
+
+const createScenario = async (t) => {
+  const scenario = await createSlotScenario(t, { [FIRST]: 10 });
+  const visits = [];
   const menu = createSaveMenu({
-    store: { state: 'estado' },
-    dialog: { ask: async () => choices.shift() ?? null },
-    autosave: {
-      isActive,
-      status: SaveStatus.SAVED,
-      savedAt: 0,
-      save: record('gravar'),
-      stop: record('parar'),
-      start: () => log.push('ligar'),
-    },
-    backup: { exportGame: (state) => log.push(`exportar ${state}`) },
-    importBackup: async () => (log.push('importar'), isImported),
-    reload: () => log.push('recarregar'),
+    ...scenario,
+    onRestart: (trip) => visits.push(trip.regionId),
+    onLeave: () => visits.push('menu inicial'),
   });
-  return { log, menu };
+  await scenario.session.resume(FIRST);
+  return { ...scenario, menu, visits };
 };
 
-test('grava e exporta sem fechar o menu', async () => {
-  const { log, menu } = createScenario([SaveChoice.SAVE, SaveChoice.EXPORT]);
+const exportedWith = (scenario, balance) => {
+  scenario.backup.exportSave({ data: dataWith(balance), savedAt: 5 }, FIRST);
+  return JSON.stringify(scenario.downloads.pop().save);
+};
+
+test('voltar ao menu inicial grava a partida antes de sair', async (t) => {
+  const { menu, script, visits, balanceOf, earn, session } = await createScenario(t);
+  earn(44);
+  script.push(SaveChoice.TITLE);
   await menu.open();
-  assert.deepEqual(log, ['gravar', 'exportar estado']);
+  assert.equal(balanceOf(FIRST), 44);
+  assert.deepEqual(visits, ['menu inicial']);
+  assert.equal(session.isPlaying, false);
 });
 
-test('importar pausa o salvamento e recarrega a partida trocada', async () => {
-  const { log, menu } = createScenario([SaveChoice.IMPORT], { isImported: true });
+test('com alterações não salvas, só sai depois de escolher', async (t) => {
+  const { menu, script, visits, database, balanceOf, earn, session } = await createScenario(t);
+  database.slot(FIRST).failure = new Error('cheio');
+  const failSlotReads = () => (database.slot(FIRST).failure = null);
+  earn(44);
+  script.push(SaveChoice.TITLE, SaveChoice.CLOSE);
   await menu.open();
-  assert.deepEqual(log, ['parar', 'importar', 'recarregar']);
+  assert.deepEqual(visits, []);
+  assert.equal(session.isPlaying, true);
+
+  failSlotReads();
+  await session.erase(FIRST);
+  script.push(SaveChoice.TITLE, SaveChoice.SAVE, pick(SECOND));
+  await menu.open();
+  assert.deepEqual(visits, ['menu inicial']);
+  assert.equal(balanceOf(SECOND), 44);
 });
 
-test('importação cancelada religa o salvamento', async () => {
-  const { log, menu } = createScenario([SaveChoice.IMPORT]);
+test('sair sem salvar é possível, mas só por escolha explícita', async (t) => {
+  const { menu, script, visits, session, balanceOf, earn } = await createScenario(t);
+  await session.erase(FIRST);
+  earn(44);
+  script.push(SaveChoice.TITLE, SaveChoice.LEAVE);
   await menu.open();
-  assert.deepEqual(log, ['parar', 'importar', 'ligar']);
+  assert.deepEqual(visits, ['menu inicial']);
+  assert.equal(balanceOf(FIRST), null);
 });
 
-test('importação cancelada não liga o salvamento que estava desligado', async () => {
-  const { log, menu } = createScenario([SaveChoice.IMPORT], { isActive: false });
+test('importar no slot ativo reabre a partida; em outro slot, o jogo segue', async (t) => {
+  const scenario = await createScenario(t);
+  const { menu, script, visits, files, store, balanceOf } = scenario;
+  files.picked = exportedWith(scenario, 90);
+  script.push(SaveChoice.IMPORT, pick(SECOND));
   await menu.open();
-  assert.deepEqual(log, ['parar', 'importar']);
+  assert.deepEqual(visits, []);
+  assert.equal(store.state.economy.balance, 10);
+  assert.equal(balanceOf(SECOND), 90);
+
+  script.push(SaveChoice.IMPORT, pick(FIRST), SaveChoice.REPLACE);
+  await menu.open();
+  assert.equal(visits.length, 1);
+  assert.equal(store.state.economy.balance, 90);
 });
 
-test('abrir duas vezes não empilha menus', async () => {
-  const { log, menu } = createScenario([SaveChoice.SAVE]);
+test('abrir duas vezes não empilha menus', async (t) => {
+  const { menu, asked } = await createScenario(t);
   await Promise.all([menu.open(), menu.open()]);
-  assert.deepEqual(log, ['gravar']);
+  assert.equal(asked.length, 1);
 });

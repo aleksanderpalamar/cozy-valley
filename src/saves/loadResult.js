@@ -22,8 +22,8 @@ const resolveFound = ({ status, origin, save }, { farewell: raw }, codec) => {
   return { status, origin, save: farewell?.ok ? farewell.save : save };
 };
 
-const resolveUnsaved = ({ farewell }, codec) => {
-  const opened = openFarewell(farewell, null, codec);
+const resolveUnsaved = ({ current, farewell }, codec) => {
+  const opened = openFarewell(farewell, current, codec);
   return opened?.ok
     ? { status: LoadStatus.LOADED, save: opened.save }
     : { status: LoadStatus.EMPTY };
@@ -46,6 +46,10 @@ export const resolveLoad = (records, codec) => {
   if (previous.problem === SaveProblem.UNSUPPORTED) {
     return { status: LoadStatus.NEWER_VERSION, raw: records.previous };
   }
-  const raw = records.current ?? records.previous;
-  return raw === null ? resolveUnsaved(records, codec) : { status: LoadStatus.DAMAGED, raw };
+  if (current.problem === SaveProblem.CORRUPTED) {
+    return { status: LoadStatus.DAMAGED, raw: records.current };
+  }
+  return previous.problem === SaveProblem.CORRUPTED
+    ? { status: LoadStatus.DAMAGED, raw: records.previous }
+    : resolveUnsaved(records, codec);
 };

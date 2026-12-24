@@ -1,4 +1,5 @@
 import { createElement } from './elements.js';
+import { createSlotCard } from './slotCard.js';
 
 const createChoiceButton = ({ choice, label }, choose) => {
   const button = createElement('button', 'dialog-option', label);
@@ -7,26 +8,43 @@ const createChoiceButton = ({ choice, label }, choose) => {
   return button;
 };
 
+const createOptionList = (options, choose) => {
+  const list = createElement('div', 'dialog-options');
+  list.append(...options.map((option) => createChoiceButton(option, choose)));
+  return list;
+};
+
+const createSlotList = (slots, choose) => {
+  const list = createElement('div', 'slots');
+  list.append(...slots.map((slot) => createSlotCard(slot, choose)));
+  return list;
+};
+
 export const createDialog = (element) => {
   element.addEventListener('keydown', (event) => event.stopPropagation());
 
+  const present = ({ title, text }, createChoices) =>
+    new Promise((resolve) => {
+      let answer = null;
+      const choose = (choice) => {
+        answer = choice;
+        element.close();
+      };
+      element.replaceChildren(
+        createElement('h2', 'dialog-title', title),
+        createElement('p', 'dialog-text', text),
+        ...createChoices(choose),
+      );
+      element.addEventListener('close', () => resolve(answer), { once: true });
+      element.showModal();
+    });
+
   return {
-    ask: ({ title, text, options }) =>
-      new Promise((resolve) => {
-        let answer = null;
-        const choose = (choice) => {
-          answer = choice;
-          element.close();
-        };
-        const buttons = createElement('div', 'dialog-options');
-        buttons.append(...options.map((option) => createChoiceButton(option, choose)));
-        element.replaceChildren(
-          createElement('h2', 'dialog-title', title),
-          createElement('p', 'dialog-text', text),
-          buttons,
-        );
-        element.addEventListener('close', () => resolve(answer), { once: true });
-        element.showModal();
-      }),
+    ask: (content) => present(content, (choose) => [createOptionList(content.options, choose)]),
+    askSlot: (content) =>
+      present(content, (choose) => [
+        createSlotList(content.slots, choose),
+        createOptionList(content.options, (choice) => choose({ choice, slotId: null })),
+      ]),
   };
 };

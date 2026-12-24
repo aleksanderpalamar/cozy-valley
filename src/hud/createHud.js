@@ -8,6 +8,7 @@ import { createWallet } from './wallet.js';
 export const createHud = (root) => {
   root.body.style.setProperty('--items', `url("${ASSETS_PATH}/items.png")`);
   root.body.style.setProperty('--villagers', `url("${ASSETS_PATH}/villagers.png")`);
+  root.body.style.setProperty('--player', `url("${ASSETS_PATH}/player.png")`);
 
   return {
     hotbar: createHotbar(root.querySelector('#hotbar')),
