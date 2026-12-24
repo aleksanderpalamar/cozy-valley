@@ -15,6 +15,10 @@ export const createEconomy = () => ({
     [ItemId.RADISH]: 12,
     [ItemId.TURNIP]: 20,
     [ItemId.PUMPKIN]: 55,
+    [ItemId.SHELL]: 4,
+    [ItemId.SEA_LAVENDER]: 6,
+    [ItemId.GLOW_CAP]: 8,
+    [ItemId.DEW_CRYSTAL]: 15,
   },
 });
 

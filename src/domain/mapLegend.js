@@ -6,10 +6,12 @@ export const SPAWN_SYMBOL = '@';
 export const EXIT_SYMBOLS = new Map([
   ['<', ExitId.WEST],
   ['>', ExitId.EAST],
+  ['^', ExitId.NORTH],
+  ['!', ExitId.SOUTH],
 ]);
 
-const open = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: false });
-const blocked = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: true });
+export const open = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: false });
+export const blocked = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: true });
 
 export const LEGEND = new Map([
   ['.', open(Terrain.GRASS)],
@@ -50,4 +52,7 @@ export const LEGEND = new Map([
   ['D', blocked(Terrain.GRASS, Prop.BRIDGE)],
   ['<', open(Terrain.PATH)],
   ['>', open(Terrain.PATH)],
+  ['^', open(Terrain.PATH)],
+  ['!', open(Terrain.PATH)],
+  ['Z', blocked(Terrain.GRASS, Prop.MARKER)],
 ]);

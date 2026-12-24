@@ -1,5 +1,6 @@
 import { TextureKey } from '../assets.js';
 import { SHAPE_COUNT, resolveShape } from '../domain/autotile.js';
+import { Ground } from '../domain/regionIds.js';
 import { TILE_SIZE, Terrain } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
 import { Depth } from './depth.js';
@@ -7,12 +8,23 @@ import { Depth } from './depth.js';
 export const NO_TILE = -1;
 const SOLID_TILE = 0;
 const GRASS_VARIANTS = Object.freeze([0, 0, 0, 1, 1, 2, 3, 4, 5]);
+const ROCK_VARIANTS = Object.freeze([658, 658, 658, 659, 659, 660, 661, 662, 663]);
+const GROUND_VARIANTS = Object.freeze({
+  [Ground.GRASS]: GRASS_VARIANTS,
+  [Ground.ROCK]: ROCK_VARIANTS,
+});
 const SHEET_ROWS = Object.freeze([
   Object.freeze({ terrains: [Terrain.MEADOW], sheetRow: 1 }),
   Object.freeze({ terrains: [Terrain.PATH, Terrain.COBBLE], sheetRow: 2 }),
   Object.freeze({ terrains: [Terrain.COBBLE], sheetRow: 7 }),
   Object.freeze({ terrains: [Terrain.SOIL], sheetRow: 5 }),
   Object.freeze({ terrains: [Terrain.WATER], sheetRow: 4 }),
+  Object.freeze({ terrains: [Terrain.SAND, Terrain.SEA], sheetRow: 8 }),
+  Object.freeze({ terrains: [Terrain.SEA], sheetRow: 9 }),
+  Object.freeze({ terrains: [Terrain.FLAGSTONE], sheetRow: 10 }),
+  Object.freeze({ terrains: [Terrain.CAVE_FLOOR, Terrain.CAVE_WATER], sheetRow: 11 }),
+  Object.freeze({ terrains: [Terrain.CAVE_WATER], sheetRow: 12 }),
+  Object.freeze({ terrains: [Terrain.CLIFF], sheetRow: 13 }),
 ]);
 
 export const createLayer = (scene, data, textureKey = TextureKey.TERRAIN) => {
@@ -22,10 +34,15 @@ export const createLayer = (scene, data, textureKey = TextureKey.TERRAIN) => {
     .setDepth(Depth.TERRAIN);
 };
 
-const grassTiles = (map) =>
+const groundTiles = (map, variants) =>
   map.terrain.map((tiles, row) =>
-    tiles.map((_, column) => GRASS_VARIANTS[pickVariant(column, row, GRASS_VARIANTS.length)]),
+    tiles.map((_, column) => variants[pickVariant(column, row, variants.length)]),
   );
+
+const occursIn = (map) => {
+  const present = new Set(map.terrain.flat());
+  return ({ terrains }) => terrains.some((terrain) => present.has(terrain));
+};
 
 const shapedTiles = (map, { terrains, sheetRow }) => {
   const belongs = (column, row) =>
@@ -43,9 +60,9 @@ export const createEmptyLayer = (scene, map) =>
     map.terrain.map((tiles) => tiles.map(() => NO_TILE)),
   );
 
-export const createTerrainLayers = (scene, map) => {
-  createLayer(scene, grassTiles(map));
-  SHEET_ROWS.forEach((sheet) => createLayer(scene, shapedTiles(map, sheet)));
+export const createTerrainLayers = (scene, map, ground) => {
+  createLayer(scene, groundTiles(map, GROUND_VARIANTS[ground]));
+  SHEET_ROWS.filter(occursIn(map)).forEach((sheet) => createLayer(scene, shapedTiles(map, sheet)));
 };
 
 export const createCollisionLayer = (scene, map) => {

@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { EffectFrame } from '../assets.js';
 import { NPCS, isWithinReach } from '../domain/npcs.js';
 import { QUESTS, QuestStatus } from '../domain/quests.js';
+import { describeNotes } from '../exploration/describeFind.js';
 import { createVillagerCrowd } from './villagerCrowd.js';
 import { resolveQuestMarkFrame } from './questMarks.js';
 import { VILLAGER_ROWS } from './villagerSprites.js';
@@ -25,12 +26,14 @@ const describePanel = (panel) =>
   };
 
 export const createVillage = (scene, context) => {
-  const { map, npcIds, player, hud, announcer, store, gate } = context;
-  const crowd = createVillagerCrowd(npcIds, map, store.state.routines);
+  const { regionId, player, hud, announcer, store, isBusy } = context;
+  const crowd = createVillagerCrowd({ regionId, routines: store.state.routines });
   const session = createVillageSession({
     store,
+    resolveScene: (npcId) => ({ regionId, companions: crowd.companionsOf(npcId) }),
     presenter: {
       renderPanel: (panel) => hud.panel.render(describePanel(panel)),
+      showFacts: (factIds) => announcer.announce(describeNotes(factIds), MESSAGE_DURATION_MS),
       showQuestChange(questId, status) {
         announcer.announce(describeQuestChange(questId, status), MESSAGE_DURATION_MS);
         const giver = crowd.find(QUESTS[questId].giver);
@@ -40,7 +43,7 @@ export const createVillage = (scene, context) => {
   });
 
   const greet = (npcId) => {
-    if (session.isOpen() || gate.isLeaving()) return;
+    if (isBusy()) return;
     if (!isWithinReach(crowd.find(npcId), player.position)) {
       announcer.announce(TOO_FAR_MESSAGE, MESSAGE_DURATION_MS);
       return;
@@ -50,7 +53,6 @@ export const createVillage = (scene, context) => {
   };
 
   const view = createVillagersView(scene, {
-    villagers: crowd.villagers,
     playerSprite: player.sprite,
     onPress: greet,
   });
@@ -61,14 +63,15 @@ export const createVillage = (scene, context) => {
   const resolveMarkFrame = (nearbyNpcId) => (villager) => {
     if (villager.npcId === nearbyNpcId) return EffectFrame.MARK_TALK;
     if (crowd.isDelivering(villager)) return EffectFrame.MARK_LETTER;
-    return resolveQuestMarkFrame(store.state, villager.npcId);
+    const questMark = resolveQuestMarkFrame(store.state, villager.npcId);
+    if (questMark) return questMark;
+    return crowd.companionsOf(villager.npcId).length > 0 ? EffectFrame.MARK_CHAT : null;
   };
 
-  hud.panel.onChoose(session.choose);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, session.close);
 
   return {
-    isTalking: session.isOpen,
+    session,
     get talkingTo() {
       return session.speaker();
     },
@@ -76,11 +79,8 @@ export const createVillage = (scene, context) => {
       return crowd.villagers;
     },
     greet,
-    confirm: session.confirm,
-    navigate: session.navigate,
-    close: session.close,
     update(elapsedMs, nearbyNpcId) {
-      crowd.advance(elapsedMs, player.position);
+      crowd.advance(elapsedMs, player.position, session.speaker());
       saveRoutines();
       view.render(crowd.villagers, resolveMarkFrame(nearbyNpcId));
     },

@@ -1,7 +1,8 @@
-import Phaser from 'phaser';
 import { EffectFrame, TextureKey } from '../assets.js';
 import { findDoors } from '../domain/doors.js';
 import { InteractionKind } from '../domain/interaction.js';
+import { locateNpc } from '../domain/npcRoutes.js';
+import { NpcId } from '../domain/npcs.js';
 import { REGIONS } from '../domain/regions.js';
 import { Depth } from '../scenes/depth.js';
 import { resolveQuestMarkFrame } from '../village/questMarks.js';
@@ -10,7 +11,7 @@ const MARK_HEIGHT = 40;
 const MARK_BOB_PIXELS = 2;
 const MARK_BOB_MS = 300;
 
-export const createDoorsView = (scene, { regionId, map, store, gate, prompt }) => {
+export const createDoorsView = (scene, { regionId, map, store }) => {
   const doors = findDoors(regionId, map);
   const marks = new Map(
     doors.map(({ doorId, x, y }) => [
@@ -23,9 +24,10 @@ export const createDoorsView = (scene, { regionId, map, store, gate, prompt }) =
   );
 
   const resolveResidentMark = ({ destination }) => {
-    const { interior, npcIds } = REGIONS[destination.regionId];
-    if (!interior) return null;
-    const frames = npcIds.map((npcId) => resolveQuestMarkFrame(store.state, npcId));
+    if (!REGIONS[destination.regionId].interior) return null;
+    const frames = Object.values(NpcId)
+      .filter((npcId) => locateNpc(npcId, store.state.routines) === destination.regionId)
+      .map((npcId) => resolveQuestMarkFrame(store.state, npcId));
     return frames.find((frame) => frame !== null) ?? null;
   };
 
@@ -38,16 +40,11 @@ export const createDoorsView = (scene, { regionId, map, store, gate, prompt }) =
     if (frame) mark.setFrame(frame);
   };
 
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => prompt.render(null));
-
   return {
     doors,
     update(interaction) {
       const nearby = interaction?.kind === InteractionKind.DOOR ? interaction : null;
       doors.forEach((door) => renderMark(door, nearby?.doorId ?? null));
-      prompt.render(
-        nearby && { text: nearby.label, onPress: () => gate.leaveTo(nearby.destination) },
-      );
     },
   };
 };

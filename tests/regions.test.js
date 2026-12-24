@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Direction } from '../src/domain/direction.js';
 import {
+  ARRIVALS,
   ExitId,
   REGIONS,
   RegionId,
@@ -34,8 +35,8 @@ test('cada mapa é válido e só tem as saídas ligadas a outra região', () => 
     [true, true, true],
   );
   assert.deepEqual(exitIdsOf(mapOf(FARM)), [ExitId.EAST]);
-  assert.deepEqual(exitIdsOf(mapOf(ROAD)), [ExitId.EAST, ExitId.WEST]);
-  assert.deepEqual(exitIdsOf(mapOf(VILLAGE)), [ExitId.WEST]);
+  assert.deepEqual(exitIdsOf(mapOf(ROAD)), [ExitId.EAST, ExitId.NORTH, ExitId.WEST]);
+  assert.deepEqual(exitIdsOf(mapOf(VILLAGE)), [ExitId.EAST, ExitId.WEST]);
 });
 
 for (const regionId of regionIds) {
@@ -58,11 +59,9 @@ for (const regionId of regionIds) {
 
     exitIdsOf(map).forEach((exitId) => {
       const arrival = resolveArrival(map, exitId);
-      const isWest = exitId === ExitId.WEST;
-      assert.equal(arrival.facing, isWest ? Direction.RIGHT : Direction.LEFT);
+      assert.equal(arrival.facing, ARRIVALS[exitId].facing);
       assert.equal(findExit(map, arrival), null);
       assert.ok(reachable.has(tileKey(arrival)));
-      assert.ok(isWest ? arrival.column < 6 : arrival.column >= map.columns - 6);
     });
   });
 

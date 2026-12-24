@@ -15,5 +15,6 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.NOT_FOR_SALE]: 'Este item não está à venda.',
   [FailureReason.NOT_BOUGHT_HERE]: 'Ninguém compra este item aqui.',
   [FailureReason.QUEST_NOT_AVAILABLE]: 'Esta missão não está disponível.',
+  [FailureReason.ALREADY_GATHERED]: 'Já colhi aqui. Daqui a pouco nasce mais.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

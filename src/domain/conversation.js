@@ -1,3 +1,4 @@
+import { resolvePage } from './conditions.js';
 import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
 import { NPCS } from './npcs.js';
 import { QUESTS, QuestStatus, canDeliver, resolveQuestStatus } from './quests.js';
@@ -9,6 +10,10 @@ export const ConversationAction = Object.freeze({
   OPEN_SHOP: 'open-shop',
   BUY: 'buy',
   SELL: 'sell',
+  ASK: 'ask',
+  ASK_SUBJECT: 'ask-subject',
+  ASK_NEIGHBOR: 'ask-neighbor',
+  TALK: 'talk',
   CLOSE: 'close',
 });
 
@@ -26,11 +31,8 @@ const findOpenQuest = (state, npcId) =>
       [QuestStatus.AVAILABLE, QuestStatus.ACTIVE].includes(resolveQuestStatus(state, questId)),
   ) ?? null;
 
-const resolveIdleText = ({ quests }, npcId) => {
-  const { idle } = NPC_LINES[npcId];
-  const completed = Object.values(quests).filter((status) => status === QuestStatus.COMPLETED);
-  return idle[Math.min(completed.length, idle.length - 1)];
-};
+const resolveIdleText = (state, npcId, scene) =>
+  resolvePage(state, NPC_LINES[npcId].idle, scene).text;
 
 const resolveQuestTopic = (state, questId) => {
   const lines = QUEST_LINES[questId];
@@ -43,7 +45,7 @@ const resolveQuestTopic = (state, questId) => {
   return { text: lines.ready, options: [deliver] };
 };
 
-export const resolveConversation = (state, npcId) => {
+export const resolveConversation = (state, npcId, scene = {}) => {
   if (!state.metNpcs.includes(npcId)) {
     return {
       text: NPC_LINES[npcId].intro,
@@ -54,13 +56,14 @@ export const resolveConversation = (state, npcId) => {
   const questId = findOpenQuest(state, npcId);
   const topic = questId
     ? resolveQuestTopic(state, questId)
-    : { text: resolveIdleText(state, npcId), options: [] };
+    : { text: resolveIdleText(state, npcId, scene), options: [] };
   const shop = NPCS[npcId].isMerchant
     ? [createOption('Ver mercadorias', ConversationAction.OPEN_SHOP)]
     : [];
+  const chat = createOption('Conversar', ConversationAction.ASK);
   return {
     text: topic.text,
-    options: [...topic.options, ...shop, createOption('Até logo', ConversationAction.CLOSE)],
+    options: [...topic.options, ...shop, chat, createOption('Até logo', ConversationAction.CLOSE)],
   };
 };
 

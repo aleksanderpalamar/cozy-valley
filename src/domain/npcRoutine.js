@@ -5,6 +5,8 @@ import { TILE_SIZE } from './terrain.js';
 export const NPC_SPEED = 32;
 
 const ATTENTION_DISTANCE = 32;
+const ROUTE_TOLERANCE = 1;
+const PASSAGE_DISTANCE = 48;
 
 const centerOf = ({ column, row }) => ({
   x: (column + 0.5) * TILE_SIZE,
@@ -27,6 +29,18 @@ const isNoticing = (routine, visitor) =>
   visitor !== null &&
   Math.hypot(visitor.x - routine.x, visitor.y - routine.y) <= ATTENTION_DISTANCE;
 
+const isCrossing = (from, to) => from.regionId !== to.regionId;
+
+const isPassage = (stop, index, route) =>
+  isCrossing(stop, route[(index + 1) % route.length]) || isCrossing(route.at(index - 1), stop);
+
+const isBesidePassage = (routine, route) =>
+  route.some((stop, index) => {
+    if (isCrossing(stop, route[routine.stopIndex]) || !isPassage(stop, index, route)) return false;
+    const { x, y } = centerOf(stop);
+    return Math.hypot(x - routine.x, y - routine.y) <= PASSAGE_DISTANCE;
+  });
+
 const stand = (routine, changes) => ({ ...routine, ...changes, activity: Activity.IDLE });
 
 const arrive = (routine, { x, y }, route, stopIndex) => {
@@ -38,6 +52,9 @@ const arrive = (routine, { x, y }, route, stopIndex) => {
 const walk = (routine, route, elapsedMs, isSolid) => {
   const stopIndex = (routine.stopIndex + 1) % route.length;
   const goal = centerOf(route[stopIndex]);
+  if (isCrossing(route[routine.stopIndex], route[stopIndex])) {
+    return arrive(routine, goal, route, stopIndex);
+  }
   const distance = Math.hypot(goal.x - routine.x, goal.y - routine.y);
   const step = (NPC_SPEED * elapsedMs) / 1000;
   const facing = resolveFacing(routine, goal);
@@ -62,12 +79,30 @@ export const createRoutine = (route) => ({
   activity: Activity.IDLE,
 });
 
-export const advanceRoutine = (routine, route, elapsedMs, { isSolid, visitor }) => {
-  if (isNoticing(routine, visitor)) {
+export const advanceRoutine = (
+  routine,
+  route,
+  elapsedMs,
+  { isSolid, visitor, isEngaged = false },
+) => {
+  if (isEngaged || (isNoticing(routine, visitor) && !isBesidePassage(routine, route))) {
     return stand(routine, { facing: resolveFacing(routine, visitor) });
   }
   if (routine.restMs > 0) {
     return stand(routine, { restMs: Math.max(0, routine.restMs - elapsedMs) });
   }
   return walk(routine, route, elapsedMs, isSolid);
+};
+
+const isBetween = (value, first, second) =>
+  value >= Math.min(first, second) - ROUTE_TOLERANCE &&
+  value <= Math.max(first, second) + ROUTE_TOLERANCE;
+
+export const isOnRoute = ({ x, y, stopIndex }, route) => {
+  if (!(stopIndex in route)) return false;
+  const stop = route[stopIndex];
+  const next = route[(stopIndex + 1) % route.length];
+  const from = centerOf(stop);
+  const to = isCrossing(stop, next) ? from : centerOf(next);
+  return isBetween(x, from.x, to.x) && isBetween(y, from.y, to.y);
 };

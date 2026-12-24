@@ -1,16 +1,19 @@
 import Phaser from 'phaser';
 import { TextureKey } from '../assets.js';
-import { Direction } from '../domain/direction.js';
 import { Activity } from '../domain/movement.js';
-import { ExitId, REGIONS } from '../domain/regions.js';
+import { ARRIVALS, REGIONS } from '../domain/regions.js';
 import { animationKey, registerPlayerAnimations } from '../player/playerAnimations.js';
 import { SceneKey } from './sceneKeys.js';
 
 const TRAVEL_MS = 1100;
+const LONG_TRAVEL_MS = 2800;
 const FADE_MS = 200;
 const WALKER_SCALE = 3;
 const WALK_DISTANCE = 60;
-const TITLE_OFFSET = 78;
+const CLIMB_DISTANCE = 26;
+const TITLE_OFFSET = 88;
+const JOURNEY_OFFSET = 108;
+const JOURNEY_MARGIN = 24;
 const BACKGROUND = '#234f36';
 const TITLE_STYLE = Object.freeze({
   fontFamily: 'ui-monospace, monospace',
@@ -19,31 +22,43 @@ const TITLE_STYLE = Object.freeze({
   color: '#fff8e2',
   align: 'center',
 });
+const JOURNEY_STYLE = Object.freeze({ ...TITLE_STYLE, fontSize: '14px', color: '#cfe3b4' });
 
 export class TravelScene extends Phaser.Scene {
   constructor() {
     super(SceneKey.TRAVEL);
   }
 
-  create({ regionId, exitId }) {
+  create({ regionId, exitId, journey = '' }) {
     const { centerX, centerY } = this.cameras.main;
-    const isEastbound = exitId === ExitId.WEST;
-    const step = isEastbound ? WALK_DISTANCE : -WALK_DISTANCE;
+    const duration = journey ? LONG_TRAVEL_MS : TRAVEL_MS;
 
     this.cameras.main.setBackgroundColor(BACKGROUND).fadeIn(FADE_MS);
-    this.createWalker(centerX - step, centerY, isEastbound ? Direction.RIGHT : Direction.LEFT, step);
+    this.createWalker({ x: centerX, y: centerY }, ARRIVALS[exitId], duration);
     this.add
       .text(centerX, centerY + TITLE_OFFSET, REGIONS[regionId].name, TITLE_STYLE)
       .setOrigin(0.5);
-    this.time.delayedCall(TRAVEL_MS, () => this.scene.start(regionId, { regionId, exitId }));
+    this.add
+      .text(centerX, centerY + JOURNEY_OFFSET, journey, {
+        ...JOURNEY_STYLE,
+        wordWrap: { width: this.scale.width - 2 * JOURNEY_MARGIN },
+      })
+      .setOrigin(0.5, 0);
+    this.time.delayedCall(duration, () => this.scene.start(regionId, { regionId, exitId }));
   }
 
-  createWalker(x, y, facing, step) {
+  createWalker(center, { x, y, facing }, duration) {
     registerPlayerAnimations(this.anims);
+    const step = { x: x * WALK_DISTANCE, y: y * CLIMB_DISTANCE };
     const walker = this.add
-      .sprite(x, y, TextureKey.PLAYER)
+      .sprite(center.x - step.x, center.y - step.y, TextureKey.PLAYER)
       .setScale(WALKER_SCALE)
       .play(animationKey(Activity.WALKING, facing));
-    this.tweens.add({ targets: walker, x: x + step * 2, duration: TRAVEL_MS });
+    this.tweens.add({
+      targets: walker,
+      x: center.x + step.x,
+      y: center.y + step.y,
+      duration,
+    });
   }
 }

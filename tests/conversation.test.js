@@ -5,7 +5,8 @@ import { createGameState } from '../src/domain/gameState.js';
 import { addItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { NpcId } from '../src/domain/npcs.js';
-import { QuestId, acceptQuest, completeQuest } from '../src/domain/quests.js';
+import { QuestId, QuestStatus, acceptQuest, completeQuest } from '../src/domain/quests.js';
+import { RegionId } from '../src/domain/regions.js';
 
 const { AMORA, BENTO, TICO } = NpcId;
 const known = () => ({ ...createGameState(), metNpcs: [AMORA, BENTO, TICO] });
@@ -31,10 +32,10 @@ test('a conversa muda conforme o estado da missão', () => {
 
   assert.equal(new Set(conversations.map(({ text }) => text)).size, 4);
   assert.deepEqual(conversations.map(actionsOf), [
-    [ConversationAction.ACCEPT_QUEST, ConversationAction.CLOSE],
-    [ConversationAction.CLOSE],
-    [ConversationAction.DELIVER_QUEST, ConversationAction.CLOSE],
-    [ConversationAction.CLOSE],
+    [ConversationAction.ACCEPT_QUEST, ConversationAction.ASK, ConversationAction.CLOSE],
+    [ConversationAction.ASK, ConversationAction.CLOSE],
+    [ConversationAction.DELIVER_QUEST, ConversationAction.ASK, ConversationAction.CLOSE],
+    [ConversationAction.ASK, ConversationAction.CLOSE],
   ]);
 });
 
@@ -44,6 +45,25 @@ test('só o comerciante oferece a loja', () => {
   );
 
   assert.deepEqual(offersShop, [false, true, false]);
+});
+
+test('a fala do dia a dia depende do lugar e de quem está por perto', () => {
+  const met = { ...createGameState(), metNpcs: [NpcId.CORA, NpcId.CELINA] };
+  const alone = resolveConversation(met, NpcId.CORA);
+  const together = resolveConversation(met, NpcId.CORA, { companions: [NpcId.PINGO] });
+  const abroad = resolveConversation(met, NpcId.CELINA, { regionId: RegionId.VILLAGE });
+
+  assert.match(together.text, /Pingo/);
+  assert.notEqual(alone.text, together.text);
+  assert.match(abroad.text, /fonte/);
+});
+
+test('uma missão de outro morador não muda a fala de quem não tem a ver com ela', () => {
+  const after = { ...known(), quests: { [QuestId.NECKLACE]: QuestStatus.COMPLETED } };
+  assert.equal(
+    resolveConversation(after, BENTO).text,
+    resolveConversation(known(), BENTO).text,
+  );
 });
 
 test('a missão da lanterna só é oferecida depois da sopa', () => {

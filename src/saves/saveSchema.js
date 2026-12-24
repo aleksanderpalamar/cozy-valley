@@ -3,9 +3,11 @@ import { Direction } from '../domain/direction.js';
 import { INVENTORY_CAPACITY } from '../domain/gameState.js';
 import { MAX_STACK } from '../domain/inventory.js';
 import { ItemId } from '../domain/items.js';
+import { FactId } from '../domain/lore/facts.js';
 import { Activity } from '../domain/movement.js';
 import { NpcId } from '../domain/npcs.js';
 import { plotKey } from '../domain/plots.js';
+import { PointId } from '../domain/points.js';
 import { QuestId, QuestStatus } from '../domain/quests.js';
 import { RegionId } from '../domain/regions.js';
 
@@ -71,6 +73,19 @@ const isRoutineBook = (routines) =>
   isRecord(routines) &&
   Object.entries(routines).every(([npcId, routine]) => isKnown(NpcId, npcId) && isRoutine(routine));
 
+const isUniqueList = (catalog, values) =>
+  Array.isArray(values) &&
+  values.every((value) => isKnown(catalog, value)) &&
+  new Set(values).size === values.length;
+
+const isExploration = (exploration) =>
+  isRecord(exploration) &&
+  isUniqueList(RegionId, exploration.visited) &&
+  isUniqueList(PointId, exploration.inspected) &&
+  isUniqueList(FactId, exploration.facts) &&
+  isRecord(exploration.gathered) &&
+  Object.values(exploration.gathered).every(isDuration);
+
 export const isValidSaveData = (data) =>
   isRecord(data) &&
   isLocation(data.location) &&
@@ -82,4 +97,5 @@ export const isValidSaveData = (data) =>
   isQuestLog(data.quests) &&
   Array.isArray(data.metNpcs) &&
   data.metNpcs.every((npcId) => isKnown(NpcId, npcId)) &&
-  isRoutineBook(data.routines);
+  isRoutineBook(data.routines) &&
+  isExploration(data.exploration);

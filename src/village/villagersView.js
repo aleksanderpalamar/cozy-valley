@@ -8,6 +8,7 @@ const MARK_HEIGHT = 36;
 const MARK_BOB_PIXELS = 2;
 const MARK_BOB_MS = 300;
 const SHADOW_ALPHA = 0.8;
+const APPEAR_MS = 350;
 const CELEBRATION = Object.freeze({
   frame: EffectFrame.GLINT,
   lifespan: 800,
@@ -57,16 +58,38 @@ const showMark = (mark, frame) => {
   if (frame) mark.setFrame(frame);
 };
 
-export const createVillagersView = (scene, { villagers, playerSprite, onPress }) => {
-  const figures = new Map(
-    villagers.map(({ npcId }) => [npcId, createFigure(scene, npcId, playerSprite, onPress)]),
-  );
+const showFigure = (scene, { sprite, shadow }) => {
+  if (sprite.visible) return;
+  sprite.setVisible(true).body.setEnable(true);
+  shadow.setVisible(true);
+  scene.tweens.add({ targets: sprite, alpha: { from: 0, to: 1 }, duration: APPEAR_MS });
+};
+
+const hideFigure = ({ sprite, shadow, mark }) => {
+  sprite.setVisible(false).body.setEnable(false);
+  shadow.setVisible(false);
+  mark.setVisible(false);
+};
+
+export const createVillagersView = (scene, { playerSprite, onPress }) => {
+  const figures = new Map();
+  const figureOf = (npcId) => {
+    if (!figures.has(npcId)) {
+      figures.set(npcId, createFigure(scene, npcId, playerSprite, onPress));
+    }
+    return figures.get(npcId);
+  };
   const sparks = scene.add.particles(0, 0, TextureKey.PROPS, CELEBRATION).setDepth(Depth.AIR);
 
   return {
     render(current, resolveMarkFrame) {
+      const present = new Set(current.map(({ npcId }) => npcId));
+      figures.forEach((figure, npcId) => {
+        if (!present.has(npcId)) hideFigure(figure);
+      });
       current.forEach((villager) => {
-        const figure = figures.get(villager.npcId);
+        const figure = figureOf(villager.npcId);
+        showFigure(scene, figure);
         placeFigure(scene, figure, villager);
         playVillagerAnimation(scene, figure.sprite, villager);
         showMark(figure.mark, resolveMarkFrame(villager));

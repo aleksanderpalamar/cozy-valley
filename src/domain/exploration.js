@@ -1,0 +1,82 @@
+import { FailureReason, failure } from './failureReason.js';
+import { addItem } from './inventory.js';
+import { POINTS, resolvePage } from './points.js';
+
+const ITEMS_PER_FIND = 1;
+
+export const createExploration = () => ({ visited: [], inspected: [], facts: [], gathered: {} });
+
+const withExploration = (state, changes) => ({
+  ...state,
+  exploration: { ...state.exploration, ...changes },
+});
+
+export const visitRegion = (state, regionId) => {
+  const { visited } = state.exploration;
+  if (visited.includes(regionId)) return state;
+  return withExploration(state, { visited: [...visited, regionId] });
+};
+
+export const findNewFacts = ({ exploration }, factIds) =>
+  [...new Set(factIds)].filter((factId) => !exploration.facts.includes(factId));
+
+export const learnFacts = (state, factIds) => {
+  const newFacts = findNewFacts(state, factIds);
+  if (newFacts.length === 0) return state;
+  return withExploration(state, { facts: [...state.exploration.facts, ...newFacts] });
+};
+
+export const isInspected = ({ exploration }, pointId) => exploration.inspected.includes(pointId);
+
+const markInspected = (state, pointId) =>
+  isInspected(state, pointId)
+    ? state
+    : withExploration(state, { inspected: [...state.exploration.inspected, pointId] });
+
+export const inspectPoint = (state, pointId) => {
+  const { pages, facts, gives } = POINTS[pointId];
+  const { text } = resolvePage(state, pages);
+  const newFacts = findNewFacts(state, facts);
+  const itemId = gives && !isInspected(state, pointId) ? gives : null;
+  const explored = learnFacts(markInspected(state, pointId), facts);
+  if (itemId === null) return { ok: true, state: explored, text, newFacts, itemId };
+
+  const addition = addItem(state.inventory, itemId, ITEMS_PER_FIND);
+  if (!addition.ok) return addition;
+  return {
+    ok: true,
+    state: { ...explored, inventory: addition.inventory },
+    text,
+    newFacts,
+    itemId,
+  };
+};
+
+export const isGathered = ({ exploration }, spotId) => spotId in exploration.gathered;
+
+export const gather = (state, { spotId, itemId, respawnMs }) => {
+  if (isGathered(state, spotId)) return failure(FailureReason.ALREADY_GATHERED);
+  const addition = addItem(state.inventory, itemId, ITEMS_PER_FIND);
+  if (!addition.ok) return addition;
+  const gathered = { ...state.exploration.gathered, [spotId]: respawnMs };
+  return {
+    ok: true,
+    state: { ...withExploration(state, { gathered }), inventory: addition.inventory },
+  };
+};
+
+export const advanceGathered = (exploration, elapsedMs) => {
+  const spots = Object.entries(exploration.gathered);
+  if (spots.length === 0) return exploration;
+  const gathered = Object.fromEntries(
+    spots
+      .map(([spotId, remainingMs]) => [spotId, remainingMs - elapsedMs])
+      .filter(([, remainingMs]) => remainingMs > 0),
+  );
+  return { ...exploration, gathered };
+};
+
+const DISCOVERY_FIELDS = Object.freeze(['visited', 'inspected', 'facts']);
+
+export const haveDiscoveriesChanged = (previous, current) =>
+  DISCOVERY_FIELDS.some((field) => previous?.[field] !== current?.[field]);

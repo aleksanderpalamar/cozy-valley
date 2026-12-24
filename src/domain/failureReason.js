@@ -14,6 +14,7 @@ export const FailureReason = Object.freeze({
   NOT_BOUGHT_HERE: 'not-bought-here',
   QUEST_NOT_AVAILABLE: 'quest-not-available',
   QUEST_NOT_ACTIVE: 'quest-not-active',
+  ALREADY_GATHERED: 'already-gathered',
 });
 
 export const failure = (reason) => ({ ok: false, reason });

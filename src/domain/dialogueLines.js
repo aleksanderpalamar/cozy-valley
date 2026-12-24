@@ -1,35 +1,6 @@
-import { NpcId } from './npcs.js';
-import { QuestId } from './quests.js';
+import { QuestId } from './questIds.js';
 
-export const NPC_LINES = Object.freeze({
-  [NpcId.BENTO]: Object.freeze({
-    intro:
-      'Croac! Cliente nova, que beleza! Sou o Bento. Vendo semente boa e compro colheita fresca. Pechincha? Só em dia de chuva!',
-    idle: Object.freeze([
-      'O cogumelo no meu chapéu avisa quando vai chover. Hoje ele só quer cochilar. Vai levar alguma coisa?',
-      'A vila inteira sentiu o cheiro daquela sopa! Agora todo mundo quer rabanete. Obrigado pela propaganda!',
-      'Vi a lanterna do Tico brilhando ontem à noite. Quase vendi os óculos escuros que eu nem tenho!',
-    ]),
-  }),
-  [NpcId.AMORA]: Object.freeze({
-    intro:
-      'Ora, se não é a raposinha da fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta praça. Você tem o mesmo broto teimoso dele.',
-    idle: Object.freeze([
-      'Sente um pouco, querida. Horta e panela têm o mesmo segredo: paciência.',
-      'A sopa ficou com gosto de antigamente. Seu avô ia pedir o terceiro prato, como sempre.',
-      'O Tico não larga aquela lanterna. Você faz bem para esta vila, sabia?',
-    ]),
-  }),
-  [NpcId.TICO]: Object.freeze({
-    intro:
-      'Parada aí! Ah, é você, a raposa da fazenda! Eu sou o Tico, o maior explorador da vila. Tá, o menor também.',
-    idle: Object.freeze([
-      'Tem alguma coisa piscando na mata de noite. Eu ia lá ver... mas a Dona Amora está sem sopa, e ninguém explora de barriga vazia!',
-      'Barriga cheia, mapa na mão! Só falta coragem. E luz. Principalmente luz.',
-      'Com a lanterna, contei doze vaga-lumes e uma coruja brava. A melhor noite da minha vida!',
-    ]),
-  }),
-});
+export { VILLAGER_LINES as NPC_LINES } from './lore/villagerLines.js';
 
 export const QUEST_LINES = Object.freeze({
   [QuestId.SOUP]: Object.freeze({
@@ -49,5 +20,32 @@ export const QUEST_LINES = Object.freeze({
     ready: 'UAU! Essa abóbora é do tamanho da minha cabeça! É para mim?',
     delivered:
       'A melhor lanterna do mundo! Toma, juntei estas moedas e achei umas sementes de nabo na mata. Agora você é da equipe!',
+  }),
+  [QuestId.NECKLACE]: Object.freeze({
+    offer:
+      'Quero fazer um colar para a vovó Cora, mas as minhas conchas já têm nome, não posso furar! Você acha cinco conchas sem nome na praia?',
+    accepted: 'Oba! Tem que ser sem nome, hein? Pergunta baixinho antes de pegar.',
+    waiting: 'Cinco conchas! Uma para cada dia em que ela me deixou comer sobremesa primeiro.',
+    ready: 'Cinco! E nenhuma tem nome? Você perguntou?',
+    delivered:
+      'Vai ficar lindo! Toma, são as moedas do meu cofrinho e umas sementes que vieram boiando.',
+  }),
+  [QuestId.TUNNEL]: Object.freeze({
+    offer:
+      'As lâmpadas do túnel estão apagadas. Um cogumelo-lume dentro do vidro brilha a estação inteira. Eu precisava de quatro… se não for incômodo.',
+    accepted: 'Obrigado. Eles crescem no chão da gruta. Colha e agradeça. Eles escutam.',
+    waiting: 'Sem pressa. O escuro espera. Ele é bom nisso.',
+    ready: 'Quatro luzinhas… posso?',
+    delivered:
+      'Pronto. Olhe agora: dá para ver o caminho inteiro. Fique com este cristal. Dado, não vendido. É diferente.',
+  }),
+  [QuestId.BELL]: Object.freeze({
+    offer:
+      'Você também viu, não viu? Um sino perfeito, sem badalo! Se um dia você topar com ele por aí, na gruta, na praia, no fundo de um baú… traz para mim?',
+    accepted: 'Combinado! É de bronze, do tamanho de um nabo gordo. Não tem como confundir.',
+    waiting: 'Nada do badalo? Tudo bem. Ele já esperou tanto que aprendeu a ter paciência. Eu é que não.',
+    ready: 'Isso no seu bolso… esse brilho… não me diga que é…',
+    delivered:
+      'É ELE! Seu avô achou? E guardou para você? Me dê um minuto, entrou pó no meu olho. Escute só: hoje Alto-Lume volta a ter voz.',
   }),
 });

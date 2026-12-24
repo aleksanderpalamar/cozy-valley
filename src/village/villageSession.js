@@ -2,39 +2,49 @@ import { buyItem, sellItem } from '../domain/commerce.js';
 import { ConversationAction, createOption, resolveConversation } from '../domain/conversation.js';
 import { QUEST_LINES } from '../domain/dialogueLines.js';
 import { QuestStatus, acceptQuest, completeQuest } from '../domain/quests.js';
+import { askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
+import { createPanelSession } from '../hud/panelSession.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createShopOptions } from './shopPanel.js';
 
 const SHOP_GREETING = 'Fique à vontade! Tudo fresquinho, menos eu.';
 
-export const createVillageSession = ({ store, presenter }) => {
-  let panel = null;
-
-  const show = (nextPanel) => {
-    panel = nextPanel;
-    presenter.renderPanel(panel);
-  };
+export const createVillageSession = ({ store, presenter, resolveScene = () => ({}) }) => {
+  const dialog = createPanelSession({
+    render: presenter.renderPanel,
+    perform: (action) => perform(action),
+  });
+  const speaker = () => dialog.panel?.npcId ?? null;
 
   const showNode = ({ text, options }, npcId, details = {}) =>
-    show({ npcId, text, options, selected: 0, isError: false, ...details });
+    dialog.open({ npcId, text, options, ...details });
 
   const showReply = (text, details) =>
-    showNode({ text, options: [createOption('Até logo', ConversationAction.CLOSE)] }, panel.npcId, details);
+    showNode(
+      { text, options: [createOption('Até logo', ConversationAction.CLOSE)] },
+      speaker(),
+      details,
+    );
 
   const showShop = (text, details) =>
-    showNode({ text, options: createShopOptions(store.state) }, panel.npcId, details);
+    showNode({ text, options: createShopOptions(store.state) }, speaker(), details);
 
-  const close = () => {
-    if (panel) show(null);
-  };
-
-  const talk = (npcId) => showNode(resolveConversation(store.state, npcId), npcId);
+  const talk = (npcId) =>
+    showNode(resolveConversation(store.state, npcId, resolveScene(npcId)), npcId);
 
   const continueTalk = () => {
-    const { npcId } = panel;
+    const npcId = speaker();
     store.update({ metNpcs: [...store.state.metNpcs, npcId] });
     talk(npcId);
+  };
+
+  const askSubject = (factId) => {
+    const { state, isNew, ...reply } = askAboutSubject(store.state, speaker(), factId);
+    showNode(reply, speaker());
+    if (!isNew) return;
+    store.update(state);
+    presenter.showFacts([factId]);
   };
 
   const changeQuest = (transition, questId, status, reply) => {
@@ -49,7 +59,7 @@ export const createVillageSession = ({ store, presenter }) => {
   };
 
   const trade = (transaction, itemId, describe) => {
-    const { selected } = panel;
+    const { selected } = dialog.panel;
     const result = transaction(store.state, itemId);
     if (!result.ok) {
       showShop(FAILURE_MESSAGES[result.reason], { selected, isError: true });
@@ -59,10 +69,18 @@ export const createVillageSession = ({ store, presenter }) => {
     showShop(describe(ITEM_CATALOG[itemId].name, result.price), { selected });
   };
 
-  const perform = ({ type, questId, itemId }) => {
+  const perform = ({ type, questId, itemId, factId, neighborId }) => {
     switch (type) {
       case ConversationAction.CONTINUE:
         return continueTalk();
+      case ConversationAction.TALK:
+        return talk(speaker());
+      case ConversationAction.ASK:
+        return showNode(resolveSmallTalk(store.state, speaker()), speaker());
+      case ConversationAction.ASK_SUBJECT:
+        return askSubject(factId);
+      case ConversationAction.ASK_NEIGHBOR:
+        return showNode(askAboutNeighbor(speaker(), neighborId), speaker());
       case ConversationAction.ACCEPT_QUEST:
         return changeQuest(acceptQuest, questId, QuestStatus.ACTIVE, QUEST_LINES[questId].accepted);
       case ConversationAction.DELIVER_QUEST:
@@ -79,28 +97,10 @@ export const createVillageSession = ({ store, presenter }) => {
       case ConversationAction.SELL:
         return trade(sellItem, itemId, (name, price) => `Vendido: ${name} (+${price} moedas).`);
       default:
-        return close();
+        return dialog.close();
     }
   };
 
-  const choose = (index) => {
-    const option = panel?.options[index];
-    if (!option) return;
-    panel = { ...panel, selected: index };
-    perform(option.action);
-  };
-
-  return {
-    isOpen: () => panel !== null,
-    speaker: () => panel?.npcId ?? null,
-    talk,
-    close,
-    choose,
-    confirm: () => choose(panel?.selected),
-    navigate(step) {
-      if (!panel) return;
-      const { length } = panel.options;
-      show({ ...panel, selected: (panel.selected + step + length) % length });
-    },
-  };
+  const { isOpen, close, choose, confirm, navigate } = dialog;
+  return { isOpen, speaker, talk, close, choose, confirm, navigate };
 };

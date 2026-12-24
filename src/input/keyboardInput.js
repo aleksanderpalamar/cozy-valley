@@ -8,6 +8,8 @@ const MOVEMENT_KEYS = Object.freeze({
 });
 
 const USE_KEYS = Object.freeze(['SPACE', 'E']);
+const FIREFOX_MINUS = 173;
+const FIREFOX_EQUALS = 61;
 const SLOT_KEYS = Object.freeze([
   'ONE',
   'TWO',
@@ -18,6 +20,9 @@ const SLOT_KEYS = Object.freeze([
   'SEVEN',
   'EIGHT',
   'NINE',
+  'ZERO',
+  ['MINUS', FIREFOX_MINUS],
+  ['PLUS', FIREFOX_EQUALS],
 ]);
 
 const CONFIRM_KEY = 'ENTER';
@@ -55,7 +60,7 @@ export const createKeyboardInput = (scene) => {
       onPress(MOVEMENT_KEYS.down, () => listener(1));
     },
     onSelectSlot: (listener) =>
-      SLOT_KEYS.forEach((code, slot) => onPress([code], () => listener(slot))),
+      SLOT_KEYS.forEach((codes, slot) => onPress([codes].flat(), () => listener(slot))),
     readIntent: () =>
       Object.fromEntries(
         bindings.map(([command, keys]) => [command, keys.some((key) => key.isDown)]),

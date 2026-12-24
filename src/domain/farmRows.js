@@ -21,7 +21,7 @@ export const FARM_ROWS = Object.freeze([
   'YY.....o.........ppppppppppp;;:.ppppppppppppppp>',
   'YY.....,,..........,..u.;:;:;:;:.o..ppppppppppp>',
   'YY.....,..~~~~.,....,...:e::;;;;.....upp...,.uuo',
-  'YYY..,T..~~~~~~~~...o.....:;,.T.......ppp...,ouu',
+  'YYY..,T..~~~~~~~~...oZ....:;,.T.......ppp...,ouu',
   'YYYY.....~~~~~~~~~~.,...T....,....T...ppp....uou',
   'YYYY....~ll~~~~~~l~~o.....,.......,...ppp....YYY',
   'YYY..,..~~~~~~~~~~~~~.............,..:ppp;;..YYY',

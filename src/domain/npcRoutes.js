@@ -1,5 +1,8 @@
 import { Direction } from './direction.js';
+import { NPC_SCHEDULES } from './npcSchedules.js';
 import { NpcId } from './npcs.js';
+import { RegionId } from './regionIds.js';
+import { planRoute } from './routePlanner.js';
 
 const DELIVERY_MS = 2600;
 
@@ -11,15 +14,22 @@ const delivery = (column, row) =>
 
 const through = (...corners) => corners.map(([column, row]) => stop(column, row));
 
+const within = (regionId, stops) =>
+  Object.freeze(stops.map((details) => Object.freeze({ regionId, ...details })));
+
+const plannedRoutes = Object.fromEntries(
+  Object.entries(NPC_SCHEDULES).map(([npcId, stops]) => [npcId, planRoute(stops)]),
+);
+
 export const NPC_ROUTES = Object.freeze({
-  [NpcId.BENTO]: Object.freeze([
+  [NpcId.BENTO]: within(RegionId.VILLAGE, [
     stop(25, 22, 7000, Direction.DOWN),
     stop(25, 22, 2600, Direction.UP),
     stop(25, 22, 4000, Direction.DOWN),
     stop(25, 22, 1600, Direction.LEFT),
     stop(25, 22, 1600, Direction.RIGHT),
   ]),
-  [NpcId.AMORA]: Object.freeze([
+  [NpcId.AMORA]: within(RegionId.CANTINA, [
     stop(10, 11, 4500, Direction.UP),
     stop(12, 11, 3500, Direction.DOWN),
     stop(13, 11, 2600, Direction.UP),
@@ -27,7 +37,7 @@ export const NPC_ROUTES = Object.freeze({
     stop(16, 13, 3500, Direction.DOWN),
     ...through([16, 11]),
   ]),
-  [NpcId.TICO]: Object.freeze([
+  [NpcId.TICO]: within(RegionId.VILLAGE, [
     stop(46, 16, 3500, Direction.DOWN),
     ...through([47, 16], [47, 23], [33, 23], [33, 12]),
     delivery(31, 12),
@@ -42,4 +52,10 @@ export const NPC_ROUTES = Object.freeze({
     ...through([46, 37], [46, 39], [36, 39], [36, 38], [35, 38], [35, 36], [33, 36], [33, 29]),
     ...through([38, 29], [38, 23], [47, 23], [47, 16]),
   ]),
+  ...plannedRoutes,
 });
+
+export const locateNpc = (npcId, routines) => {
+  const route = NPC_ROUTES[npcId];
+  return route[routines[npcId]?.stopIndex ?? 0].regionId;
+};

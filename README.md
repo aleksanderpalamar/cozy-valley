@@ -21,8 +21,8 @@ Node.js 22.12 ou superior.
 | Tecla | Ação |
 |---|---|
 | WASD ou setas | Move o personagem |
-| 1 a 9 (ou clique) | Escolhe o item do inventário |
-| Espaço ou E | Usa o item no tile à frente, conversa com quem está perto ou usa a porta |
+| 1 a 9, 0, - e = (ou clique) | Escolhe o item do inventário |
+| Espaço ou E | Usa o item no tile à frente, conversa com quem está perto, examina, coleta ou usa a porta |
 | Clique em um morador | Conversa, se você estiver perto |
 | W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos e na loja |
 
@@ -38,20 +38,43 @@ Node.js 22.12 ou superior.
 1. **Fazenda do Orvalho**: casa, canteiro e lago.
 2. **Estrada para Flora-Lume**: bosque, riacho e ponte.
 3. **Vila de Flora-Lume**: praça, casas e moradores.
+4. **Ruínas de Alto-Lume**: ao norte da estrada, com a praça antiga, o mural e o sino.
+5. **Gruta dos Ecos**: ao norte das ruínas, escura, com cristais, cogumelos-lume e a nascente.
+6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda.
 
 A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta, use **E** para entrar ou sair.
 
-As regiões se ligam pelas saídas a leste e a oeste. Inventário, plantas, moedas e missões são mantidos nas viagens, e a plantação continua crescendo em qualquer região.
+As regiões se ligam pelas saídas nas bordas do mapa, sempre nos dois sentidos, e formam uma volta: estrada, ruínas, gruta, praia e vila. Inventário, plantas, moedas e missões são mantidos nas viagens, e a plantação continua crescendo em qualquer região.
 
 ## Vila
 
-O Bento fica na barraca, a Dona Amora na cantina e o Tico entrega cartas de porta em porta. Eles param quando você chega perto.
+O Bento fica na barraca, a Dona Amora na cantina e o Tico entrega cartas de porta em porta. Os outros moradores andam entre as regiões e se encontram pelo caminho. Todos param quando você chega perto.
 
 - **Bento**, comerciante: vende sementes e compra a colheita.
 - **Dona Amora**, cozinheira: pede rabanetes para a sopa.
 - **Tico**, carteiro e explorador: precisa de uma abóbora, depois da sopa pronta.
 
+- **Celina**, bibliotecária; **Jasmim**, florista; **Nilo**, restaurador das ruínas; **Cora**, guardiã do farol; **Pingo**, catador de conchas; **Breu**, lampioneiro da gruta.
+
+Em **Conversar**, cada morador fala dos vizinhos que conhece e dos assuntos que você já descobriu, com a própria opinião.
+
 O balão `!` indica missão nova e o `✔`, entrega pronta.
+
+## Exploração
+
+- Um brilho marca o que ainda não foi examinado. Chegue perto e use **E**.
+- Conchas, lavanda-do-mar, cogumelos-lume e cristais de orvalho podem ser colhidos e nascem de novo depois de alguns minutos.
+- As descobertas viram anotações no **caderno do avô**, na estante de casa. Não há ordem certa.
+
+### Ampliar a história
+
+- `src/domain/lore/facts.js`: o que pode ser descoberto.
+- `src/domain/lore/relations.js`: quem conhece quem, com a visão dos dois lados.
+- `src/domain/lore/*Knowledge.js`: o que cada morador sabe e se viu, acredita ou duvida.
+- `src/domain/lore/*Points.js`: objetos que podem ser examinados.
+- `src/domain/npcSchedules.js`: paradas da rotina; o caminho entre elas é calculado.
+
+Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqueada.
 
 ## Progresso
 
@@ -89,7 +112,8 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/scenes`: cenas e montagem do mundo.
 - `src/player`: sprite, animações e movimento do personagem.
 - `src/farming`: sessão de cultivo e sua representação visual.
-- `src/world`: passagem entre regiões.
+- `src/world`: passagem entre regiões e interações.
+- `src/exploration`: pontos de interesse, coletas e caderno.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: inventário, carteira, missões e painel de conversa.
 - `src/saves`: formato, validação, migração e gravação da partida.

@@ -1,3 +1,4 @@
+import { haveDiscoveriesChanged } from '../domain/exploration.js';
 import { havePlotsChanged } from '../domain/plots.js';
 import { captureSaveData } from './saveData.js';
 import { SaveOutcome } from './saveVault.js';
@@ -24,6 +25,7 @@ const MILESTONE_FIELDS = Object.freeze(['economy', 'inventory', 'quests', 'metNp
 const isMilestone = (state, previous) =>
   MILESTONE_FIELDS.some((field) => state[field] !== previous[field]) ||
   state.location?.regionId !== previous.location?.regionId ||
+  haveDiscoveriesChanged(previous.exploration, state.exploration) ||
   havePlotsChanged(previous.plots, state.plots);
 
 export const createAutosave = ({ store }) => {

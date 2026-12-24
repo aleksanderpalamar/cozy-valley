@@ -1,6 +1,8 @@
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createButton, createElement, createItemIcon } from './elements.js';
 
+const SLOT_LABELS = Object.freeze(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=']);
+
 const describeSlot = (slot) =>
   slot ? `${ITEM_CATALOG[slot.itemId].name}: ${slot.quantity}` : 'Espaço vazio';
 
@@ -9,7 +11,7 @@ const createSlotButton = (slot, index, isSelected, select) => {
   button.title = describeSlot(slot);
   button.setAttribute('aria-label', describeSlot(slot));
   button.setAttribute('aria-pressed', String(isSelected));
-  button.append(createElement('span', 'hotbar-key', String(index + 1)));
+  button.append(createElement('span', 'hotbar-key', SLOT_LABELS[index]));
   if (slot) button.append(createItemIcon(ITEM_CATALOG[slot.itemId].icon));
   if (slot?.quantity > 1) {
     button.append(createElement('span', 'hotbar-quantity', String(slot.quantity)));

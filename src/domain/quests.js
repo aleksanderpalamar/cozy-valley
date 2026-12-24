@@ -1,52 +1,75 @@
 import { earnCoins } from './commerce.js';
+import { isMet } from './conditions.js';
+import { learnFacts } from './exploration.js';
 import { FailureReason, failure } from './failureReason.js';
 import { addItems, countItem, removeItem } from './inventory.js';
 import { ItemId } from './items.js';
+import { FactId } from './lore/facts.js';
 import { NpcId } from './npcs.js';
+import { QuestId, QuestStatus } from './questIds.js';
 
-export const QuestId = Object.freeze({
-  SOUP: 'soup',
-  LANTERN: 'lantern',
-});
+export { QuestId, QuestStatus };
 
-export const QuestStatus = Object.freeze({
-  LOCKED: 'locked',
-  AVAILABLE: 'available',
-  ACTIVE: 'active',
-  COMPLETED: 'completed',
-});
+const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
+
+const quest = ({ title, giver, delivery, coins, requires = {}, starting = [], gifts = [], facts = [] }) =>
+  Object.freeze({
+    title,
+    giver,
+    delivery,
+    requires: Object.freeze(requires),
+    startingItems: Object.freeze(starting),
+    reward: Object.freeze({
+      coins,
+      items: Object.freeze(gifts),
+      facts: Object.freeze(facts),
+    }),
+  });
 
 export const QUESTS = Object.freeze({
-  [QuestId.SOUP]: Object.freeze({
+  [QuestId.SOUP]: quest({
     title: 'Sopa de rabanete',
     giver: NpcId.AMORA,
-    requires: Object.freeze([]),
-    startingItems: Object.freeze([{ itemId: ItemId.RADISH_SEEDS, quantity: 3 }]),
-    delivery: Object.freeze({ itemId: ItemId.RADISH, quantity: 3 }),
-    reward: Object.freeze({
-      coins: 60,
-      items: Object.freeze([{ itemId: ItemId.PUMPKIN_SEEDS, quantity: 2 }]),
-    }),
+    starting: [items(ItemId.RADISH_SEEDS, 3)],
+    delivery: items(ItemId.RADISH, 3),
+    coins: 60,
+    gifts: [items(ItemId.PUMPKIN_SEEDS, 2)],
   }),
-  [QuestId.LANTERN]: Object.freeze({
+  [QuestId.LANTERN]: quest({
     title: 'A lanterna do Tico',
     giver: NpcId.TICO,
-    requires: Object.freeze([QuestId.SOUP]),
-    startingItems: Object.freeze([]),
-    delivery: Object.freeze({ itemId: ItemId.PUMPKIN, quantity: 1 }),
-    reward: Object.freeze({
-      coins: 90,
-      items: Object.freeze([{ itemId: ItemId.TURNIP_SEEDS, quantity: 5 }]),
-    }),
+    requires: { completed: [QuestId.SOUP] },
+    delivery: items(ItemId.PUMPKIN, 1),
+    coins: 90,
+    gifts: [items(ItemId.TURNIP_SEEDS, 5)],
+  }),
+  [QuestId.NECKLACE]: quest({
+    title: 'Um colar para a vovó',
+    giver: NpcId.PINGO,
+    delivery: items(ItemId.SHELL, 5),
+    coins: 45,
+    gifts: [items(ItemId.RADISH_SEEDS, 3)],
+  }),
+  [QuestId.TUNNEL]: quest({
+    title: 'Luz para o túnel',
+    giver: NpcId.BREU,
+    delivery: items(ItemId.GLOW_CAP, 4),
+    coins: 50,
+    gifts: [items(ItemId.DEW_CRYSTAL, 1)],
+  }),
+  [QuestId.BELL]: quest({
+    title: 'A voz de Alto-Lume',
+    giver: NpcId.NILO,
+    requires: { facts: [FactId.SILENT_BELL] },
+    delivery: items(ItemId.BELL_TONGUE, 1),
+    coins: 100,
+    facts: [FactId.BELL_VOICE],
   }),
 });
 
-export const resolveQuestStatus = ({ quests }, questId) => {
-  if (quests[questId]) return quests[questId];
-  const isUnlocked = QUESTS[questId].requires.every(
-    (required) => quests[required] === QuestStatus.COMPLETED,
-  );
-  return isUnlocked ? QuestStatus.AVAILABLE : QuestStatus.LOCKED;
+export const resolveQuestStatus = (state, questId) => {
+  if (state.quests[questId]) return state.quests[questId];
+  return isMet(state, QUESTS[questId].requires) ? QuestStatus.AVAILABLE : QuestStatus.LOCKED;
 };
 
 export const resolveQuestProgress = ({ inventory }, questId) => {
@@ -83,7 +106,7 @@ export const completeQuest = (state, questId) => {
   const addition = addItems(removal.inventory, reward.items);
   if (!addition.ok) return addition;
 
-  return withQuestStatus(state, questId, QuestStatus.COMPLETED, {
+  return withQuestStatus(learnFacts(state, reward.facts), questId, QuestStatus.COMPLETED, {
     inventory: addition.inventory,
     economy: earnCoins(state.economy, reward.coins),
   });

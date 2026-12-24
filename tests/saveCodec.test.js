@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { findGatherSpots } from '../src/domain/gathering.js';
 import { createGameState } from '../src/domain/gameState.js';
+import { FactId } from '../src/domain/lore/facts.js';
+import { PointId } from '../src/domain/points.js';
+import { RegionId, createRegionMap } from '../src/domain/regions.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { SaveProblem, createSaveCodec } from '../src/saves/saveCodec.js';
 import { createAdvancedState } from './support/saveFixtures.js';
@@ -54,11 +58,11 @@ const rejects = (name, change) =>
 rejects('moedas negativas', { balance: -1 });
 rejects('moedas fracionadas', { balance: 1.5 });
 rejects('inventário curto', { inventory: [] });
-rejects('item desconhecido', { inventory: [{ itemId: 'x', quantity: 1 }, ...Array(8).fill(null)] });
+rejects('item desconhecido', { inventory: [{ itemId: 'x', quantity: 1 }, ...Array(11).fill(null)] });
 rejects('pilha acima do limite', {
-  inventory: [{ itemId: 'hoe', quantity: 100 }, ...Array(8).fill(null)],
+  inventory: [{ itemId: 'hoe', quantity: 100 }, ...Array(11).fill(null)],
 });
-rejects('espaço selecionado inexistente', { selectedSlot: 9 });
+rejects('espaço selecionado inexistente', { selectedSlot: 12 });
 rejects('planta desconhecida', {
   plots: [{ column: 1, row: 1, moistureMs: 0, crop: { cropId: 'x', growthMs: 0 } }],
 });
@@ -79,6 +83,33 @@ rejects('posição inválida', {
   location: { regionId: 'farm', column: null, row: 1, facing: 'up' },
 });
 rejects('rotina inválida', { routines: { tico: { x: 1 } } });
+
+const exploring = (changes) => ({
+  exploration: { visited: [], inspected: [], facts: [], gathered: {}, ...changes },
+});
+rejects('exploração ausente', { exploration: null });
+rejects('região visitada desconhecida', exploring({ visited: ['x'] }));
+rejects('ponto examinado desconhecido', exploring({ inspected: ['x'] }));
+rejects('fato desconhecido', exploring({ facts: ['x'] }));
+rejects('fato repetido', exploring({ facts: ['lumeiros', 'lumeiros'] }));
+rejects('tempo de coleta inválido', exploring({ gathered: { 'beach:1,1': -1 } }));
+
+test('descobertas e coletas sobrevivem; um lugar de coleta que não existe mais é esquecido', () => {
+  const [spot] = findGatherSpots(RegionId.BEACH, createRegionMap(RegionId.BEACH).map);
+  const exploration = {
+    visited: [RegionId.BEACH],
+    inspected: [PointId.BEACH_BOTTLE],
+    facts: [FactId.BOTTLE_LETTER],
+    gathered: { [spot.spotId]: 1234.5 },
+  };
+  const state = { ...createAdvancedState(), exploration };
+  assert.deepEqual(restoreGameState(codec.open(viaJson(seal(state))).save.data), state);
+
+  const gathered = { ...exploration.gathered, 'beach:0,0': 10 };
+  const outdated = { ...state, exploration: { ...exploration, gathered } };
+  const restored = restoreGameState(codec.open(viaJson(seal(outdated))).save.data);
+  assert.deepEqual(restored.exploration, exploration);
+});
 
 test('uma rotina que não cabe mais na rota recomeça, sem invalidar o save', () => {
   const data = captureSaveData(createAdvancedState());

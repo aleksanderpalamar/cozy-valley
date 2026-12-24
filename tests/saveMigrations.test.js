@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { LoadStatus } from '../src/saves/loadResult.js';
 import { SaveProblem, createSaveCodec } from '../src/saves/saveCodec.js';
+import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { SAVE_MIGRATIONS, SAVE_VERSION } from '../src/saves/saveMigrations.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
-import { createMemoryStorage } from './support/saveFixtures.js';
+import { createAdvancedState, createMemoryStorage } from './support/saveFixtures.js';
 
 const isValid = ({ purse }) => Number.isInteger(purse?.coins) && typeof purse.owner === 'string';
 const migrations = {
@@ -55,4 +56,19 @@ test('ao gravar depois de migrar, o save original fica guardado como cópia ante
 
   assert.equal(storage.slots.current.version, 3);
   assert.deepEqual(storage.slots.previous, oldSave);
+});
+
+const versionOneData = () => {
+  const { exploration, ...data } = captureSaveData(createAdvancedState());
+  return { ...data, inventory: data.inventory.slice(0, 9) };
+};
+
+test('um save da versão 1 abre com a mochila maior e a exploração em branco', () => {
+  const versionOne = createSaveCodec({ version: 1, migrations: {}, isValid: () => true });
+  const raw = versionOne.seal({ data: versionOneData(), revision: 9, savedAt: 20 });
+  const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
+
+  assert.equal(opened.ok, true);
+  assert.equal(opened.save.revision, 9);
+  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
 });

@@ -6,8 +6,7 @@ import { REGIONS, RegionId, createRegionMap } from '../src/domain/regions.js';
 import { Terrain } from '../src/domain/terrain.js';
 import { reachableTiles, tileKey } from './support/reachableTiles.js';
 
-const outdoors = [RegionId.FARM, RegionId.ROAD, RegionId.VILLAGE];
-const interiors = Object.values(RegionId).filter((regionId) => !outdoors.includes(regionId));
+const interiors = Object.values(RegionId).filter((regionId) => REGIONS[regionId].interior);
 const mapOf = (regionId) => createRegionMap(regionId).map;
 const doorsOf = (regionId) => findDoors(regionId, mapOf(regionId));
 const destinationsOf = (regionId) =>

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createGameState } from '../src/domain/gameState.js';
 import { addItem, countItem } from '../src/domain/inventory.js';
+import { learnFacts } from '../src/domain/exploration.js';
+import { FactId } from '../src/domain/lore/facts.js';
 import { ItemId } from '../src/domain/items.js';
 import { NpcId } from '../src/domain/npcs.js';
 import { QUESTS, QuestId, QuestStatus, resolveQuestStatus } from '../src/domain/quests.js';
@@ -10,12 +12,13 @@ import { createVillageSession } from '../src/village/villageSession.js';
 
 const setUp = () => {
   const store = createGameStore(createGameState());
-  const seen = { panels: [], quests: [] };
+  const seen = { panels: [], quests: [], facts: [] };
   const session = createVillageSession({
     store,
     presenter: {
       renderPanel: (panel) => seen.panels.push(panel),
       showQuestChange: (questId, status) => seen.quests.push({ questId, status }),
+      showFacts: (factIds) => seen.facts.push(factIds),
     },
   });
   const panel = () => seen.panels.at(-1);
@@ -127,4 +130,54 @@ test('comandos sem painel aberto ou com opção inexistente são ignorados', () 
   session.talk(NpcId.TICO);
   session.choose(42);
   assert.equal(seen.panels.length, 1);
+});
+
+test('perguntar sobre um assunto revela o fato e guarda a anotação', () => {
+  const { store, session, seen, panel, pick } = setUp();
+  store.update({ metNpcs: [NpcId.CORA] });
+  session.talk(NpcId.CORA);
+  pick(/Conversar/);
+  pick(/farol/);
+  assert.match(panel().text, /óleo/);
+  assert.deepEqual(store.state.exploration.facts, [FactId.SEA_LANTERN]);
+  assert.deepEqual(seen.facts, [[FactId.SEA_LANTERN]]);
+
+  pick(/Perguntar mais/);
+  pick(/^Pingo/);
+  assert.match(panel().text, /neto/);
+  assert.equal(seen.facts.length, 1);
+  pick(/Até logo/);
+  assert.equal(session.isOpen(), false);
+});
+
+test('um morador não puxa um assunto que o jogador ainda não descobriu', () => {
+  const { store, session, panel, pick } = setUp();
+  store.update({ metNpcs: [NpcId.CORA] });
+  session.talk(NpcId.CORA);
+  pick(/Conversar/);
+  assert.equal(panel().options.some(({ label }) => /garrafa/.test(label)), false);
+  pick(/Voltar/);
+  assert.equal(panel().options.some(({ label }) => /Conversar/.test(label)), true);
+});
+
+test('missões das regiões novas: colar, lâmpadas e o sino', () => {
+  const { store, session, pick, give } = setUp();
+  store.update({ metNpcs: Object.values(NpcId) });
+  const finish = (npcId, itemId, quantity) => {
+    session.talk(npcId);
+    pick(/Aceitar/);
+    give(itemId, quantity);
+    session.talk(npcId);
+    pick(/Entregar/);
+    session.close();
+  };
+  finish(NpcId.PINGO, ItemId.SHELL, 5);
+  finish(NpcId.BREU, ItemId.GLOW_CAP, 4);
+  assert.equal(countItem(store.state.inventory, ItemId.DEW_CRYSTAL), 1);
+
+  assert.equal(resolveQuestStatus(store.state, QuestId.BELL), QuestStatus.LOCKED);
+  store.update(learnFacts(store.state, [FactId.SILENT_BELL]));
+  finish(NpcId.NILO, ItemId.BELL_TONGUE, 1);
+  assert.equal(resolveQuestStatus(store.state, QuestId.BELL), QuestStatus.COMPLETED);
+  assert.ok(store.state.exploration.facts.includes(FactId.BELL_VOICE));
 });

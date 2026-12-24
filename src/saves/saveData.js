@@ -1,5 +1,7 @@
 import { createGameState } from '../domain/gameState.js';
+import { isGatherSpot } from '../domain/gatherSpots.js';
 import { NPC_ROUTES } from '../domain/npcRoutes.js';
+import { isOnRoute } from '../domain/npcRoutine.js';
 import { parsePlotKey, plotKey } from '../domain/plots.js';
 
 const captureRoutine = ({ x, y, stopIndex, restMs, facing, activity }) => ({
@@ -27,6 +29,7 @@ export const captureSaveData = (state) => ({
   quests: state.quests,
   metNpcs: state.metNpcs,
   routines: mapValues(state.routines, captureRoutine),
+  exploration: state.exploration,
 });
 
 const restorePlots = (plots) =>
@@ -34,12 +37,17 @@ const restorePlots = (plots) =>
 
 const restoreRoutines = (routines) =>
   Object.fromEntries(
-    Object.entries(routines).filter(
-      ([npcId, { stopIndex }]) => stopIndex < NPC_ROUTES[npcId].length,
-    ),
+    Object.entries(routines).filter(([npcId, routine]) => isOnRoute(routine, NPC_ROUTES[npcId])),
   );
 
-export const restoreGameState = ({ balance, plots, routines, ...data }) => {
+const restoreExploration = ({ gathered, ...exploration }) => ({
+  ...exploration,
+  gathered: Object.fromEntries(
+    Object.entries(gathered).filter(([spotId]) => isGatherSpot(spotId)),
+  ),
+});
+
+export const restoreGameState = ({ balance, plots, routines, exploration, ...data }) => {
   const fresh = createGameState();
   return {
     ...fresh,
@@ -47,5 +55,6 @@ export const restoreGameState = ({ balance, plots, routines, ...data }) => {
     economy: { ...fresh.economy, balance },
     plots: restorePlots(plots),
     routines: restoreRoutines(routines),
+    exploration: restoreExploration(exploration),
   };
 };

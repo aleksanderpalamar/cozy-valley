@@ -33,6 +33,7 @@ const isHiddenForest = ({ type, column, row }) =>
 
 export const createPropSprites = (scene, map) => {
   const fenceFrame = createFenceFrame(map.props);
+  const sprites = new Map();
 
   map.props.forEach((prop) => {
     const { type, column, row } = prop;
@@ -43,9 +44,12 @@ export const createPropSprites = (scene, map) => {
     const frame =
       type === Prop.FENCE ? fenceFrame(prop) : `${type}-${pickVariant(column, row, variants)}`;
 
-    scene.add
+    const sprite = scene.add
       .image(x, y - lift, TextureKey.PROPS, frame)
       .setOrigin(0.5, 1)
       .setDepth(flat ? Depth.GROUND_DECORATION : y);
+    sprites.set(positionKey(column, row), sprite);
   });
+
+  return { find: ({ column, row }) => sprites.get(positionKey(column, row)) ?? null };
 };

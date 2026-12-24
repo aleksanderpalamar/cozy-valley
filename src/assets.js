@@ -20,6 +20,11 @@ export const EffectFrame = Object.freeze({
   MARK_TALK: 'mark-talk',
   MARK_ENTER: 'mark-enter',
   MARK_LETTER: 'mark-letter',
+  MARK_LOOK: 'mark-look',
+  MARK_TAKE: 'mark-take',
+  MARK_CHAT: 'mark-chat',
+  GLOW: 'glow',
+  FOAM: Object.freeze(['foam-0', 'foam-1', 'foam-2']),
   SPARKLES: Object.freeze(['sparkle-0', 'sparkle-1', 'sparkle-2', 'sparkle-3']),
 });
 

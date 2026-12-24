@@ -3,11 +3,9 @@ import { Prop } from '../domain/props.js';
 import { TILE_SIZE, Terrain } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
 import { Depth } from './depth.js';
+import { SPARKLE_ANIMATION, SPARKLE_PAUSE_MS, registerSparkle } from './sparkle.js';
 
-const SPARKLE_ANIMATION = 'water-sparkle';
 const SPARKLE_SPACING = 5;
-const SPARKLE_FRAME_RATE = 3;
-const SPARKLE_PAUSE_MS = 1800;
 const HOUSES = Object.freeze([
   Prop.HOUSE,
   Prop.SHOP,
@@ -16,23 +14,23 @@ const HOUSES = Object.freeze([
   Prop.SLATE_COTTAGE,
   Prop.LILAC_COTTAGE,
 ]);
-const EMBERS = Object.freeze({ x: 24, y: -10 });
+const EMBERS = Object.freeze({
+  [Prop.FIREPLACE]: Object.freeze({ x: 24, y: -10 }),
+  [Prop.CAMPFIRE]: Object.freeze({ x: 8, y: -10 }),
+});
+const WATERS = Object.freeze([Terrain.WATER, Terrain.SEA, Terrain.CAVE_WATER]);
+const FOAM_ANIMATION = 'sea-foam';
+const FOAM_SPACING = 3;
 const CHIMNEY = Object.freeze({ x: 81, y: -112 });
 
 const isOpenWater = (map, column, row) =>
-  [0, 1, -1].every((offset) => map.terrain[row + offset]?.[column] === Terrain.WATER);
+  [0, 1, -1].every((offset) => WATERS.includes(map.terrain[row + offset]?.[column]));
+
+const isShoreline = (map, column, row) =>
+  map.terrain[row][column] === Terrain.SEA && map.terrain[row - 1]?.[column] === Terrain.SAND;
 
 const createWaterSparkles = (scene, map) => {
-  if (!scene.anims.exists(SPARKLE_ANIMATION)) {
-    scene.anims.create({
-      key: SPARKLE_ANIMATION,
-      frames: EffectFrame.SPARKLES.map((frame) => ({ key: TextureKey.PROPS, frame })),
-      frameRate: SPARKLE_FRAME_RATE,
-      repeat: -1,
-      repeatDelay: SPARKLE_PAUSE_MS,
-    });
-  }
-
+  registerSparkle(scene.anims);
   map.terrain.forEach((tiles, row) =>
     tiles.forEach((_, column) => {
       const isChosen = pickVariant(column, row, SPARKLE_SPACING) === 0;
@@ -41,6 +39,28 @@ const createWaterSparkles = (scene, map) => {
         .sprite((column + 0.5) * TILE_SIZE, (row + 0.5) * TILE_SIZE, TextureKey.PROPS, EffectFrame.SPARKLES.at(-1))
         .setDepth(Depth.WATER_EFFECTS)
         .play({ key: SPARKLE_ANIMATION, delay: pickVariant(row, column, SPARKLE_PAUSE_MS) });
+    }),
+  );
+};
+
+const createFoam = (scene, map) => {
+  if (!scene.anims.exists(FOAM_ANIMATION)) {
+    scene.anims.create({
+      key: FOAM_ANIMATION,
+      frames: EffectFrame.FOAM.map((frame) => ({ key: TextureKey.PROPS, frame })),
+      frameRate: 2,
+      yoyo: true,
+      repeat: -1,
+    });
+  }
+  map.terrain.forEach((tiles, row) =>
+    tiles.forEach((_, column) => {
+      const isChosen = pickVariant(column, row, FOAM_SPACING) === 0;
+      if (!isChosen || !isShoreline(map, column, row)) return;
+      scene.add
+        .sprite((column + 0.5) * TILE_SIZE, (row + 0.75) * TILE_SIZE, TextureKey.PROPS, EffectFrame.FOAM[0])
+        .setDepth(Depth.WATER_EFFECTS)
+        .play({ key: FOAM_ANIMATION, delay: pickVariant(row, column, SPARKLE_PAUSE_MS) });
     }),
   );
 };
@@ -64,11 +84,12 @@ const createChimneySmoke = (scene, house) => {
     .setDepth(Depth.AIR);
 };
 
-const createEmbers = (scene, fireplace) => {
+const createEmbers = (scene, fire) => {
+  const { x, y } = EMBERS[fire.type];
   scene.add
     .particles(
-      fireplace.column * TILE_SIZE + EMBERS.x,
-      (fireplace.row + 1) * TILE_SIZE + EMBERS.y,
+      fire.column * TILE_SIZE + x,
+      (fire.row + 1) * TILE_SIZE + y,
       TextureKey.PROPS,
       {
         frame: EffectFrame.GLINT,
@@ -80,15 +101,16 @@ const createEmbers = (scene, fireplace) => {
         alpha: { start: 0.9, end: 0 },
       },
     )
-    .setDepth((fireplace.row + 1) * TILE_SIZE);
+    .setDepth((fire.row + 1) * TILE_SIZE);
 };
 
 export const createAmbience = (scene, map) => {
   createWaterSparkles(scene, map);
+  createFoam(scene, map);
   map.props
     .filter(({ type }) => HOUSES.includes(type))
     .forEach((house) => createChimneySmoke(scene, house));
   map.props
-    .filter(({ type }) => type === Prop.FIREPLACE)
-    .forEach((fireplace) => createEmbers(scene, fireplace));
+    .filter(({ type }) => type in EMBERS)
+    .forEach((fire) => createEmbers(scene, fire));
 };

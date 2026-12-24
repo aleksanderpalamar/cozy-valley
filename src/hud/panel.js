@@ -64,11 +64,16 @@ export const createPanel = (container) => {
       container.hidden = panel === null;
       if (panel === null) return;
       container.replaceChildren(
-        createPortrait(panel.speaker.spriteRow),
+        ...(panel.speaker.spriteRow === undefined
+          ? []
+          : [createPortrait(panel.speaker.spriteRow)]),
         createSpeech(panel),
         createOptionList(panel, (index) => choose(index)),
         createElement('p', 'panel-hint', HINT),
       );
+      if (panel.selected > 0) {
+        container.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
+      }
     },
   };
 };

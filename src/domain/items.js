@@ -7,4 +7,9 @@ export const ItemId = Object.freeze({
   PUMPKIN: 'pumpkin',
   RADISH_SEEDS: 'radish-seeds',
   RADISH: 'radish',
+  SHELL: 'shell',
+  GLOW_CAP: 'glow-cap',
+  DEW_CRYSTAL: 'dew-crystal',
+  SEA_LAVENDER: 'sea-lavender',
+  BELL_TONGUE: 'bell-tongue',
 });
