@@ -23,6 +23,16 @@ test('pisar na saída inicia uma única viagem', () => {
   assert.equal(gate.isLeaving(), true);
 });
 
+test('uma porta também inicia uma única viagem', () => {
+  const { gate, trips } = setUp();
+  const home = { regionId: RegionId.HOME, doorId: RegionId.HOME };
+  gate.leaveTo(home);
+  gate.leaveTo(home);
+  gate.check({ column: 5, row: 2 });
+
+  assert.deepEqual(trips, [home]);
+});
+
 test('andar fora da saída não inicia viagem', () => {
   const { gate, trips } = setUp();
   gate.check({ column: 4, row: 2 });

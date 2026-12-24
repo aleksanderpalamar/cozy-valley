@@ -4,7 +4,7 @@ import { TILE_SIZE, Terrain } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
 import { Depth } from './depth.js';
 
-const NO_TILE = -1;
+export const NO_TILE = -1;
 const SOLID_TILE = 0;
 const GRASS_VARIANTS = Object.freeze([0, 0, 0, 1, 1, 2, 3, 4, 5]);
 const SHEET_ROWS = Object.freeze([
@@ -15,10 +15,10 @@ const SHEET_ROWS = Object.freeze([
   Object.freeze({ terrains: [Terrain.WATER], sheetRow: 4 }),
 ]);
 
-const createLayer = (scene, data) => {
+export const createLayer = (scene, data, textureKey = TextureKey.TERRAIN) => {
   const tilemap = scene.make.tilemap({ data, tileWidth: TILE_SIZE, tileHeight: TILE_SIZE });
   return tilemap
-    .createLayer(0, tilemap.addTilesetImage(TextureKey.TERRAIN), 0, 0)
+    .createLayer(0, tilemap.addTilesetImage(textureKey), 0, 0)
     .setDepth(Depth.TERRAIN);
 };
 

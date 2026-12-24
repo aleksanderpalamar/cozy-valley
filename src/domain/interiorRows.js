@@ -1,0 +1,90 @@
+import { VOID_SYMBOL } from './interiorLegend.js';
+
+const COLUMNS = 36;
+const ROWS = 28;
+
+const surround = (room) => {
+  const left = Math.floor((COLUMNS - room[0].length) / 2);
+  const top = Math.floor((ROWS - room.length) / 2);
+  const empty = VOID_SYMBOL.repeat(COLUMNS);
+  const rows = room.map((row) => (VOID_SYMBOL.repeat(left) + row).padEnd(COLUMNS, VOID_SYMBOL));
+  const below = ROWS - top - room.length;
+  return Object.freeze([...Array(top).fill(empty), ...rows, ...Array(below).fill(empty)]);
+};
+
+export const HOME_ROWS = surround([
+  'AAAAAAAAAAAAAA',
+  'aaawaaaapaaawa',
+  'kX..fXX..qX..l',
+  '............XX',
+  '............XX',
+  '....r.......bX',
+  '.............x',
+  '.ctXc.........',
+  '......@......L',
+  '......D.......',
+]);
+
+export const CANTINA_ROWS = surround([
+  'AAAAAAAAAAAAAAAAAA',
+  'ahaaaanawahaaaawaa',
+  'oXuKX.......fXX..l',
+  '..................',
+  'CXXCXX............',
+  '..................',
+  '..stXs.....stXs...',
+  '..................',
+  '..stXs.....stXs...',
+  '..................',
+  'ES.....@........Bl',
+  '........D.........',
+]);
+
+export const EMPORIUM_ROWS = surround([
+  'AAAAAAAAAAAAAA',
+  'aaaaawanaaaawa',
+  'KXKX....KXKX.l',
+  '..............',
+  'EE..CXXCXX..SS',
+  '..............',
+  'B...........SE',
+  '......@.......',
+  '......D.......',
+]);
+
+export const POST_OFFICE_ROWS = surround([
+  'AAAAAAAAAAAAAA',
+  'aaaaavaaaaawaa',
+  'PXPX.....qX..l',
+  '............XX',
+  '..dX........XX',
+  '..c...r.....bX',
+  '..............',
+  'G.....@......G',
+  '......D.......',
+]);
+
+export const LIBRARY_ROWS = surround([
+  'AAAAAAAAAAAAAAAA',
+  'aaaawaaaaaawaaaa',
+  'kXkX.kXkXkX.kXkX',
+  '................',
+  '................',
+  '..ctXc....ctXc..',
+  '......r.........',
+  'kX...........g.l',
+  '.......@........',
+  '.......D........',
+]);
+
+export const FLOWER_SHOP_ROWS = surround([
+  'AAAAAAAAAAAAAA',
+  'aahawaaahawaah',
+  'FXFX..KX..FXll',
+  '..............',
+  '..............',
+  '..FX......FX..',
+  '..............',
+  'lE....@.....Sl',
+  '......D.......',
+]);

@@ -3,11 +3,11 @@ import { test } from 'node:test';
 import { Direction } from '../src/domain/direction.js';
 import { Activity } from '../src/domain/movement.js';
 import { NPC_ROUTES } from '../src/domain/npcRoutes.js';
-import { NPC_SPEED, advanceRoutine, createRoutine } from '../src/domain/npcRoutine.js';
+import { NPC_SPEED, advanceRoutine, createRoutine, isDelivering } from '../src/domain/npcRoutine.js';
 import { NpcId } from '../src/domain/npcs.js';
-import { REGIONS, RegionId } from '../src/domain/regions.js';
+import { findDoors } from '../src/domain/doors.js';
+import { REGIONS, RegionId, createRegionMap } from '../src/domain/regions.js';
 import { TILE_SIZE } from '../src/domain/terrain.js';
-import { createWorldMap } from '../src/domain/worldMap.js';
 import { reachableTiles, tileKey } from './support/reachableTiles.js';
 
 const route = [
@@ -67,25 +67,63 @@ test('para e olha para quem chega perto, retomando a rota depois', () => {
   assert.ok(advanceRoutine(attentive, route, 100, free).x > rested.x);
 });
 
-test('cada morador tem uma rota livre de obstáculos, em trechos retos', () => {
-  const { map } = createWorldMap(REGIONS[RegionId.VILLAGE].rows);
-  const reachable = reachableTiles(map);
-  const tilesBetween = (from, to) => {
-    const length = Math.max(Math.abs(to.column - from.column), Math.abs(to.row - from.row));
-    return Array.from({ length: length + 1 }, (_, index) => ({
-      column: from.column + Math.sign(to.column - from.column) * index,
-      row: from.row + Math.sign(to.row - from.row) * index,
-    }));
-  };
+const regionOf = (npcId) =>
+  Object.values(RegionId).find((regionId) => REGIONS[regionId].npcIds.includes(npcId));
 
+const tilesBetween = (from, to) => {
+  const length = Math.max(Math.abs(to.column - from.column), Math.abs(to.row - from.row));
+  return Array.from({ length: length + 1 }, (_, index) => ({
+    column: from.column + Math.sign(to.column - from.column) * index,
+    row: from.row + Math.sign(to.row - from.row) * index,
+  }));
+};
+
+test('cada morador tem uma rota livre de obstáculos, em trechos retos', () => {
   assert.deepEqual(Object.keys(NPC_ROUTES).sort(), Object.values(NpcId).sort());
-  Object.values(NPC_ROUTES).forEach((stops) => {
-    assert.ok(stops.length >= 3);
+  Object.entries(NPC_ROUTES).forEach(([npcId, stops]) => {
+    const reachable = reachableTiles(createRegionMap(regionOf(npcId)).map);
     stops.forEach((from, index) => {
       const to = stops[(index + 1) % stops.length];
-      assert.ok(from.column === to.column || from.row === to.row);
+      assert.ok(from.column === to.column || from.row === to.row, `${npcId} ${index}`);
       const blocked = tilesBetween(from, to).filter((tile) => !reachable.has(tileKey(tile)));
-      assert.deepEqual(blocked, []);
+      assert.deepEqual(blocked, [], `${npcId} ${index}`);
     });
   });
+});
+
+test('a cozinheira fica na cantina e o feirante não sai da barraca', () => {
+  const tiles = new Set(NPC_ROUTES[NpcId.BENTO].map(tileKey));
+
+  assert.equal(regionOf(NpcId.AMORA), RegionId.CANTINA);
+  assert.equal(regionOf(NpcId.BENTO), RegionId.VILLAGE);
+  assert.equal(tiles.size, 1);
+});
+
+test('o carteiro entrega em todas as outras casas da vila, ao lado da porta', () => {
+  const { map } = createRegionMap(RegionId.VILLAGE);
+  const doors = findDoors(RegionId.VILLAGE, map).filter(
+    ({ destination }) => destination.regionId !== RegionId.POST_OFFICE,
+  );
+  const deliveries = NPC_ROUTES[NpcId.TICO].filter(({ isDelivery }) => isDelivery);
+  const isBeside = (door) => (stop) => {
+    const x = (stop.column + 0.5) * TILE_SIZE;
+    const y = (stop.row + 0.5) * TILE_SIZE;
+    return Math.abs(x - door.x) <= 2 * TILE_SIZE && Math.abs(y - door.y) <= TILE_SIZE;
+  };
+
+  assert.equal(deliveries.length, doors.length);
+  doors.forEach((door) => assert.equal(deliveries.filter(isBeside(door)).length, 1));
+  deliveries.forEach(({ pauseMs, facing }) => {
+    assert.ok(pauseMs >= 1500);
+    assert.equal(facing, Direction.UP);
+  });
+});
+
+test('só está entregando durante a pausa em uma porta', () => {
+  const mail = [{ column: 1, row: 1, pauseMs: 100, isDelivery: true }, { column: 3, row: 1, pauseMs: 0 }];
+  const resting = createRoutine(mail);
+  const walking = advanceRoutine(advanceRoutine(resting, mail, 100, free), mail, 50, free);
+
+  assert.equal(isDelivering(resting, mail), true);
+  assert.equal(isDelivering(walking, mail), false);
 });

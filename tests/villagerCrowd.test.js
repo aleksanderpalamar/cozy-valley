@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Activity } from '../src/domain/movement.js';
-import { NpcId, findNearbyNpc } from '../src/domain/npcs.js';
-import { REGIONS, RegionId } from '../src/domain/regions.js';
+import { resolveInteraction } from '../src/domain/interaction.js';
+import { NpcId } from '../src/domain/npcs.js';
+import { REGIONS, RegionId, createRegionMap } from '../src/domain/regions.js';
 import { TILE_SIZE } from '../src/domain/terrain.js';
-import { createWorldMap } from '../src/domain/worldMap.js';
 import { createVillagerCrowd } from '../src/village/villagerCrowd.js';
 
 const FRAME_MS = 50;
 const FIVE_MINUTES = 300_000;
-const { map } = createWorldMap(REGIONS[RegionId.VILLAGE].rows);
-const createCrowd = () => createVillagerCrowd(Object.values(NpcId), map);
+const { map } = createRegionMap(RegionId.VILLAGE);
+const createCrowd = (routines) =>
+  createVillagerCrowd(REGIONS[RegionId.VILLAGE].npcIds, map, routines);
 
 test('os moradores circulam por cinco minutos sem pisar em obstáculos nem se tocar', () => {
   const crowd = createCrowd();
@@ -30,7 +31,8 @@ test('os moradores circulam por cinco minutos sem pisar em obstáculos nem se to
     });
   }
 
-  visited.forEach((tiles) => assert.ok(tiles.size >= 8));
+  assert.equal(visited.get(NpcId.BENTO).size, 1);
+  assert.ok(visited.get(NpcId.TICO).size >= 100);
   assert.ok(closest >= TILE_SIZE);
 });
 
@@ -42,6 +44,14 @@ test('quem está ao alcance da conversa espera parado enquanto o jogador fica pe
   for (let elapsed = 0; elapsed < 60_000; elapsed += FRAME_MS) crowd.advance(FRAME_MS, player);
 
   assert.equal(crowd.find(NpcId.TICO).x, x);
-  assert.equal(findNearbyNpc(crowd.villagers, player), NpcId.TICO);
-  assert.ok(crowd.find(NpcId.AMORA).activity !== undefined);
+  assert.equal(resolveInteraction(player, crowd.villagers, []).npcId, NpcId.TICO);
+  assert.equal(crowd.find(NpcId.AMORA), null);
+});
+
+test('ao voltar para a região, cada morador continua de onde estava', () => {
+  const crowd = createCrowd();
+  for (let elapsed = 0; elapsed < 20_000; elapsed += FRAME_MS) crowd.advance(FRAME_MS, null);
+  const returned = createCrowd(crowd.routines);
+
+  assert.deepEqual(returned.villagers, crowd.villagers);
 });

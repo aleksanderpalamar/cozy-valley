@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { NpcId, findNearbyNpc } from '../src/domain/npcs.js';
+import { resolveInteraction } from '../src/domain/interaction.js';
+import { NpcId } from '../src/domain/npcs.js';
+
+const findNearbyNpc = (npcs, position) => resolveInteraction(position, npcs, [])?.npcId ?? null;
 
 const villagers = [
   { npcId: NpcId.AMORA, x: 100, y: 100 },

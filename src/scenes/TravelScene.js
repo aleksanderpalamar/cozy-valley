@@ -35,7 +35,7 @@ export class TravelScene extends Phaser.Scene {
     this.add
       .text(centerX, centerY + TITLE_OFFSET, REGIONS[regionId].name, TITLE_STYLE)
       .setOrigin(0.5);
-    this.time.delayedCall(TRAVEL_MS, () => this.scene.start(regionId, { exitId }));
+    this.time.delayedCall(TRAVEL_MS, () => this.scene.start(regionId, { regionId, exitId }));
   }
 
   createWalker(x, y, facing, step) {

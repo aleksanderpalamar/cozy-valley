@@ -18,4 +18,5 @@ export const createGameState = () => ({
   economy: createEconomy(),
   quests: {},
   metNpcs: [],
+  routines: {},
 });

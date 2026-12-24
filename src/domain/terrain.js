@@ -7,4 +7,8 @@ export const Terrain = Object.freeze({
   SOIL: 'soil',
   WATER: 'water',
   COBBLE: 'cobble',
+  FLOOR: 'floor',
+  WALL_TOP: 'wall-top',
+  WALL_BASE: 'wall-base',
+  VOID: 'void',
 });

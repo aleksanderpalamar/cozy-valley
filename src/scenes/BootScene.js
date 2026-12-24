@@ -12,6 +12,7 @@ export class BootScene extends Phaser.Scene {
   preload() {
     this.load.setPath(ASSETS_PATH);
     this.load.image(TextureKey.TERRAIN, 'terrain.png');
+    this.load.image(TextureKey.INTERIORS, 'interiors.png');
     this.load.atlas(TextureKey.PROPS, 'props.png', 'props.json');
     this.load.spritesheet(TextureKey.PLAYER, 'player.png', PLAYER_FRAME);
     this.load.spritesheet(TextureKey.CROPS, 'crops.png', CROP_FRAME);

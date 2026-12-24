@@ -43,7 +43,8 @@ body {
 #status[hidden],
 #panel[hidden],
 #quests[hidden],
-#wallet[hidden] {
+#wallet[hidden],
+#prompt[hidden] {
   display: none;
 }
 

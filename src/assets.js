@@ -5,6 +5,7 @@ export const TextureKey = Object.freeze({
   CROPS: 'crops',
   ITEMS: 'items',
   VILLAGERS: 'villagers',
+  INTERIORS: 'interiors',
 });
 
 export const EffectFrame = Object.freeze({
@@ -17,6 +18,8 @@ export const EffectFrame = Object.freeze({
   MARK_OFFER: 'mark-offer',
   MARK_READY: 'mark-ready',
   MARK_TALK: 'mark-talk',
+  MARK_ENTER: 'mark-enter',
+  MARK_LETTER: 'mark-letter',
   SPARKLES: Object.freeze(['sparkle-0', 'sparkle-1', 'sparkle-2', 'sparkle-3']),
 });
 

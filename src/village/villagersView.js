@@ -1,5 +1,4 @@
 import { EffectFrame, TextureKey } from '../assets.js';
-import { NpcMark } from '../domain/conversation.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { Depth } from '../scenes/depth.js';
 import { playVillagerAnimation } from './villagerAnimations.js';
@@ -8,10 +7,6 @@ const FEET = Object.freeze({ width: 12, height: 6, offsetX: 8, offsetY: 27 });
 const MARK_HEIGHT = 36;
 const MARK_BOB_PIXELS = 2;
 const MARK_BOB_MS = 300;
-const MARK_FRAMES = Object.freeze({
-  [NpcMark.OFFER]: EffectFrame.MARK_OFFER,
-  [NpcMark.READY]: EffectFrame.MARK_READY,
-});
 const SHADOW_ALPHA = 0.8;
 const CELEBRATION = Object.freeze({
   frame: EffectFrame.GLINT,
@@ -58,7 +53,7 @@ const placeFigure = (scene, { sprite, shadow, mark }, { x, y }) => {
 };
 
 const showMark = (mark, frame) => {
-  mark.setVisible(frame !== undefined);
+  mark.setVisible(frame !== null);
   if (frame) mark.setFrame(frame);
 };
 
@@ -69,14 +64,12 @@ export const createVillagersView = (scene, { villagers, playerSprite, onPress })
   const sparks = scene.add.particles(0, 0, TextureKey.PROPS, CELEBRATION).setDepth(Depth.AIR);
 
   return {
-    render(current, { resolveMark, nearbyNpcId }) {
+    render(current, resolveMarkFrame) {
       current.forEach((villager) => {
-        const { npcId } = villager;
-        const figure = figures.get(npcId);
-        const isNearby = npcId === nearbyNpcId;
+        const figure = figures.get(villager.npcId);
         placeFigure(scene, figure, villager);
         playVillagerAnimation(scene, figure.sprite, villager);
-        showMark(figure.mark, isNearby ? EffectFrame.MARK_TALK : MARK_FRAMES[resolveMark(npcId)]);
+        showMark(figure.mark, resolveMarkFrame(villager));
       });
     },
     celebrate: ({ x, y }) => sparks.explode(CELEBRATION_COUNT, x, y - TILE_SIZE),

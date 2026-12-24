@@ -22,7 +22,7 @@ Node.js 22.12 ou superior.
 |---|---|
 | WASD ou setas | Move o personagem |
 | 1 a 9 (ou clique) | Escolhe o item do inventário |
-| Espaço ou E | Usa o item no tile à frente ou conversa com quem está perto |
+| Espaço ou E | Usa o item no tile à frente, conversa com quem está perto ou usa a porta |
 | Clique em um morador | Conversa, se você estiver perto |
 | W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos e na loja |
 
@@ -39,15 +39,17 @@ Node.js 22.12 ou superior.
 2. **Estrada para Flora-Lume**: bosque, riacho e ponte.
 3. **Vila de Flora-Lume**: praça, casas e moradores.
 
+A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta, use **E** para entrar ou sair.
+
 As regiões se ligam pelas saídas a leste e a oeste. Inventário, plantas, moedas e missões são mantidos nas viagens, e a plantação continua crescendo em qualquer região.
 
 ## Vila
 
-Os moradores circulam pela vila e param quando você chega perto.
+O Bento fica na barraca, a Dona Amora na cantina e o Tico entrega cartas de porta em porta. Eles param quando você chega perto.
 
 - **Bento**, comerciante: vende sementes e compra a colheita.
 - **Dona Amora**, cozinheira: pede rabanetes para a sopa.
-- **Tico**, explorador: precisa de uma abóbora, depois da sopa pronta.
+- **Tico**, carteiro e explorador: precisa de uma abóbora, depois da sopa pronta.
 
 O balão `!` indica missão nova e o `✔`, entrega pronta.
 

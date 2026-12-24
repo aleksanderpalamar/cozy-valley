@@ -1,12 +1,22 @@
-export const bindControls = (input, { farming, village }) => {
-  input.onUse(() => {
-    if (village.isTalking()) {
-      village.confirm();
-      return;
+import { InteractionKind } from '../domain/interaction.js';
+
+export const bindControls = (input, { farming, village, gate, findInteraction }) => {
+  const interact = () => {
+    const interaction = findInteraction();
+    switch (interaction?.kind) {
+      case InteractionKind.TALK:
+        return village.greet(interaction.npcId);
+      case InteractionKind.DOOR:
+        return gate.leaveTo(interaction.destination);
+      default:
+        return farming.use();
     }
-    const npcId = village.findNearby();
-    if (npcId) village.greet(npcId);
-    else farming.use();
+  };
+
+  input.onUse(() => {
+    if (gate.isLeaving()) return;
+    if (village.isTalking()) village.confirm();
+    else interact();
   });
   input.onSelectSlot((slot) => {
     if (!village.isTalking()) farming.selectSlot(slot);

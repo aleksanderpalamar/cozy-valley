@@ -1,6 +1,7 @@
 import { ASSETS_PATH } from '../assets.js';
 import { createHotbar } from './hotbar.js';
 import { createPanel } from './panel.js';
+import { createPrompt } from './prompt.js';
 import { createQuestTracker } from './questTracker.js';
 import { createWallet } from './wallet.js';
 
@@ -11,6 +12,7 @@ export const createHud = (root) => {
   return {
     hotbar: createHotbar(root.querySelector('#hotbar')),
     panel: createPanel(root.querySelector('#panel')),
+    prompt: createPrompt(root.querySelector('#prompt')),
     questTracker: createQuestTracker(root.querySelector('#quests')),
     wallet: createWallet(root.querySelector('#wallet')),
   };

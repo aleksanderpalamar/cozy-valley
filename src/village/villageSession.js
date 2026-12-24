@@ -92,6 +92,7 @@ export const createVillageSession = ({ store, presenter }) => {
 
   return {
     isOpen: () => panel !== null,
+    speaker: () => panel?.npcId ?? null,
     talk,
     close,
     choose,

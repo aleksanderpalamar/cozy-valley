@@ -16,6 +16,7 @@ const HOUSES = Object.freeze([
   Prop.SLATE_COTTAGE,
   Prop.LILAC_COTTAGE,
 ]);
+const EMBERS = Object.freeze({ x: 24, y: -10 });
 const CHIMNEY = Object.freeze({ x: 81, y: -112 });
 
 const isOpenWater = (map, column, row) =>
@@ -63,9 +64,31 @@ const createChimneySmoke = (scene, house) => {
     .setDepth(Depth.AIR);
 };
 
+const createEmbers = (scene, fireplace) => {
+  scene.add
+    .particles(
+      fireplace.column * TILE_SIZE + EMBERS.x,
+      (fireplace.row + 1) * TILE_SIZE + EMBERS.y,
+      TextureKey.PROPS,
+      {
+        frame: EffectFrame.GLINT,
+        frequency: 260,
+        lifespan: 900,
+        speedY: { min: -18, max: -8 },
+        speedX: { min: -6, max: 6 },
+        scale: { start: 1, end: 0.3 },
+        alpha: { start: 0.9, end: 0 },
+      },
+    )
+    .setDepth((fireplace.row + 1) * TILE_SIZE);
+};
+
 export const createAmbience = (scene, map) => {
   createWaterSparkles(scene, map);
   map.props
     .filter(({ type }) => HOUSES.includes(type))
     .forEach((house) => createChimneySmoke(scene, house));
+  map.props
+    .filter(({ type }) => type === Prop.FIREPLACE)
+    .forEach((fireplace) => createEmbers(scene, fireplace));
 };

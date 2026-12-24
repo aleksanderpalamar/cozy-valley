@@ -5,17 +5,17 @@ import {
   ExitId,
   REGIONS,
   RegionId,
+  createRegionMap,
   findExit,
   resolveArrival,
   resolveDestination,
 } from '../src/domain/regions.js';
 import { Terrain } from '../src/domain/terrain.js';
-import { createWorldMap } from '../src/domain/worldMap.js';
 import { reachableTiles, tileKey } from './support/reachableTiles.js';
 
 const { FARM, ROAD, VILLAGE } = RegionId;
-const mapOf = (regionId) => createWorldMap(REGIONS[regionId].rows).map;
-const regionIds = Object.values(RegionId);
+const mapOf = (regionId) => createRegionMap(regionId).map;
+const regionIds = [FARM, ROAD, VILLAGE];
 const exitIdsOf = (map) => [...new Set(map.exits.map(({ exitId }) => exitId))].sort();
 
 test('a estrada fica entre a fazenda e a vila, nos dois sentidos', () => {
@@ -30,7 +30,7 @@ test('a estrada fica entre a fazenda e a vila, nos dois sentidos', () => {
 
 test('cada mapa é válido e só tem as saídas ligadas a outra região', () => {
   assert.deepEqual(
-    regionIds.map((regionId) => createWorldMap(REGIONS[regionId].rows).ok),
+    regionIds.map((regionId) => createRegionMap(regionId).ok),
     [true, true, true],
   );
   assert.deepEqual(exitIdsOf(mapOf(FARM)), [ExitId.EAST]);

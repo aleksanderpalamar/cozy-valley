@@ -51,6 +51,9 @@ const walk = (routine, route, elapsedMs, isSolid) => {
   return isSolid(tileAt(next)) ? stand(routine, { facing }) : { ...walking, ...next };
 };
 
+export const isDelivering = ({ stopIndex, restMs }, route) =>
+  Boolean(route[stopIndex].isDelivery) && restMs > 0;
+
 export const createRoutine = (route) => ({
   ...centerOf(route[0]),
   stopIndex: 0,
