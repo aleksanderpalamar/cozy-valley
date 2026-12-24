@@ -51,6 +51,7 @@ export const createSaves = ({ store, page, onRestart, onLeave }) => {
 
   return {
     chooseTrip: title.chooseTrip,
+    isPlaying: () => session.isPlaying,
     stop() {
       stopWatching();
       return autosave.stop();

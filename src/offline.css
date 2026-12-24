@@ -1,0 +1,80 @@
+#offline {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 4px 10px;
+  transform: translateX(-50%);
+  border: 2px solid #83543f;
+  box-shadow: 0 0 0 2px #3a2a3d;
+  background: #f8e8c4;
+  color: #5f3b38;
+  font: 700 12px/1.4 ui-monospace, monospace;
+}
+
+#offline::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: #f3bb5d;
+}
+
+#offline[data-status='ready']::before {
+  background: #5c9a4c;
+}
+
+#offline:is([data-status='incomplete'], [data-status='update-failed'])::before {
+  background: #a93b45;
+}
+
+.offline-update {
+  flex: none;
+  padding: 4px 10px;
+  border: 2px solid #a9744a;
+  background: #f3bb5d;
+  color: #3a2a3d;
+  font: inherit;
+  cursor: pointer;
+}
+
+.offline-update:is(:hover, :focus-visible) {
+  border-color: #3a2a3d;
+  outline: none;
+  background: #fbe08d;
+}
+
+[data-screen='game'] #offline {
+  display: block;
+  top: 124px;
+  right: 16px;
+  bottom: auto;
+  left: auto;
+  max-width: 230px;
+  transform: none;
+  pointer-events: none;
+}
+
+[data-screen='game'] #offline::before {
+  margin-right: 8px;
+}
+
+[data-screen='game'] .offline-text::after {
+  content: ' ';
+}
+
+[data-screen='game'] #offline[data-news='false'],
+[data-screen='game'] .offline-update,
+[data-screen='title'] .offline-hint {
+  display: none;
+}
+
+#offline[hidden] {
+  display: none !important;
+}

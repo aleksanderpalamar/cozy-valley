@@ -5,6 +5,7 @@ import { createGameStore } from './gameStore.js';
 import { bindStatus } from './hud/bindStatus.js';
 import { createHud } from './hud/createHud.js';
 import { createKeyboardInput } from './input/keyboardInput.js';
+import { createOffline } from './offline/createOffline.js';
 import { createSaves } from './saves/createSaves.js';
 import { BootScene } from './scenes/BootScene.js';
 import { RegionScene } from './scenes/RegionScene.js';
@@ -21,11 +22,21 @@ const saves = createSaves({
   store,
   page: window,
   onRestart: (trip) => switchScene(game, trip.regionId, trip),
-  onLeave: () => switchScene(game, SceneKey.TITLE),
+  onLeave() {
+    switchScene(game, SceneKey.TITLE);
+    offline.connect();
+  },
+});
+const offline = createOffline({
+  page: window,
+  baseUrl: import.meta.env.BASE_URL,
+  isEnabled: import.meta.env.PROD,
+  isPlaying: saves.isPlaying,
 });
 const services = { status, hud, store, createInput: createKeyboardInput };
 
 bindStatus(store, hud);
+offline.connect();
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
