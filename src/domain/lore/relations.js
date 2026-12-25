@@ -31,7 +31,7 @@ export const RELATIONS = Object.freeze([
   relation(
     KINSHIP,
     [CORA, 'O Pingo é meu neto. Nada como um peixe e guarda areia no bolso como se fosse ouro.'],
-    [PINGO, 'A vovó Cora sabe a maré pelo cheiro! E sabe quando eu não lavei as patas, também pelo cheiro.'],
+    [PINGO, 'A vovó Cora sabe a maré pelo cheiro! E sabe quando eu não lavei os pés, também pelo cheiro.'],
   ),
   relation(
     FRIENDSHIP,

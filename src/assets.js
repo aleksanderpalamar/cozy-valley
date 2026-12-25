@@ -1,17 +1,18 @@
-import { FoxSheet } from './fox/foxSheets.js';
+import { HeroineSheet } from './people/heroineSheets.js';
 import { Season } from './domain/time/calendar.js';
 
 export const TextureKey = Object.freeze({
   TERRAIN: 'terrain',
   PROPS: 'props',
-  PLAYER: FoxSheet.PLAYER,
+  PLAYER: HeroineSheet.PLAYER,
   CROPS: 'crops',
   ITEMS: 'items',
   VILLAGERS: 'villagers',
   INTERIORS: 'interiors',
   ANIMALS: 'animals',
-  REST: FoxSheet.REST,
-  CARE: FoxSheet.CARE,
+  REST: HeroineSheet.REST,
+  CARE: HeroineSheet.CARE,
+  WORK: HeroineSheet.WORK,
   WEATHER: 'weather',
   FOG: 'fog',
   CLOUDS: 'clouds',
@@ -72,7 +73,6 @@ export const EffectFrame = Object.freeze({
 });
 
 export const ASSETS_PATH = `${import.meta.env.BASE_URL}assets`;
-export const VILLAGER_FRAME = Object.freeze({ frameWidth: 28, frameHeight: 34 });
 export const CROP_FRAME = Object.freeze({ frameWidth: 16, frameHeight: 24 });
 export const ITEM_FRAME = Object.freeze({ frameWidth: 16, frameHeight: 16 });
 export const ANIMAL_FRAME = Object.freeze({ frameWidth: 22, frameHeight: 22 });

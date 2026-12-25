@@ -13,7 +13,7 @@ const afterDark = during(DayPeriod.NIGHT, DayPeriod.LATE_NIGHT);
 export const VILLAGER_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze({
     intro:
-      'Croac! Cliente nova, que beleza! Sou o Bento. Vendo semente boa e compro colheita fresca. Pechincha? Só em dia de chuva!',
+      'Opa! {Cliente nova|Cliente novo|Gente nova}, que beleza! Sou o Bento. Vendo semente boa e compro colheita fresca. Pechincha? Só em dia de chuva!',
     idle: Object.freeze([
       said('O cogumelo no meu chapéu avisa quando vai chover. Hoje ele só quer cochilar. Vai levar alguma coisa, {nome}?'),
       said(
@@ -37,9 +37,9 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.AMORA]: Object.freeze({
     intro:
-      'Ora, se não é a raposinha da fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta cantina. Você tem o mesmo {folhinha?broto|jeito} teimoso dele.',
+      'Ora, se não é {a menina|o menino|a criança} da fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta cantina. Você tem o mesmo jeito teimoso dele{folhinha?, e a mesma folhinha na cabeça|}.',
     idle: Object.freeze([
-      said('Sente um pouco, querida. Horta e panela têm o mesmo segredo: paciência.'),
+      said('Sente um pouco, {querida|querido|meu bem}. Horta e panela têm o mesmo segredo: paciência.'),
       said(
         'A sopa ficou com gosto de antigamente. Seu avô ia pedir o terceiro prato, como sempre.',
         after(QuestId.SOUP),
@@ -48,7 +48,7 @@ export const VILLAGER_LINES = Object.freeze({
         'O Tico não larga aquela lanterna. Você faz bem para esta vila, sabia?',
         after(QuestId.SOUP, QuestId.LANTERN),
       ),
-      said('A lua já está na janela. Fique o tempo que quiser, querida, aqui ninguém conta as horas.', afterDark),
+      said('A lua já está na janela. Fique o tempo que quiser, {querida|querido|meu bem}, aqui ninguém conta as horas.', afterDark),
       said('Olhe só quem veio ver a tia! A Jasmim diz que é pelas flores do balcão. Eu finjo que acredito.', {
         near: NpcId.JASMIM,
       }),
@@ -56,7 +56,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.TICO]: Object.freeze({
     intro:
-      'Parada aí! Ah, é você, a raposa da fazenda! Eu sou o Tico, o maior explorador da vila. Tá, o menor também.',
+      '{Parada|Parado|Alto} aí! Ah, é você, {a menina|o menino|a pessoa nova} da fazenda! Eu sou o Tico, o maior explorador da vila. Tá, o menor também.',
     idle: Object.freeze([
       said(
         'Tem alguma coisa piscando na mata de noite. Eu ia lá ver... mas a Dona Amora está sem sopa, e ninguém explora de barriga vazia!',
@@ -77,7 +77,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.CELINA]: Object.freeze({
     intro:
-      'Silêncio, por gen… ah, uma visita! Perdão, é o costume. Celina, bibliotecária. Você deve ser a neta. Seu avô devolvia os livros em dia. Espero que seja de família.',
+      'Silêncio, por gen… ah, uma visita! Perdão, é o costume. Celina, bibliotecária. {Você deve ser a neta.|Você deve ser o neto.|Você veio da fazenda, não é?} Seu avô devolvia os livros em dia. Espero que seja de família.',
     idle: Object.freeze([
       said('Um boato é só um fato que ainda não preencheu a ficha. Se descobrir alguma coisa por aí, venha me contar.'),
       said('À noite eu leio com uma vela só. O livro rende mais quando a gente não corre.', afterDark),
@@ -91,7 +91,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.JASMIM]: Object.freeze({
     intro:
-      'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. {folhinha?Seu broto é lindo, sabia? Está com cara de quem quer sol.|Suas orelhas são lindas, sabia? Estão com cara de quem quer sol.}',
+      'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. {folhinha?Sua folhinha é linda, sabia? Está com cara de quem quer sol.|Seu cabelo é lindo, sabia? Está com cara de quem quer sol.}',
     idle: Object.freeze([
       said('Cada flor tem uma hora em que fica com a cor certa. O difícil é estar olhando bem nessa hora.'),
       said('No escuro toda flor é azul. Tentei pintar isso e gastei a tinta azul inteira.', afterDark),
@@ -105,7 +105,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.NILO]: Object.freeze({
     intro:
-      'Epa, olhe onde pisa! Brincadeira, pode pisar, essa pedra eu já catalogei. Nilo, restaurador! Bem-vinda a Alto-Lume. Seu avô falava tanto de você que quase pus “{nome}” numa coluna.',
+      'Epa, olhe onde pisa! Brincadeira, pode pisar, essa pedra eu já catalogei. Nilo, restaurador! {Bem-vinda|Bem-vindo|Boas-vindas} a Alto-Lume. Seu avô falava tanto de você que quase pus “{nome}” numa coluna.',
     idle: Object.freeze([
       said('Cada pedra caída tem um lugar de onde sente falta. Eu só ajudo a voltar.'),
       said(
@@ -133,7 +133,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.PINGO]: Object.freeze({
     intro:
-      'Você é a raposa! O Tico me contou! Eu sou o Pingo e tenho cento e doze conchas. Cento e treze. Achei uma agora, enquanto falava!',
+      'Você é {a moça|o moço|a pessoa nova} da fazenda! O Tico me contou! Eu sou o Pingo e tenho cento e doze conchas. Cento e treze. Achei uma agora, enquanto falava!',
     idle: Object.freeze([
       said('Se você encostar a concha no ouvido, dá para ouvir o mar. Se encostar no mar, dá para ouvir a concha. Eu testei.'),
       said('O colar ficou pronto! A vovó Cora disse que é o mais bonito que já viu, e ela já viu dois!', after(QuestId.NECKLACE)),

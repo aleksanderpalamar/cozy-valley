@@ -1,6 +1,6 @@
 import { Direction } from '../domain/direction.js';
 import { Activity } from '../domain/movement.js';
-import { MOTIONS, framesOf } from '../fox/motions.js';
+import { MOTIONS, framesOf } from '../people/motions.js';
 
 const SECOND = 1_000;
 const TURNS = Object.freeze([Direction.DOWN, Direction.RIGHT, Direction.UP, Direction.LEFT]);

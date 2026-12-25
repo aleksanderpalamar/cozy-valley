@@ -22,7 +22,7 @@ export const SEASON_LINES = Object.freeze({
     summer: 'No verão eu vendo tomate e reclamo do calor. O calor eu dou de graça.',
     autumn: 'Outono é a época em que todo mundo enche o baú. Eu também encho. De folhas, sem querer.',
     winter: 'No inverno a barraca fica magra: couve, rabanete, nabo e pão. Dá sopa todo dia. Alguém reclamou? Eu não.',
-    rain: 'Croac! Chuva! Eu avisei? Avisei! Hoje a pechincha é de verdade, mas só pelo prazer da conversa.',
+    rain: 'Opa! Chuva! Eu avisei? Avisei! Hoje a pechincha é de verdade, mas só pelo prazer da conversa.',
     snow: 'Neve no chapéu do cogumelo. Ele ficou elegante. Eu fiquei com frio. Entre, entre!',
   }),
   [NpcId.AMORA]: talk({
@@ -30,7 +30,7 @@ export const SEASON_LINES = Object.freeze({
     summer: 'Verão pede tomate e pouca conversa com o fogo. Hoje a sopa é fria, e o Bento pediu mais.',
     autumn: 'No outono seu avô trazia abóbora no carrinho e fingia que era presente. Era o preço do almoço.',
     winter: 'Inverno foi feito para panela grande. Couve, nabo e pinhão. O resto é companhia.',
-    rain: 'Ouça a chuva no telhado, querida. É a única visita que faz barulho e não quer nada em troca.',
+    rain: 'Ouça a chuva no telhado, {querida|querido|meu bem}. É a única visita que faz barulho e não quer nada em troca.',
     snow: 'Pus mais lenha. Quando neva, a porta fica encostada: ninguém precisa bater.',
   }),
   [NpcId.TICO]: talk({

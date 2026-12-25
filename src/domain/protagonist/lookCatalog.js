@@ -1,22 +1,46 @@
 export const LookPart = Object.freeze({
-  FUR: 'fur',
+  SKIN: 'skin',
+  HAIR_STYLE: 'hairStyle',
+  HAIR_COLOR: 'hairColor',
   OUTFIT: 'outfit',
   SCARF: 'scarf',
   HEADWEAR: 'headwear',
 });
 
+export const HairStyle = Object.freeze({
+  BOB: 'bob',
+  SHORT: 'short',
+  LONG: 'long',
+  BRAIDS: 'braids',
+  PONYTAIL: 'ponytail',
+  BUN: 'bun',
+  CURLY: 'curly',
+  AFRO: 'afro',
+});
+
 export const Headwear = Object.freeze({ LEAF: 'leaf', NONE: 'none' });
 
 export const LOOK_OPTIONS = Object.freeze({
-  [LookPart.FUR]: Object.freeze([
-    'orange',
+  [LookPart.SKIN]: Object.freeze([
+    'rosy',
+    'fair',
+    'golden',
+    'olive',
+    'tan',
+    'bronze',
+    'brown',
+    'deep',
+  ]),
+  [LookPart.HAIR_STYLE]: Object.freeze(Object.values(HairStyle)),
+  [LookPart.HAIR_COLOR]: Object.freeze([
+    'copper',
     'red',
     'honey',
-    'cocoa',
-    'rose',
-    'snow',
+    'chestnut',
+    'coffee',
+    'black',
     'silver',
-    'night',
+    'rose',
   ]),
   [LookPart.OUTFIT]: Object.freeze([
     'lake',
@@ -44,7 +68,9 @@ export const LOOK_OPTIONS = Object.freeze({
 export const LOOK_PARTS = Object.freeze(Object.keys(LOOK_OPTIONS));
 
 export const DEFAULT_LOOK = Object.freeze({
-  [LookPart.FUR]: 'orange',
+  [LookPart.SKIN]: 'fair',
+  [LookPart.HAIR_STYLE]: HairStyle.BRAIDS,
+  [LookPart.HAIR_COLOR]: 'copper',
   [LookPart.OUTFIT]: 'lake',
   [LookPart.SCARF]: 'sun',
   [LookPart.HEADWEAR]: Headwear.LEAF,

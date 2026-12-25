@@ -15,7 +15,7 @@ export const BENTO_SCENES = Object.freeze([
       ),
       [LOVE]: reply(
         'Não preciso de nada. Vim ver você.',
-        'Me ver? A mim? Sem lista? …Croac. Espera, vou puxar uma cadeira. Eu tenho cadeiras! Nunca usei com freguês.',
+        'Me ver? A mim? Sem lista? …Ora. Espera, vou puxar uma cadeira. Eu tenho cadeiras! Nunca usei com freguês.',
       ),
       [HASTE]: reply(
         'Tente baixar os preços.',
@@ -26,7 +26,7 @@ export const BENTO_SCENES = Object.freeze([
   }),
   scene('fathers-hat', {
     text: 'Este chapéu era do meu pai. É apertado, coça e esquenta. Todo mundo diz que eu fico igual a ele. Eu sorrio. Não sei se é elogio.',
-    hint: 'Ele tem carinho pelo pai e vontade de ser outro sapo.',
+    hint: 'Ele tem carinho pelo pai e vontade de ser outra pessoa.',
     answers: {
       [EMPATHY]: reply(
         'E você, gosta de ficar igual a ele?',
@@ -60,6 +60,6 @@ export const BENTO_SCENES = Object.freeze([
         'São. Uma sorte. Claro. Vou… guardar a lista. Mais alguma coisa? Um nabo?',
       ),
     },
-    forgiveness: 'Fiquei remoendo, confesso. Depois pensei: freguesa não volta para pedir desculpas. Amiga volta. Já passei você para a outra lista.',
+    forgiveness: 'Fiquei remoendo, confesso. Depois pensei: {freguesa|freguês|freguesia} não volta para pedir desculpas. {Amiga|Amigo|Amizade} volta. Já passei você para a outra lista.',
   }),
 ]);

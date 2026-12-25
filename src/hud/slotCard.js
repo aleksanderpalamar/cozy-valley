@@ -1,17 +1,17 @@
 import { createElement } from './elements.js';
-import { createFrameCanvas } from '../fox/foxCanvas.js';
-import { FoxSheet } from '../fox/foxSheets.js';
+import { createFrameCanvas } from '../people/peopleCanvas.js';
+import { HeroineSheet } from '../people/heroineSheets.js';
 import { SaveChoice } from '../saves/saveMessages.js';
 
 const ACTIVE_MARK = 'Partida aberta';
 
-const createPortrait = (look) => {
-  const { canvas, draw } = createFrameCanvas(FoxSheet.PLAYER, 'slot-portrait');
-  draw(look, 0);
+const createPortrait = (protagonist) => {
+  const { canvas, draw } = createFrameCanvas(HeroineSheet.PLAYER, 'slot-portrait');
+  draw(protagonist, 0);
   return canvas;
 };
 
-const createPickButton = ({ label, title, details, look, isActive, isEnabled }, onPick) => {
+const createPickButton = ({ label, title, details, protagonist, isActive, isEnabled }, onPick) => {
   const button = createElement('button', 'slot-pick');
   button.type = 'button';
   button.disabled = !isEnabled;
@@ -22,7 +22,7 @@ const createPickButton = ({ label, title, details, look, isActive, isEnabled }, 
     createElement('strong', 'slot-title', title),
     ...details.map((detail) => createElement('span', 'slot-detail', detail)),
   );
-  button.append(createPortrait(look), info);
+  button.append(createPortrait(protagonist), info);
   return button;
 };
 

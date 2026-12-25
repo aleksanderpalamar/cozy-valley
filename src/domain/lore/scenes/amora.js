@@ -11,7 +11,7 @@ export const AMORA_SCENES = Object.freeze([
     answers: {
       [EMPATHY]: reply(
         'Você parece cansada, Dona Amora.',
-        'Pareço, é? …Estou, querida. Estou cansada desde terça. Que alívio falar isso em voz alta. A panela já sabia.',
+        'Pareço, é? …Estou, {querida|querido|meu bem}. Estou cansada desde terça. Que alívio falar isso em voz alta. A panela já sabia.',
       ),
       [LOVE]: reply(
         'Eu raspo a panela. Sente um pouco.',
@@ -19,10 +19,10 @@ export const AMORA_SCENES = Object.freeze([
       ),
       [HASTE]: reply(
         'Acontece! É só fazer outra.',
-        'É. É só fazer outra. É sempre só fazer outra, não é? Deixe, querida. Eu faço.',
+        'É. É só fazer outra. É sempre só fazer outra, não é? Deixe, {querida|querido|meu bem}. Eu faço.',
       ),
     },
-    forgiveness: 'Voltou por causa da panela? Ah, menina. Eu também já disse “é só fazer outra” para muita gente. Venha, prove esta. Ficou melhor que a queimada.',
+    forgiveness: 'Voltou por causa da panela? Ah, {menina|menino|criança}. Eu também já disse “é só fazer outra” para muita gente. Venha, prove esta. Ficou melhor que a queimada.',
   }),
   scene('recipe', {
     text: 'Pediram a receita da minha avó para pôr na parede. Eu disse que perdi. Não perdi, está aqui no avental. É que tem a letra dela. É só isso que tem.',
@@ -34,11 +34,11 @@ export const AMORA_SCENES = Object.freeze([
       ),
       [RESPECT]: reply(
         'Então fica no avental. Ninguém precisa saber.',
-        'Fica. Você guarda bem um segredo, dá para ver pelas orelhas. Se um dia eu quiser mostrar, mostro. Se não, também está mostrada: está na sopa.',
+        'Fica. Você guarda bem um segredo, dá para ver nos olhos. Se um dia eu quiser mostrar, mostro. Se não, também está mostrada: está na sopa.',
       ),
       [HASTE]: reply(
         'É só copiar e pendurar a cópia.',
-        'Copiar. Pois é. Copio a receita, querida, mas quem copia o patinho? …Deixe para lá.',
+        'Copiar. Pois é. Copio a receita, {querida|querido|meu bem}, mas quem copia o patinho? …Deixe para lá.',
       ),
     },
     forgiveness: 'Eu fui ríspida, e você só queria ajudar. Olhe, vou lhe mostrar o patinho. Aqui. Viu? Agora você entende por que cópia não servia.',

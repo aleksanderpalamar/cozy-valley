@@ -1,5 +1,5 @@
-import { FACINGS } from '../fox/foxSheets.js';
-import { MOTIONS, framesOf } from '../fox/motions.js';
+import { FACINGS } from '../people/heroineSheets.js';
+import { MOTIONS, framesOf } from '../people/motions.js';
 
 export const animationKey = (activity, facing) => `player-${activity}-${facing}`;
 

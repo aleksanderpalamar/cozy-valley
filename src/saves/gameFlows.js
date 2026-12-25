@@ -25,7 +25,7 @@ export const createGameFlows = ({ picker, session, dialog, backup, backups }) =>
   };
 
   const isCreated = async (draft, place) =>
-    (await dialog.askFox(describeCreation(draft, place))) === SaveChoice.START &&
+    (await dialog.askLook(describeCreation(draft, place))) === SaveChoice.START &&
     draft.protagonist !== null;
 
   const startUnsaved = async (draft) =>

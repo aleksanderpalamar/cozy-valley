@@ -24,7 +24,7 @@ export const CHOICES = Object.freeze({
     ),
     both: answer(
       'Talvez as duas coisas sejam verdade.',
-      'Talvez. Saudade e zanga cabem na mesma panela, não é? É só não deixar uma queimar a outra. Obrigada, querida. Essa eu não tinha provado.',
+      'Talvez. Saudade e zanga cabem na mesma panela, não é? É só não deixar uma queimar a outra. Obrigada, {querida|querido|meu bem}. Essa eu não tinha provado.',
     ),
   }),
   [ChoiceId.FIRST_STEP]: choice({

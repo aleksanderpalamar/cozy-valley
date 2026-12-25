@@ -23,9 +23,9 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 
 **Dois caminhos.** Metade desceu com a pedra da fonte e fundou Flora-Lume. Metade atravessou o mar e prometeu escutar. Vésper seguiu a água da nascente e fez a casa onde ela brota: a fazenda.
 
-**O avô.** Neto de Vésper, viu a avó largar o serviço todo fim de tarde e não entendeu. Passou décadas contando horas em cadernos, recusou almoços e adiou uma viagem com Amora e Cora. No Ano Seco, sem nada para colher, subiu o morro e ficou uma tarde sentado. Depois limpou a nascente em onze anos, uma pedra por visita, quando poderia ter feito em uma semana. Embaixo da última pedra estava o badalo, que ele guardou para a neta em vez de terminar a história sozinho.
+**O avô.** Neto de Vésper, viu a avó largar o serviço todo fim de tarde e não entendeu. Passou décadas contando horas em cadernos, recusou almoços e adiou uma viagem com Amora e Cora. No Ano Seco, sem nada para colher, subiu o morro e ficou uma tarde sentado. Depois limpou a nascente em onze anos, uma pedra por visita, quando poderia ter feito em uma semana. Embaixo da última pedra estava o badalo, que ele guardou para quem viesse depois, em vez de terminar a história sozinho.
 
-**A raposinha.** Não chega atrasada nem deve nada a ninguém. Ela devolve a voz ao sino, reaproxima quem se afastou e decide o que fazer com o nome de Vésper e com a página de hoje.
+**Protagonista.** Neta, neto ou nenhum dos dois: quem joga escolhe a identidade, ou prefere não informar, e as falas acompanham. Não chega tarde nem deve nada a ninguém. Devolve a voz ao sino, reaproxima quem se afastou e decide o que fazer com o nome de Vésper e com a página de hoje.
 
 ## Cronologia
 
@@ -62,7 +62,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 - **A Noite sem Lume**: Numa só noite, as luzes de Alto-Lume se apagaram, e ninguém voltou a morar lá.
 - **O sino mudo**: O sino das ruínas está inteiro, mas falta o badalo. Alguém o soltou com cuidado: o gancho não está quebrado.
 - **A pedra da fonte**: Na praça das ruínas há uma base vazia, do tamanho exato da fonte de Flora-Lume.
-- **A estátua de orelhas pontudas**: As estátuas das ruínas têm orelhas de raposa e seguram uma lanterna.
+- **A estátua da lanterna**: As estátuas das ruínas seguram a lanterna com as duas mãos, do jeito que a sua família ainda segura.
 - **As caminhadas do avô**: Seu avô saía da fazenda na lua nova e voltava com as botas cobertas de pó cinza.
 - **A carta do avô**: Seu avô achou o badalo e o deixou na gruta, para você. “Não foi medo. Foi cuidado.”
 - **A luz da mata**: O que pisca na mata é um marco de pedra morno, no começo da trilha das ruínas.
@@ -90,7 +90,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 
 ### Bento
 
-*Sapo, comerciante.* Quarta geração na mesma barraca; o bisavô ajudou a trazer a fonte.
+*Comerciante. Bigode farto, boina verde com um cogumelo e avental de feira.* Quarta geração na mesma barraca; o bisavô ajudou a trazer a fonte.
 
 - **Valores:** Preço justo, prateleira cheia e um “bom dia” para cada freguês.
 - **Objetivo:** Manter a barraca viva sem virar mobília dela.
@@ -107,11 +107,11 @@ Histórias:
 - **Duvida:** A Noite sem Lume.
 - **Acredita ou ouviu contar:** A pedra da fonte; A nascente do orvalho; Os nichos do “um dia”; Os três combinados; O quarto combinado.
 - **Viu ou viveu:** A voz do sino; O livro das horas; O Ano Seco.
-- **Não sabe:** Os lumeiros; O sino mudo; A estátua de orelhas pontudas; As caminhadas do avô; A carta do avô; A luz da mata; O farol que acende só; A parede dos nomes; A carta da garrafa; A viagem de três; O terceiro prato; A última caminhada; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho; A outra margem.
+- **Não sabe:** Os lumeiros; O sino mudo; A estátua da lanterna; As caminhadas do avô; A carta do avô; A luz da mata; O farol que acende só; A parede dos nomes; A carta da garrafa; A viagem de três; O terceiro prato; A última caminhada; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho; A outra margem.
 
 ### Dona Amora
 
-*Coelha, cozinheira.* Neta de uma cozinheira vinda de Alto-Lume; amiga de infância do seu avô e da Cora.
+*Cozinheira. Coque prateado com um ramo de amoras, óculos redondos e xale.* Neta de uma cozinheira vinda de Alto-Lume; amiga de infância do seu avô e da Cora.
 
 - **Valores:** Mesa cheia, receita antiga e ninguém comendo sozinho.
 - **Objetivo:** Sentar-se à própria mesa com quem ainda está aqui.
@@ -127,12 +127,12 @@ Histórias:
 - **O domingo em que ele veio**: Depois do Ano Seco, seu avô apareceu para almoçar com anos de atraso. Amora perdoou, mas levou um tempo.
 
 - **Viu ou viveu:** As caminhadas do avô; A voz do sino; O livro das horas; A viagem de três; O terceiro prato; A primeira casa do orvalho; Os três combinados; O quarto combinado.
-- **Acredita ou ouviu contar:** Os lumeiros; A estátua de orelhas pontudas; A carta do avô; A última caminhada; O jantar das lanternas.
+- **Acredita ou ouviu contar:** Os lumeiros; A estátua da lanterna; A carta do avô; A última caminhada; O jantar das lanternas.
 - **Não sabe:** A Noite sem Lume; O sino mudo; A pedra da fonte; A luz da mata; O farol que acende só; A nascente do orvalho; A parede dos nomes; A carta da garrafa; O Ano Seco; Os nichos do “um dia”; Vésper, a sineira; A outra margem.
 
 ### Tico
 
-*Ouriço, carteiro e explorador.* Filho da carteira das estradas longas, que lhe manda cartões de toda parte.
+*Carteiro e explorador. Rapaz baixinho e sardento, de topete torto, chapéu de bolota e bolsa de cartas.* Filho da carteira das estradas longas, que lhe manda cartões de toda parte.
 
 - **Valores:** Entrega em dia, amizade e uma boa aventura.
 - **Objetivo:** Ver o que há no norte do próprio mapa.
@@ -148,11 +148,11 @@ Histórias:
 
 - **Viu ou viveu:** A luz da mata; A carta da garrafa; A voz do sino.
 - **Acredita ou ouviu contar:** A Noite sem Lume; A parede dos nomes; O terceiro prato; A outra margem; Vésper, a sineira; Os três combinados.
-- **Não sabe:** Os lumeiros; O sino mudo; A pedra da fonte; A estátua de orelhas pontudas; As caminhadas do avô; A carta do avô; O farol que acende só; A nascente do orvalho; O livro das horas; O Ano Seco; A viagem de três; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; A primeira casa do orvalho; O quarto combinado.
+- **Não sabe:** Os lumeiros; O sino mudo; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A carta do avô; O farol que acende só; A nascente do orvalho; O livro das horas; O Ano Seco; A viagem de três; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; A primeira casa do orvalho; O quarto combinado.
 
 ### Celina
 
-*Coruja, bibliotecária.* Veio de fora para arrumar três caixas de papéis e ficou vinte e dois anos.
+*Bibliotecária. Coque preso com um lápis, mecha branca, óculos grandes e um livro à mão.* Veio de fora para arrumar três caixas de papéis e ficou vinte e dois anos.
 
 - **Valores:** Exatidão, silêncio e fontes escritas.
 - **Objetivo:** Escrever a história do vale.
@@ -169,11 +169,11 @@ Histórias:
 
 - **Acredita ou ouviu contar:** Os lumeiros; A Noite sem Lume; A pedra da fonte; A parede dos nomes; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho.
 - **Duvida:** O farol que acende só; Os nichos do “um dia”; Os três combinados.
-- **Não sabe:** O sino mudo; A estátua de orelhas pontudas; As caminhadas do avô; A carta do avô; A luz da mata; A nascente do orvalho; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; A viagem de três; O terceiro prato; A última caminhada; A outra margem; O quarto combinado.
+- **Não sabe:** O sino mudo; A estátua da lanterna; As caminhadas do avô; A carta do avô; A luz da mata; A nascente do orvalho; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; A viagem de três; O terceiro prato; A última caminhada; A outra margem; O quarto combinado.
 
 ### Jasmim
 
-*Coelha, florista.* Sobrinha-neta da Amora, criada entre as panelas da cantina.
+*Florista. Cachos soltos com flores de jasmim e avental de jardim.* Sobrinha-neta da Amora, criada entre as panelas da cantina.
 
 - **Valores:** Delicadeza, cor e liberdade para mudar de ideia.
 - **Objetivo:** Pintar a luz do fim da tarde.
@@ -188,12 +188,12 @@ Histórias:
 - **Que cor era?**: Você contou a cor da tarde, e a Jasmim resolveu ver uma sem levar as tintas.
 
 - **Acredita ou ouviu contar:** A nascente do orvalho; A primeira casa do orvalho; A viagem de três; Os três combinados.
-- **Viu ou viveu:** A estátua de orelhas pontudas; O farol que acende só; As caminhadas do avô.
+- **Viu ou viveu:** A estátua da lanterna; O farol que acende só; As caminhadas do avô.
 - **Não sabe:** Os lumeiros; A Noite sem Lume; O sino mudo; A pedra da fonte; A carta do avô; A luz da mata; A parede dos nomes; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; O terceiro prato; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A outra margem; O quarto combinado.
 
 ### Nilo
 
-*Texugo, restaurador das ruínas.* Construtor famoso da cidade, largou a pressa quando derrubaram a sua rua.
+*Restaurador das ruínas. Barba preta com fios brancos, bandana vermelha e bolsa de ferramentas.* Construtor famoso da cidade, largou a pressa quando derrubaram a sua rua.
 
 - **Valores:** Trabalho bem feito, boa conversa e pedras com nome.
 - **Objetivo:** Devolver Alto-Lume a quem quiser visitar.
@@ -209,11 +209,11 @@ Histórias:
 
 - **Viu ou viveu:** O sino mudo; As caminhadas do avô; Os nichos do “um dia”; O jantar das lanternas; A última caminhada.
 - **Acredita ou ouviu contar:** A Noite sem Lume; Os lumeiros; A pedra da fonte; Vésper, a sineira; Os três combinados; O quarto combinado.
-- **Não sabe:** A estátua de orelhas pontudas; A carta do avô; A luz da mata; O farol que acende só; A nascente do orvalho; A parede dos nomes; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; A viagem de três; O terceiro prato; A primeira casa do orvalho; A outra margem.
+- **Não sabe:** A estátua da lanterna; A carta do avô; A luz da mata; O farol que acende só; A nascente do orvalho; A parede dos nomes; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; A viagem de três; O terceiro prato; A primeira casa do orvalho; A outra margem.
 
 ### Cora
 
-*Lontra, guardiã do farol.* Família de barqueiros que ficou na margem quando os outros atravessaram o mar.
+*Guardiã do farol. Trança prateada, chapéu de chuva amarelo e casaco de barqueira.* Família de barqueiros que ficou na margem quando os outros atravessaram o mar.
 
 - **Valores:** Liberdade, franqueza e respeito pela maré.
 - **Objetivo:** Estar em paz com o que não fez.
@@ -230,11 +230,11 @@ Histórias:
 
 - **Viu ou viveu:** O farol que acende só; As caminhadas do avô; O Ano Seco; A viagem de três; A última caminhada.
 - **Acredita ou ouviu contar:** A Noite sem Lume; A carta da garrafa; O terceiro prato; A outra margem; Os três combinados; O quarto combinado.
-- **Não sabe:** Os lumeiros; O sino mudo; A pedra da fonte; A estátua de orelhas pontudas; A carta do avô; A luz da mata; A nascente do orvalho; A parede dos nomes; A voz do sino; O livro das horas; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho.
+- **Não sabe:** Os lumeiros; O sino mudo; A pedra da fonte; A estátua da lanterna; A carta do avô; A luz da mata; A nascente do orvalho; A parede dos nomes; A voz do sino; O livro das horas; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho.
 
 ### Pingo
 
-*Lontra, catador de conchas.* Neto da Cora; o pai trabalha num barco e volta depois das chuvas.
+*Catador de conchas. Menino de sorriso banguela, bandana azul e camiseta listrada.* Neto da Cora; o pai trabalha num barco e volta depois das chuvas.
 
 - **Valores:** Regras das conchas, segredos bem guardados e sobremesa.
 - **Objetivo:** Juntar um monte de conchas para o pai voltar.
@@ -250,11 +250,11 @@ Histórias:
 
 - **Viu ou viveu:** O farol que acende só; A carta da garrafa; A voz do sino.
 - **Acredita ou ouviu contar:** A luz da mata; A viagem de três; A outra margem; Os três combinados.
-- **Não sabe:** Os lumeiros; A Noite sem Lume; O sino mudo; A pedra da fonte; A estátua de orelhas pontudas; As caminhadas do avô; A carta do avô; A nascente do orvalho; A parede dos nomes; O livro das horas; O Ano Seco; O terceiro prato; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho; O quarto combinado.
+- **Não sabe:** Os lumeiros; A Noite sem Lume; O sino mudo; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A carta do avô; A nascente do orvalho; A parede dos nomes; O livro das horas; O Ano Seco; O terceiro prato; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho; O quarto combinado.
 
 ### Breu
 
-*Toupeira, lampioneiro da gruta.* Trabalhou vinte anos numa mina que media a vida em turnos.
+*Lampioneiro da gruta. Bigode grisalho, óculos escuros e capacete com lâmpada.* Trabalhou vinte anos numa mina que media a vida em turnos.
 
 - **Valores:** Silêncio, delicadeza e pedir licença às pedras.
 - **Objetivo:** Cuidar das lâmpadas e, quem sabe, ver uma manhã.
@@ -271,7 +271,7 @@ Histórias:
 
 - **Viu ou viveu:** A nascente do orvalho; A parede dos nomes; A carta do avô; A voz do sino; O Ano Seco; Vésper, a sineira; A última caminhada.
 - **Acredita ou ouviu contar:** A Noite sem Lume; O sino mudo; Os nichos do “um dia”; Os três combinados; O quarto combinado.
-- **Não sabe:** Os lumeiros; A pedra da fonte; A estátua de orelhas pontudas; As caminhadas do avô; A luz da mata; O farol que acende só; A carta da garrafa; O livro das horas; A viagem de três; O terceiro prato; O jantar das lanternas; A primeira casa do orvalho; A outra margem.
+- **Não sabe:** Os lumeiros; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A luz da mata; O farol que acende só; A carta da garrafa; O livro das horas; A viagem de três; O terceiro prato; O jantar das lanternas; A primeira casa do orvalho; A outra margem.
 
 ## Relações
 
@@ -346,18 +346,18 @@ O vale muda, e mudar não é perder. A primavera recomeça sem ninguém mandar, 
 
 ## Laços
 
-Os quatro combinados viram gestos. Em cada cena (“Passar um tempo junto”), a raposinha pode **escutar** (empatia), **pedir licença** (respeito), **ficar** (amor) ou responder com **pressa**. A pressa nunca é maldade: é o conselho rápido que todo mundo já deu.
+Os quatro combinados viram gestos. Em cada cena (“Passar um tempo junto”), quem joga pode **escutar** (empatia), **pedir licença** (respeito), **ficar** (amor) ou responder com **pressa**. A pressa nunca é maldade: é o conselho rápido que todo mundo já deu.
 
 - **Reputação** é de cada morador e nasce do que foi vivido: capítulo ouvido vale 1, missão concluída e cena cuidada valem 2. Não diminui com o tempo nem com um tropeço.
-- **Karma** é o que ficou entre a raposinha e aquele morador: página em branco, boas sementes, tudo floresceu ou um nó para desfazer.
-- **Carisma** é da raposinha e cresce a cada gesto cuidado. Como “Boa companhia”, ela percebe o que o outro sente. Como “Ombro amigo”, já pode pedir desculpas no mesmo dia.
+- **Karma** é o que ficou entre ela e aquele morador: página em branco, boas sementes, tudo floresceu ou um nó para desfazer.
+- **Carisma** é de quem joga e cresce a cada gesto cuidado. Como “Boa companhia”, dá para perceber o que o outro sente. Como “Ombro amigo”, já pode pedir desculpas no mesmo dia.
 - **Perdão** vale tanto quanto acertar de primeira. Quem errou e voltou chega ao mesmo laço.
 - A mágoa muda a saudação e adia a próxima cena. Não fecha loja, não tranca missão, não muda preço e não tem prazo.
 - Nada disso rende moeda, item ou energia.
 
 | Morador | Cenas e o que está por trás delas |
 | --- | --- |
-| Bento | Ele não quer vender. Quer que alguém tenha vindo.<br>Ele tem carinho pelo pai e vontade de ser outro sapo.<br>Ele tem medo de que gostem só da barraca. |
+| Bento | Ele não quer vender. Quer que alguém tenha vindo.<br>Ele tem carinho pelo pai e vontade de ser outra pessoa.<br>Ele tem medo de que gostem só da barraca. |
 | Dona Amora | Não é pela sopa. Ela está cansada e não quer dar trabalho.<br>Ela não quer convencimento. Quer que a letra fique perto.<br>Saudade em festa pesa mais. Ela não quer que passe, só não quer carregar sozinha. |
 | Tico | Ele já riu de si mesmo antes que alguém risse. Está esperando a sua cara.<br>O erro já foi consertado. Falta ele se perdoar.<br>Ele tem orgulho dela e saudade ao mesmo tempo. Não quer que falem mal de ninguém. |
 | Celina | Ela não está brava. Sentiu-se invisível.<br>Ela já decidiu perdoar. Procura um jeito de fazer isso sem humilhar ninguém.<br>Ela não quer ser arrancada dali. Quer que o convite exista. |
@@ -382,6 +382,6 @@ A água doce liga o vale inteiro. A mesma nascente da gruta desce até o lago, o
 5. **Morador só fala de quem conhece**, e só do que viu, ouviu ou deduziu.
 6. **Vínculo muda o mundo.** Falas, objetos e rotinas (`habits.js`) refletem o que aconteceu.
 7. **Identificador não se renomeia.** Ele está nos saves. Para retirar um conteúdo, faça uma migração.
-8. **Cena tem duas respostas cuidadosas e uma apressada**, com um perdão escrito para aquele tropeço. Ninguém é humilhado, nem a raposinha.
+8. **Cena tem duas respostas cuidadosas e uma apressada**, com um perdão escrito para aquele tropeço. Ninguém é humilhado, nem quem joga.
 
 Os testes `tests/lore.test.js`, `tests/storyLore.test.js` e `tests/bonds.test.js` cobram essas regras e percorrem a história inteira para garantir que nada fica preso.

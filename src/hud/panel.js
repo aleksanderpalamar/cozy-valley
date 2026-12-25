@@ -1,13 +1,9 @@
+import { createVillagerPortrait } from '../people/peopleCanvas.js';
 import { createElement } from './elements.js';
 import { createOptionList } from './optionList.js';
 
 const HINT = 'W/S ou setas: escolher · E ou Enter: confirmar · Esc: sair';
 
-const createPortrait = (spriteRow) => {
-  const portrait = createElement('span', 'panel-portrait');
-  portrait.style.setProperty('--row', String(spriteRow));
-  return portrait;
-};
 
 const createSpeech = ({ speaker, text, isError }) => {
   const heading = createElement('h2', 'panel-name', speaker.name);
@@ -32,9 +28,9 @@ export const createPanel = (container) => {
       container.hidden = panel === null;
       if (panel === null) return;
       container.replaceChildren(
-        ...(panel.speaker.spriteRow === undefined
+        ...(panel.speaker.portrait === undefined
           ? []
-          : [createPortrait(panel.speaker.spriteRow)]),
+          : [createVillagerPortrait(panel.speaker.portrait, 'panel-portrait')]),
         createSpeech(panel),
         createOptionList(panel, (index) => choose(index)),
         createElement('p', 'panel-hint', HINT),

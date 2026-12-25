@@ -6,9 +6,9 @@ import {
   ITEM_FRAME,
   SEASON_ATTIRE,
   TextureKey,
-  VILLAGER_FRAME,
 } from '../assets.js';
-import { dressFox } from '../fox/foxTextures.js';
+import { dressHeroine } from '../people/heroineTextures.js';
+import { paintVillagers } from '../people/villagerTextures.js';
 import { SceneKey } from './sceneKeys.js';
 
 export class BootScene extends Phaser.Scene {
@@ -28,7 +28,6 @@ export class BootScene extends Phaser.Scene {
     this.load.atlas(TextureKey.PROPS, 'props.png', 'props.json');
     this.load.spritesheet(TextureKey.CROPS, 'crops.png', CROP_FRAME);
     this.load.spritesheet(TextureKey.ITEMS, 'items.png', ITEM_FRAME);
-    this.load.spritesheet(TextureKey.VILLAGERS, 'villagers.png', VILLAGER_FRAME);
     this.load.spritesheet(TextureKey.ANIMALS, 'animals.png', ANIMAL_FRAME);
     this.loadSeasons();
   }
@@ -41,7 +40,8 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
-    dressFox(this.textures, this.store);
+    dressHeroine(this.textures, this.store);
+    paintVillagers(this.textures, TextureKey.VILLAGERS);
     const missing = Object.values(TextureKey).filter((key) => !this.textures.exists(key));
     if (missing.length > 0) {
       this.status.show(`Falha ao carregar: ${missing.join(', ')}. Recarregue a página.`);

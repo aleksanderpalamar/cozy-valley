@@ -7,7 +7,7 @@ import { REGIONS, RegionId, createRegionMap } from '../src/domain/regions.js';
 const arriveAt = (regionId, resumeAt) =>
   resolveTripArrival(regionId, createRegionMap(regionId).map, { regionId, resumeAt });
 
-test('retoma a posição exata onde a raposinha parou', () => {
+test('retoma a posição exata onde a personagem parou', () => {
   const { map } = createRegionMap(RegionId.FARM);
   const resumeAt = { column: map.spawn.column + 0.25, row: map.spawn.row - 0.3, facing: Direction.LEFT };
   assert.deepEqual(arriveAt(RegionId.FARM, resumeAt), resumeAt);

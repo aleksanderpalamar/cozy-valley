@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 11;
+export const SAVE_VERSION = 12;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -90,6 +90,35 @@ const addProtagonist = (data) => ({
   },
 });
 
+const human = (skin, hairColor) => Object.freeze({ skin, hairColor });
+
+const HUMAN_TRAITS = Object.freeze({
+  orange: human('fair', 'copper'),
+  red: human('rosy', 'red'),
+  honey: human('golden', 'honey'),
+  cocoa: human('brown', 'coffee'),
+  rose: human('rosy', 'rose'),
+  snow: human('fair', 'silver'),
+  silver: human('olive', 'silver'),
+  night: human('tan', 'black'),
+});
+
+const humanizeLook = ({ fur, ...clothes }) => ({
+  ...HUMAN_TRAITS[fur],
+  hairStyle: 'braids',
+  ...clothes,
+});
+
+const humanizeProtagonist = (data) => ({
+  ...data,
+  protagonist: {
+    ...data.protagonist,
+    physique: 'type-a',
+    gender: 'undisclosed',
+    look: humanizeLook(data.protagonist?.look ?? {}),
+  },
+});
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -101,4 +130,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   8: listNpcsOnce,
   9: addSeasons,
   10: addProtagonist,
+  11: humanizeProtagonist,
 });

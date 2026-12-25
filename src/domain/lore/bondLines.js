@@ -5,7 +5,7 @@ const lines = (texts) => Object.freeze(texts);
 export const BOND_LINES = Object.freeze({
   [QuestId.TABLE]: lines({
     offer:
-      'Querida, você passa pela praia de vez em quando, não passa? Leve um recado à Cora por mim: tem almoço ao meio-dia, com cadeira. Para ela. Quando ela quiser.',
+      '{Querida|Querido|Meu bem}, você passa pela praia de vez em quando, não passa? Leve um recado à Cora por mim: tem almoço ao meio-dia, com cadeira. Para ela. Quando ela quiser.',
     accepted: 'Não diga que eu fiquei nervosa. Diga só que a cadeira é confortável.',
     waiting: 'Falou com a Cora? Sem pressa. Já esperei quarenta anos, espero mais uma maré.',
     ready: 'Você está com cheiro de sal. Então foi lá? E ela… o que ela disse?',
@@ -15,7 +15,7 @@ export const BOND_LINES = Object.freeze({
   }),
   [QuestId.VERSIONS]: lines({
     offer:
-      'Faz um favor para um texugo covarde? Leva um destes pratos para a Celina, na biblioteca. Se ela rir de mim, me conta com jeitinho.',
+      'Faz um favor para um construtor covarde? Leva um destes pratos para a Celina, na biblioteca. Se ela rir de mim, me conta com jeitinho.',
     accepted: 'Embrulhei no jornal. Cuidado: ele aguentou mais de cem anos, mas nunca andou na sua mochila.',
     waiting: 'Já entregou o prato? Não? Ótimo. Quer dizer, que pena. Quer dizer, sem pressa.',
     ready: 'Você está com cara de quem viu a Celina levantar da cadeira. O que ela disse do meu prato?',
@@ -31,7 +31,7 @@ export const BOND_LINES = Object.freeze({
     ready: 'Você voltou da gruta! Ele… jogou a caixinha longe? Pode falar. Eu sou forte. Mais ou menos.',
     deliver: 'Contar o que o Breu disse',
     delivered:
-      'Eu posso voltar? E ele vai me mostrar onde pisar? Croac! Aquelas moedas separadas, já sei para que servem: vou comprar pão para levar. Pão não se leva em caixinha.',
+      'Eu posso voltar? E ele vai me mostrar onde pisar? Ora! Aquelas moedas separadas, já sei para que servem: vou comprar pão para levar. Pão não se leva em caixinha.',
   }),
   [QuestId.REPLY]: lines({
     offer:

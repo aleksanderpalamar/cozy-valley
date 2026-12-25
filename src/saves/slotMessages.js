@@ -1,4 +1,4 @@
-import { DEFAULT_LOOK } from '../domain/protagonist/lookCatalog.js';
+import { createProtagonist } from '../domain/protagonist/protagonist.js';
 import { REGIONS, RegionId } from '../domain/regions.js';
 import { LoadStatus } from './loadResult.js';
 import { SaveChoice, formatDate, option } from './saveMessages.js';
@@ -91,7 +91,7 @@ export const describeSlots = (purpose, slots, { activeSlotId, isPlaying }) => ({
     status: slot.status,
     isActive: slot.slotId === activeSlotId,
     isEnabled: ENABLED_STATUSES[purpose].includes(slot.status),
-    look: slot.save?.data.protagonist.look ?? DEFAULT_LOOK,
+    protagonist: slot.save?.data.protagonist ?? createProtagonist(),
     canErase: slot.status !== LoadStatus.EMPTY,
     ...describeContent(slot),
   })),

@@ -86,7 +86,7 @@ test('cada morador tem uma trajetória própria, com dúvida, escolha e um jeito
     assert.ok(own.length >= 4, npcId);
     assert.ok(own.some(({ choiceId }) => choiceId !== null), npcId);
     assert.ok(STORY_LINES[npcId].length >= 4, npcId);
-    ['kind', 'roots', 'values', 'goal', 'conflict', 'care', 'time'].forEach((field) =>
+    ['appearance', 'roots', 'values', 'goal', 'conflict', 'care', 'time'].forEach((field) =>
       assert.ok(PROFILES[npcId][field], `${npcId} ${field}`),
     );
   });

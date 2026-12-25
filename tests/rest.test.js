@@ -99,7 +99,7 @@ test('desistir de deitar não avança nada', () => {
   assert.equal(store.state, before);
 });
 
-test('ao acordar, a raposinha comenta a hora ou o dia novo', () => {
+test('ao acordar, ela comenta a hora ou o dia novo', () => {
   const wakesAt = { day: 5, minutes: atTime(6) };
   assert.match(greetWaking({ minutes: null, wakesAt }, { name: 'Flora' }), /Flora.*dia 5/);
   assert.match(greetWaking({ minutes: 30, wakesAt }, { name: 'Flora' }), /06:00/);

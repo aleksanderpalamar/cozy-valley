@@ -17,7 +17,7 @@ test('continuar mostra três slots e só habilita os ocupados', async (t) => {
   ]);
   const [empty, occupied] = asked[0].slots;
   assert.equal(empty.title, 'Vazio');
-  assert.equal(occupied.title, 'Raposinha');
+  assert.equal(occupied.title, 'Ari');
   assert.match(occupied.details.join(' '), /Vila de Flora-Lume.*\d{2}\/\d{2}\/\d{4}.*\d{2}:\d{2}.*145 moedas/);
 });
 

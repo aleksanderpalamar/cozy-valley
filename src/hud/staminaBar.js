@@ -1,13 +1,13 @@
 import { StaminaLevel, staminaLevelOf } from '../domain/stamina.js';
 import { MAX_STAMINA } from '../domain/staminaConfig.js';
-import { createSheetCanvas } from '../fox/foxCanvas.js';
-import { FoxSheet } from '../fox/foxSheets.js';
+import { createSheetCanvas } from '../people/peopleCanvas.js';
+import { HeroineSheet } from '../people/heroineSheets.js';
 import { createElement } from './elements.js';
 
 const LEVEL_LABELS = Object.freeze({
-  [StaminaLevel.HIGH]: 'disposta',
-  [StaminaLevel.MEDIUM]: 'um pouco cansada',
-  [StaminaLevel.LOW]: 'cansada',
+  [StaminaLevel.HIGH]: 'com disposição',
+  [StaminaLevel.MEDIUM]: 'com um pouco de cansaço',
+  [StaminaLevel.LOW]: 'com cansaço',
 });
 
 export const createStaminaBar = (container) => {
@@ -16,7 +16,7 @@ export const createStaminaBar = (container) => {
   const track = createElement('span', 'stamina-track');
   const text = createElement('span', 'stamina-text');
   const face = createElement('span', 'stamina-face');
-  const { canvas, draw } = createSheetCanvas(FoxSheet.FACES, 'stamina-faces');
+  const { canvas, draw } = createSheetCanvas(HeroineSheet.FACES, 'stamina-faces');
   let shown = null;
 
   track.append(fill, text);
@@ -26,9 +26,9 @@ export const createStaminaBar = (container) => {
   container.setAttribute('aria-valuemax', String(MAX_STAMINA));
 
   return {
-    dress({ name, look }) {
-      draw(look);
-      container.setAttribute('aria-label', `Energia de ${name}`);
+    dress(protagonist) {
+      draw(protagonist);
+      container.setAttribute('aria-label', `Energia de ${protagonist.name}`);
     },
     render(stamina) {
       const points = Math.round(stamina);

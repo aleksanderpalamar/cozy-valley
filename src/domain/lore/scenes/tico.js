@@ -49,7 +49,7 @@ export const TICO_SCENES = Object.freeze([
     answers: {
       [RESPECT]: reply(
         'Quer ler para mim ou prefere guardar?',
-        'Guardar. Mas posso mostrar a montanha! Olha o tamanho dela! E aqui, no cantinho, ela desenhou um ouriço. Sou eu. Ela lembrou do espinho torto.',
+        'Guardar. Mas posso mostrar a montanha! Olha o tamanho dela! E aqui, no cantinho, ela desenhou um menino de chapéu. Sou eu. Ela lembrou do topete torto.',
       ),
       [LOVE]: reply(
         'Enquanto “qualquer dia” não chega, tem lanche lá em casa.',

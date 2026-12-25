@@ -62,7 +62,7 @@ export const WILDS_POINTS = Object.freeze({
     at(RegionId.RUINS, Prop.STATUE, 15, 23),
     [
       {
-        text: 'Uma figura de pedra segura uma lanterna. O rosto se apagou com a chuva, mas as orelhas continuam lá: pontudas, iguaizinhas às suas.',
+        text: 'Uma figura de pedra segura uma lanterna. O rosto se apagou com a chuva, mas o jeito continua lá: as duas mãos juntas e a cabeça de lado, igualzinho ao seu.',
       },
     ],
     { facts: [FactId.FOX_STATUE] },

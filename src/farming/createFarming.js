@@ -3,6 +3,7 @@ import { Direction } from '../domain/direction.js';
 import { seasonOf } from '../domain/time/calendar.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
+import { Gesture } from '../player/gestures.js';
 import { createActionEffects } from './actionEffects.js';
 import { describePlanting } from './describeSeed.js';
 import { createFarmingSession } from './farmingSession.js';
@@ -12,7 +13,7 @@ import { createTargetMarker } from './targetMarker.js';
 const MESSAGE_DURATION_MS = 2200;
 const PLANTING_DURATION_MS = 4500;
 
-const createPresenter = (scene, { map, attire, hotbar, announcer, store }) => {
+const createPresenter = (scene, { map, attire, player, hotbar, announcer, store }) => {
   const plotsView = createPlotsView(scene, { map, attire });
   const effects = createActionEffects(scene);
 
@@ -24,6 +25,7 @@ const createPresenter = (scene, { map, attire, hotbar, announcer, store }) => {
         announcer.announce(FAILURE_MESSAGES[result.reason], MESSAGE_DURATION_MS);
         return;
       }
+      player.perform(Gesture.WORK);
       effects.play(result, target);
       const notice = result.planted ? describePlanting(store.state, result.planted) : null;
       if (notice !== null) {

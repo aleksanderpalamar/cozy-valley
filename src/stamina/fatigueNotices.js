@@ -6,12 +6,12 @@ import { StaminaLevel, staminaLevelOf } from '../domain/stamina.js';
 const NOTICE_DURATION_MS = 4200;
 
 const STAMINA_NOTICES = Object.freeze({
-  [StaminaLevel.LOW]: 'As patinhas estão pesadas… Um lanche ou um cochilo cairiam bem.',
+  [StaminaLevel.LOW]: 'As pernas estão pesadas… Um lanche ou um cochilo cairiam bem.',
 });
 const LOAD_NOTICES = Object.freeze({
-  [LoadLevel.HEAVY]: 'Você está ficando pesada e vai andar mais devagar. O baú de casa pode guardar uma parte.',
-  [LoadLevel.FULL]: 'Você está ficando muito pesada! Que tal guardar alguns itens no baú de casa?',
-  [LoadLevel.OVER]: 'Você está pesada demais! Guarde alguns itens no baú de casa para andar melhor.',
+  [LoadLevel.HEAVY]: 'A mochila está ficando pesada e deixa o passo mais lento. O baú de casa pode guardar uma parte.',
+  [LoadLevel.FULL]: 'A mochila está ficando muito pesada! Que tal guardar alguns itens no baú de casa?',
+  [LoadLevel.OVER]: 'A mochila está pesada demais! Guarde alguns itens no baú de casa para andar melhor.',
 });
 
 const SATIETY_NOTICES = Object.freeze({

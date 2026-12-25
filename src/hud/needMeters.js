@@ -4,12 +4,12 @@ import { createElement } from './elements.js';
 
 const LEVEL_LABELS = Object.freeze({
   [Need.SATIETY]: Object.freeze({
-    [NeedLevel.HIGH]: 'satisfeita',
+    [NeedLevel.HIGH]: 'sem fome',
     [NeedLevel.MEDIUM]: 'aceitaria um lanche',
     [NeedLevel.LOW]: 'com fome',
   }),
   [Need.HYDRATION]: Object.freeze({
-    [NeedLevel.HIGH]: 'hidratada',
+    [NeedLevel.HIGH]: 'sem sede',
     [NeedLevel.MEDIUM]: 'aceitaria um gole',
     [NeedLevel.LOW]: 'com sede',
   }),

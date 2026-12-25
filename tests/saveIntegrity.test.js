@@ -5,7 +5,7 @@ import { createGameState } from '../src/domain/gameState.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { SaveProblem, createSaveCodec } from '../src/saves/saveCodec.js';
 import { SAVE_SECTIONS, findSaveIssues } from '../src/saves/saveSchema.js';
-import { createAdvancedState, withMigratedSeasons } from './support/saveFixtures.js';
+import { createAdvancedState, withMigratedDefaults } from './support/saveFixtures.js';
 
 const codec = createSaveCodec();
 const oldCodec = createSaveCodec({ version: 8, migrations: {}, findIssues: () => [] });
@@ -61,7 +61,7 @@ test('um save da versão anterior, com a soma antiga, abre inteiro', () => {
   const save = viaJson(oldCodec.seal({ data: dataWith(), revision: 5, savedAt: 10 }));
   const opened = codec.open(save);
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data), withMigratedSeasons(createAdvancedState()));
+  assert.deepEqual(restoreGameState(opened.save.data), withMigratedDefaults(createAdvancedState()));
   save.data.balance += 1;
   assert.equal(codec.open(save).problem, SaveProblem.CORRUPTED);
 });

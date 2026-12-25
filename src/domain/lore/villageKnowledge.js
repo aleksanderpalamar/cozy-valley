@@ -19,7 +19,7 @@ export const VILLAGE_KNOWLEDGE = Object.freeze({
     ),
     [FactId.FOUNTAIN_STONE]: knows(
       BELIEVES,
-      'Meu bisavô contava que ajudou a rolar uma pedra enorme até a praça. Achei que era história de sapo velho. Aposto que era a fonte!',
+      'Meu bisavô contava que ajudou a rolar uma pedra enorme até a praça. Achei que era história de velho contador. Aposto que era a fonte!',
     ),
     [FactId.DEW_SPRING]: knows(
       BELIEVES,
@@ -36,7 +36,7 @@ export const VILLAGE_KNOWLEDGE = Object.freeze({
       'Toda lua nova seu avô calçava as botas e subia para as ruínas. Voltava coberto de pó cinza, pedia o terceiro prato e só dizia: “Quase, Amora. Quase.”',
       {
         when: afterLetter,
-        text: 'Então era isso o “quase”… Ele achou o que procurava e guardou para você. Aquele teimoso. Me passe o pano, querida, foi a cebola.',
+        text: 'Então era isso o “quase”… Ele achou o que procurava e guardou para você. Aquele teimoso. Me passe o pano, {querida|querido|meu bem}, foi a cebola.',
       },
     ),
     [FactId.LUMEIROS]: knows(
@@ -45,7 +45,7 @@ export const VILLAGE_KNOWLEDGE = Object.freeze({
     ),
     [FactId.FOX_STATUE]: knows(
       BELIEVES,
-      'Orelhas iguais às suas? Seu avô dizia que a família dele morava aqui “desde antes de aqui ser aqui”. A gente ria.',
+      'Segura a lanterna igual a você? Seu avô dizia que a família dele morava aqui “desde antes de aqui ser aqui”. A gente ria.',
     ),
     [FactId.GRANDFATHER_LETTER]: knows(
       BELIEVES,

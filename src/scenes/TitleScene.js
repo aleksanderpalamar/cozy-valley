@@ -15,7 +15,7 @@ import { SceneKey } from './sceneKeys.js';
 
 const FADE_MS = 280;
 const SHADOW_ALPHA = 0.8;
-const FOX = Object.freeze({ column: 21.5, row: 15 });
+const HEROINE = Object.freeze({ column: 21.5, row: 15 });
 const VIEW = Object.freeze({ column: 21, row: 13.5 });
 const DRIFT = Object.freeze({ pixels: 24, durationMs: 14_000 });
 
@@ -37,22 +37,22 @@ export class TitleScene extends Phaser.Scene {
     createRegionGround(this, map, REGIONS[RegionId.FARM]);
     createPropSprites(this, map);
     createAmbience(this, map);
-    this.createFox();
+    this.createHeroine();
     this.setUpCamera({ width: map.columns * TILE_SIZE, height: map.rows * TILE_SIZE });
     this.status.hide();
     this.waitForTrip();
   }
 
-  createFox() {
-    const { x, y } = toPixels(FOX);
+  createHeroine() {
+    const { x, y } = toPixels(HEROINE);
     registerPlayerAnimations(this.anims);
-    const fox = this.add.sprite(x, y, TextureKey.PLAYER);
-    const feet = y + fox.height / 2;
+    const heroine = this.add.sprite(x, y, TextureKey.PLAYER);
+    const feet = y + heroine.height / 2;
     this.add
       .image(x, feet - 1, TextureKey.PROPS, EffectFrame.SHADOW)
       .setAlpha(SHADOW_ALPHA)
       .setDepth(Depth.GROUND_DECORATION);
-    fox.setDepth(feet).play(animationKey(Activity.IDLE, Direction.DOWN));
+    heroine.setDepth(feet).play(animationKey(Activity.IDLE, Direction.DOWN));
   }
 
   setUpCamera(world) {

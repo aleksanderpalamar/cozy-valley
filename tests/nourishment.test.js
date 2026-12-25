@@ -53,7 +53,7 @@ test('a última unidade some do espaço, e o vazio não alimenta', () => {
   assert.equal(consumeAt(carrying([stack(ItemId.STONE, 1)]), 0).reason, FailureReason.NOT_USABLE);
 });
 
-test('satisfeita, a raposinha guarda a comida em vez de desperdiçar', () => {
+test('satisfeita, ela guarda a comida em vez de desperdiçar', () => {
   const state = carrying([stack(ItemId.PUMPKIN, 1)], full);
   assert.equal(consumeAt(state, 0).reason, FailureReason.NOT_HUNGRY);
   const almost = { ...state, needs: { satiety: 98, hydration: 99 } };

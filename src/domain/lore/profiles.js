@@ -4,7 +4,7 @@ const profile = (details) => Object.freeze(details);
 
 export const PROFILES = Object.freeze({
   [NpcId.BENTO]: profile({
-    kind: 'sapo',
+    appearance: 'Bigode farto, boina verde com um cogumelo e avental de feira.',
     roots: 'Quarta geração na mesma barraca; o bisavô ajudou a trazer a fonte.',
     values: 'Preço justo, prateleira cheia e um “bom dia” para cada freguês.',
     goal: 'Manter a barraca viva sem virar mobília dela.',
@@ -13,7 +13,7 @@ export const PROFILES = Object.freeze({
     time: 'Mede o dia em fregueses. Está aprendendo que nem toda hora tem preço.',
   }),
   [NpcId.AMORA]: profile({
-    kind: 'coelha',
+    appearance: 'Coque prateado com um ramo de amoras, óculos redondos e xale.',
     roots: 'Neta de uma cozinheira vinda de Alto-Lume; amiga de infância do seu avô e da Cora.',
     values: 'Mesa cheia, receita antiga e ninguém comendo sozinho.',
     goal: 'Sentar-se à própria mesa com quem ainda está aqui.',
@@ -22,7 +22,7 @@ export const PROFILES = Object.freeze({
     time: 'Conta o tempo em panelas. Descobriu tarde que a comida sentada tem outro gosto.',
   }),
   [NpcId.TICO]: profile({
-    kind: 'ouriço',
+    appearance: 'Rapaz baixinho e sardento, de topete torto, chapéu de bolota e bolsa de cartas.',
     roots: 'Filho da carteira das estradas longas, que lhe manda cartões de toda parte.',
     values: 'Entrega em dia, amizade e uma boa aventura.',
     goal: 'Ver o que há no norte do próprio mapa.',
@@ -31,7 +31,7 @@ export const PROFILES = Object.freeze({
     time: 'Acha que a vida grande começa “em breve” e vive uma bem boa enquanto isso.',
   }),
   [NpcId.CELINA]: profile({
-    kind: 'coruja',
+    appearance: 'Coque preso com um lápis, mecha branca, óculos grandes e um livro à mão.',
     roots: 'Veio de fora para arrumar três caixas de papéis e ficou vinte e dois anos.',
     values: 'Exatidão, silêncio e fontes escritas.',
     goal: 'Escrever a história do vale.',
@@ -40,7 +40,7 @@ export const PROFILES = Object.freeze({
     time: 'Arquiva o passado com carinho e dá ao presente cinco minutos que duram uma hora.',
   }),
   [NpcId.JASMIM]: profile({
-    kind: 'coelha',
+    appearance: 'Cachos soltos com flores de jasmim e avental de jardim.',
     roots: 'Sobrinha-neta da Amora, criada entre as panelas da cantina.',
     values: 'Delicadeza, cor e liberdade para mudar de ideia.',
     goal: 'Pintar a luz do fim da tarde.',
@@ -49,7 +49,7 @@ export const PROFILES = Object.freeze({
     time: 'Vive tentando segurar a hora bonita e começa a só olhar para ela.',
   }),
   [NpcId.NILO]: profile({
-    kind: 'texugo',
+    appearance: 'Barba preta com fios brancos, bandana vermelha e bolsa de ferramentas.',
     roots: 'Construtor famoso da cidade, largou a pressa quando derrubaram a sua rua.',
     values: 'Trabalho bem feito, boa conversa e pedras com nome.',
     goal: 'Devolver Alto-Lume a quem quiser visitar.',
@@ -58,7 +58,7 @@ export const PROFILES = Object.freeze({
     time: 'Já correu. Agora levanta uma pedra por dia e vê a sombra andar.',
   }),
   [NpcId.CORA]: profile({
-    kind: 'lontra',
+    appearance: 'Trança prateada, chapéu de chuva amarelo e casaco de barqueira.',
     roots: 'Família de barqueiros que ficou na margem quando os outros atravessaram o mar.',
     values: 'Liberdade, franqueza e respeito pela maré.',
     goal: 'Estar em paz com o que não fez.',
@@ -67,7 +67,7 @@ export const PROFILES = Object.freeze({
     time: 'Segue a maré: cheia para histórias, vazante para conchas.',
   }),
   [NpcId.PINGO]: profile({
-    kind: 'lontra',
+    appearance: 'Menino de sorriso banguela, bandana azul e camiseta listrada.',
     roots: 'Neto da Cora; o pai trabalha num barco e volta depois das chuvas.',
     values: 'Regras das conchas, segredos bem guardados e sobremesa.',
     goal: 'Juntar um monte de conchas para o pai voltar.',
@@ -76,7 +76,7 @@ export const PROFILES = Object.freeze({
     time: 'O tempo dele é agora. A espera é que o obriga a fazer contas.',
   }),
   [NpcId.BREU]: profile({
-    kind: 'toupeira',
+    appearance: 'Bigode grisalho, óculos escuros e capacete com lâmpada.',
     roots: 'Trabalhou vinte anos numa mina que media a vida em turnos.',
     values: 'Silêncio, delicadeza e pedir licença às pedras.',
     goal: 'Cuidar das lâmpadas e, quem sabe, ver uma manhã.',

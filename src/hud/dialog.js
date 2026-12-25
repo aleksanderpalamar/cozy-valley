@@ -1,4 +1,4 @@
-import { createFoxEditor } from '../creation/foxEditor.js';
+import { createLookEditor } from '../creation/lookEditor.js';
 import { createElement } from './elements.js';
 import { createSlotCard } from './slotCard.js';
 
@@ -53,7 +53,7 @@ export const createDialog = (element, { onOpen = () => {} } = {}) => {
       return element.open;
     },
     ask: (content) => present(content, (choose) => [createOptionList(content.options, choose)]),
-    askFox: (content) => present(content, (choose) => [createFoxEditor(content, choose)]),
+    askLook: (content) => present(content, (choose) => [createLookEditor(content, choose)]),
     askSlot: (content) =>
       present(content, (choose) => [
         createSlotList(content.slots, choose),

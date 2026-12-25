@@ -12,7 +12,6 @@ import { createWallet } from './wallet.js';
 
 export const createHud = (root) => {
   root.body.style.setProperty('--items', `url("${ASSETS_PATH}/items.png")`);
-  root.body.style.setProperty('--villagers', `url("${ASSETS_PATH}/villagers.png")`);
   root.body.style.setProperty('--controls', `url("${ASSETS_PATH}/controls.png")`);
   root.body.style.setProperty('--clock', `url("${ASSETS_PATH}/clock.png")`);
   root.body.style.setProperty('--seasons', `url("${ASSETS_PATH}/seasons.png")`);

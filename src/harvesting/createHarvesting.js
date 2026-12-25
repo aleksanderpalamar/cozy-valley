@@ -1,5 +1,6 @@
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
+import { Gesture } from '../player/gestures.js';
 import { createHarvestEffects } from './harvestEffects.js';
 import { createHarvestSession } from './harvestSession.js';
 
@@ -23,7 +24,10 @@ export const createHarvesting = (scene, { regionId, landscape, store, player, an
     landscape,
     store,
     showResult(result, target) {
-      if (result.ok) effects.play(result, target);
+      if (result.ok) {
+        player.perform(Gesture.WORK);
+        effects.play(result, target);
+      }
       announcer.announce(describeResult(result), MESSAGE_DURATION_MS);
     },
   });

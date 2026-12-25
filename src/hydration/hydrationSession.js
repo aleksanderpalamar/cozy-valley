@@ -1,4 +1,5 @@
 import { describeWaterScene } from '../domain/lore/waterScenes.js';
+import { personalize } from '../domain/protagonist/personalize.js';
 import { drinkFrom, fillContainer } from '../domain/waterActions.js';
 import { describeDrink, describeFill } from '../eating/describeMeal.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
@@ -57,7 +58,10 @@ export const createHydrationSession = ({ store, presenter }) => {
     open: ({ sourceId }) =>
       dialog.open({
         sourceId,
-        text: describeWaterScene(sourceId, store.state.clock),
+        text: personalize(
+          describeWaterScene(sourceId, store.state.clock),
+          store.state.protagonist,
+        ),
         options: OPTIONS,
       }),
   };

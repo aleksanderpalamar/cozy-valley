@@ -12,13 +12,13 @@ const describePlace = (slotId, isOccupied) => {
   if (slotId === null) return 'Esta partida não será salva.';
   const slot = `Slot ${slotNumber(slotId)}`;
   return isOccupied
-    ? `O ${slot} já tem uma partida. Ela só será trocada se você confirmar depois.`
-    : `Ela vai morar no ${slot}.`;
+    ? `O ${slot} já tem uma partida, que só será trocada se você confirmar depois.`
+    : `A partida vai morar no ${slot}.`;
 };
 
 export const describeCreation = (draft, { slotId = null, isOccupied = false } = {}) => ({
-  title: 'Sua raposinha',
-  text: `Escolha o nome e as cores. ${describePlace(slotId, isOccupied)}`,
+  title: 'Sua personagem',
+  text: `Escolha o nome, a aparência e a identidade. ${describePlace(slotId, isOccupied)}`,
   draft,
   back: option(SaveChoice.CLOSE, 'Voltar'),
   start: option(SaveChoice.START, 'Começar'),

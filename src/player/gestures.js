@@ -1,3 +1,12 @@
-export const Gesture = Object.freeze({ EAT: 'eat', DRINK: 'drink' });
+export const Gesture = Object.freeze({
+  EAT: 'eat',
+  DRINK: 'drink',
+  WORK: 'work',
+  FISH: 'fish',
+});
 
-export const GESTURE_MS = 1_100;
+export const GESTURE_MS = Object.freeze({
+  [Gesture.EAT]: 1_100,
+  [Gesture.DRINK]: 1_100,
+  [Gesture.WORK]: 320,
+});

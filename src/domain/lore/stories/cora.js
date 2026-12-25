@@ -13,7 +13,7 @@ export const CORA_STORY = Object.freeze([
     summary: 'Quando o óleo acabou, Cora não pediu mais. Quis saber quem era numa noite sem serviço.',
     pages: [
       'Acendi este farol trinta anos seguidos. Quando o óleo acabou, os barcos já tinham mudado de rota, e eu não mandei buscar mais. Disseram por aí que eu desisti.',
-      'Eu estava cansada de ser necessária, raposinha. Quis saber quem eu era numa noite sem serviço. Achei uma velha que gosta de olhar onda. Estamos nos dando bem.',
+      'Eu estava cansada de ser necessária, {menina|menino|criança}. Quis saber quem eu era numa noite sem serviço. Achei uma velha que gosta de olhar onda. Estamos nos dando bem.',
     ],
   }),
   chapter({

@@ -1,0 +1,72 @@
+import { part } from '../../pixelGrid.js';
+
+const CURLS = part(4, 5, [
+  '.......ff..fff......',
+  '......ffeeffeee.....',
+  '...ffffeeefeeeeffe..',
+  '..ffeeeeeffeeedeee..',
+  '..feeeeeffeeeddeeee.',
+  '..eeeeeffeeeeffeedd.',
+  '.feeffeeeeeeffeeede.',
+  'ffedfeeeeeedfeeedeee',
+  'eeeeeeeeeeddeeeddeed',
+  '.eede..........dedd.',
+  '.fdd............dde.',
+  '.fee............eeed',
+  'feee............eedd',
+  '.eed............dddd',
+  '.fdd............edde',
+  '.eee............eeed',
+  '.eee............eedd',
+  '..ed............edd.',
+]);
+
+const BACK_CURLS = part(4, 5, [
+  '.......ff..fff......',
+  '......ffeeffeee.....',
+  '...ffffeeefeeeeffe..',
+  '..ffeeeeeffeeedeee..',
+  '..feeeeeffeeeddeeee.',
+  '..eeeeeffeeeeffeedd.',
+  '.feeffeeeeeeffeeede.',
+  'ffedfeeeeeedfeeedeee',
+  'eeeeeeeeeeddeeeddeed',
+  '.eedeeddeefeeeddedd.',
+  '.fddeeeeedeeeedfdde.',
+  '.feeeeeeddeeeddeeeed',
+  '.eeeddefeeedddeeeed.',
+  '.feddeddeeddfeeeddd.',
+  '.ffeeedffddeffeffeee',
+  'feeeedffeeefeeefeeed',
+  '.eeed.eeeefeeeeeeedd',
+  '.eddd.eeed.eedd.edd.',
+  '.......dd...dd......',
+]);
+
+const SIDE_CURLS = part(4, 5, [
+  '.......f...ff.......',
+  '.....fffeeffee......',
+  '...ffffeeffeeee.....',
+  '..ffeeeeefeeeedf....',
+  '.ffeeeeffeeeeddee...',
+  '.feeeeffeeedddeeee..',
+  '.eeeedfeeeeeeeeeed..',
+  'ffedddeeeddeededd...',
+  'feeeffeeddedd.dd....',
+  'eeeeeeeee...........',
+  'eeeddeed............',
+  'ffddffdd............',
+  'eeefeeee............',
+  'eeedeeed............',
+  '.eddeedd............',
+  'feeefeee............',
+  '.eeeeeed............',
+  '.eeddedd............',
+  '....................',
+]);
+
+export const CURLY = Object.freeze({
+  front: Object.freeze([CURLS]),
+  side: Object.freeze([SIDE_CURLS]),
+  back: Object.freeze([BACK_CURLS]),
+});

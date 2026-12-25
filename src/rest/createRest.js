@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { createRestSession } from './restSession.js';
 
-const SPEAKER = Object.freeze({ name: 'Sua cama', role: 'Casa da raposinha' });
+const SPEAKER = Object.freeze({ name: 'Sua cama', role: 'Casa da fazenda' });
 
 export const createRest = (scene, { hud, store, onRest }) => {
   const session = createRestSession({

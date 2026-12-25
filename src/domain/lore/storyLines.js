@@ -17,11 +17,11 @@ export const STORY_LINES = Object.freeze({
     said('Hoje almocei sentada. O Tico achou que eu estava doente. Mandei ele sentar também.', { heard: [ChapterId.AMORA_STANDING] }),
     said('A Cora vem ao meio-dia e traz o neto. Discordamos do sal, do seu avô e do tempo. Não há tempero melhor.', after(QuestId.TABLE)),
     said('Lembrei de mais um domingo em que eu chamei. Já são nove. Vou escrever junto com as receitas.', chose(ChoiceId.LAST_BOWL, 'invited')),
-    said('Achei um par de botas velhas no armário. Subi só até a primeira curva do morro. Que vista, querida! Que teimoso com razão.', chose(ChoiceId.LAST_BOWL, 'happy')),
+    said('Achei um par de botas velhas no armário. Subi só até a primeira curva do morro. Que vista, {querida|querido|meu bem}! Que teimoso com razão.', chose(ChoiceId.LAST_BOWL, 'happy')),
     said('Hoje fiquei zangada com seu avô enquanto cortava cebola. Depois ri. Depois pus mais água na sopa. Foi um dia bem completo.', chose(ChoiceId.LAST_BOWL, 'both')),
   ]),
   [NpcId.TICO]: Object.freeze([
-    said('Fui até a pedra que pisca! Encostei a pata e tudo! Risquei o “em breve” do mapa e escrevi “pedra morna, muito simpática”.', chose(ChoiceId.FIRST_STEP, 'go')),
+    said('Fui até a pedra que pisca! Encostei a mão e tudo! Risquei o “em breve” do mapa e escrevi “pedra morna, muito simpática”.', chose(ChoiceId.FIRST_STEP, 'go')),
     said('Continuo olhando a mata daqui. Já sei a hora em que cada coruja sai. Nenhum mapa tem isso!', chose(ChoiceId.FIRST_STEP, 'wait')),
     said('Colei um cartão novo na parede. Este não tem carimbo: é um desenho da nossa praça. Vou mandar para a minha mãe.', { heard: [ChapterId.TICO_POSTCARDS] }),
     said('Guardei aquela carta por tanto tempo que a mochila ficou leve demais sem ela. Pus um bolinho no lugar.', { heard: [ChapterId.TICO_LETTER] }),

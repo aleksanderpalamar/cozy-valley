@@ -21,7 +21,7 @@ export const AMORA_STORY = Object.freeze([
     title: 'O convite de todo domingo',
     summary: 'Seu avô recusou anos de almoços de domingo, e Amora e Cora pararam de se convidar.',
     pages: [
-      'Quando éramos novos, seu avô não parava. Eu o chamava para o almoço de domingo, e ele: “semana que vem, Amora, que hoje a terra está boa”. Querida, a terra estava sempre boa.',
+      'Quando éramos novos, seu avô não parava. Eu o chamava para o almoço de domingo, e ele: “semana que vem, Amora, que hoje a terra está boa”. {Querida|Querido|Meu bem}, a terra estava sempre boa.',
       'Eu punha o prato dele assim mesmo. Um dia parei, para não ter que guardar limpo. Disso eu me arrependo, sabe? Não dele. Do prato.',
       'E a boba aqui fez igual com a Cora. Mando sopa toda semana e não pergunto se ela quer vir. Ficou cada uma com a sua saudade: a dela na areia, a minha na panela.',
     ],
@@ -57,7 +57,7 @@ export const AMORA_STORY = Object.freeze([
     pages: [
       'Um domingo, depois daquele ano sem água, ele bateu na porta. De banho tomado! Disse: “Amora, eu faltei a muitos almoços. Não tenho desculpa. Ainda tem prato?”',
       'Eu não perdoei na hora, não. Servi a sopa e fiquei quieta. Ele também. No outro domingo ele voltou. E no outro. Um dia procurei a zanga e só achei a colher.',
-      'Foi aí que ele se enfiou embaixo da mesa, de canivete, e acrescentou um combinado: “Se falhar, volte.” Perdoar não apagou os domingos vazios, querida. Só abriu lugar para os outros.',
+      'Foi aí que ele se enfiou embaixo da mesa, de canivete, e acrescentou um combinado: “Se falhar, volte.” Perdoar não apagou os domingos vazios, {querida|querido|meu bem}. Só abriu lugar para os outros.',
     ],
   }),
 ]);

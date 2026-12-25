@@ -23,7 +23,7 @@ export const RESTING_PLACES = Object.freeze({
     seen('A luz baixa atravessa a cerca e deita na terra. Neste degrau, alguém já largou o serviço a esta mesma hora.', during(DUSK)),
     seen('Grilos. Muitos. Nenhum com pressa de terminar a música.', during(NIGHT, LATE_NIGHT)),
     seen('A chuva bate no telhado e escorre pela calha. A horta bebe sozinha. Hoje o regador fica de folga, e você também.', under(Weather.RAIN), MomentId.RAIN_PORCH),
-  ], ['Uma formiga passa com uma folha. Você torce por ela.', 'O vento muda de lado. {folhinha?O broto na sua cabeça também.|Suas orelhas também.}', 'Você não pensou em nada por um tempo. Foi bom.']),
+  ], ['Uma formiga passa com uma folha. Você torce por ela.', 'O vento muda de lado. {folhinha?A folhinha no seu cabelo também.|Seu cabelo também.}', 'Você não pensou em nada por um tempo. Foi bom.']),
   [PointId.HOME_HEARTH]: restingPlace('Lareira', at(RegionId.HOME, Prop.FIREPLACE, 15, 11, 3), [
     seen('As brasas dormem. Mesmo assim, o tapete em frente é o lugar mais quente da casa.', {}),
     seen('O fogo estala baixinho. As sombras dos móveis parecem uma família grande, sentada em volta.', during(NIGHT, LATE_NIGHT), MomentId.HEARTH_NIGHT),
@@ -43,7 +43,7 @@ export const RESTING_PLACES = Object.freeze({
     seen('Alguém tirou a neve de metade do banco e deixou a outra metade para você escolher.', inSeason(WINTER)),
     seen('O céu fica cor de pêssego, e as lâmpadas acendem uma por uma, sem combinar.', during(DUSK), MomentId.PLAZA_DUSK),
     seen('A praça está quase vazia, e a fonte continua contando a mesma história para as pedras.', during(NIGHT, LATE_NIGHT)),
-  ], ['Alguém deixou metade de um biscoito para os passarinhos. Os passarinhos aprovaram.', 'Você reconhece um passo sem precisar olhar. Está virando moradora.']),
+  ], ['Alguém deixou metade de um biscoito para os passarinhos. Os passarinhos aprovaram.', 'Você reconhece um passo sem precisar olhar. Está virando {moradora|morador|gente daqui}.']),
   [PointId.RUINS_STEP]: restingPlace('Degrau da praça antiga', at(RegionId.RUINS, Prop.BRAZIER, 24, 21), [
     seen('Uma pedra boa de sentar, ao lado do braseiro. A praça antiga parece menor daqui, e mais amiga.', {}),
     seen('Nas frestas das pedras, flores pequenas. Alto-Lume também tem primavera, mesmo sem ninguém para marcar no calendário.', inSeason(SPRING)),
@@ -55,9 +55,9 @@ export const RESTING_PLACES = Object.freeze({
   ], ['Um cristal clareia de leve, como quem se vira na cama.', 'O eco devolve a sua respiração com muita educação.']),
   [PointId.BEACH_LOG]: restingPlace('Tronco na areia', at(RegionId.BEACH, Prop.DRIFTWOOD, 28, 26, 2), [
     seen('O tronco viajou muito para chegar aqui. Agora não vai a lugar nenhum e parece satisfeito.', {}),
-    seen('O calor treme em cima da areia. Você acha uma faixa de sombra do tamanho exato de uma raposa.', { seasons: [SUMMER], periods: [MORNING, AFTERNOON] }, MomentId.SUMMER_SHADE),
+    seen('O calor treme em cima da areia. Você acha uma faixa de sombra do tamanho exato de uma pessoa deitada.', { seasons: [SUMMER], periods: [MORNING, AFTERNOON] }, MomentId.SUMMER_SHADE),
     seen('O mar no inverno é mais cinza e mais falante. Ele tem poucas visitas nesta época.', inSeason(WINTER)),
     seen('O sol encosta no mar. Por um instante tudo fica de uma cor que não tem nome, quase lilás.', during(DUSK), MomentId.BEACH_DUSK),
     seen('O mar escureceu, mas não sumiu. Dá para saber pelo som que ele continua ali.', during(NIGHT, LATE_NIGHT)),
-  ], ['Uma onda vem até perto, pensa melhor e volta.', 'Você enterra as patas na areia. Embaixo ela ainda guarda o calor do dia.', 'Uma gaivota pousa, olha para você e resolve ficar também.']),
+  ], ['Uma onda vem até perto, pensa melhor e volta.', 'Você enterra os pés na areia. Embaixo ela ainda guarda o calor do dia.', 'Uma gaivota pousa, olha para você e resolve ficar também.']),
 });

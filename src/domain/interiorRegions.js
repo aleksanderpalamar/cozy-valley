@@ -25,7 +25,7 @@ const indoor = (name, rows, outsideId, theme) =>
   });
 
 export const INTERIOR_REGIONS = Object.freeze({
-  [RegionId.HOME]: indoor('Casa da raposinha', HOME_ROWS, RegionId.FARM, InteriorTheme.HOME),
+  [RegionId.HOME]: indoor('Casa da fazenda', HOME_ROWS, RegionId.FARM, InteriorTheme.HOME),
   [RegionId.CANTINA]: indoor(
     'Cantina da Dona Amora',
     CANTINA_ROWS,

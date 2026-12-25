@@ -53,7 +53,7 @@ export const QUEST_LINES = Object.freeze({
     offer:
       'Ouvi um cacarejo vindo da fazenda, ou foi saudade? Com dois ovos fresquinhos eu faço o bolo de domingo do seu avô. Traz para mim?',
     accepted: 'Que delícia! Galinha contente bota ovo bom. Deixe o comedouro cheio e tenha paciência.',
-    waiting: 'O forno espera, querida. Dois ovos, sem pressa. As galinhas têm o relógio delas.',
+    waiting: 'O forno espera, {querida|querido|meu bem}. Dois ovos, sem pressa. As galinhas têm o relógio delas.',
     ready: 'Olhe só essas cascas! São os ovos do meu bolo?',
     delivered:
       'Guardo uma fatia para você. Tome estas moedas e um saquinho de ração, com um beijo meu para as meninas.',

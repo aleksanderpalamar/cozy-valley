@@ -3,6 +3,7 @@ import { FishingPhase } from '../domain/fishing.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { liftProduce } from '../farming/actionEffects.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
+import { Gesture } from '../player/gestures.js';
 import { createFishingSession } from './fishingSession.js';
 import { createFishingView } from './fishingView.js';
 
@@ -33,6 +34,7 @@ export const createFishing = (scene, { regionId, landscape, store, player, annou
       },
       showEnd(phase) {
         view.hide();
+        player.relax();
         if (END_MESSAGES[phase]) announce(END_MESSAGES[phase]);
       },
     },
@@ -47,7 +49,10 @@ export const createFishing = (scene, { regionId, landscape, store, player, annou
     },
     use() {
       const isHandled = session.cast(player.target);
-      if (session.isOpen()) announcer.clear();
+      if (session.isOpen()) {
+        announcer.clear();
+        player.perform(Gesture.FISH);
+      }
       return isHandled;
     },
     update(elapsedMs) {

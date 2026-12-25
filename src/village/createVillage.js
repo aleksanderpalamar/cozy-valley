@@ -7,7 +7,6 @@ import { describeNotes } from '../exploration/describeFind.js';
 import { describeBondChange, describeHearts } from './describeBond.js';
 import { createVillagerCrowd } from './villagerCrowd.js';
 import { resolveQuestMarkFrame } from './questMarks.js';
-import { VILLAGER_ROWS } from './villagerSprites.js';
 import { createVillageSession } from './villageSession.js';
 import { createVillagersView } from './villagersView.js';
 
@@ -24,7 +23,7 @@ const describeQuestChange = (questId, status) => {
 const describeSpeaker = (state, npcId) => ({
   name: NPCS[npcId].name,
   role: `${NPCS[npcId].role} ${describeHearts(state, npcId)}`,
-  spriteRow: VILLAGER_ROWS[npcId],
+  portrait: npcId,
 });
 
 const describePanel = (state, panel) =>

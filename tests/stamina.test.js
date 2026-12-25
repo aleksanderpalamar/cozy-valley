@@ -93,7 +93,7 @@ test('andar leve não cansa; carregado, cansa um pouco', () => {
   assert.equal(strainWalk(loaded(99, { stamina: 0 }), GAME_HOUR).stamina, 0);
 });
 
-test('cansada e carregada demais, a raposinha ainda anda', () => {
+test('cansada e carregada demais, ela ainda anda', () => {
   assert.equal(resolvePace(rested()), 1);
   assert.ok(resolvePace(loaded(35)) < 1);
   assert.ok(resolvePace(rested({ stamina: 5 })) < 1);

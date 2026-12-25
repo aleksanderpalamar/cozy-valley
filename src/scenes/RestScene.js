@@ -3,7 +3,7 @@ import { EffectFrame, TextureKey } from '../assets.js';
 import { forecastRest } from '../domain/rest.js';
 import { describeDate } from '../domain/time/calendar.js';
 import { advanceClock, describeClock, timeBetween } from '../domain/time/clock.js';
-import { SLEEP_FRAME } from '../fox/foxFaces.js';
+import { SLEEP_FRAME } from '../people/restPoses.js';
 import { FADE_MS } from './regionCamera.js';
 import { SceneKey } from './sceneKeys.js';
 
@@ -12,7 +12,7 @@ const NIGHT_MS = 2800;
 const BACKGROUND = '#2b2740';
 const LOW_SCREEN = 520;
 const BED = Object.freeze({ frame: 'bed-0', offsetY: 3 });
-const BREATHING = Object.freeze({ key: 'fox-asleep', frameRate: 1.6 });
+const BREATHING = Object.freeze({ key: 'player-asleep', frameRate: 1.6 });
 const STARS = Object.freeze({ count: 18, glow: 0.8, twinkleMs: 700 });
 const SNORES = Object.freeze({ count: 3, delayMs: 600, rise: 26, drift: 12 });
 const TEXT_STYLE = Object.freeze({

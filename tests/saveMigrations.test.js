@@ -15,13 +15,13 @@ import { SaveProblem, createSaveCodec } from '../src/saves/saveCodec.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { SAVE_MIGRATIONS, SAVE_VERSION } from '../src/saves/saveMigrations.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
-import { createAdvancedState, createMemoryStorage, withMigratedSeasons } from './support/saveFixtures.js';
+import { createAdvancedState, createMemoryStorage, withMigratedDefaults } from './support/saveFixtures.js';
 
 const findIssues = ({ purse }) =>
   Number.isInteger(purse?.coins) && typeof purse.owner === 'string' ? [] : ['purse'];
 const migrations = {
   1: ({ coins }) => ({ purse: { coins } }),
-  2: ({ purse }) => ({ purse: { ...purse, owner: 'raposinha' } }),
+  2: ({ purse }) => ({ purse: { ...purse, owner: 'neta' } }),
 };
 const oldCodec = createSaveCodec({ version: 1, migrations: {}, findIssues: () => [] });
 const newCodec = createSaveCodec({ version: 3, migrations, findIssues });
@@ -38,7 +38,7 @@ test('aplica as migrações em sequência e preserva os dados', () => {
     version: 3,
     revision: 5,
     savedAt: 10,
-    data: { purse: { coins: 42, owner: 'raposinha' } },
+    data: { purse: { coins: 42, owner: 'neta' } },
   });
 });
 
@@ -125,7 +125,7 @@ for (const [version, createData] of [
     assert.equal(opened.save.revision, 9);
     const { clock, plots, routines, calendar, climate, ...progress } = restoreGameState(opened.save.data);
     const { clock: _, plots: __, routines: ___, calendar: ____, climate: _____, ...expected } =
-      createAdvancedState();
+      withMigratedDefaults(createAdvancedState());
     assert.deepEqual(progress, expected);
     assert.deepEqual(describeClock(clock), { day: 1, time: '09:00' });
     assert.deepEqual(routines, {});
@@ -159,7 +159,7 @@ test('um save da versão 5 começa as histórias do zero e mantém todo o resto'
   const raw = codec.seal({ data: versionFiveData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data), withMigratedSeasons(createAdvancedState()));
+  assert.deepEqual(restoreGameState(opened.save.data), withMigratedDefaults(createAdvancedState()));
 });
 
 test('capítulos, escolhas e momentos são salvos, e valores desconhecidos são recusados', () => {
@@ -188,7 +188,7 @@ test('um save da versão 6 mantém a história e começa os laços em branco', (
   const raw = codec.seal({ data: versionSixData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data), withMigratedSeasons(createAdvancedState()));
+  assert.deepEqual(restoreGameState(opened.save.data), withMigratedDefaults(createAdvancedState()));
 });
 
 test('um save da versão 7 acorda sem fome e sem sede, com o resto igual', () => {
@@ -196,7 +196,7 @@ test('um save da versão 7 acorda sem fome e sem sede, com o resto igual', () =>
   const raw = codec.seal({ data: versionSevenData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data), withMigratedSeasons(createAdvancedState()));
+  assert.deepEqual(restoreGameState(opened.save.data), withMigratedDefaults(createAdvancedState()));
 });
 
 test('necessidades e água dos cantis são salvas, e valores inválidos são recusados', () => {

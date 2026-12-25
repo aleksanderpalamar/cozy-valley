@@ -42,31 +42,32 @@ Tudo pode ser jogado só com toque, em pé ou deitado.
 | Barra rápida | Escolhe o item |
 | Mochila, Salvar e Menu | Abrem cada tela; listas longas rolam com o dedo |
 
-Durante uma construção, ande ou toque nos lados da raposinha para mudar o lugar da prévia.
+Durante uma construção, ande ou toque nos lados da personagem para mudar o lugar da prévia.
 
 Os controles aparecem sozinhos quando a tela de toque é a entrada principal do aparelho. Em notebooks com tela de toque, eles aparecem ao tocar e somem ao usar o mouse ou o teclado. Em **Controles**, no menu inicial e no menu da partida, dá para mostrar ou esconder sempre. A escolha fica guardada no aparelho, separada dos saves.
 
-## Sua raposinha
+## Sua personagem
 
-Em **Novo jogo**, depois de escolher o slot, você dá um nome à raposinha e escolhe a pelagem, a roupinha, o cachecol e se ela usa a folhinha. A prévia mostra as escolhas na hora, gira e anda. **Aparência original** desfaz as cores e **Voltar** não grava nada. Se o slot já tiver uma partida, ela só é trocada depois da confirmação final.
+Em **Novo jogo**, depois de escolher o slot, você dá um nome a quem herda a fazenda do avô e escolhe a aparência (Tipo A ou Tipo B), a identidade de gênero (homem, mulher, não binário ou prefiro não informar), o tom de pele, o penteado, a cor do cabelo, a roupinha, o cachecol e se usa a folhinha no cabelo. A prévia mostra as escolhas na hora, gira e anda. **Aparência original** desfaz essas escolhas e **Voltar** não grava nada. Se o slot já tiver uma partida, ela só é trocada depois da confirmação final.
 
-As escolhas são só visuais e ficam guardadas em cada partida. Os moradores usam o nome nas conversas. Partidas antigas continuam com a raposinha original, chamada Raposinha.
+O tipo muda só o corpo desenhado em todas as poses, e a identidade muda só o jeito como os moradores falam com você: sem uma identidade informada, ou na opção não binária, as falas usam construções neutras. Uma escolha nunca altera a outra, e nenhuma muda habilidades, reputação, preços ou missões. Todo cabelo, cor e acessório serve para os dois tipos; o Tipo B só começa com outro penteado, até você escolher o seu. As outras escolhas são visuais, e todas ficam guardadas em cada partida. Os moradores usam o nome nas conversas. Partidas antigas continuam de onde pararam, com o mesmo nome, a mesma roupinha, o mesmo cachecol e a mesma folhinha; a cor da antiga pelagem vira a cor de cabelo mais parecida. Elas ficam no Tipo A, que mantém o desenho, e com a identidade não informada.
 
 ### Ampliar o guarda-roupa
 
 1. Inclua a opção em `LOOK_OPTIONS`, em `src/domain/protagonist/lookCatalog.js`.
-2. Dê a ela um nome e as cores em `src/fox/wardrobe.js`. A tela de criação e a validação do save usam essas listas.
-3. Para um chapéu novo, desenhe a camada em `src/fox/parts` e ligue-a em `HATS`, em `src/fox/foxSheets.js`.
-4. Uma categoria nova também precisa de uma migração, para as partidas que já existem.
+2. Dê a ela um nome e as cores em `src/people/wardrobe.js`. A tela de criação e a validação do save usam essas listas.
+3. Para um chapéu novo, desenhe em `src/people/parts/ornaments.js` e ligue-o em `HATS`, em `src/people/heroine.js`.
+4. O corpo de cada tipo fica em `src/people/bodies.js`, com as peças do Tipo B em `src/people/parts/workwear.js`.
+5. Uma categoria nova também precisa de uma migração, para as partidas que já existem.
 
-Nas falas, `{nome}` vira o nome escolhido e `{folhinha?com|sem}` escolhe o texto conforme o chapeuzinho. As marcas valem nas conversas e nos pontos de exploração.
+Nas falas, `{nome}` vira o nome escolhido e `{folhinha?com|sem}` escolhe o texto conforme o enfeite. `{querida|querido|meu bem}` traz as formas feminina, masculina e neutra, nesta ordem. As marcas valem nas conversas e nos pontos de exploração.
 
 ## Dia e noite
 
 O relógio no canto superior esquerdo mostra a estação, o dia dela, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
 
 - **Pausa**: o tempo para no menu inicial, com o menu ou uma janela de confirmação abertos e quando o jogo fica em segundo plano. Com o jogo fechado, nada avança. Conversas, loja e mochila não pausam.
-- **Descansar**: perto da cama, em casa, use **E** ou toque nela. Dá para cochilar 5, 10 ou 30 minutos, descansar 1 hora ou dormir até as 06:00, sempre no tempo do vale. Cada opção mostra quando a raposinha acorda e quanta energia recupera; plantas, animais e vegetação seguem o ritmo deles enquanto isso.
+- **Descansar**: perto da cama, em casa, use **E** ou toque nela. Dá para cochilar 5, 10 ou 30 minutos, descansar 1 hora ou dormir até as 06:00, sempre no tempo do vale. Cada opção mostra quando ela acorda e quanta energia recupera; plantas, animais e vegetação seguem o ritmo deles enquanto isso.
 - **Sem pressa**: ninguém desmaia nem perde nada por ficar acordado. A noite também é boa para passear.
 - **Peixes**: cada espécie tem seu período, e toda água tem peixe a qualquer hora, estação e tempo.
 
@@ -114,12 +115,12 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 
 ## Energia e carga
 
-A barra da raposinha, acima dos itens, mostra a **energia**, de 0 a 100. A carinha, as listras e o número mudam junto com a cor.
+A barra com o rosto da personagem, acima dos itens, mostra a **energia**, de 0 a 100. A carinha, as listras e o número mudam junto com a cor.
 
 - **O que cansa**: o passar das horas, os golpes de ferramenta, a pesca, a construção e andar com a mochila pesada. Plantar, colher, conversar e fabricar não cansam. Uma ação que não deu certo não gasta nada.
 - **Pouca energia**: os esforços mais pesados param primeiro. Andar, conversar, comer e mexer na mochila é sempre possível. Ninguém desmaia nem perde nada.
 - **Recuperar**: descanse na cama ou coma verduras, ovos, cogumelos e peixes, com o item na mão ou pelo botão **Comer** da mochila.
-- **Peso**: cada item tem o seu, e a mochila aguenta 60 kg. A partir da metade, a raposinha anda aos poucos mais devagar e se cansa mais. No limite, o que não couber fica onde está.
+- **Peso**: cada item tem o seu, e a mochila aguenta 60 kg. A partir da metade, ela anda aos poucos mais devagar e se cansa mais. No limite, o que não couber fica onde está.
 - **Baús**: o da casa e os que você fabrica têm 20 espaços e guardam até 200 kg cada; o de cada galpão, 24 espaços e 400 kg. Quando a mochila começa a pesar, o jogo avisa e lembra do baú.
 
 ### Ajustar energia e carga
@@ -135,7 +136,7 @@ A maçã e a gota ao lado da energia mostram **saciedade** e **hidratação**, d
 
 - **Sem castigo**: nada acontece quando ficam baixas. Ninguém desmaia, anda mais devagar, perde itens ou fica mal com os vizinhos. O jogo lembra uma vez, e os moradores notam quando você passa para conversar.
 - **Estar bem ajuda**: cada uma a partir de 60 faz o descanso render 15% a mais. Dormir gasta metade e nunca faz acordar com fome ou sede.
-- **Comer**: com o alimento na mão ou pela mochila. Verduras também hidratam, peixes sustentam mais, e o Bento vende pão. Se quase nada fosse aproveitado, a raposinha guarda a comida.
+- **Comer**: com o alimento na mão ou pela mochila. Verduras também hidratam, peixes sustentam mais, e o Bento vende pão. Se quase nada fosse aproveitado, ela guarda a comida.
 - **Beber**: no poço da vila ou de frente para a água dos lagos, do rio e da gruta, escolha **Beber água** ou **Coletar água**. A água do mar é salgada.
 - **Cantil**: feito com 1 abóbora e 4 fibras ou comprado do Bento. Leva 5 goles, de 200 g cada, para beber em qualquer lugar.
 
@@ -347,8 +348,8 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/scenes/weather` e `src/effects`: chuva, neve, neblina, folhas e a opção de efeitos reduzidos.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
-- `src/fox`: desenho da raposinha em camadas, paletas, poses e texturas, tudo gerado por código.
-- `src/creation`: tela de criação da raposinha.
+- `src/people`: desenho da protagonista e dos moradores em camadas de pele, cabelo, roupa e acessórios, com paletas, poses e texturas geradas por código. Cada morador tem o seu arquivo em `src/people/villagers`.
+- `src/creation`: tela de criação da personagem.
 - `src/domain/protagonist`: nome, aparência e textos personalizados.
 - `src/saves`: formato, validação, migração e gravação da partida.
 - `src/install`: convite de instalação e orientações por plataforma.
@@ -357,4 +358,4 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/gameStore.js`: estado único do jogo.
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
-- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), folhas de cada estação com o mesmo recorte (`terrain-*.png` e `props-*.png`), efeitos do tempo (`weather`, `fog.png` e `clouds.png`), estações do relógio (`seasons.png`), atlas de objetos (`props`), controles de toque (`controls.png`), relógio (`clock.png`), e ícones de fome e sede (`needs.png`). A raposinha não está aqui: ela é desenhada por `src/fox`.
+- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), folhas de cada estação com o mesmo recorte (`terrain-*.png` e `props-*.png`), efeitos do tempo (`weather`, `fog.png` e `clouds.png`), estações do relógio (`seasons.png`), atlas de objetos (`props`), controles de toque (`controls.png`), relógio (`clock.png`), e ícones de fome e sede (`needs.png`). A protagonista e os moradores não estão aqui: são desenhados por `src/people`.

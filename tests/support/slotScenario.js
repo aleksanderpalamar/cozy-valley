@@ -33,7 +33,7 @@ export const createSlotScenario = async (t, balances = {}) => {
     const next = script.shift() ?? null;
     return typeof next === 'function' ? next(content) : next;
   };
-  const dialog = { ask: answer, askSlot: answer, askFox: answer };
+  const dialog = { ask: answer, askSlot: answer, askLook: answer };
   const backup = createBackup({ codec, files });
   const picker = createSlotPicker({ shelf, session, dialog });
   const backups = createBackupFlows({ store, picker, session, dialog, backup });

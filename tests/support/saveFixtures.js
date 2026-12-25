@@ -6,14 +6,15 @@ import { addItem } from '../../src/domain/inventory.js';
 import { ItemId } from '../../src/domain/items.js';
 import { placeNpc } from '../../src/domain/npcDay.js';
 import { NpcId } from '../../src/domain/npcs.js';
+import { createProtagonist } from '../../src/domain/protagonist/protagonist.js';
 import { QuestId, QuestStatus } from '../../src/domain/quests.js';
 import { RegionId } from '../../src/domain/regions.js';
 import { SAVE_MIGRATIONS } from '../../src/saves/saveMigrations.js';
 
-export const withMigratedSeasons = (state) => {
+export const withMigratedDefaults = (state) => {
   const { clock, stamina, economy } = state;
   const { calendar, climate } = SAVE_MIGRATIONS[9]({ clock, stamina, balance: economy.balance });
-  return { ...state, calendar, climate };
+  return { ...state, calendar, climate, protagonist: createProtagonist({ name: 'Raposinha' }) };
 };
 
 const createSavedRoutine = (npcId, clock) => {

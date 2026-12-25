@@ -42,8 +42,7 @@
   width: calc(28px * var(--scale));
   height: calc(34px * var(--scale));
   border: 2px solid #a9744a;
-  background: #8abf57 var(--villagers) 0 calc(-34px * var(--scale) * var(--row)) / calc(140px * var(--scale)) auto
-    no-repeat;
+  background: #8abf57;
   image-rendering: pixelated;
 }
 

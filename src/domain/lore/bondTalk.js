@@ -9,7 +9,7 @@ export const BOND_TALK = Object.freeze({
     dear: 'Guardei um pão para você. Não está à venda. Tem coisa aqui que nunca vai estar.',
   }),
   [NpcId.AMORA]: talk({
-    hurt: 'A sopa está na mesa, querida. Pode se servir. Eu estou um pouco ocupada.',
+    hurt: 'A sopa está na mesa, {querida|querido|meu bem}. Pode se servir. Eu estou um pouco ocupada.',
     friend: 'Entre, {nome}, entre! Já conheço o seu passo na porta. A panela também, ela até borbulha.',
     dear: 'Você tem um lugar nesta mesa. Não é visita, é casa. E em casa se repete o prato.',
   }),

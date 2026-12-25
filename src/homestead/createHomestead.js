@@ -54,7 +54,7 @@ export const createHomestead = (scene, context) => {
     const result = collectProduct(store.state, animalId);
     const isDone = settle(
       result,
-      ({ animal, itemId }) => `+1 ${ITEM_CATALOG[itemId].name}. Obrigada, ${animal.name}!`,
+      ({ animal, itemId }) => `+1 ${ITEM_CATALOG[itemId].name}. Que gentileza, ${animal.name}!`,
     );
     if (isDone) liftProduce(scene, x, y - 16, result.itemId);
   };

@@ -9,7 +9,7 @@ import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { createAdvancedState } from './support/saveFixtures.js';
 
 test('um save da versão 9 acorda no primeiro dia de primavera, com tudo no lugar', () => {
-  const { calendar, climate, ...data } = captureSaveData({
+  const { calendar, climate, protagonist: _, ...data } = captureSaveData({
     ...createAdvancedState(),
     clock: { day: 97, minutes: 700.5 },
   });
@@ -18,7 +18,7 @@ test('um save da versão 9 acorda no primeiro dia de primavera, com tudo no luga
   const [first, second] = [createSaveCodec().open(raw), createSaveCodec().open(raw)];
   assert.equal(first.ok, true);
   assert.deepEqual(first.save.data.climate, second.save.data.climate);
-  const { calendar: opened, climate: weather, ...kept } = first.save.data;
+  const { calendar: opened, climate: weather, protagonist: __, ...kept } = first.save.data;
   assert.deepEqual(kept, JSON.parse(JSON.stringify(data)));
   assert.deepEqual(dateOf(opened, 97), { season: 'spring', seasonDay: 1, year: 1 });
   assert.deepEqual([weather.today.day, weather.tomorrow.day], [97, 98]);

@@ -28,8 +28,8 @@ export const FACTS = Object.freeze({
     'Na praça das ruínas há uma base vazia, do tamanho exato da fonte de Flora-Lume.',
   ),
   [FactId.FOX_STATUE]: place(
-    'A estátua de orelhas pontudas',
-    'As estátuas das ruínas têm orelhas de raposa e seguram uma lanterna.',
+    'A estátua da lanterna',
+    'As estátuas das ruínas seguram a lanterna com as duas mãos, do jeito que a sua família ainda segura.',
   ),
   [FactId.GRANDFATHER_WALKS]: story(
     'As caminhadas do avô',
