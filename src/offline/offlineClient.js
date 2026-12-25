@@ -7,6 +7,7 @@ export const OfflineStatus = Object.freeze({
   UPDATE_READY: 'update-ready',
   UPDATE_BLOCKED: 'update-blocked',
   UPDATE_FAILED: 'update-failed',
+  INSECURE: 'insecure',
 });
 
 const WorkerState = Object.freeze({ INSTALLING: 'installing', REDUNDANT: 'redundant' });

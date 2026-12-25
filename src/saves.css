@@ -57,6 +57,7 @@
 }
 
 .dialog-text {
+  white-space: pre-line;
   margin: 10px 0 16px;
 }
 

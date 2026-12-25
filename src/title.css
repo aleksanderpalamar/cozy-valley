@@ -8,7 +8,7 @@
   display: grid;
   align-content: space-between;
   justify-items: center;
-  padding: 7vh 16px max(9vh, 64px);
+  padding: calc(7vh + env(safe-area-inset-top)) 16px calc(max(9vh, 64px) + env(safe-area-inset-bottom));
   background: linear-gradient(rgb(35 30 50 / 35%), transparent 40%, transparent 60%, rgb(35 30 50 / 35%));
 }
 
@@ -50,6 +50,28 @@
   outline: none;
   background: #f3bb5d;
   color: #3a2a3d;
+}
+
+#title-menu #install {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-width: 2px;
+  box-shadow: 0 0 0 2px #3a2a3d;
+  font-size: 13px;
+}
+
+#title-menu #install::before {
+  content: '';
+  width: 32px;
+  height: 32px;
+  background: url('/icons/favicon.png') center / 100% no-repeat;
+}
+
+#title-menu #install[hidden] {
+  display: none;
 }
 
 @media (min-width: 560px) {

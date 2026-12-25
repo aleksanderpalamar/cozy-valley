@@ -13,6 +13,7 @@ import { createViewport } from './hud/viewport.js';
 import { combineInputs } from './input/combineInputs.js';
 import { createKeyboardInput } from './input/keyboardInput.js';
 import { createTouchInput } from './input/touchInput.js';
+import { createInstall } from './install/createInstall.js';
 import { createOffline } from './offline/createOffline.js';
 import { createSaves } from './saves/createSaves.js';
 import { BootScene } from './scenes/BootScene.js';
@@ -47,6 +48,12 @@ const offline = createOffline({
   baseUrl: import.meta.env.BASE_URL,
   isEnabled: import.meta.env.PROD,
   isPlaying: saves.isPlaying,
+});
+createInstall({
+  page: window,
+  button: document.querySelector('#install'),
+  dialog,
+  isEnabled: import.meta.env.PROD,
 });
 const gameMenu = createGameMenu({ dialog, controls, leaveGame: saves.leaveGame });
 const createInput = (scene) =>

@@ -145,9 +145,26 @@ O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salv
 - **Save** (`src/saves/saveMigrations.js`): aumente `SAVE_VERSION` e registre em `SAVE_MIGRATIONS`, com o número da versão antiga, a função que converte os dados para a seguinte.
 - **Banco** (`src/saves/databaseSchema.js`): acrescente uma função ao fim de `DATABASE_UPGRADES`; a versão do banco é o tamanho da lista.
 
+## Instalar como aplicativo
+
+O jogo pode ser instalado e aberto pelo próprio ícone, em janela separada e direto no menu inicial.
+
+| Onde | Como instalar |
+|---|---|
+| Chrome, Edge e outros navegadores baseados no Chromium | Botão **Instalar Cozy Valley** no menu inicial, quando o navegador permite |
+| iPhone e iPad | **Compartilhar → Adicionar à Tela de Início**; o botão mostra o passo a passo |
+| Safari no Mac | **Arquivo → Adicionar ao Dock**; o botão mostra o passo a passo |
+| Firefox no Android | Menu do navegador; o botão mostra o passo a passo |
+
+O botão não aparece quando o jogo já está aberto como aplicativo, quando o navegador não oferece instalação nem em endereços sem HTTPS.
+
+**Saves:** o aplicativo pode guardar as partidas separado do navegador, como no iPhone. Para levar uma partida, exporte um backup e importe no aplicativo. Desinstalar pode apagar as partidas dele, então guarde um backup antes.
+
+O manifest fica em `public/manifest.webmanifest` e os ícones, em `public/icons`. Mantenha o `id` do manifest: ele é a identidade do aplicativo já instalado.
+
 ## Sem internet
 
-Depois da primeira visita com conexão, quando o menu inicial mostrar **Pronto para jogar sem internet**, o jogo inteiro abre e funciona offline. O navegador só permite isso em `localhost` ou em um endereço **HTTPS**; em HTTP comum, o jogo funciona, mas precisa do servidor.
+Depois da primeira visita com conexão, quando o menu inicial mostrar **Pronto para jogar sem internet**, o jogo inteiro abre e funciona offline. O navegador só permite isso em `localhost` ou em um endereço **HTTPS**; em HTTP comum, o jogo funciona, mas precisa do servidor e avisa isso no menu inicial. Publique sempre com HTTPS.
 
 - **Atualizações**: a versão nova é baixada em segundo plano e só fica disponível completa. O botão **Atualizar agora** aparece no menu inicial, nunca durante a partida, e exige que as outras abas do jogo estejam fechadas. Fechar todas as abas também aplica a atualização na próxima visita.
 - **Falhas**: se a atualização não baixar inteira, o jogo segue na versão atual.
@@ -170,6 +187,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: inventário, carteira, missões e painel de conversa.
 - `src/saves`: formato, validação, migração e gravação da partida.
+- `src/install`: convite de instalação e orientações por plataforma.
 - `src/offline`: Service Worker, cache versionado e avisos de atualização.
 - `build`: plugin do Vite que gera o `sw.js` com a lista de arquivos do build.
 - `src/gameStore.js`: estado único do jogo.

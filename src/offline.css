@@ -1,6 +1,6 @@
 #offline {
   position: fixed;
-  bottom: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
   left: 50%;
   display: flex;
   align-items: center;
@@ -31,7 +31,7 @@
   background: #5c9a4c;
 }
 
-#offline:is([data-status='incomplete'], [data-status='update-failed'])::before {
+#offline:is([data-status='incomplete'], [data-status='update-failed'], [data-status='insecure'])::before {
   background: #a93b45;
 }
 
