@@ -38,6 +38,7 @@ export const FailureReason = Object.freeze({
   TROUGH_FULL: 'trough-full',
   NOTHING_READY: 'nothing-ready',
   TOO_HEAVY: 'too-heavy',
+  CHEST_FULL: 'chest-full',
   CHEST_TOO_HEAVY: 'chest-too-heavy',
   TOO_TIRED: 'too-tired',
   NOT_HUNGRY: 'not-hungry',

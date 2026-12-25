@@ -5,11 +5,14 @@ import { moveStack } from '../domain/storage.js';
 
 export const TransferStep = Object.freeze({ NONE: 'none', STORE: 'store', TAKE: 'take' });
 
+const CHEST_REASONS = Object.freeze({
+  [FailureReason.INVENTORY_FULL]: FailureReason.CHEST_FULL,
+  [FailureReason.TOO_HEAVY]: FailureReason.CHEST_TOO_HEAVY,
+});
+
 const store = (state, chestId, chest, position) => {
   const result = moveStack(state.inventory, chest.slots, position, chest.capacity);
-  if (!result.ok) {
-    return result.reason === FailureReason.TOO_HEAVY ? failure(FailureReason.CHEST_TOO_HEAVY) : result;
-  }
+  if (!result.ok) return failure(CHEST_REASONS[result.reason] ?? result.reason);
   const inventory = result.from;
   return { ...result, state: { ...updateChest(state, chestId, result.to), inventory } };
 };

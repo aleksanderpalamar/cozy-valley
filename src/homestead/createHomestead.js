@@ -1,8 +1,9 @@
 import { BagPage } from '../bag/bagSession.js';
 import { HOME_CHEST_ID } from '../domain/chests.js';
 import { findBuilding } from '../domain/construction.js';
-import { FixtureId, findFixtures } from '../domain/fixtures.js';
+import { FixtureId, findFixtures, findPlacedChests } from '../domain/fixtures.js';
 import { collectProduct, fillTrough, findResidents, isHungry } from '../domain/husbandry.js';
+import { PROPERTY_ID } from '../domain/property.js';
 import { isNightAt } from '../domain/time/dayPeriod.js';
 import { STRUCTURES } from '../domain/structures.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
@@ -64,6 +65,9 @@ export const createHomestead = (scene, context) => {
       .filter((nest) => residentAt(nest)?.hasProduct)
       .map((nest) => ({ ...nest, animalId: residentAt(nest).animalId }));
 
+  const listPlacedChests = () =>
+    regionId === PROPERTY_ID ? findPlacedChests(store.state) : [];
+
   const renderFixtures = () => {
     nests.forEach((nest) =>
       props.find(nest).setFrame(residentAt(nest)?.hasProduct ? 'nest-1' : 'nest-0'),
@@ -74,7 +78,7 @@ export const createHomestead = (scene, context) => {
 
   return {
     get fixtures() {
-      return [...fixtures.filter(isUsable), ...listReadyNests()];
+      return [...fixtures.filter(isUsable), ...listReadyNests(), ...listPlacedChests()];
     },
     get animals() {
       return residents().map(({ animalId, name }) => ({
@@ -86,7 +90,7 @@ export const createHomestead = (scene, context) => {
     useFixture(fixture) {
       switch (fixture.fixtureId) {
         case FixtureId.CHEST:
-          return bag.openChest(buildingId ?? HOME_CHEST_ID);
+          return bag.openChest(fixture.buildingId ?? buildingId ?? HOME_CHEST_ID);
         case FixtureId.WORKBENCH:
           return bag.open(BagPage.CRAFT);
         case FixtureId.BED:

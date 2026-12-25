@@ -40,9 +40,12 @@ const listPlans = (state, regionId) =>
     action: { type: BagAction.BUILD, kind, buildingId: null },
   }));
 
+const isMovable = ({ kind }) =>
+  STRUCTURES[kind].interiorId !== null || STRUCTURES[kind].storageSlots > 0;
+
 const listMoves = ({ homestead }, regionId) =>
   homestead.buildings
-    .filter(({ kind }) => STRUCTURES[kind].interiorId !== null)
+    .filter(isMovable)
     .map(({ buildingId, kind }, index) => ({
       label: `Mudar de lugar: ${STRUCTURE_CATALOG[kind].name} ${index + 1}`,
       icon: STRUCTURE_CATALOG[kind].icon,

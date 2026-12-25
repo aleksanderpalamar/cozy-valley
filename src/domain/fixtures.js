@@ -1,5 +1,8 @@
+import { ItemId } from './items.js';
 import { Prop } from './props.js';
 import { RegionId } from './regionIds.js';
+import { selectedItemOf } from './selection.js';
+import { StructureKind } from './structures.js';
 import { TILE_SIZE } from './terrain.js';
 
 export const FixtureId = Object.freeze({
@@ -22,27 +25,27 @@ const FIXTURES = Object.freeze({
   [Prop.NEST]: fixture(FixtureId.NEST, 2, 'Recolher o ovo'),
 });
 
-const findWide = (map, wanted, { fixtureId, width, height, label }) =>
-  map.props
-    .filter(({ type }) => type === wanted)
-    .map(({ column, row }) => {
-      const left = column * TILE_SIZE;
-      const bottom = (row + 1) * TILE_SIZE;
-      return {
-        fixtureId,
-        label,
-        column,
-        row,
-        x: left,
-        y: bottom,
-        area: {
-          left,
-          right: left + width * TILE_SIZE,
-          top: bottom - height * TILE_SIZE,
-          bottom,
-        },
-      };
-    });
+const describeWide = ({ column, row }, { fixtureId, width, height, label }) => {
+  const left = column * TILE_SIZE;
+  const bottom = (row + 1) * TILE_SIZE;
+  return {
+    fixtureId,
+    label,
+    column,
+    row,
+    x: left,
+    y: bottom,
+    area: {
+      left,
+      right: left + width * TILE_SIZE,
+      top: bottom - height * TILE_SIZE,
+      bottom,
+    },
+  };
+};
+
+const findWide = (map, wanted, details) =>
+  map.props.filter(({ type }) => type === wanted).map((prop) => describeWide(prop, details));
 
 const findFurniture = (map) =>
   map.props
@@ -64,3 +67,13 @@ export const findFixtures = (map, regionId) => [
   ...(CHEST_REGIONS.includes(regionId) ? findWide(map, Prop.CHEST, CHEST) : []),
   ...(regionId === RegionId.HOME ? findWide(map, Prop.BED, BED) : []),
 ];
+
+const isEmpty = ({ storage }) => storage.every((slot) => slot === null);
+
+export const findPlacedChests = (state) => {
+  const isDismantling = selectedItemOf(state) === ItemId.AXE;
+  return state.homestead.buildings
+    .filter(({ kind }) => kind === StructureKind.CHEST)
+    .filter((chest) => !isDismantling || !isEmpty(chest))
+    .map((chest) => ({ ...describeWide(chest, CHEST), buildingId: chest.buildingId }));
+};

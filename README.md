@@ -85,7 +85,7 @@ A barra acima dos itens mostra a **energia**, de 0 a 100. A carinha, as listras 
 - **Pouca energia**: os esforços mais pesados param primeiro. Andar, conversar, comer e mexer na mochila é sempre possível. Ninguém desmaia nem perde nada.
 - **Recuperar**: descanse na cama ou coma verduras, ovos, cogumelos e peixes, com o item na mão ou pelo botão **Comer** da mochila.
 - **Peso**: cada item tem o seu, e a mochila aguenta 60 kg. A partir da metade, a raposinha anda aos poucos mais devagar e se cansa mais. No limite, o que não couber fica onde está.
-- **Baús**: o da casa tem 20 espaços e guarda até 200 kg; o de cada galpão, 24 espaços e 400 kg. Quando a mochila começa a pesar, o jogo avisa e lembra do baú.
+- **Baús**: o da casa e os que você fabrica têm 20 espaços e guardam até 200 kg cada; o de cada galpão, 24 espaços e 400 kg. Quando a mochila começa a pesar, o jogo avisa e lembra do baú.
 
 ### Ajustar energia e carga
 
@@ -123,9 +123,9 @@ São nove espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 
 ## Construção e animais
 
-- **Mochila → Construir** mostra cerca, portão, galpão e galinheiro. A prévia fica verde onde dá para construir e vermelha onde não dá, com o motivo.
+- **Mochila → Construir** mostra cerca, portão, baú, galpão e galinheiro. A prévia fica verde onde dá para construir e vermelha onde não dá, com o motivo.
 - O machado desmonta uma construção vazia e devolve o material.
-- O **galpão** tem baú e bancada, e a casa tem um baú menor desde o começo. O **galinheiro** abriga até quatro galinhas, vendidas pelo Bento.
+- O **galpão** tem baú e bancada, e a casa tem um baú desde o começo. Faltou espaço? Fabrique outros **baús** (8 tábuas e 2 pregos) e coloque onde quiser na fazenda. O machado desmonta um baú vazio, e **Mudar de lugar** leva o baú com tudo dentro. O **galinheiro** abriga até quatro galinhas, vendidas pelo Bento.
 - Galinha alimentada bota um ovo no ninho. Sem ração, ela só espera: nenhum animal adoece ou vai embora.
 
 ### Ampliar o catálogo

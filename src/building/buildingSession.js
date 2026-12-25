@@ -51,6 +51,7 @@ export const createBuildingSession = ({ map, store, player, presenter }) => {
   const canRepeat = ({ kind, buildingId }) =>
     buildingId === null &&
     STRUCTURES[kind].interiorId === null &&
+    STRUCTURES[kind].storageSlots === 0 &&
     checkCosts(store.state, kind).ok;
 
   return {

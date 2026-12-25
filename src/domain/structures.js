@@ -1,10 +1,12 @@
 import { ItemId } from './items.js';
+import { HOME_CHEST } from './loadConfig.js';
 import { Prop } from './props.js';
 import { RegionId } from './regionIds.js';
 
 export const StructureKind = Object.freeze({
   FENCE: 'fence',
   GATE: 'gate',
+  CHEST: 'chest',
   SHED: 'shed',
   COOP: 'coop',
 });
@@ -50,6 +52,14 @@ export const STRUCTURES = Object.freeze({
     prop: Prop.GATE,
     materials: [items(ItemId.PLANK, 2)],
     isSolid: false,
+  }),
+  [StructureKind.CHEST]: structure({
+    prop: Prop.CHEST,
+    materials: [items(ItemId.PLANK, 8), items(ItemId.NAILS, 2)],
+    limit: 12,
+    strikes: 2,
+    storageSlots: HOME_CHEST.slots,
+    storageWeight: HOME_CHEST.capacity,
   }),
   [StructureKind.SHED]: structure({
     prop: Prop.SHED,
