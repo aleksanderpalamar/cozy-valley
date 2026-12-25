@@ -8,6 +8,7 @@ import { PROFILES } from '../domain/lore/profiles.js';
 import { TODAY_PAGE } from '../domain/lore/todayPage.js';
 import { NPCS } from '../domain/npcs.js';
 import { hasHeard, isDecided } from '../domain/story.js';
+import { describeBond, describeCharisma } from '../village/describeBond.js';
 import { closeOption, createOption, listAnswers } from './pointOptions.js';
 
 export const NotebookAction = Object.freeze({
@@ -16,12 +17,14 @@ export const NotebookAction = Object.freeze({
   READ_MOMENTS: 'read-moments',
   READ_TIMELINE: 'read-timeline',
   READ_TODAY: 'read-today',
+  READ_BONDS: 'read-bonds',
   BROWSE: 'browse',
 });
 
 const Section = Object.freeze({ NEIGHBORS: 'Moradores', VALLEY: 'O vale e você' });
 const EVENTS_FOR_TIMELINE = 2;
 const ENTRIES_PER_PAGE = 3;
+const BONDS_PER_PAGE = 5;
 
 const backOptions = () => [
   createOption('Voltar às anotações', NotebookAction.BROWSE),
@@ -66,6 +69,10 @@ const listValleyPages = (state) =>
       option: createOption('O tempo do vale', NotebookAction.READ_TIMELINE),
     },
     {
+      isOpen: Object.keys(state.bonds.answers).length > 0,
+      option: createOption('Laços', NotebookAction.READ_BONDS),
+    },
+    {
       isOpen: state.story.moments.length > 0,
       option: createOption('Momentos guardados', NotebookAction.READ_MOMENTS),
     },
@@ -83,14 +90,14 @@ export const listNotes = (text, state) => {
 
 export const readNote = (factId) => ({ text: FACTS[factId].summary, options: backOptions() });
 
-const readPage = (entries, page, type, details = {}) => {
-  const start = page * ENTRIES_PER_PAGE;
+const readPage = (entries, page, type, { size = ENTRIES_PER_PAGE, ...details } = {}) => {
+  const start = page * size;
   const next =
-    start + ENTRIES_PER_PAGE < entries.length
+    start + size < entries.length
       ? [createOption('Virar a página', type, { ...details, page: page + 1 })]
       : [];
   return {
-    text: entries.slice(start, start + ENTRIES_PER_PAGE).join('\n'),
+    text: entries.slice(start, start + size).join('\n'),
     options: [...next, ...backOptions()],
   };
 };
@@ -101,11 +108,20 @@ export const readNeighbor = (state, { npcId, page = 0 }) => {
   );
   const { roots, care, time } = PROFILES[npcId];
   const entries = [
+    describeBond(state, npcId),
     roots,
     ...findHeard(state, npcId).map(({ summary }) => `· ${summary}`),
     ...(isWellKnown ? [care, time] : []),
   ];
   return readPage(entries, page, NotebookAction.READ_NEIGHBOR, { npcId });
+};
+
+export const readBonds = (state, { page = 0 }) => {
+  const entries = [
+    describeCharisma(state),
+    ...state.metNpcs.map((npcId) => `${NPCS[npcId].name}: ${describeBond(state, npcId)}`),
+  ];
+  return readPage(entries, page, NotebookAction.READ_BONDS, { size: BONDS_PER_PAGE });
 };
 
 export const readMoments = ({ story }, { page = 0 }) => {

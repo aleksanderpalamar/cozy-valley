@@ -13,6 +13,9 @@ export const ConversationAction = Object.freeze({
   TALK: 'talk',
   HEAR: 'hear',
   ANSWER: 'answer',
+  SHARE: 'share',
+  RESPOND: 'respond',
+  APOLOGIZE: 'apologize',
   CLOSE: 'close',
 });
 

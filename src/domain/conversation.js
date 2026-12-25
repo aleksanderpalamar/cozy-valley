@@ -1,7 +1,10 @@
+import { Karma, Reputation, resolveKarma, resolveReputation } from './bondLevels.js';
+import { listBondOptions } from './bonding.js';
 import { findNextChapter, findPendingChapter } from './chapters.js';
 import { isMet, resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversationOptions.js';
 import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
+import { BOND_TALK } from './lore/bondTalk.js';
 import { CHAPTERS } from './lore/chapters.js';
 import { STORY_LINES } from './lore/storyLines.js';
 import { NPCS } from './npcs.js';
@@ -29,10 +32,22 @@ const findOpenQuest = (state, npcId) => {
   return ready ?? offered ?? active[0] ?? null;
 };
 
+const listBondLines = (state, npcId, karma) => {
+  const { friend, dear } = BOND_TALK[npcId];
+  const isFriend = resolveReputation(state, npcId).from >= Reputation.FRIEND.from;
+  return [
+    ...(isFriend ? [{ text: friend }] : []),
+    ...(karma === Karma.BLOOM ? [{ text: dear }] : []),
+  ];
+};
+
 const resolveIdleText = (state, npcId, scene) => {
+  const karma = resolveKarma(state, npcId);
+  if (karma === Karma.KNOT) return BOND_TALK[npcId].hurt;
   const lines = [
     resolvePage(state, NPC_LINES[npcId].idle, scene),
     ...STORY_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
+    ...listBondLines(state, npcId, karma),
   ];
   const halfDays = 2 * state.clock.day + Math.floor(state.clock.minutes / HALF_DAY);
   return lines[halfDays % lines.length].text;
@@ -87,6 +102,7 @@ export const resolveConversation = (state, npcId, scene = {}) => {
       ...topic.options,
       ...shop,
       ...listStories(state, npcId, scene),
+      ...listBondOptions(state, npcId),
       ...chat,
       createOption('Até logo', ConversationAction.CLOSE),
     ],

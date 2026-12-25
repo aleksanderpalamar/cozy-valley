@@ -1,3 +1,4 @@
+import { createBonds } from './bonds.js';
 import { createEconomy } from './commerce.js';
 import { createExploration } from './exploration.js';
 import { createHomestead } from './homestead.js';
@@ -33,6 +34,7 @@ export const createGameState = () => ({
   routines: {},
   exploration: createExploration(),
   story: createStory(),
+  bonds: createBonds(),
   land: createLand(),
   homestead: createHomestead(),
   location: null,

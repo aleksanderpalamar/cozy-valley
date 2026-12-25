@@ -1,4 +1,5 @@
 import { buyItem, sellItem } from '../domain/commerce.js';
+import { apologize, respondToScene, shareScene } from '../domain/bonding.js';
 import { ConversationAction, createOption, resolveConversation } from '../domain/conversation.js';
 import { QUEST_LINES } from '../domain/dialogueLines.js';
 import { describeClosure, isOpenAt } from '../domain/openingHours.js';
@@ -68,9 +69,11 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
   };
 
   const tell = ({ state, newFacts, selected, ...node }) => {
+    const previous = store.state;
     store.update(state);
     showNode(node, speaker(), { selected });
-    if (newFacts.length > 0) presenter.showFacts(newFacts);
+    if (newFacts.length > 0) return presenter.showFacts(newFacts);
+    return presenter.showBondChange(previous, state, speaker());
   };
 
   const changeQuest = (transition, questId, status, reply) => {
@@ -133,6 +136,12 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
         return tell(tellChapter(store.state, action.chapterId, action.page));
       case ConversationAction.ANSWER:
         return tell(answerChoice(store.state, action.choiceId, action.answerId));
+      case ConversationAction.SHARE:
+        return tell(shareScene(store.state, action.sceneId));
+      case ConversationAction.RESPOND:
+        return tell(respondToScene(store.state, action.sceneId, action.virtue));
+      case ConversationAction.APOLOGIZE:
+        return tell(apologize(store.state, action.sceneId));
       case ConversationAction.ACCEPT_QUEST:
         return changeQuest(acceptQuest, questId, QuestStatus.ACTIVE, QUEST_LINES[questId].accepted);
       case ConversationAction.DELIVER_QUEST:

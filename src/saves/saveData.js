@@ -48,6 +48,7 @@ export const captureSaveData = (state) => ({
   routines: mapValues(state.routines, captureRoutine),
   exploration: state.exploration,
   story: state.story,
+  bonds: state.bonds,
   land: state.land,
   homestead: state.homestead,
 });

@@ -6,6 +6,7 @@ import { createPanelSession } from '../hud/panelSession.js';
 import {
   NotebookAction,
   listNotes,
+  readBonds,
   readMoments,
   readNeighbor,
   readNote,
@@ -84,6 +85,8 @@ export const createExplorationSession = ({ store, presenter }) => {
         return showPage(readNote(action.factId));
       case NotebookAction.READ_NEIGHBOR:
         return showPage(readNeighbor(store.state, action));
+      case NotebookAction.READ_BONDS:
+        return showPage(readBonds(store.state, action));
       case NotebookAction.READ_MOMENTS:
         return showPage(readMoments(store.state, action));
       case NotebookAction.READ_TIMELINE:

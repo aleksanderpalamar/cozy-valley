@@ -13,6 +13,7 @@ import { RegionId } from '../domain/regions.js';
 import { BAG_CAPACITIES, HOME_CHEST } from '../domain/loadConfig.js';
 import { MAX_STAMINA } from '../domain/staminaConfig.js';
 import { DAY_MINUTES } from '../domain/time/timeConfig.js';
+import { areBonds } from './bondsSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isStory } from './storySchema.js';
 import { isCount, isDuration, isKnown, isRecord, isSlotList } from './schemaChecks.js';
@@ -107,5 +108,6 @@ export const isValidSaveData = (data) =>
   isRoutineBook(data.routines) &&
   isExploration(data.exploration) &&
   isStory(data.story) &&
+  areBonds(data.bonds) &&
   isLand(data.land) &&
   isHomestead(data.homestead);

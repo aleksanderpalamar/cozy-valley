@@ -183,6 +183,16 @@ O vale tem uma história maior, contada aos pedaços por lugares, objetos e mora
 
 A referência completa, com todas as revelações, está em [docs/lore.md](docs/lore.md).
 
+## Laços
+
+Empatia, respeito, amor e perdão também se praticam. Em “Passar um tempo junto”, cada morador divide um momento por dia, e você escolhe como responder.
+
+- **Reputação**: os corações ao lado do nome. Crescem com histórias, missões e momentos juntos e nunca diminuem.
+- **Carisma**: cresce a cada gesto cuidado e ajuda você a perceber o que o outro sente.
+- **Karma**: o que ficou entre você e cada morador. Uma resposta apressada pode magoar, e “Pedir desculpas” conserta. Não há prazo, e lojas, missões e preços continuam iguais.
+
+O caderno do avô reúne tudo em **Laços**.
+
 ### Ampliar a história
 
 - `src/domain/lore/facts.js`: o que pode ser descoberto.
@@ -193,6 +203,8 @@ A referência completa, com todas as revelações, está em [docs/lore.md](docs/
 - `src/domain/lore/stories/*.js`: os capítulos de cada morador.
 - `src/domain/lore/choices.js` e `gatheringChoices.js`: perguntas, respostas e o que se ouve em troca.
 - `src/domain/lore/storyLines.js`: falas que lembram o que já aconteceu.
+- `src/domain/lore/scenes/*.js` e `bondTalk.js`: momentos com cada morador, respostas e desculpas.
+- `src/domain/bondLevels.js`: níveis de reputação, carisma e karma.
 - `src/domain/lore/{profiles,chronology,moments,restingPlaces}.js`: perfis, linha do tempo e lugares de descanso.
 - `src/domain/habits.js`: rotinas que mudam com a história.
 - `src/domain/conditions.js`: as condições que qualquer conteúdo pode usar.

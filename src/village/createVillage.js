@@ -4,6 +4,7 @@ import { findHabits } from '../domain/habits.js';
 import { NPCS, isWithinReach } from '../domain/npcs.js';
 import { QUESTS, QuestStatus } from '../domain/quests.js';
 import { describeNotes } from '../exploration/describeFind.js';
+import { describeBondChange, describeHearts } from './describeBond.js';
 import { createVillagerCrowd } from './villagerCrowd.js';
 import { resolveQuestMarkFrame } from './questMarks.js';
 import { VILLAGER_ROWS } from './villagerSprites.js';
@@ -20,11 +21,14 @@ const describeQuestChange = (questId, status) => {
   return `Missão concluída: ${title}!${coins}`;
 };
 
-const describePanel = (panel) =>
-  panel && {
-    ...panel,
-    speaker: { ...NPCS[panel.npcId], spriteRow: VILLAGER_ROWS[panel.npcId] },
-  };
+const describeSpeaker = (state, npcId) => ({
+  name: NPCS[npcId].name,
+  role: `${NPCS[npcId].role} ${describeHearts(state, npcId)}`,
+  spriteRow: VILLAGER_ROWS[npcId],
+});
+
+const describePanel = (state, panel) =>
+  panel && { ...panel, speaker: describeSpeaker(state, panel.npcId) };
 
 export const createVillage = (scene, context) => {
   const { regionId, player, hud, announcer, store, isBusy } = context;
@@ -42,8 +46,12 @@ export const createVillage = (scene, context) => {
       doing: crowd.doingOf(npcId),
     }),
     presenter: {
-      renderPanel: (panel) => hud.panel.render(describePanel(panel)),
+      renderPanel: (panel) => hud.panel.render(describePanel(store.state, panel)),
       showFacts: (factIds) => announcer.announce(describeNotes(factIds), MESSAGE_DURATION_MS),
+      showBondChange(previous, state, npcId) {
+        const notice = describeBondChange(previous, state, npcId);
+        if (notice !== null) announcer.announce(notice, MESSAGE_DURATION_MS);
+      },
       showQuestChange(questId, status) {
         announcer.announce(describeQuestChange(questId, status), MESSAGE_DURATION_MS);
         const giver = crowd.find(QUESTS[questId].giver);

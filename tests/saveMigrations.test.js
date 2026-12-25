@@ -73,8 +73,13 @@ const LEGACY_PLOTS = [
 ];
 const LEGACY_ROUTINE = { x: 744, y: 264, stopIndex: 0, restMs: 10, facing: 'down', activity: 'idle' };
 
+const versionSixData = () => {
+  const { bonds, ...data } = captureSaveData(createAdvancedState());
+  return data;
+};
+
 const versionFiveData = () => {
-  const { story, ...data } = captureSaveData(createAdvancedState());
+  const { story, ...data } = versionSixData();
   return data;
 };
 
@@ -164,6 +169,41 @@ test('capítulos, escolhas e momentos são salvos, e valores desconhecidos são 
     { moments: [MomentId.BEACH_DUSK, MomentId.BEACH_DUSK] },
   ].forEach((changes) =>
     assert.equal(isValidSaveData({ ...data, story: { ...story, ...changes } }), false, JSON.stringify(changes)),
+  );
+});
+
+test('um save da versão 6 mantém a história e começa os laços em branco', () => {
+  const codec = createSaveCodec({ version: 6, migrations: {}, isValid: () => true });
+  const raw = codec.seal({ data: versionSixData(), revision: 4, savedAt: 7 });
+  const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
+  assert.equal(opened.ok, true);
+  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+});
+
+test('os laços são salvos, e valores desconhecidos são recusados', () => {
+  const bonds = {
+    answers: { 'amora-recipe': 'haste', 'breu-missed': 'love' },
+    days: { amora: 2, breu: 3 },
+    mended: ['amora-recipe'],
+  };
+  const data = JSON.parse(JSON.stringify(captureSaveData({ ...createAdvancedState(), bonds })));
+  assert.equal(isValidSaveData(data), true);
+  assert.deepEqual(restoreGameState(data).bonds, bonds);
+  [
+    { answers: { 'nao-existe': 'love' }, mended: [] },
+    { answers: { ...bonds.answers, 'breu-missed': 'empathy' } },
+    { answers: { ...bonds.answers, 'breu-missed': 'toString' } },
+    { days: { ninguem: 2 } },
+    { days: { amora: 0 } },
+    { mended: ['breu-missed'] },
+    { mended: ['amora-recipe', 'amora-recipe'] },
+    { mended: null },
+  ].forEach((changes) =>
+    assert.equal(
+      isValidSaveData({ ...data, bonds: { ...bonds, ...changes } }),
+      false,
+      JSON.stringify(changes),
+    ),
   );
 });
 

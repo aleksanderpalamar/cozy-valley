@@ -329,6 +329,29 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Silêncio na gruta**: Três gotas, uma pausa, três gotas. Você parou de contar e continuou ouvindo.
 - **Pôr do sol na praia**: Era quase lilás, com um fio de laranja que não queria ir embora.
 
+## Laços
+
+Os quatro combinados viram gestos. Em cada cena (“Passar um tempo junto”), a raposinha pode **escutar** (empatia), **pedir licença** (respeito), **ficar** (amor) ou responder com **pressa**. A pressa nunca é maldade: é o conselho rápido que todo mundo já deu.
+
+- **Reputação** é de cada morador e nasce do que foi vivido: capítulo ouvido vale 1, missão concluída e cena cuidada valem 2. Não diminui com o tempo nem com um tropeço.
+- **Karma** é o que ficou entre a raposinha e aquele morador: página em branco, boas sementes, tudo floresceu ou um nó para desfazer.
+- **Carisma** é da raposinha e cresce a cada gesto cuidado. Como “Boa companhia”, ela percebe o que o outro sente. Como “Ombro amigo”, já pode pedir desculpas no mesmo dia.
+- **Perdão** vale tanto quanto acertar de primeira. Quem errou e voltou chega ao mesmo laço.
+- A mágoa muda a saudação e adia a próxima cena. Não fecha loja, não tranca missão, não muda preço e não tem prazo.
+- Nada disso rende moeda, item ou energia.
+
+| Morador | Cenas e o que está por trás delas |
+| --- | --- |
+| Bento | Ele não quer vender. Quer que alguém tenha vindo.<br>Ele tem carinho pelo pai e vontade de ser outro sapo.<br>Ele tem medo de que gostem só da barraca. |
+| Dona Amora | Não é pela sopa. Ela está cansada e não quer dar trabalho.<br>Ela não quer convencimento. Quer que a letra fique perto.<br>Saudade em festa pesa mais. Ela não quer que passe, só não quer carregar sozinha. |
+| Tico | Ele já riu de si mesmo antes que alguém risse. Está esperando a sua cara.<br>O erro já foi consertado. Falta ele se perdoar.<br>Ele tem orgulho dela e saudade ao mesmo tempo. Não quer que falem mal de ninguém. |
+| Celina | Ela não está brava. Sentiu-se invisível.<br>Ela já decidiu perdoar. Procura um jeito de fazer isso sem humilhar ninguém.<br>Ela não quer ser arrancada dali. Quer que o convite exista. |
+| Jasmim | Ela não quer elogio. Quer que alguém olhe junto.<br>Quem diz “é só” duas vezes está pedindo licença para ficar triste.<br>Uma quarta opinião seria demais. Ela quer respirar. |
+| Nilo | Quanto mais alto ele ri, mais precisa que alguém escute o resto.<br>Ele fala muito para não reparar no silêncio. Hoje reparou.<br>Ele tem vergonha de quem foi. Aquele rapaz também merece gentileza. |
+| Cora | Ela não está triste. Está cansada de que decidam isso por ela.<br>O nó não segura nada. Ela é que se segura nele.<br>Ela brinca para testar se você aguenta a parte séria. |
+| Pingo | Ele não quer outra concha. Quer que a número quatro tenha importado.<br>Ele está vendo se você sabe esperar.<br>É uma pergunta séria. Merece uma resposta do tamanho dela. |
+| Breu | Ele se culpa por ter ficado calado. Um puxão de orelha pesaria demais.<br>Um passo pequeno também é um passo. Ele não quer aplauso.<br>Ele não pergunta das lâmpadas. |
+
 ## Regras para continuar a história
 
 1. **Um capítulo por dia, por morador.** Não há prazo: o próximo espera quanto for preciso.
@@ -338,5 +361,6 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 5. **Morador só fala de quem conhece**, e só do que viu, ouviu ou deduziu.
 6. **Vínculo muda o mundo.** Falas, objetos e rotinas (`habits.js`) refletem o que aconteceu.
 7. **Identificador não se renomeia.** Ele está nos saves. Para retirar um conteúdo, faça uma migração.
+8. **Cena tem duas respostas cuidadosas e uma apressada**, com um perdão escrito para aquele tropeço. Ninguém é humilhado, nem a raposinha.
 
-Os testes `tests/lore.test.js` e `tests/storyLore.test.js` cobram essas regras e percorrem a história inteira para garantir que nada fica preso.
+Os testes `tests/lore.test.js`, `tests/storyLore.test.js` e `tests/bonds.test.js` cobram essas regras e percorrem a história inteira para garantir que nada fica preso.
