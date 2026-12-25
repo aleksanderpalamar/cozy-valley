@@ -328,6 +328,21 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Noite em Alto-Lume**: Os vaga-lumes subiram e, por um segundo, pareceram uma fila de lanternas.
 - **Silêncio na gruta**: Três gotas, uma pausa, três gotas. Você parou de contar e continuou ouvindo.
 - **Pôr do sol na praia**: Era quase lilás, com um fio de laranja que não queria ir embora.
+- **Pétalas na estrada**: O vale voltou a ter cor sem pedir licença. Uma pétala pousou no seu nariz e ficou.
+- **Sombra de verão**: Estava quente demais para fazer qualquer coisa. Então você não fez, e o dia não reclamou.
+- **Folhas na praça**: As árvores soltaram o que não precisavam mais. Ninguém achou que fosse uma perda.
+- **Neve em Alto-Lume**: A neve cobriu as ruínas e as casas novas do mesmo jeito, como quem não vê diferença.
+- **Chuva na varanda**: A terra bebeu, o telhado cantou, e não havia nada para regar.
+- **Inverno em volta do fogo**: O estoque estava cheio, a janela, branca, e o tempo, finalmente, todo seu.
+
+## As estações
+
+O vale muda, e mudar não é perder. A primavera recomeça sem ninguém mandar, o verão ensina a parar na sombra, o outono solta o que não precisa mais, e o inverno prova que guardar também é uma forma de cuidado. Alto-Lume tentou colher o ano inteiro sem descanso. Orvalho aprendeu a esperar.
+
+- Nenhuma estação tem prazo a cumprir: o que ficou para depois volta no ano seguinte.
+- A chuva e a neve levam os moradores para dentro, cada um para o canto que combina com ele. Cora continua na praia.
+- Cada morador fala das quatro estações, da chuva e da neve do seu jeito (`src/domain/lore/seasonLines.js`).
+- Cada momento de estação volta todo ano. Nenhum se perde de vez.
 
 ## Laços
 

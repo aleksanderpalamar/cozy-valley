@@ -1,4 +1,4 @@
-import { TextureKey } from '../assets.js';
+import { EVERYDAY_ATTIRE } from '../assets.js';
 import { Prop } from '../domain/props.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
@@ -33,13 +33,13 @@ const resolveJitter = (column, row, amount) => pickVariant(row, column, amount *
 const isHiddenForest = ({ type, column, row }) =>
   type === Prop.FOREST && (column + row) % 2 !== 0;
 
-const createSprite = (scene, prop, frame) => {
+const createSprite = (scene, prop, textureKey, frame) => {
   const { type, column, row } = prop;
   const { columns, flat, jitter, lift } = resolveLook(type);
   const x = (column + columns / 2) * TILE_SIZE + resolveJitter(column, row, jitter);
   const y = (row + 1) * TILE_SIZE;
   return scene.add
-    .image(x, y - lift, TextureKey.PROPS, frame)
+    .image(x, y - lift, textureKey, frame)
     .setOrigin(0.5, 1)
     .setDepth(flat ? Depth.GROUND_DECORATION : y);
 };
@@ -47,7 +47,7 @@ const createSprite = (scene, prop, frame) => {
 const isSameProp = (first, second) =>
   first.type === second.type && first.buildingId === second.buildingId;
 
-export const createPropSprites = (scene, map) => {
+export const createPropSprites = (scene, map, attire = EVERYDAY_ATTIRE) => {
   const figures = new Map();
 
   const removeMissing = (visible) => {
@@ -73,7 +73,7 @@ export const createPropSprites = (scene, map) => {
         ? fenceFrame(prop)
         : `${type}-${pickVariant(column, row, resolveLook(type).variants)}`;
       if (known) known.sprite.setFrame(frame);
-      else figures.set(key, { prop, sprite: createSprite(scene, prop, frame) });
+      else figures.set(key, { prop, sprite: createSprite(scene, prop, attire.props, frame) });
     });
   };
 

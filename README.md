@@ -48,12 +48,12 @@ Os controles aparecem sozinhos quando a tela de toque é a entrada principal do 
 
 ## Dia e noite
 
-O relógio no canto superior esquerdo mostra o dia, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
+O relógio no canto superior esquerdo mostra a estação, o dia dela, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
 
 - **Pausa**: o tempo para no menu inicial, com o menu ou uma janela de confirmação abertos e quando o jogo fica em segundo plano. Com o jogo fechado, nada avança. Conversas, loja e mochila não pausam.
 - **Descansar**: perto da cama, em casa, use **E** ou toque nela. Dá para cochilar 5, 10 ou 30 minutos, descansar 1 hora ou dormir até as 06:00, sempre no tempo do vale. Cada opção mostra quando a raposinha acorda e quanta energia recupera; plantas, animais e vegetação seguem o ritmo deles enquanto isso.
 - **Sem pressa**: ninguém desmaia nem perde nada por ficar acordado. A noite também é boa para passear.
-- **Peixes**: cada espécie tem seu período, e toda água tem peixe a qualquer hora.
+- **Peixes**: cada espécie tem seu período, e toda água tem peixe a qualquer hora, estação e tempo.
 
 | Lugar | Horário |
 |---|---|
@@ -75,7 +75,27 @@ Uma porta fechada diz quando volta a abrir. Quem já está dentro pode sair quan
 - `src/domain/villageAgendas.js` e `src/domain/npcSchedules.js`: o dia de cada morador.
 - `src/domain/crops.js` e `src/domain/plots.js`: crescimento das plantas e umidade da terra, em horas do vale.
 
-As falas podem depender do período (`periods`), do que o morador está fazendo (`doing`) e do dia (`fromDay`), em `src/domain/conditions.js`.
+As falas podem depender do período (`periods`), da estação (`seasons`), do tempo que faz (`weathers`), do que o morador está fazendo (`doing`) e do dia (`fromDay`), em `src/domain/conditions.js`.
+
+## Estações e clima
+
+O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inverno. Elas seguem só o relógio do jogo, nunca a data do aparelho.
+
+- **Tempo**: sol, sol entre nuvens, céu nublado, chuva, neblina e, no inverno, neve. Muda no máximo três vezes por dia, sempre aos poucos. O mesmo céu cobre todas as regiões: as ruínas pegam mais neblina e a praia, pouca neve. Casas e gruta ficam secas, e as janelas mostram o que cai lá fora.
+- **Previsão**: o **Quadro do tempo**, ao lado da praça da vila, conta o tempo de hoje, o de amanhã e quanto falta para a próxima estação. O que ele diz para amanhã sempre acontece.
+- **Cada partida tem o seu clima**: ele é definido no começo e guardado no save. Recarregar não muda o tempo.
+- **No corpo**: o calor do verão dá um pouco mais de sede, e o frio, um pouco mais de fome. Só isso: ninguém se machuca, desmaia ou perde itens.
+- **Moradores**: com chuva ou neve, quase todos procuram um teto. As rotinas e as conversas também mudam com a estação.
+- **Efeitos visuais**: no **Menu** da partida, escolha **Reduzidos** para deixar chuva, neve e neblina leves. Quem pede menos movimento no aparelho já começa assim.
+
+### Ajustar estações e clima
+
+- `src/domain/time/calendar.js`: duração da estação (`SEASON_DAYS`).
+- `src/domain/climate/weatherConfig.js`: chances de cada tempo por estação (`SEASON_WEATHER`), intensidade, duração, transição e diferenças entre regiões.
+- `src/domain/climate/fieldWeather.js`: quanto cada tempo seca ou molha a terra.
+- `src/domain/climate/weatherToll.js`: sede, fome e esforço no calor e no frio.
+- `src/domain/seasonalGoods.js`: sementes à venda em cada estação e preço fora de época.
+- `src/domain/weatherHabits.js` e `src/domain/lore/seasonLines.js`: rotinas e falas dos moradores.
 
 ## Energia e carga
 
@@ -121,7 +141,20 @@ De frente para a margem, a vara continua pescando e a comida na mão continua se
 3. Regue: a planta só cresce enquanto a terra está molhada. Quando ela clarear, regue de novo.
 4. Com a planta madura, use qualquer item nela para colher.
 
-Com a terra molhada, o rabanete leva 3 horas do vale, o nabo 6 e a abóbora 12. Uma rega dura 6 horas.
+Uma rega dura 6 horas do vale: um pouco menos no sol do verão e mais nos dias frescos. A chuva rega sozinha.
+
+| Planta | Tempo com terra molhada | Melhor época | Mais devagar | Dorme |
+|---|---|---|---|---|
+| Rabanete | 3 h | Primavera e outono | Verão e inverno | – |
+| Nabo | 6 h | Primavera e outono | Verão e inverno | – |
+| Abóbora | 12 h | Verão e outono | Primavera e inverno | – |
+| Morango | 9 h | Primavera | Verão e outono | Inverno |
+| Tomate | 9 h | Verão | Primavera e outono | Inverno |
+| Couve-da-geada | 7,5 h | Inverno | Primavera e outono | Verão |
+
+Uma planta que dorme fica azulada e volta a crescer quando a época dela chega. Mudar de estação nunca estraga plantas, colheitas nem o que está guardado, e nenhum alimento apodrece. Fora de época, a colheita guardada em baús vale um pouco mais na loja.
+
+A loja e a mochila mostram a época, a duração e a colheita prevista de cada semente. O resumo fica em **Mochila → Almanaque**.
 
 ## Pesca
 
@@ -131,13 +164,14 @@ Com a **vara de pesca** na mão, use **E** de frente para a água.
 2. Quando aparecer o `!`, use **E** para fisgar.
 3. Use **E** cada vez que o marcador passar pelo verde. Três erros soltam o peixe.
 
-São nove espécies: lagos, riacho, mar e a nascente da gruta têm peixes próprios. **Esc** recolhe a linha.
+São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes próprios. O peixe-geada só aparece no inverno, e o peixe-chuvisco, quando chove. **Esc** recolhe a linha.
 
 ## Coleta e fabricação
 
 - Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar o primeiro machado, a primeira picareta e a vara. O Bento também vende as três.
 - O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
 - Na fazenda, o que você limpa continua limpo e vira terra cultivável. Fora dela, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
+- Os cantinhos do bosque e da vila dão uma coisa em cada estação: flor-de-mel, mirtilo-do-vale, cogumelo-dourado e pinhão.
 - Receitas ficam em **Mochila → Fabricar**. Faltando material, espaço ou fôlego para carregar, nada é consumido.
 
 ## Construção e animais
@@ -152,7 +186,7 @@ São nove espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 - `src/domain/recipes.js`: receitas.
 - `src/domain/structures.js`: construções, custos e tamanho.
 - `src/domain/livestock.js`: espécies, o que produzem e onde moram.
-- `src/domain/fish.js`: peixes, onde vivem, em que período e a dificuldade.
+- `src/domain/fish.js`: peixes, onde vivem, em que período, estação e tempo, e a dificuldade.
 - `src/domain/harvesting.js`: o que cada ferramenta derruba e onde é permitido.
 
 ## Regiões
@@ -234,7 +268,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
-Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a energia, a fome, a sede e a água de cada cantil ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
+Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
 O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
@@ -290,10 +324,12 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/exploration`: pontos de interesse, coletas e caderno.
 - `src/bag`: mochila, baú, fabricação e escolha da construção.
 - `src/fishing`, `src/harvesting`, `src/building`, `src/homestead`: pesca, coleta com ferramentas, posicionamento de construções e animais.
-- `src/domain/time`: relógio, períodos, luz do dia e passagem do tempo por todos os sistemas.
+- `src/domain/climate`: sorteio do tempo por estação, previsão, abrigo e efeito na terra e no corpo.
+- `src/domain/time`: relógio, calendário, períodos, luz do dia e passagem do tempo por todos os sistemas.
 - `src/time`: cronômetro real que move o relógio e respeita as pausas.
 - `src/rest`: a cama e o descanso.
 - `src/eating`, `src/hydration` e `src/stamina`: comer e beber com o item na mão, fontes de água e avisos de cansaço, peso, fome e sede.
+- `src/scenes/weather` e `src/effects`: chuva, neve, neblina, folhas e a opção de efeitos reduzidos.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
 - `src/saves`: formato, validação, migração e gravação da partida.
@@ -303,4 +339,4 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/gameStore.js`: estado único do jogo.
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
-- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34), controles de toque (`controls.png`), relógio (`clock.png`), carinhas da energia (`faces.png`), ícones de fome e sede (`needs.png`), raposinha comendo e bebendo (`care.png`) e raposinha dormindo (`rest.png`).
+- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), folhas de cada estação com o mesmo recorte (`terrain-*.png` e `props-*.png`), efeitos do tempo (`weather`, `fog.png` e `clouds.png`), estações do relógio (`seasons.png`), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34), controles de toque (`controls.png`), relógio (`clock.png`), carinhas da energia (`faces.png`), ícones de fome e sede (`needs.png`), raposinha comendo e bebendo (`care.png`) e raposinha dormindo (`rest.png`).

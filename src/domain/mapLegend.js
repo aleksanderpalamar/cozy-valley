@@ -40,6 +40,7 @@ export const LEGEND = new Map([
   ['L', blocked(Terrain.COBBLE, Prop.LAMP)],
   ['B', blocked(Terrain.COBBLE, Prop.BENCH)],
   ['M', blocked(Terrain.COBBLE, Prop.STALL)],
+  ['Q', blocked(Terrain.GRASS, Prop.NOTICE_BOARD)],
   ['P', blocked(Terrain.GRASS, Prop.SIGN)],
   ['S', blocked(Terrain.GRASS, Prop.SHOP)],
   ['R', blocked(Terrain.GRASS, Prop.ROSE_COTTAGE)],

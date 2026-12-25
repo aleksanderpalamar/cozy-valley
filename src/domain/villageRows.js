@@ -19,7 +19,7 @@ export const VILLAGE_ROWS = Object.freeze([
   'YY..,.,...;;,......pp..o,...,..,pp..,....,.T...pp,,..,.YYYYY..YY',
   'YY.........T,.u....pp.........,.pp..,..........pp....T.YYYYY..YY',
   'YY......T........,qppp.....cccLcccccc....,..,,.pp..,..........YY',
-  'YY.,.....,...u,T...pppp..ccccccccccccccc..,P...pp....,.u..u..YYY',
+  'YY.,.....,...u,T...pppp..ccccccccccccccc..,QX..pp....,.u..u..YYY',
   'YYY..T,..u.....qq.,.pppcMxxccccccccccccccc,,..pppp...,...,...,uY',
   'YYY.......,..o........cccccccccccccccccccLcc.ppppppp.........pp>',
   'YYYY............,....cccccccccccccccccccccccppppppppppppppppppp>',

@@ -43,3 +43,25 @@
     bottom: auto;
   }
 }
+
+@media (max-width: 600px) {
+  [data-controls='touch'] .bag-header {
+    gap: 4px;
+  }
+
+  [data-controls='touch'] .bag-tab {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 359px) {
+  [data-controls='touch'] .bag-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 44px;
+  }
+
+  [data-controls='touch'] .bag-close {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+}

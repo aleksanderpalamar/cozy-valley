@@ -7,13 +7,13 @@ export const bindStatus = (store, { wallet, questTracker, clock, stamina, needs 
   const renderQuests = (state) => questTracker.render(summarizeActiveQuests(state));
 
   store.subscribe((state, previous) => {
-    clock.render(state.clock);
+    clock.render(state);
     stamina.render(state.stamina);
     needs.render(state.needs);
     if (state.economy.balance !== previous.economy.balance) renderWallet(state);
     if (QUEST_SOURCES.some((source) => state[source] !== previous[source])) renderQuests(state);
   });
-  clock.render(store.state.clock);
+  clock.render(store.state);
   stamina.render(store.state.stamina);
   needs.render(store.state.needs);
   renderWallet(store.state);

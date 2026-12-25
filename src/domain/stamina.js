@@ -1,3 +1,4 @@
+import { tollOf } from './climate/weatherToll.js';
 import { FailureReason, failure } from './failureReason.js';
 import { loadRatioOf, loadStrainOf } from './load.js';
 import { WALK_DRAIN_PER_HOUR } from './loadConfig.js';
@@ -39,7 +40,7 @@ const spend = (state, effort) => ({
 export const exert = (state, effort) => {
   const { cost, needs } = EFFORTS[effort];
   if (state.stamina < needs) return failure(FailureReason.TOO_TIRED);
-  return { ok: true, state: spend(state, cost * loadStrainOf(state)) };
+  return { ok: true, state: spend(state, cost * loadStrainOf(state) * tollOf(state).effort) };
 };
 
 export const withEffort = (state, result, effort) => {

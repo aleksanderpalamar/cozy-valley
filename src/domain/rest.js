@@ -1,7 +1,7 @@
 import { recoveryRateOf, restNeeds } from './needs.js';
 import { recoverStamina } from './stamina.js';
 import { advanceClock, timeBetween } from './time/clock.js';
-import { findNextMorning, passTime } from './time/passTime.js';
+import { arriveAt, findNextMorning, passTime } from './time/passTime.js';
 import { GAME_MINUTE } from './time/timeConfig.js';
 
 const UNTIL_MORNING = null;
@@ -27,8 +27,7 @@ export const restUntil = (state, wakesAt) => {
   const gameTime = timeBetween(state.clock, wakesAt);
   if (gameTime <= 0) return state;
   return {
-    ...passTime(state, gameTime),
-    clock: wakesAt,
+    ...arriveAt(passTime(state, gameTime), wakesAt),
     stamina: recover(state, gameTime),
     needs: restNeeds(state.needs, gameTime),
     routines: {},

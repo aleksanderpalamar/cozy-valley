@@ -65,4 +65,10 @@ export const MomentId = Object.freeze({
   RUINS_NIGHT: 'ruins-night',
   CAVE_STILLNESS: 'cave-stillness',
   BEACH_DUSK: 'beach-dusk',
+  SPRING_PETALS: 'spring-petals',
+  SUMMER_SHADE: 'summer-shade',
+  AUTUMN_LEAVES: 'autumn-leaves',
+  FIRST_SNOW: 'first-snow',
+  RAIN_PORCH: 'rain-porch',
+  WINTER_HEARTH: 'winter-hearth',
 });

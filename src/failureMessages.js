@@ -13,6 +13,7 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.NOTHING_SELECTED]: 'Escolha um item do inventário.',
   [FailureReason.NOT_ENOUGH_COINS]: 'Faltam moedas para isso.',
   [FailureReason.NOT_FOR_SALE]: 'Este item não está à venda.',
+  [FailureReason.OUT_OF_SEASON]: 'Esta semente volta à barraca na estação dela.',
   [FailureReason.NOT_BOUGHT_HERE]: 'Ninguém compra este item aqui.',
   [FailureReason.QUEST_NOT_AVAILABLE]: 'Esta missão não está disponível.',
   [FailureReason.ALREADY_GATHERED]: 'Já colhi aqui. Daqui a pouco nasce mais.',

@@ -59,6 +59,12 @@ export const VILLAGE_POINTS = Object.freeze({
       },
     ],
   ),
+  [PointId.VILLAGE_BOARD]: Object.freeze({
+    ...point('Quadro do tempo', at(RegionId.VILLAGE, Prop.NOTICE_BOARD, 43, 20, 2), [
+      { text: 'O Nilo atualiza o tempo todas as manhãs. A Celina corrige a letra dele à tarde.' },
+    ]),
+    isForecast: true,
+  }),
   [PointId.LIBRARY_GLOBE]: point('Globo antigo', at(RegionId.LIBRARY, Prop.GLOBE, 23, 16), [
     {
       text: 'Alguém desenhou uma estrelinha a lápis no meio do mar. Ao lado, a letra do seu avô: “aqui brilha, às vezes”.',

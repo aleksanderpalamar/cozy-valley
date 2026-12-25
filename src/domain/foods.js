@@ -21,6 +21,17 @@ export const FOODS = Object.freeze({
   [ItemId.LANTERN_CARP]: food(38, 0, 20),
   [ItemId.MOON_RAY]: food(48, 0, 26),
   [ItemId.BREAD]: food(32, 0, 12),
+  [ItemId.STRAWBERRY]: food(16, 14, 9),
+  [ItemId.TOMATO]: food(18, 16, 9),
+  [ItemId.KALE]: food(24, 10, 13),
+  [ItemId.HONEY_BLOSSOM]: food(6, 8, 4),
+  [ItemId.WILD_BERRY]: food(9, 9, 5),
+  [ItemId.GOLDEN_CAP]: food(14, 2, 8),
+  [ItemId.PINE_NUT]: food(16, 0, 10),
+  [ItemId.JAM]: food(28, 8, 18),
+  [ItemId.WINTER_BROTH]: food(46, 22, 24),
+  [ItemId.FROST_FISH]: food(24, 0, 11),
+  [ItemId.DRIZZLE_FISH]: food(18, 2, 8),
 });
 
 export const isFood = (itemId) => itemId in FOODS;

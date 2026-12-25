@@ -10,12 +10,15 @@ export const RecipeId = Object.freeze({
   NAILS: 'nails',
   FEED: 'feed',
   CANTEEN: 'canteen',
+  JAM: 'jam',
+  WINTER_BROTH: 'winter-broth',
 });
 
 export const RecipeSection = Object.freeze({
   TOOLS: 'Ferramentas',
   MATERIALS: 'Materiais de construção',
   ANIMALS: 'Criação',
+  KITCHEN: 'Cozinha',
 });
 
 const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
@@ -23,7 +26,7 @@ const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
 const recipe = (section, product, ...ingredients) =>
   Object.freeze({ section, product, ingredients: Object.freeze(ingredients) });
 
-const { TOOLS, MATERIALS, ANIMALS } = RecipeSection;
+const { TOOLS, MATERIALS, ANIMALS, KITCHEN } = RecipeSection;
 
 export const RECIPES = Object.freeze({
   [RecipeId.AXE]: recipe(
@@ -57,4 +60,17 @@ export const RECIPES = Object.freeze({
   [RecipeId.ROPE]: recipe(MATERIALS, items(ItemId.ROPE, 1), items(ItemId.FIBER, 3)),
   [RecipeId.NAILS]: recipe(MATERIALS, items(ItemId.NAILS, 4), items(ItemId.COPPER_ORE, 1)),
   [RecipeId.FEED]: recipe(ANIMALS, items(ItemId.FEED, 4), items(ItemId.RADISH, 1)),
+  [RecipeId.JAM]: recipe(
+    KITCHEN,
+    items(ItemId.JAM, 1),
+    items(ItemId.STRAWBERRY, 2),
+    items(ItemId.WILD_BERRY, 1),
+  ),
+  [RecipeId.WINTER_BROTH]: recipe(
+    KITCHEN,
+    items(ItemId.WINTER_BROTH, 1),
+    items(ItemId.KALE, 1),
+    items(ItemId.TURNIP, 1),
+    items(ItemId.PINE_NUT, 2),
+  ),
 });

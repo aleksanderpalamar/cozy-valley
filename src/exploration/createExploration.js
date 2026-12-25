@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
 import { isGathered } from '../domain/exploration.js';
-import { GATHERABLES, findGatherSpots } from '../domain/gathering.js';
+import { GATHERABLES, findGatherSpots, yieldOf } from '../domain/gathering.js';
 import { POINTS, findPoints } from '../domain/points.js';
 import { isSameTile } from '../domain/tiles.js';
 import { REGIONS } from '../domain/regions.js';
+import { seasonOf } from '../domain/time/calendar.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { describeFind, describeItem, describeMoment } from './describeFind.js';
 import { createDiscoveriesView } from './discoveriesView.js';
@@ -45,11 +46,14 @@ export const createExploration = (scene, { regionId, map, landscape, hud, announ
     inspect: session.inspect,
     gather: session.gather,
     get spots() {
-      return spots.filter(
-        (spot) =>
-          !isGathered(store.state, spot.spotId) &&
-          landscape.current.props.some((prop) => prop.type in GATHERABLES && isSameTile(prop, spot)),
-      );
+      const season = seasonOf(store.state);
+      return spots
+        .filter(
+          (spot) =>
+            !isGathered(store.state, spot.spotId) &&
+            landscape.current.props.some((prop) => prop.type in GATHERABLES && isSameTile(prop, spot)),
+        )
+        .map((spot) => ({ ...spot, itemId: yieldOf(spot, season) }));
     },
     update: view.render,
   };

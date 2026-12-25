@@ -1,3 +1,4 @@
+import { advanceClimate } from '../../src/domain/climate/climate.js';
 import { CropId } from '../../src/domain/crops.js';
 import { Direction } from '../../src/domain/direction.js';
 import { createGameState } from '../../src/domain/gameState.js';
@@ -7,6 +8,13 @@ import { placeNpc } from '../../src/domain/npcDay.js';
 import { NpcId } from '../../src/domain/npcs.js';
 import { QuestId, QuestStatus } from '../../src/domain/quests.js';
 import { RegionId } from '../../src/domain/regions.js';
+import { SAVE_MIGRATIONS } from '../../src/saves/saveMigrations.js';
+
+export const withMigratedSeasons = (state) => {
+  const { clock, stamina, economy } = state;
+  const { calendar, climate } = SAVE_MIGRATIONS[9]({ clock, stamina, balance: economy.balance });
+  return { ...state, calendar, climate };
+};
 
 const createSavedRoutine = (npcId, clock) => {
   const { route, npcId: _, ...routine } = placeNpc(npcId, clock);
@@ -16,9 +24,11 @@ const createSavedRoutine = (npcId, clock) => {
 export const createAdvancedState = () => {
   const fresh = createGameState();
   const clock = { day: 3, minutes: 612.25 };
+  const climate = advanceClimate(fresh.climate, fresh.calendar, clock.day);
   return {
     ...fresh,
     clock,
+    climate,
     plots: new Map([
       ['28,10', { moistureMs: 5272.19, crop: { cropId: CropId.TURNIP, growthMs: 6727.8 } }],
       ['29,10', { moistureMs: 0, crop: null }],

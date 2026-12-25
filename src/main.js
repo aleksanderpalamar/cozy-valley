@@ -4,6 +4,7 @@ import { createGameMenu } from './controls/gameMenu.js';
 import { watchInterruptions } from './controls/watchInterruptions.js';
 import { createGameState } from './domain/gameState.js';
 import { RegionId } from './domain/regions.js';
+import { createVisualEffects } from './effects/visualEffects.js';
 import { createGameStore } from './gameStore.js';
 import { bindStatus } from './hud/bindStatus.js';
 import { createHud } from './hud/createHud.js';
@@ -58,7 +59,10 @@ createInstall({
   dialog,
   isEnabled: import.meta.env.PROD,
 });
-const gameMenu = createGameMenu({ dialog, controls, leaveGame: saves.leaveGame });
+const effects = createVisualEffects(() => window.localStorage, {
+  prefersCalm: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+});
+const gameMenu = createGameMenu({ dialog, controls, effects, leaveGame: saves.leaveGame });
 const createInput = (scene) =>
   combineInputs([createKeyboardInput(scene), createTouchInput(hud.touchControls)]);
 const stopwatch = createStopwatch({ now: () => performance.now() });
@@ -68,7 +72,7 @@ const timekeeper = createTimekeeper({
   isRunning: () =>
     saves.isPlaying() && !dialog.isOpen && !document.hidden && !game.scene.isActive(SceneKey.REST),
 });
-const services = { status, hud, store, controls, viewport, timekeeper, createInput };
+const services = { status, hud, store, controls, effects, viewport, timekeeper, createInput };
 
 bindStatus(store, hud);
 offline.connect();

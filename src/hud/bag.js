@@ -15,6 +15,7 @@ const TABS = Object.freeze([
   Object.freeze({ page: BagPage.ITEMS, label: 'Mochila' }),
   Object.freeze({ page: BagPage.CRAFT, label: 'Fabricar' }),
   Object.freeze({ page: BagPage.BUILD, label: 'Construir' }),
+  Object.freeze({ page: BagPage.ALMANAC, label: 'Almanaque' }),
 ]);
 const HINT = 'Setas ou WASD: escolher · E: confirmar · C: comer ou beber · Q: trocar de página · I ou Esc: fechar';
 const CLOSE_LABEL = 'Fechar';
@@ -86,7 +87,9 @@ export const createBag = (container, button) => {
 
   const createFooter = (view) => {
     const footer = createElement('div', 'bag-footer');
-    footer.append(createElement('p', 'bag-caption', describeSelection(view)));
+    const caption = createElement('p', 'bag-caption', describeSelection(view));
+    if (view.seed) caption.append(createElement('span', 'bag-seed', view.seed));
+    footer.append(caption);
     if (view.meal === null) return footer;
     const eat = createButton('bag-eat', () => handlers.onEat());
     eat.textContent = describeOffer(view.meal);

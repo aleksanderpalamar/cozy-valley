@@ -7,6 +7,7 @@ import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
 import { BOND_TALK } from './lore/bondTalk.js';
 import { CARE_LINES } from './lore/careLines.js';
 import { CHAPTERS } from './lore/chapters.js';
+import { SEASON_LINES } from './lore/seasonLines.js';
 import { STORY_LINES } from './lore/storyLines.js';
 import { findLowNeed } from './needs.js';
 import { NPCS } from './npcs.js';
@@ -51,6 +52,7 @@ const resolveIdleText = (state, npcId, scene) => {
   const lines = [
     resolvePage(state, NPC_LINES[npcId].idle, scene),
     ...STORY_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
+    ...SEASON_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...listBondLines(state, npcId, karma),
   ];
   const halfDays = 2 * state.clock.day + Math.floor(state.clock.minutes / HALF_DAY);

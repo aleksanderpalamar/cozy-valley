@@ -7,8 +7,10 @@ import { capacityOf, describeLoad } from '../domain/load.js';
 import { PROPERTY_ID } from '../domain/property.js';
 import { swapSlots } from '../domain/storage.js';
 import { describeMeal } from '../eating/describeMeal.js';
+import { describeSeed } from '../farming/describeSeed.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
+import { describeToday, listCrops } from './almanac.js';
 import { BagAction, listRecipes, listStructures } from './bagPages.js';
 import { TransferStep, transferStack } from './bagTransfer.js';
 
@@ -16,12 +18,13 @@ export const BagPage = Object.freeze({
   ITEMS: 'items',
   CRAFT: 'craft',
   BUILD: 'build',
+  ALMANAC: 'almanac',
   CHEST: 'chest',
 });
 
 export const GRID_COLUMNS = 6;
 
-const CYCLE = Object.freeze([BagPage.ITEMS, BagPage.CRAFT, BagPage.BUILD]);
+const CYCLE = Object.freeze([BagPage.ITEMS, BagPage.CRAFT, BagPage.BUILD, BagPage.ALMANAC]);
 const PAGE_TEXTS = Object.freeze({
   [BagPage.ITEMS]: 'Escolha um item e depois o lugar dele. A primeira parte é a barra rápida.',
   [BagPage.CRAFT]: 'O que vamos fazer com as mãos hoje?',
@@ -54,11 +57,18 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
         return { options: listRecipes(store.state) };
       case BagPage.BUILD:
         return { options: listStructures(store.state, regionId) };
+      case BagPage.ALMANAC:
+        return { options: listCrops(store.state), text: describeToday(store.state) };
       case BagPage.CHEST:
         return describeChest(inventory);
       default:
         return { slots: inventory, storage: [] };
     }
+  };
+
+  const describeSeedAt = ({ slots, storage, selected }) => {
+    const slot = slots ? [...slots, ...storage][selected] : null;
+    return slot ? describeSeed(store.state, slot.itemId) : null;
   };
 
   const show = (page, changes = {}) => {
@@ -73,6 +83,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
       ...changes,
     };
     view.meal = describeMealAt(view);
+    view.seed = describeSeedAt(view);
     render(view);
   };
 
@@ -110,7 +121,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
 
   const chooseOption = (index) => {
     const action = view.options[index]?.action;
-    if (!action) return undefined;
+    if (!action) return show(view.page, { selected: index });
     return action.type === BagAction.CRAFT ? make(action, index) : plan(action, index);
   };
 

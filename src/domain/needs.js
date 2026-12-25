@@ -20,8 +20,12 @@ export const createNeeds = () => mapNeeds({}, () => MAX_NEED);
 export const restoreNeeds = (needs, amounts) =>
   mapNeeds(needs, (value, need) => limit(value + (amounts[need] ?? 0)));
 
-export const drainNeeds = (needs, gameTime) =>
-  mapNeeds(needs, (value, need) => limit(value - (NEED_RATES[need].perHour * gameTime) / GAME_HOUR));
+const NO_TOLL = Object.freeze({ [Need.SATIETY]: 1, [Need.HYDRATION]: 1 });
+
+export const drainNeeds = (needs, gameTime, toll = NO_TOLL) =>
+  mapNeeds(needs, (value, need) =>
+    limit(value - (NEED_RATES[need].perHour * toll[need] * gameTime) / GAME_HOUR),
+  );
 
 export const spendNeeds = (needs, effort) =>
   mapNeeds(needs, (value, need) => limit(value - NEED_RATES[need].perEffort * effort));

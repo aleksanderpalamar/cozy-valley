@@ -1,5 +1,7 @@
+import { weatherOf } from './climate/climate.js';
 import { countItem } from './inventory.js';
 import { QuestStatus } from './questIds.js';
+import { seasonOf } from './time/calendar.js';
 import { periodOf } from './time/dayPeriod.js';
 
 const hasAll = (known, required) => required.every((entry) => known.includes(entry));
@@ -21,6 +23,8 @@ const CHECKS = Object.freeze({
   moments: ({ story }, momentIds) => hasAll(story.moments, momentIds),
   fromDay: ({ clock }, day) => clock.day >= day,
   periods: ({ clock }, periods) => periods.includes(periodOf(clock)),
+  seasons: (state, seasons) => seasons.includes(seasonOf(state)),
+  weathers: (state, weathers) => weathers.includes(weatherOf(state)),
   regionId: (_state, regionId, scene) => scene.regionId === regionId,
   near: (_state, npcId, scene) => Boolean(scene.companions?.includes(npcId)),
 });

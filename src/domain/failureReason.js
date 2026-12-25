@@ -11,6 +11,7 @@ export const FailureReason = Object.freeze({
   NOTHING_SELECTED: 'nothing-selected',
   NOT_ENOUGH_COINS: 'not-enough-coins',
   NOT_FOR_SALE: 'not-for-sale',
+  OUT_OF_SEASON: 'out-of-season',
   NOT_BOUGHT_HERE: 'not-bought-here',
   QUEST_NOT_AVAILABLE: 'quest-not-available',
   QUEST_NOT_ACTIVE: 'quest-not-active',

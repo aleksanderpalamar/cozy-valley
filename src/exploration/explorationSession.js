@@ -13,6 +13,7 @@ import {
   readTimeline,
   readToday,
 } from './notebook.js';
+import { describeNoticeBoard } from './noticeBoard.js';
 import { PointAction, closeOption, listAnswers, listPauses } from './pointOptions.js';
 
 export const createExplorationSession = ({ store, presenter }) => {
@@ -24,8 +25,11 @@ export const createExplorationSession = ({ store, presenter }) => {
   const showPage = (page) => dialog.open({ pointId: PointId.HOME_NOTEBOOK, ...page });
 
   const describePoint = (pointId, { text, choiceId }) => {
-    const { isNotebook, lingering } = POINTS[pointId];
+    const { isNotebook, isForecast, lingering } = POINTS[pointId];
     if (isNotebook) return listNotes(text, store.state);
+    if (isForecast) {
+      return { text: `${describeNoticeBoard(store.state)} ${text}`, options: [closeOption()] };
+    }
     if (lingering) return { text, options: listPauses(pointId) };
     if (choiceId !== null && !isDecided(store.state, choiceId)) {
       return { text, ...listAnswers(choiceId) };
@@ -119,7 +123,7 @@ export const createExplorationSession = ({ store, presenter }) => {
         return;
       }
       store.update(result.state);
-      presenter.showGathered(spot.itemId, spot);
+      presenter.showGathered(result.itemId, spot);
     },
     arrive(regionId) {
       const state = visitRegion(store.state, regionId);

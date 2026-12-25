@@ -16,6 +16,7 @@ import { BAG_CAPACITIES, HOME_CHEST } from '../domain/loadConfig.js';
 import { MAX_STAMINA } from '../domain/staminaConfig.js';
 import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { areBonds } from './bondsSchema.js';
+import { areSeasonsCoherent, isCalendar, isClimate } from './climateSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
 import { isStory } from './storySchema.js';
@@ -89,6 +90,8 @@ const isBelow = (value, limit) => isCount(value) && value < limit;
 
 const SECTION_CHECKS = Object.freeze({
   clock: ({ clock }) => isClock(clock),
+  calendar: ({ calendar }) => isCalendar(calendar),
+  climate: ({ climate }) => isClimate(climate),
   location: ({ location }) => isLocation(location),
   inventory: ({ inventory }) => isSlotList(inventory, INVENTORY_CAPACITY),
   selectedSlot: ({ selectedSlot }) => isBelow(selectedSlot, HOTBAR_SIZE),
@@ -108,7 +111,7 @@ const SECTION_CHECKS = Object.freeze({
   homestead: ({ homestead }) => isHomestead(homestead),
 });
 
-const COHERENCE_CHECKS = Object.freeze({ progress: isProgressCoherent });
+const COHERENCE_CHECKS = Object.freeze({ progress: isProgressCoherent, seasons: areSeasonsCoherent });
 const NOT_A_SAVE = Object.freeze(['format']);
 
 const listFailures = (checks, data) =>

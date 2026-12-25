@@ -1,3 +1,5 @@
+import { createPreference } from './preference.js';
+
 const PREFERENCE_KEY = 'cozy-valley/controls';
 
 export const ControlsMode = Object.freeze({
@@ -6,23 +8,9 @@ export const ControlsMode = Object.freeze({
   KEYS: 'keys',
 });
 
-const isMode = (value) => Object.values(ControlsMode).includes(value);
-
-export const createControlsPreference = (openStorage) => ({
-  read() {
-    try {
-      const mode = openStorage().getItem(PREFERENCE_KEY);
-      return isMode(mode) ? mode : ControlsMode.AUTO;
-    } catch {
-      return ControlsMode.AUTO;
-    }
-  },
-  write(mode) {
-    try {
-      openStorage().setItem(PREFERENCE_KEY, mode);
-      return true;
-    } catch {
-      return false;
-    }
-  },
-});
+export const createControlsPreference = (openStorage) =>
+  createPreference(openStorage, {
+    key: PREFERENCE_KEY,
+    values: Object.values(ControlsMode),
+    fallback: ControlsMode.AUTO,
+  });

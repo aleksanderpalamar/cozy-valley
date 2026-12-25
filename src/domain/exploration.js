@@ -1,7 +1,9 @@
 import { FailureReason, failure } from './failureReason.js';
 import { findGatherSpot } from './gatherSpots.js';
+import { yieldOf } from './gathering.js';
 import { pickUp } from './load.js';
 import { POINTS, resolvePage } from './points.js';
+import { seasonOf } from './time/calendar.js';
 
 const ITEMS_PER_FIND = 1;
 
@@ -62,13 +64,14 @@ export const isGathered = ({ exploration }, spotId) => spotId in exploration.gat
 export const gather = (state, { spotId }) => {
   const spot = findGatherSpot(spotId);
   if (spot === null) return failure(FailureReason.NOT_USABLE);
-  const { itemId, respawnMs } = spot;
+  const itemId = yieldOf(spot, seasonOf(state));
   if (isGathered(state, spotId)) return failure(FailureReason.ALREADY_GATHERED);
   const addition = pickUp(state, [{ itemId, quantity: ITEMS_PER_FIND }]);
   if (!addition.ok) return addition;
-  const gathered = { ...state.exploration.gathered, [spotId]: respawnMs };
+  const gathered = { ...state.exploration.gathered, [spotId]: spot.respawnMs };
   return {
     ok: true,
+    itemId,
     state: { ...withExploration(state, { gathered }), inventory: addition.inventory },
   };
 };

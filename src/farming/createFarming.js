@@ -1,20 +1,23 @@
 import Phaser from 'phaser';
 import { Direction } from '../domain/direction.js';
+import { seasonOf } from '../domain/time/calendar.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createActionEffects } from './actionEffects.js';
+import { describePlanting } from './describeSeed.js';
 import { createFarmingSession } from './farmingSession.js';
 import { createPlotsView } from './plotsView.js';
 import { createTargetMarker } from './targetMarker.js';
 
 const MESSAGE_DURATION_MS = 2200;
+const PLANTING_DURATION_MS = 4500;
 
-const createPresenter = (scene, { map, hotbar, announcer }) => {
-  const plotsView = createPlotsView(scene, map);
+const createPresenter = (scene, { map, attire, hotbar, announcer, store }) => {
+  const plotsView = createPlotsView(scene, { map, attire });
   const effects = createActionEffects(scene);
 
   return {
-    renderPlots: (plots) => plotsView.render(plots),
+    renderPlots: (plots) => plotsView.render(plots, seasonOf(store.state)),
     renderInventory: (inventory, selectedSlot) => hotbar.render(inventory, selectedSlot),
     showResult(result, target) {
       if (!result.ok) {
@@ -22,6 +25,11 @@ const createPresenter = (scene, { map, hotbar, announcer }) => {
         return;
       }
       effects.play(result, target);
+      const notice = result.planted ? describePlanting(store.state, result.planted) : null;
+      if (notice !== null) {
+        announcer.announce(notice, PLANTING_DURATION_MS);
+        return;
+      }
       if (!result.harvested) {
         announcer.clear();
         return;
@@ -31,12 +39,13 @@ const createPresenter = (scene, { map, hotbar, announcer }) => {
   };
 };
 
-export const createFarming = (scene, { regionId, map, landscape, player, hotbar, announcer, store }) => {
+export const createFarming = (scene, context) => {
+  const { regionId, landscape, player, hotbar, store } = context;
   const session = createFarmingSession({
     regionId,
     landscape,
     store,
-    presenter: createPresenter(scene, { map, hotbar, announcer }),
+    presenter: createPresenter(scene, context),
   });
   const marker = createTargetMarker(scene);
 

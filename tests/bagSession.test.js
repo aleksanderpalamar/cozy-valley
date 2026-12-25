@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BagPage, createBagSession } from '../src/bag/bagSession.js';
+import { CROPS } from '../src/domain/crops.js';
 import { countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { RegionId } from '../src/domain/regions.js';
@@ -29,6 +30,8 @@ test('a mochila abre, troca de página em ciclo e fecha', () => {
   assert.equal(view().page, BagPage.CRAFT);
   session.nextPage();
   assert.equal(view().page, BagPage.BUILD);
+  session.nextPage();
+  assert.equal(view().page, BagPage.ALMANAC);
   session.nextPage();
   assert.equal(view().page, BagPage.ITEMS);
   session.toggle();
@@ -121,4 +124,28 @@ test('as setas andam pela grade e pela lista sem sair dos limites', () => {
   session.open(BagPage.CRAFT);
   session.navigate(-1);
   assert.equal(view().selected, view().options.length - 1);
+});
+
+test('o almanaque separa as plantas pela estação e só informa', () => {
+  const { session, view, store } = setUp();
+  session.open(BagPage.ALMANAC);
+  const { state } = store;
+  assert.match(view().text, /^Hoje, 1 de primavera: sol durante o dia/);
+  assert.equal(view().options.length, Object.keys(CROPS).length);
+  assert.equal(view().options[0].section, 'Boa época agora');
+  assert.equal(view().options.at(-1).section, 'Crescem devagar agora');
+  view().options.forEach(({ detail }) => assert.match(detail, /Melhor época.*terra molhada.*colheita prevista/));
+  session.choose(2);
+  assert.equal(view().selected, 2);
+  assert.equal(store.state, state);
+});
+
+test('escolher uma semente na mochila mostra época, duração e colheita', () => {
+  const { session, view, store } = setUp([[ItemId.TOMATO_SEEDS, 2]]);
+  session.toggle();
+  assert.equal(view().seed, null);
+  session.navigate(0);
+  const slot = store.state.inventory.findIndex((stack) => stack?.itemId === ItemId.TOMATO_SEEDS);
+  session.choose(slot);
+  assert.match(view().seed, /Melhor época: verão · 9h de terra molhada/);
 });

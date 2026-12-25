@@ -18,6 +18,7 @@ const LOOKS = Object.freeze({
   [Prop.WELL]: look({ columns: 2 }),
   [Prop.BRIDGE]: look({ columns: 6, flat: true }),
   [Prop.MUSHROOM]: look({ variants: 2, jitter: 2 }),
+  [Prop.NOTICE_BOARD]: look({ columns: 2 }),
   [Prop.STALL]: look({ columns: 3 }),
   [Prop.FOUNTAIN]: look({ columns: 3 }),
   [Prop.BED]: look({ columns: 2 }),

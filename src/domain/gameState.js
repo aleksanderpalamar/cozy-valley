@@ -1,4 +1,5 @@
 import { createBonds } from './bonds.js';
+import { createClimate } from './climate/climate.js';
 import { createEconomy } from './commerce.js';
 import { createExploration } from './exploration.js';
 import { createHomestead } from './homestead.js';
@@ -9,6 +10,7 @@ import { HOME_CHEST } from './loadConfig.js';
 import { createNeeds } from './needs.js';
 import { MAX_STAMINA } from './staminaConfig.js';
 import { createStory } from './story.js';
+import { createCalendar } from './time/calendar.js';
 import { createClock } from './time/clock.js';
 
 export const HOTBAR_SIZE = 12;
@@ -21,8 +23,16 @@ const STARTING_ITEMS = Object.freeze([
   Object.freeze({ itemId: ItemId.PUMPKIN_SEEDS, quantity: 10 }),
 ]);
 
-export const createGameState = () => ({
+const DEFAULT_SEED = 1;
+
+const createSeasons = (clock, seed) => {
+  const calendar = createCalendar(clock.day);
+  return { calendar, climate: createClimate({ seed, calendar, day: clock.day }) };
+};
+
+export const createGameState = ({ seed = DEFAULT_SEED } = {}) => ({
   clock: createClock(),
+  ...createSeasons(createClock(), seed),
   plots: new Map(),
   inventory: createInventory(INVENTORY_CAPACITY, STARTING_ITEMS),
   selectedSlot: 0,

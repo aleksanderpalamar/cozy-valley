@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { SEASON_WEATHER, Weather } from '../src/domain/climate/weatherConfig.js';
+import { Season } from '../src/domain/time/calendar.js';
 import { createEconomy } from '../src/domain/commerce.js';
 import { FISH, Habitat, chooseFish, findHabitat, listActiveFish, listFish } from '../src/domain/fish.js';
 import {
@@ -18,7 +20,8 @@ import { DayPeriod } from '../src/domain/time/dayPeriod.js';
 const { FARM, ROAD, BEACH, CAVE, VILLAGE } = RegionId;
 const { CASTING, WAITING, BITE, REELING, CAUGHT, ESCAPED, RETRIEVED } = FishingPhase;
 const half = () => 0.5;
-const cast = (random = half) => castLine(Habitat.RIVER, DayPeriod.MORNING, random);
+const at = (period, season = Season.SPRING, weather = Weather.SUNNY) => ({ period, season, weather });
+const cast = (random = half) => castLine(Habitat.RIVER, at(DayPeriod.MORNING), random);
 const until = (line, phase) => {
   let current = line;
   for (let guard = 0; guard < 2000 && current.phase !== phase; guard += 1) {
@@ -72,9 +75,9 @@ test('o habitat vem da água à frente', () => {
 test('o sorteio respeita os pesos e só traz quem está ativo no período', () => {
   Object.values(Habitat).forEach((habitat) =>
     Object.values(DayPeriod).forEach((period) => {
-      const species = listActiveFish(habitat, period);
+      const species = listActiveFish(habitat, at(period));
       const drawn = Array.from({ length: 200 }, (_, index) =>
-        chooseFish(habitat, period, () => index / 200),
+        chooseFish(habitat, at(period), () => index / 200),
       );
       assert.deepEqual([...new Set(drawn)].sort(), [...species].sort());
       const count = (itemId) => drawn.filter((entry) => entry === itemId).length;
@@ -84,11 +87,17 @@ test('o sorteio respeita os pesos e só traz quem está ativo no período', () =
   );
 });
 
-test('dá para pescar em toda água a qualquer hora, e cada espécie tem a sua', () => {
+test('dá para pescar em toda água a qualquer hora, estação e tempo, e cada espécie tem a sua', () => {
   Object.values(Habitat).forEach((habitat) => {
-    const periods = Object.values(DayPeriod);
-    periods.forEach((period) => assert.ok(listActiveFish(habitat, period).length >= 1, period));
-    const found = new Set(periods.flatMap((period) => listActiveFish(habitat, period)));
+    const moments = Object.values(DayPeriod).flatMap((period) =>
+      Object.values(Season).flatMap((season) =>
+        Object.keys(SEASON_WEATHER[season]).map((weather) => at(period, season, weather)),
+      ),
+    );
+    moments.forEach((moment) =>
+      assert.ok(listActiveFish(habitat, moment).length >= 1, JSON.stringify(moment)),
+    );
+    const found = new Set(moments.flatMap((moment) => listActiveFish(habitat, moment)));
     assert.deepEqual([...found].sort(), listFish(habitat).sort());
   });
   const activities = Object.values(FISH).map(({ activeIn }) => activeIn.join());

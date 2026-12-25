@@ -1,4 +1,4 @@
-import { CROPS, CropId } from './crops.js';
+import { CROPS } from './crops.js';
 import { FailureReason, failure } from './failureReason.js';
 import { removeItem } from './inventory.js';
 import { ItemId } from './items.js';
@@ -54,7 +54,10 @@ const plant = (cropId) => (context) => {
   const removal = removeItem(inventory, itemId, 1);
   if (!removal.ok) return removal;
   const planted = { ...plot, crop: { cropId, growthMs: 0 } };
-  return success(context, FarmAction.PLANT, planted, { inventory: removal.inventory });
+  return success(context, FarmAction.PLANT, planted, {
+    inventory: removal.inventory,
+    planted: cropId,
+  });
 };
 
 const harvest = (context) => {
@@ -72,9 +75,9 @@ const ITEM_USES = Object.freeze({
   [ItemId.HOE]: till,
   [ItemId.WATERING_CAN]: water,
   [ItemId.PICKAXE]: level,
-  [ItemId.TURNIP_SEEDS]: plant(CropId.TURNIP),
-  [ItemId.PUMPKIN_SEEDS]: plant(CropId.PUMPKIN),
-  [ItemId.RADISH_SEEDS]: plant(CropId.RADISH),
+  ...Object.fromEntries(
+    Object.entries(CROPS).map(([cropId, { seed }]) => [seed, plant(cropId)]),
+  ),
 });
 
 export const applyItem = ({ plots, inventory, bagLevel, itemId, target, isTillable }) => {

@@ -1,4 +1,6 @@
-import { CROPS, LAST_STAGE } from './crops.js';
+import { dryingPaceOf } from './climate/fieldWeather.js';
+import { Weather } from './climate/weatherConfig.js';
+import { CROPS, LAST_STAGE, growthPaceOf } from './crops.js';
 import { GAME_HOUR } from './time/timeConfig.js';
 
 export const MOISTURE_MS = 6 * GAME_HOUR;
@@ -19,12 +21,20 @@ export const resolveStage = ({ cropId, growthMs }) =>
 
 export const isMature = ({ crop }) => crop !== null && resolveStage(crop) === LAST_STAGE;
 
-const advancePlot = (plot, elapsedMs) => {
-  if (!isWet(plot)) return plot;
-  const wetMs = Math.min(elapsedMs, plot.moistureMs);
+const grow = (crop, wetMs, field) =>
+  crop && { ...crop, growthMs: crop.growthMs + wetMs * growthPaceOf(crop.cropId, field) };
+
+const soak = ({ crop }, elapsedMs, field) => ({
+  moistureMs: MOISTURE_MS,
+  crop: grow(crop, elapsedMs, field),
+});
+
+const dry = ({ moistureMs, crop }, elapsedMs, field) => {
+  const pace = dryingPaceOf(field);
+  const wetMs = Math.min(elapsedMs, moistureMs / pace);
   return {
-    moistureMs: plot.moistureMs - wetMs,
-    crop: plot.crop && { ...plot.crop, growthMs: plot.crop.growthMs + wetMs },
+    moistureMs: wetMs < elapsedMs ? 0 : Math.max(0, moistureMs - wetMs * pace),
+    crop: grow(crop, wetMs, field),
   };
 };
 
@@ -40,7 +50,13 @@ export const havePlotsChanged = (before, after) => {
   return [...before].some(([key, plot]) => !after.has(key) || looksDifferent(plot, after.get(key)));
 };
 
-export const advancePlots = (plots, elapsedMs) => {
-  if (![...plots.values()].some(isWet)) return plots;
-  return new Map([...plots].map(([key, plot]) => [key, advancePlot(plot, elapsedMs)]));
+const advancePlot = (plot, elapsedMs, field) => {
+  if (field.weather === Weather.RAIN) return soak(plot, elapsedMs, field);
+  return isWet(plot) ? dry(plot, elapsedMs, field) : plot;
+};
+
+export const advancePlots = (plots, elapsedMs, field) => {
+  const isRaining = field.weather === Weather.RAIN;
+  if (plots.size === 0 || (!isRaining && ![...plots.values()].some(isWet))) return plots;
+  return new Map([...plots].map(([key, plot]) => [key, advancePlot(plot, elapsedMs, field)]));
 };

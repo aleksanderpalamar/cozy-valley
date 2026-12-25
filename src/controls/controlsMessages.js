@@ -4,6 +4,7 @@ import { ControlsMode } from './controlsPreference.js';
 export const MenuChoice = Object.freeze({
   CLOSE: 'close',
   CONTROLS: 'controls',
+  EFFECTS: 'effects',
   TITLE: 'title',
 });
 
@@ -25,6 +26,7 @@ export const GAME_MENU = Object.freeze({
   options: [
     { choice: MenuChoice.CLOSE, label: 'Voltar ao jogo' },
     { choice: MenuChoice.CONTROLS, label: 'Controles' },
+    { choice: MenuChoice.EFFECTS, label: 'Efeitos visuais' },
     { choice: MenuChoice.TITLE, label: 'Menu inicial' },
   ],
 });

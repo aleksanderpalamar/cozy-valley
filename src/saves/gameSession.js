@@ -1,3 +1,4 @@
+import { createSeed } from '../domain/climate/randomDraw.js';
 import { createGameState } from '../domain/gameState.js';
 import { RegionId } from '../domain/regions.js';
 import { SaveStatus } from './autosave.js';
@@ -17,7 +18,7 @@ const RESUME_NOTICES = Object.freeze({
   [LoadStatus.RECOVERED]: Notice.RECOVERED,
 });
 
-export const createGameSession = ({ store, shelf, autosave }) => {
+export const createGameSession = ({ store, shelf, autosave, drawSeed = createSeed }) => {
   let activeSlotId = null;
   let isPlaying = false;
 
@@ -53,7 +54,7 @@ export const createGameSession = ({ store, shelf, autosave }) => {
     },
     isAutosaving,
     async startNew(slotId, options) {
-      const state = createGameState();
+      const state = createGameState({ seed: drawSeed() });
       if (!(await write(slotId, captureSaveData(state), options))) return null;
       store.update(state);
       activate(slotId, Date.now());
@@ -68,7 +69,7 @@ export const createGameSession = ({ store, shelf, autosave }) => {
       return { ...result, trip: createTrip(store.state.location, notice) };
     },
     playUnsaved() {
-      store.update(createGameState());
+      store.update(createGameState({ seed: drawSeed() }));
       isPlaying = true;
       return createTrip(null, Notice.UNSAVED);
     },

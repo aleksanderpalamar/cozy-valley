@@ -42,6 +42,20 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.ECHO_FISH]: entry('Peixe-eco', 36),
   [ItemId.CANTEEN]: entry('Cantil', 43),
   [ItemId.BREAD]: entry('Pão caseiro', 44),
+  [ItemId.STRAWBERRY_SEEDS]: entry('Mudas de morango', 45),
+  [ItemId.TOMATO_SEEDS]: entry('Sementes de tomate', 46),
+  [ItemId.KALE_SEEDS]: entry('Sementes de couve-da-geada', 47),
+  [ItemId.STRAWBERRY]: entry('Morango', 48),
+  [ItemId.TOMATO]: entry('Tomate', 49),
+  [ItemId.KALE]: entry('Couve-da-geada', 50),
+  [ItemId.HONEY_BLOSSOM]: entry('Flor-de-mel', 51),
+  [ItemId.WILD_BERRY]: entry('Mirtilo-do-vale', 52),
+  [ItemId.GOLDEN_CAP]: entry('Cogumelo-dourado', 53),
+  [ItemId.PINE_NUT]: entry('Pinhão', 54),
+  [ItemId.JAM]: entry('Geleia do vale', 55),
+  [ItemId.WINTER_BROTH]: entry('Caldo de inverno', 56),
+  [ItemId.FROST_FISH]: entry('Peixe-geada', 57),
+  [ItemId.DRIZZLE_FISH]: entry('Peixe-chuvisco', 58),
 });
 
 export const SPECIES_ICONS = Object.freeze({ [SpeciesId.HEN]: 41 });

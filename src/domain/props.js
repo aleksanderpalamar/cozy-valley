@@ -25,6 +25,7 @@ export const Prop = Object.freeze({
   LAMP: 'lamp',
   BENCH: 'bench',
   SIGN: 'sign',
+  NOTICE_BOARD: 'notice-board',
   WINDOW: 'window',
   PORTRAIT: 'portrait',
   WALL_MAP: 'wall-map',

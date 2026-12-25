@@ -24,7 +24,7 @@ import {
   createWealthyState,
 } from './support/randomPlay.js';
 
-const SEEDS = [1, 7, 42, 2026];
+const SEEDS = [1, 7, 42, 2026, 314];
 const STEPS = 1500;
 const HOSTILE_IDS = ['__proto__', 'constructor', 'toString', 'x', '', null, undefined, {}];
 

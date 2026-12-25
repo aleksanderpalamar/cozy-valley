@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createCalendar } from '../src/domain/time/calendar.js';
 import { buyItem, createEconomy, sellItem } from '../src/domain/commerce.js';
 import { FailureReason } from '../src/domain/failureReason.js';
 import { MAX_STACK, countItem, createInventory } from '../src/domain/inventory.js';
@@ -9,6 +10,8 @@ const economy = { balance: 20, buyPrices: { [ItemId.RADISH_SEEDS]: 6 }, sellPric
 const stateWith = (items = [], overrides = {}) => ({
   economy: { ...economy, ...overrides },
   inventory: createInventory(2, items),
+  clock: { day: 1, minutes: 600 },
+  calendar: createCalendar(),
 });
 
 test('comprar desconta o preço e entrega o item', () => {

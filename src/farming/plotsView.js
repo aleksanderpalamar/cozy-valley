@@ -1,20 +1,32 @@
 import { TextureKey } from '../assets.js';
 import { SHAPE_COUNT, resolveShape } from '../domain/autotile.js';
-import { CropId } from '../domain/crops.js';
-import { isWet, parsePlotKey, plotKey, resolveStage } from '../domain/plots.js';
+import { CropId, isDormantIn } from '../domain/crops.js';
+import { isMature, isWet, parsePlotKey, plotKey, resolveStage } from '../domain/plots.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { createEmptyLayer } from '../scenes/terrainLayers.js';
 
 const DRY_SHEET_ROW = 3;
 const WET_SHEET_ROW = 6;
 const STAGES_PER_CROP = 4;
-const CROP_ROWS = Object.freeze({ [CropId.TURNIP]: 0, [CropId.PUMPKIN]: 1, [CropId.RADISH]: 2 });
+const CROP_ROWS = Object.freeze({
+  [CropId.TURNIP]: 0,
+  [CropId.PUMPKIN]: 1,
+  [CropId.RADISH]: 2,
+  [CropId.STRAWBERRY]: 3,
+  [CropId.TOMATO]: 4,
+  [CropId.KALE]: 5,
+});
+const AWAKE_TINT = 0xffffff;
+const DORMANT_TINT = 0xb4c4e4;
 const GROWTH_POP = Object.freeze({ scaleX: 1.15, scaleY: 0.75, duration: 110, yoyo: true });
+
+const cropTint = ({ crop }, season) =>
+  !isMature({ crop }) && isDormantIn(crop.cropId, season) ? DORMANT_TINT : AWAKE_TINT;
 
 const cropFrame = (crop) => CROP_ROWS[crop.cropId] * STAGES_PER_CROP + resolveStage(crop);
 
-export const createPlotsView = (scene, map) => {
-  const layer = createEmptyLayer(scene, map);
+export const createPlotsView = (scene, { map, attire }) => {
+  const layer = createEmptyLayer(scene, map, attire.terrain);
   const sprites = new Map();
   let shown = new Set();
 
@@ -68,10 +80,14 @@ export const createPlotsView = (scene, map) => {
   };
 
   return {
-    render(plots) {
+    render(plots, season) {
       clearMissing(plots);
       drawSoil(plots);
-      plots.forEach(({ crop }, key) => (crop ? drawCrop(crop, key) : removeCrop(key)));
+      plots.forEach((plot, key) => {
+        if (!plot.crop) return removeCrop(key);
+        drawCrop(plot.crop, key);
+        return sprites.get(key).setTint(cropTint(plot, season));
+      });
     },
   };
 };

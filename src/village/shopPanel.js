@@ -1,9 +1,11 @@
+import { isOffered, sellPriceOf } from '../domain/commerce.js';
 import { ConversationAction, createOption } from '../domain/conversation.js';
 import { findHome } from '../domain/husbandry.js';
 import { countItem } from '../domain/inventory.js';
 import { SPECIES } from '../domain/livestock.js';
 import { pickUp } from '../domain/load.js';
 import { isAlreadyOwned } from '../domain/tools.js';
+import { describeSeed } from '../farming/describeSeed.js';
 import { ITEM_CATALOG, SPECIES_ICONS } from '../itemCatalog.js';
 
 export const ShopSection = Object.freeze({
@@ -38,22 +40,28 @@ const listOwned = (prices, inventory, keptItemId) =>
     ),
   );
 
+const listOffered = (state) =>
+  Object.fromEntries(
+    Object.entries(state.economy.buyPrices).filter(([itemId]) => isOffered(state, itemId)),
+  );
+
 const canBuy = (state, itemId, price) =>
   state.economy.balance >= price &&
   !isAlreadyOwned(state.inventory, itemId) &&
   pickUp(state, [{ itemId, quantity: 1 }]).ok;
 
 export const createShopOptions = (state, keptItemId = null) => [
-  ...listProducts(state.economy.buyPrices, (itemId, price) =>
+  ...listProducts(listOffered(state), (itemId, price) =>
     createProductOption(itemId, price, ConversationAction.BUY, {
       section: ShopSection.BUY,
       isAvailable: canBuy(state, itemId, price),
+      detail: describeSeed(state, itemId),
     }),
   ),
   ...listAnimals(state),
-  ...listProducts(listOwned(state.economy.sellPrices, state.inventory, keptItemId), (itemId, price) => {
+  ...listProducts(listOwned(state.economy.sellPrices, state.inventory, keptItemId), (itemId) => {
     const owned = countItem(state.inventory, itemId);
-    return createProductOption(itemId, price, ConversationAction.SELL, {
+    return createProductOption(itemId, sellPriceOf(state, itemId), ConversationAction.SELL, {
       section: ShopSection.SELL,
       isAvailable: owned > 0,
       owned,

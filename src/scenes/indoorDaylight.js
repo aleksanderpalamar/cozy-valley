@@ -1,8 +1,11 @@
 import Phaser from 'phaser';
-import { EffectFrame, TextureKey } from '../assets.js';
+import { EffectFrame, TextureKey, WeatherFrame } from '../assets.js';
+import { readAir } from '../domain/climate/atmosphere.js';
+import { cozinessOf } from '../domain/climate/coziness.js';
 import { findIndoorLights } from '../domain/nightLights.js';
 import { Prop } from '../domain/props.js';
 import { TILE_SIZE, Terrain } from '../domain/terrain.js';
+import { seasonOf } from '../domain/time/calendar.js';
 import { resolveDaylight } from '../domain/time/daylight.js';
 import { describeSky } from '../domain/time/sky.js';
 import { Depth } from './depth.js';
@@ -10,6 +13,8 @@ import { Depth } from './depth.js';
 const GLOW_RADIUS = 64;
 const HEARTH_ALPHA = 0.2;
 const NIGHT_PANE = 'window-night';
+const NIGHT_DIMMING = 0.7;
+const PANE_STRENGTH = 1.6;
 
 const createHearth = (scene, { x, y, radius, color }) =>
   scene.add
@@ -31,22 +36,37 @@ const createRoomMask = (scene, { terrain }) => {
   return shape.createGeometryMask();
 };
 
-const createNightPane = (scene, { x, y, depth }) =>
-  scene.add.image(x, y, TextureKey.PROPS, NIGHT_PANE).setOrigin(0.5, 1).setDepth(depth);
+const createPane = (scene, { x, y, depth }, textureKey, frame) =>
+  scene.add.image(x, y, textureKey, frame).setOrigin(0.5, 1).setDepth(depth);
 
-export const createIndoorDaylight = (scene, { map, props }) => {
+const createPanes = (scene, frame) => ({
+  night: createPane(scene, frame, TextureKey.PROPS, NIGHT_PANE),
+  rain: createPane(scene, frame, TextureKey.WEATHER, WeatherFrame.RAINY_WINDOW),
+  snow: createPane(scene, frame, TextureKey.WEATHER, WeatherFrame.SNOWY_WINDOW),
+});
+
+const paintPanes = ({ night, rain, snow }, darkness, air) => {
+  const daylight = 1 - darkness * NIGHT_DIMMING;
+  night.setAlpha(darkness);
+  rain.setAlpha(Math.min(1, air.rain * PANE_STRENGTH) * daylight);
+  snow.setAlpha(Math.min(1, air.snow * PANE_STRENGTH) * daylight);
+};
+
+export const createIndoorDaylight = (scene, { map, props, store }) => {
   const room = createRoomMask(scene, map);
   const hearths = findIndoorLights(map).map((light) => createHearth(scene, light).setMask(room));
   const panes = map.props
     .filter(({ type }) => type === Prop.WINDOW)
-    .map((prop) => createNightPane(scene, props.find(prop)));
+    .map((prop) => createPanes(scene, props.find(prop)));
 
   return {
     render(clock) {
       const { lamps } = resolveDaylight(clock);
       const { night } = describeSky(clock);
-      hearths.forEach((hearth) => hearth.setAlpha(lamps * HEARTH_ALPHA));
-      panes.forEach((pane) => pane.setAlpha(night));
+      const air = readAir(store.state.climate, clock);
+      const warmth = Math.max(lamps, cozinessOf(air, seasonOf(store.state)));
+      hearths.forEach((hearth) => hearth.setAlpha(warmth * HEARTH_ALPHA));
+      panes.forEach((pane) => paintPanes(pane, night, air));
     },
   };
 };

@@ -1,5 +1,5 @@
 import { FailureReason } from '../domain/failureReason.js';
-import { findHabitat } from '../domain/fish.js';
+import { findHabitat, readMoment } from '../domain/fish.js';
 import {
   FishingPhase,
   advanceFishing,
@@ -12,7 +12,6 @@ import { pickUp } from '../domain/load.js';
 import { selectedItemOf } from '../domain/selection.js';
 import { exert } from '../domain/stamina.js';
 import { Effort } from '../domain/staminaConfig.js';
-import { periodOf } from '../domain/time/dayPeriod.js';
 
 const ignore = () => {};
 
@@ -61,7 +60,7 @@ export const createFishingSession = ({
         presenter.showFailure(FailureReason.NO_WATER);
         return true;
       }
-      const cast = castLine(habitat, periodOf(store.state.clock), random);
+      const cast = castLine(habitat, readMoment(store.state), random);
       const room = reel(cast.fishId);
       const effort = room.ok ? exert(store.state, Effort.FISH) : room;
       if (!effort.ok) {

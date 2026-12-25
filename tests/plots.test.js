@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { Weather } from '../src/domain/climate/weatherConfig.js';
+import { Season } from '../src/domain/time/calendar.js';
 import { CROPS, CropId, LAST_STAGE } from '../src/domain/crops.js';
 import { MOISTURE_MS, advancePlots, havePlotsChanged, isWet, resolveStage } from '../src/domain/plots.js';
 
@@ -8,10 +10,11 @@ const plot = (moistureMs, growthMs = 0) => ({
   moistureMs,
   crop: { cropId: CropId.TURNIP, growthMs },
 });
+const field = { season: Season.SPRING, weather: Weather.SUNNY };
 const plotsWith = (value) => new Map([['1,1', value]]);
 const advance = (value, elapsedMs) => {
   const before = plotsWith(value);
-  const plots = advancePlots(before, elapsedMs);
+  const plots = advancePlots(before, elapsedMs, field);
   return { plots, changed: havePlotsChanged(before, plots) };
 };
 
@@ -48,7 +51,7 @@ test('a terra molhada sem planta também seca', () => {
 
 test('o avanço não altera o estado anterior', () => {
   const before = plotsWith(plot(MOISTURE_MS));
-  advancePlots(before, 1000);
+  advancePlots(before, 1000, field);
 
   assert.deepEqual(before, plotsWith(plot(MOISTURE_MS)));
 });

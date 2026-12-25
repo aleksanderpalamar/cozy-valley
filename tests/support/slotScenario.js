@@ -19,7 +19,7 @@ export const createSlotScenario = async (t, balances = {}) => {
   const store = createGameStore(createGameState());
   const autosave = createAutosave({ store });
   const shelf = createSlotShelf({ database, codec, reportError: () => {} });
-  const session = createGameSession({ store, shelf, autosave });
+  const session = createGameSession({ store, shelf, autosave, drawSeed: () => 1 });
   const script = [];
   const asked = [];
   const downloads = [];

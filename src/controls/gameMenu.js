@@ -1,7 +1,8 @@
+import { describeEffects } from '../effects/visualEffects.js';
 import { ControlsMode } from './controlsPreference.js';
 import { GAME_MENU, MenuChoice, describeControls } from './controlsMessages.js';
 
-export const createGameMenu = ({ dialog, controls, leaveGame }) => {
+export const createGameMenu = ({ dialog, controls, effects, leaveGame }) => {
   let isOpen = false;
 
   const chooseControls = async () => {
@@ -9,10 +10,17 @@ export const createGameMenu = ({ dialog, controls, leaveGame }) => {
     if (Object.values(ControlsMode).includes(choice)) controls.setMode(choice);
   };
 
+  const chooseEffects = async () => {
+    effects.setMode(await dialog.ask(describeEffects(effects.mode, MenuChoice.CLOSE)));
+  };
+
   const perform = async (choice) => {
     switch (choice) {
       case MenuChoice.CONTROLS:
         await chooseControls();
+        return true;
+      case MenuChoice.EFFECTS:
+        await chooseEffects();
         return true;
       case MenuChoice.TITLE:
         return leaveGame();

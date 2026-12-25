@@ -1,3 +1,6 @@
+import { advanceClimate, timeUntilChange } from '../climate/climate.js';
+import { fieldOf } from '../climate/fieldWeather.js';
+import { tollOf } from '../climate/weatherToll.js';
 import { advanceGathered } from '../exploration.js';
 import { toSpotId } from '../gathering.js';
 import { advanceAnimals } from '../husbandry.js';
@@ -14,15 +17,34 @@ const findOccupiedSpots = (location) =>
     ? []
     : tilesUnderFeet(location).map((tile) => toSpotId(location.regionId, tile));
 
-export const passTime = (state, gameTime) => ({
+const settleClimate = (state) => ({
   ...state,
-  clock: advanceClock(state.clock, gameTime),
-  plots: advancePlots(state.plots, gameTime),
-  exploration: advanceGathered(state.exploration, gameTime),
-  land: advanceLand(state.land, gameTime, findOccupiedSpots(state.location)),
-  homestead: advanceAnimals(state.homestead, gameTime),
-  stamina: drainStamina(state.stamina, gameTime),
-  needs: drainNeeds(state.needs, gameTime),
+  climate: advanceClimate(state.climate, state.calendar, state.clock.day),
 });
+
+const passStretch = (state, gameTime) =>
+  settleClimate({
+    ...state,
+    clock: advanceClock(state.clock, gameTime),
+    plots: advancePlots(state.plots, gameTime, fieldOf(state)),
+    exploration: advanceGathered(state.exploration, gameTime),
+    land: advanceLand(state.land, gameTime, findOccupiedSpots(state.location)),
+    homestead: advanceAnimals(state.homestead, gameTime),
+    stamina: drainStamina(state.stamina, gameTime),
+    needs: drainNeeds(state.needs, gameTime, tollOf(state)),
+  });
+
+export const passTime = (state, gameTime) => {
+  let current = state;
+  let remaining = gameTime;
+  while (remaining > 0) {
+    const stretch = Math.min(remaining, timeUntilChange(current.clock));
+    current = passStretch(current, stretch);
+    remaining -= stretch;
+  }
+  return current;
+};
+
+export const arriveAt = (state, clock) => settleClimate({ ...state, clock });
 
 export const findNextMorning = (clock) => advanceClock(clock, timeUntil(clock, WAKE_UP_AT));

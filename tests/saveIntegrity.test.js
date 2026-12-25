@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { advanceClimate } from '../src/domain/climate/climate.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { SaveProblem, createSaveCodec } from '../src/saves/saveCodec.js';
 import { SAVE_SECTIONS, findSaveIssues } from '../src/saves/saveSchema.js';
-import { createAdvancedState } from './support/saveFixtures.js';
+import { createAdvancedState, withMigratedSeasons } from './support/saveFixtures.js';
 
 const codec = createSaveCodec();
 const oldCodec = createSaveCodec({ version: 8, migrations: {}, findIssues: () => [] });
@@ -60,7 +61,7 @@ test('um save da versão anterior, com a soma antiga, abre inteiro', () => {
   const save = viaJson(oldCodec.seal({ data: dataWith(), revision: 5, savedAt: 10 }));
   const opened = codec.open(save);
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+  assert.deepEqual(restoreGameState(opened.save.data), withMigratedSeasons(createAdvancedState()));
   save.data.balance += 1;
   assert.equal(codec.open(save).problem, SaveProblem.CORRUPTED);
 });
@@ -72,6 +73,23 @@ test('morador repetido por versões antigas é corrigido na migração, não rec
   assert.deepEqual(findSaveIssues(data), ['metNpcs']);
 });
 
+const describeSeasonFrauds = () => {
+  const { climate } = createAdvancedState();
+  const blocks = climate.today.blocks;
+  return [
+    [{ calendar: null }, 'calendar'],
+    [{ calendar: { firstDay: 0 } }, 'calendar'],
+    [{ calendar: { firstDay: 4 } }, 'seasons'],
+    [{ climate: { ...climate, seed: -1 } }, 'climate'],
+    [{ climate: { ...climate, seed: 2 ** 32 } }, 'climate'],
+    [{ climate: { ...climate, today: { day: 3, blocks: blocks.slice(1) } } }, 'climate'],
+    [{ climate: { ...climate, today: { day: 3, blocks: blocks.with(0, { weather: 'lava', intensity: 1 }) } } }, 'climate'],
+    [{ climate: { ...climate, today: { day: 3, blocks: blocks.with(0, { weather: 'rain', intensity: 9 }) } } }, 'climate'],
+    [{ climate: { ...climate, today: { ...climate.today, day: 2 } } }, 'seasons'],
+    [{ climate: { ...climate, tomorrow: { ...climate.tomorrow, day: 9 } } }, 'seasons'],
+  ];
+};
+
 test('o problema aponta a parte da partida que não combina com o jogo', () => {
   const animal = { animalId: 'a2', speciesId: 'hen', name: 'Broa', homeId: 'b1', fedMs: 0, hasProduct: false };
   const coop = { buildingId: 'b1', kind: 'coop', column: 30, row: 26, storage: [], feed: 0 };
@@ -80,6 +98,7 @@ test('o problema aponta a parte da partida que não combina com o jogo', () => {
   const cases = [
     [{ balance: Infinity }, 'balance'],
     [{ stamina: 101 }, 'stamina'],
+    ...describeSeasonFrauds(),
     [{ plots: [{ column: 9999, row: 1, moistureMs: 0, crop: null }] }, 'plots'],
     [{ plots: [{ column: 1, row: 1, moistureMs: 1e9, crop: null }] }, 'plots'],
     [{ homestead: { ...homestead, lastId: 1 } }, 'homestead'],
@@ -99,7 +118,9 @@ test('o problema aponta a parte da partida que não combina com o jogo', () => {
 
 test('riqueza e tempo de jogo legítimos não têm teto', () => {
   const clock = { day: 40_000, minutes: 10 };
-  assert.deepEqual(issuesWith({ clock, balance: 900_000_000 }), []);
+  const { calendar, climate: fresh } = createAdvancedState();
+  const climate = advanceClimate(fresh, calendar, clock.day);
+  assert.deepEqual(issuesWith({ clock, climate, balance: 900_000_000 }), []);
 });
 
 test('campos e chaves estranhos não entram na partida nem contaminam o jogo', () => {

@@ -105,6 +105,19 @@
   padding-top: 8px;
 }
 
+#bag .panel-option:has(.panel-detail) {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px 14px;
+  padding-block: 6px;
+}
+
+#bag .panel-detail {
+  flex: 1 0 100%;
+  text-align: left;
+}
+
 .panel-option:has(.ingredients) {
   flex-wrap: wrap;
   row-gap: 4px;

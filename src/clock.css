@@ -48,14 +48,7 @@
   opacity: var(--night);
 }
 
-.clock-hills {
-  --sheet-x: 148;
-  --sheet-y: 32;
-}
-
 .clock-dark-hills {
-  --sheet-x: 216;
-  --sheet-y: 32;
   opacity: var(--night);
 }
 
@@ -86,8 +79,9 @@
 
 .clock-sign {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  column-gap: 8px;
   box-sizing: border-box;
   width: calc(68 * var(--px));
   margin: calc(-1 * var(--px)) auto 0;

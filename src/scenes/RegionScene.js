@@ -17,6 +17,7 @@ import { createTravelGate } from '../world/travelGate.js';
 import { bindWorldTaps } from '../world/worldTaps.js';
 import { createAmbience } from './ambience.js';
 import { createAnnouncer } from './announcer.js';
+import { createAttire } from './attire.js';
 import { createDaylight } from './daylight.js';
 import { createGameplay } from './createGameplay.js';
 import { createLightsView } from './lightsView.js';
@@ -27,6 +28,7 @@ import { createRegionGround } from './regionGround.js';
 import { createRegionHud } from './regionHud.js';
 import { SceneKey } from './sceneKeys.js';
 import { createCollisionLayer } from './terrainLayers.js';
+import { createWeatherView } from './weather/weatherView.js';
 
 const NOTICE_DURATION_MS = 9000;
 
@@ -36,16 +38,10 @@ const chooseScene = ({ regionId, doorId, rest }) => {
 };
 
 export class RegionScene extends Phaser.Scene {
-  constructor(regionId, { status, hud, store, controls, viewport, timekeeper, createInput }) {
+  constructor(regionId, services) {
     super(regionId);
     this.regionId = regionId;
-    this.status = status;
-    this.hud = hud;
-    this.store = store;
-    this.controls = controls;
-    this.viewport = viewport;
-    this.timekeeper = timekeeper;
-    this.createInput = createInput;
+    Object.assign(this, services);
   }
 
   init() {
@@ -56,6 +52,8 @@ export class RegionScene extends Phaser.Scene {
     this.landscape = null;
     this.lights = null;
     this.daylight = null;
+    this.attire = null;
+    this.weather = null;
     this.gate = null;
   }
 
@@ -72,8 +70,9 @@ export class RegionScene extends Phaser.Scene {
     const { welcome, isDark, ...region } = REGIONS[regionId];
     this.buildingId = trip.buildingId ?? trip.resumeAt?.buildingId ?? null;
     this.landscape = createLandscape({ regionId, map, store });
-    createRegionGround(this, map, region);
-    const props = createPropSprites(this, this.landscape.current);
+    this.attire = createAttire(this, { regionId, store });
+    createRegionGround(this, map, region, this.attire);
+    const props = createPropSprites(this, this.landscape.current, this.attire);
     createAmbience(this, map);
     createMotes(this, regionId, world);
 
@@ -82,6 +81,7 @@ export class RegionScene extends Phaser.Scene {
     const scenery = { ...context, world, isDark };
     this.lights = createLightsView(this, scenery);
     this.daylight = createDaylight(this, { ...scenery, interior: region.interior });
+    this.weather = createWeatherView(this, { ...scenery, effects: this.effects });
     this.setUpPhysics(world, props);
     setUpRegionCamera(this, { map, world, sprite: this.player.sprite, viewport: this.viewport });
     const greeting = this.gameplay.exploration.arrive() ? welcome : '';
@@ -91,7 +91,7 @@ export class RegionScene extends Phaser.Scene {
   }
 
   setUpGameplay({ map, announcer, props }, trip) {
-    const { regionId, buildingId, landscape, store, hud, controls } = this;
+    const { regionId, buildingId, landscape, store, hud, controls, attire } = this;
     const input = this.createInput(this);
     const readIntent = () => (this.gameplay.isBusy() ? NO_INTENT : input.readIntent());
     const arrival = resolveTripArrival(regionId, landscape.current, trip);
@@ -103,7 +103,7 @@ export class RegionScene extends Phaser.Scene {
     });
     const { player, gate } = this;
     const onRest = (rest) => gate.leaveTo({ regionId, rest });
-    const world = { regionId, buildingId, map, landscape };
+    const world = { regionId, buildingId, map, landscape, attire };
     const context = { ...world, player, gate, announcer, store, hud, controls, props, onRest };
     this.gameplay = createGameplay(this, context);
     this.interactions = createInteractions({ player, gameplay: this.gameplay });
@@ -169,6 +169,8 @@ export class RegionScene extends Phaser.Scene {
     doors.update(interaction);
     exploration.update(interaction);
     fatigue.update();
+    this.attire.update();
+    this.weather.update();
     this.lights.update();
     this.daylight.update();
     this.regionHud.render(interaction);

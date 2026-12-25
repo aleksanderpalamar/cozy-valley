@@ -1,7 +1,10 @@
+import { FULL_PACE, findCropOf } from './crops.js';
 import { FailureReason, failure } from './failureReason.js';
 import { removeItem } from './inventory.js';
 import { ItemId } from './items.js';
 import { pickUp } from './load.js';
+import { SCARCITY_BONUS, SEED_SEASONS } from './seasonalGoods.js';
+import { seasonOf } from './time/calendar.js';
 import { isAlreadyOwned } from './tools.js';
 
 const STARTING_BALANCE = 30;
@@ -22,6 +25,9 @@ export const createEconomy = () => ({
     [ItemId.FEED]: 4,
     [ItemId.BREAD]: 16,
     [ItemId.CANTEEN]: 45,
+    [ItemId.STRAWBERRY_SEEDS]: 14,
+    [ItemId.TOMATO_SEEDS]: 16,
+    [ItemId.KALE_SEEDS]: 12,
   },
   sellPrices: {
     [ItemId.RADISH]: 12,
@@ -46,6 +52,17 @@ export const createEconomy = () => ({
     [ItemId.ECHO_FISH]: 34,
     [ItemId.LANTERN_CARP]: 45,
     [ItemId.MOON_RAY]: 60,
+    [ItemId.STRAWBERRY]: 26,
+    [ItemId.TOMATO]: 30,
+    [ItemId.KALE]: 24,
+    [ItemId.HONEY_BLOSSOM]: 5,
+    [ItemId.WILD_BERRY]: 6,
+    [ItemId.GOLDEN_CAP]: 9,
+    [ItemId.PINE_NUT]: 7,
+    [ItemId.JAM]: 72,
+    [ItemId.WINTER_BROTH]: 72,
+    [ItemId.FROST_FISH]: 19,
+    [ItemId.DRIZZLE_FISH]: 13,
   },
 });
 
@@ -60,9 +77,22 @@ const settle = (state, inventory, price, coins) => ({
   state: { ...state, inventory, economy: earnCoins(state.economy, coins) },
 });
 
+export const isOffered = (state, itemId) => {
+  const seasons = SEED_SEASONS[itemId];
+  return seasons === undefined || seasons.includes(seasonOf(state));
+};
+
+export const sellPriceOf = (state, itemId) => {
+  const price = state.economy.sellPrices[itemId];
+  const crop = findCropOf(itemId);
+  if (crop === null || crop.paces[seasonOf(state)] === FULL_PACE) return price;
+  return Math.round(price * SCARCITY_BONUS);
+};
+
 export const buyItem = (state, itemId) => {
   const { buyPrices } = state.economy;
   if (!Object.hasOwn(buyPrices, itemId)) return failure(FailureReason.NOT_FOR_SALE);
+  if (!isOffered(state, itemId)) return failure(FailureReason.OUT_OF_SEASON);
   const price = buyPrices[itemId];
   if (isAlreadyOwned(state.inventory, itemId)) return failure(FailureReason.ALREADY_OWNED);
   if (state.economy.balance < price) return failure(FailureReason.NOT_ENOUGH_COINS);
@@ -75,7 +105,7 @@ export const sellItem = (state, itemId) => {
   const { sellPrices } = state.economy;
   if (!Object.hasOwn(sellPrices, itemId)) return failure(FailureReason.NOT_BOUGHT_HERE);
 
-  const price = sellPrices[itemId];
+  const price = sellPriceOf(state, itemId);
   const removal = removeItem(state.inventory, itemId, 1);
   return removal.ok ? settle(state, removal.inventory, price, price) : removal;
 };

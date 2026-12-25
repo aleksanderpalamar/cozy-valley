@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { EffectFrame, REST_FRAME, TextureKey } from '../assets.js';
 import { forecastRest } from '../domain/rest.js';
+import { describeDate } from '../domain/time/calendar.js';
 import { advanceClock, describeClock, timeBetween } from '../domain/time/clock.js';
 import { FADE_MS } from './regionCamera.js';
 import { SceneKey } from './sceneKeys.js';
@@ -26,6 +27,11 @@ export class RestScene extends Phaser.Scene {
     super(SceneKey.REST);
     this.store = store;
     this.hud = hud;
+  }
+
+  nameDate(clock) {
+    const { calendar } = this.store.state;
+    return `${describeDate(calendar, clock.day)} · ${describeClock(clock).time}`;
   }
 
   create({ regionId, rest }) {
@@ -95,8 +101,8 @@ export class RestScene extends Phaser.Scene {
     const time = this.add.text(x, y + 14, '', TEXT_STYLE).setOrigin(0.5, 0);
     const energy = this.add.text(x, y + 40, '', SMALL_STYLE).setOrigin(0.5, 0);
     const show = (progress) => {
-      const now = describeClock(progress === 1 ? wakesAt : advanceClock(clock, length * progress));
-      time.setText(`Dia ${now.day} · ${now.time}`);
+      const now = progress === 1 ? wakesAt : advanceClock(clock, length * progress);
+      time.setText(this.nameDate(now));
       energy.setText(`Energia ${Math.round(stamina + forecast.gained * progress)}`);
     };
     show(0);

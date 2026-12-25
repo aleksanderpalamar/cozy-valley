@@ -22,6 +22,8 @@ import { ChapterId, ChoiceId, MomentId } from '../src/domain/lore/storyIds.js';
 import { TODAY_PAGE } from '../src/domain/lore/todayPage.js';
 import { NPC_AGENDAS } from '../src/domain/npcSchedules.js';
 import { NPCS, NpcId } from '../src/domain/npcs.js';
+import { advanceClimate } from '../src/domain/climate/climate.js';
+import { YEAR_DAYS } from '../src/domain/time/calendar.js';
 import { POINTS, PointId } from '../src/domain/points.js';
 import { QUESTS, QuestId, QuestStatus, canDeliver, resolveQuestStatus } from '../src/domain/quests.js';
 import { hearChapter, isDecided, keepMoment, makeChoice } from '../src/domain/story.js';
@@ -213,6 +215,13 @@ test('dá para viver toda a história no próprio ritmo, sem missão impossível
       listenTo(npcId);
     });
     settleQuests();
+  }
+  for (let day = 21; day <= YEAR_DAYS; day += 1) {
+    const climate = advanceClimate(state.climate, state.calendar, day);
+    [12, 16, 21].forEach((hour) => {
+      state = { ...state, climate, clock: { day, minutes: hour * 60 } };
+      exploreEverything();
+    });
   }
 
   assert.deepEqual(chapters.filter(({ id }) => !(id in state.story.heard)).map(({ id }) => id), []);

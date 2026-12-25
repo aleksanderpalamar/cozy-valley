@@ -1,3 +1,5 @@
+import { Season } from './domain/time/calendar.js';
+
 export const TextureKey = Object.freeze({
   TERRAIN: 'terrain',
   PROPS: 'props',
@@ -9,6 +11,38 @@ export const TextureKey = Object.freeze({
   ANIMALS: 'animals',
   REST: 'rest',
   CARE: 'care',
+  WEATHER: 'weather',
+  FOG: 'fog',
+  CLOUDS: 'clouds',
+  SPRING_PROPS: 'props-spring',
+  SUMMER_PROPS: 'props-summer',
+  AUTUMN_PROPS: 'props-autumn',
+  WINTER_PROPS: 'props-winter',
+  SUMMER_TERRAIN: 'terrain-summer',
+  AUTUMN_TERRAIN: 'terrain-autumn',
+  WINTER_TERRAIN: 'terrain-winter',
+});
+
+const attire = (terrain, props) => Object.freeze({ terrain, props });
+
+export const EVERYDAY_ATTIRE = attire(TextureKey.TERRAIN, TextureKey.PROPS);
+
+export const SEASON_ATTIRE = Object.freeze({
+  [Season.SPRING]: attire(TextureKey.TERRAIN, TextureKey.SPRING_PROPS),
+  [Season.SUMMER]: attire(TextureKey.SUMMER_TERRAIN, TextureKey.SUMMER_PROPS),
+  [Season.AUTUMN]: attire(TextureKey.AUTUMN_TERRAIN, TextureKey.AUTUMN_PROPS),
+  [Season.WINTER]: attire(TextureKey.WINTER_TERRAIN, TextureKey.WINTER_PROPS),
+});
+
+export const WeatherFrame = Object.freeze({
+  RAIN: 'rain',
+  SPLASHES: Object.freeze(['splash-0', 'splash-1']),
+  FLAKES: Object.freeze(['flake-0', 'flake-1', 'flake-2']),
+  LEAVES: Object.freeze(['leaf-0', 'leaf-1', 'leaf-2']),
+  PETAL: 'petal',
+  POLLEN: 'pollen',
+  RAINY_WINDOW: 'window-rain',
+  SNOWY_WINDOW: 'window-snow',
 });
 
 export const EffectFrame = Object.freeze({

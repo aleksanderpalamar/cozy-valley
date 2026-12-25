@@ -10,6 +10,7 @@ import { countItem } from '../src/domain/inventory.js';
 import { findGatherSpots } from '../src/domain/gathering.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { ItemId } from '../src/domain/items.js';
+import { advanceClimate } from '../src/domain/climate/climate.js';
 import { PointId } from '../src/domain/points.js';
 import { RegionId, createRegionMap } from '../src/domain/regions.js';
 import { passTime } from '../src/domain/time/passTime.js';
@@ -81,6 +82,17 @@ test('chegar a uma região nova é registrado uma única vez', () => {
   assert.equal(session.arrive('ruins'), true);
   assert.equal(session.arrive('ruins'), false);
   assert.deepEqual(store.state.exploration.visited, ['ruins']);
+});
+
+test('o quadro da vila conta o tempo de hoje, o de amanhã e quanto falta para a estação', () => {
+  const { session, seen, store } = setUp();
+  session.inspect(PointId.VILLAGE_BOARD);
+  const [first] = seen.panels;
+  assert.match(first.text, /Hoje, 1 de primavera: sol durante o dia\. Amanhã, 2 de primavera: .*Faltam 28 dias para o verão/);
+  const clock = { day: 28, minutes: 600 };
+  store.update({ clock, climate: advanceClimate(store.state.climate, store.state.calendar, 28) });
+  session.inspect(PointId.VILLAGE_BOARD);
+  assert.match(seen.panels.at(-1).text, /Amanhã já é verão/);
 });
 
 test('um lugar de descanso guarda o momento uma vez e deixa ficar sem cobrar nada', () => {

@@ -31,4 +31,28 @@ export const MOMENTS = Object.freeze({
     'Pôr do sol na praia',
     'Era quase lilás, com um fio de laranja que não queria ir embora.',
   ),
+  [MomentId.SPRING_PETALS]: moment(
+    'Pétalas na estrada',
+    'O vale voltou a ter cor sem pedir licença. Uma pétala pousou no seu nariz e ficou.',
+  ),
+  [MomentId.SUMMER_SHADE]: moment(
+    'Sombra de verão',
+    'Estava quente demais para fazer qualquer coisa. Então você não fez, e o dia não reclamou.',
+  ),
+  [MomentId.AUTUMN_LEAVES]: moment(
+    'Folhas na praça',
+    'As árvores soltaram o que não precisavam mais. Ninguém achou que fosse uma perda.',
+  ),
+  [MomentId.FIRST_SNOW]: moment(
+    'Neve em Alto-Lume',
+    'A neve cobriu as ruínas e as casas novas do mesmo jeito, como quem não vê diferença.',
+  ),
+  [MomentId.RAIN_PORCH]: moment(
+    'Chuva na varanda',
+    'A terra bebeu, o telhado cantou, e não havia nada para regar.',
+  ),
+  [MomentId.WINTER_HEARTH]: moment(
+    'Inverno em volta do fogo',
+    'O estoque estava cheio, a janela, branca, e o tempo, finalmente, todo seu.',
+  ),
 });

@@ -7,13 +7,15 @@ import { resolvePace } from '../src/domain/pace.js';
 import { findSaveIssues, isValidSaveData } from '../src/saves/saveSchema.js';
 import { NpcId } from '../src/domain/npcs.js';
 import { MOISTURE_MS, isMature, resolveStage } from '../src/domain/plots.js';
+import { dateOf } from '../src/domain/time/calendar.js';
+import { passTime } from '../src/domain/time/passTime.js';
 import { describeClock } from '../src/domain/time/clock.js';
 import { LoadStatus } from '../src/saves/loadResult.js';
 import { SaveProblem, createSaveCodec } from '../src/saves/saveCodec.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { SAVE_MIGRATIONS, SAVE_VERSION } from '../src/saves/saveMigrations.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
-import { createAdvancedState, createMemoryStorage } from './support/saveFixtures.js';
+import { createAdvancedState, createMemoryStorage, withMigratedSeasons } from './support/saveFixtures.js';
 
 const findIssues = ({ purse }) =>
   Number.isInteger(purse?.coins) && typeof purse.owner === 'string' ? [] : ['purse'];
@@ -75,7 +77,7 @@ const LEGACY_PLOTS = [
 const LEGACY_ROUTINE = { x: 744, y: 264, stopIndex: 0, restMs: 10, facing: 'down', activity: 'idle' };
 
 const versionSevenData = () => {
-  const { needs, ...data } = captureSaveData(createAdvancedState());
+  const { needs, calendar, climate, ...data } = captureSaveData(createAdvancedState());
   return data;
 };
 
@@ -121,11 +123,14 @@ for (const [version, createData] of [
 
     assert.equal(opened.ok, true);
     assert.equal(opened.save.revision, 9);
-    const { clock, plots, routines, ...progress } = restoreGameState(opened.save.data);
-    const { clock: _, plots: __, routines: ___, ...expected } = createAdvancedState();
+    const { clock, plots, routines, calendar, climate, ...progress } = restoreGameState(opened.save.data);
+    const { clock: _, plots: __, routines: ___, calendar: ____, climate: _____, ...expected } =
+      createAdvancedState();
     assert.deepEqual(progress, expected);
     assert.deepEqual(describeClock(clock), { day: 1, time: '09:00' });
     assert.deepEqual(routines, {});
+    assert.deepEqual(dateOf(calendar, clock.day), { season: 'spring', seasonDay: 1, year: 1 });
+    assert.equal(climate.today.day, clock.day);
   });
 }
 
@@ -154,7 +159,7 @@ test('um save da versão 5 começa as histórias do zero e mantém todo o resto'
   const raw = codec.seal({ data: versionFiveData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+  assert.deepEqual(restoreGameState(opened.save.data), withMigratedSeasons(createAdvancedState()));
 });
 
 test('capítulos, escolhas e momentos são salvos, e valores desconhecidos são recusados', () => {
@@ -183,7 +188,7 @@ test('um save da versão 6 mantém a história e começa os laços em branco', (
   const raw = codec.seal({ data: versionSixData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+  assert.deepEqual(restoreGameState(opened.save.data), withMigratedSeasons(createAdvancedState()));
 });
 
 test('um save da versão 7 acorda sem fome e sem sede, com o resto igual', () => {
@@ -191,7 +196,7 @@ test('um save da versão 7 acorda sem fome e sem sede, com o resto igual', () =>
   const raw = codec.seal({ data: versionSevenData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+  assert.deepEqual(restoreGameState(opened.save.data), withMigratedSeasons(createAdvancedState()));
 });
 
 test('necessidades e água dos cantis são salvas, e valores inválidos são recusados', () => {

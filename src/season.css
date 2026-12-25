@@ -1,0 +1,123 @@
+.clock-hills,
+.clock-dark-hills,
+.clock-clouds,
+.clock-fog,
+.clock-rain,
+.clock-snow {
+  --sheet-x: 0;
+  background: var(--seasons) calc(-1 * var(--sheet-x) * var(--px)) calc(-1 * var(--sheet-y) * var(--px)) /
+    calc(320 * var(--px)) auto no-repeat;
+}
+
+.clock-hills {
+  --sheet-x: var(--season-x);
+  --sheet-y: 0;
+}
+
+.clock-dark-hills {
+  --sheet-x: var(--season-x);
+  --sheet-y: 32;
+}
+
+.clock-clouds {
+  --sheet-y: 64;
+  opacity: calc(var(--cover) * (1 - 0.55 * var(--night)));
+}
+
+.clock-rain {
+  --sheet-x: 68;
+  --sheet-y: 64;
+  opacity: var(--rain);
+}
+
+.clock-snow {
+  --sheet-x: 136;
+  --sheet-y: 64;
+  opacity: var(--snow);
+}
+
+.clock-fog {
+  --sheet-x: 204;
+  --sheet-y: 64;
+  opacity: calc(var(--fog) * 0.8);
+}
+
+#clock {
+  --season-x: 0;
+  --icon-x: 272;
+}
+
+#clock[data-season='summer'] {
+  --season-x: 68;
+  --icon-x: 284;
+}
+
+#clock[data-season='autumn'] {
+  --season-x: 136;
+  --icon-x: 296;
+}
+
+#clock[data-season='winter'] {
+  --season-x: 204;
+  --icon-x: 308;
+}
+
+.clock-season {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.clock-season-name::first-letter {
+  text-transform: uppercase;
+}
+
+.clock-season-name {
+  display: inline-block;
+}
+
+.clock-season-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-block: -3px;
+  background: var(--seasons) calc(-2px * var(--icon-x)) 0 / 640px auto no-repeat;
+  image-rendering: pixelated;
+}
+
+[data-controls='touch'] .clock-season-icon {
+  width: 18px;
+  height: 18px;
+  margin-block: -2px;
+  background-position-x: calc(-1.5px * var(--icon-x));
+  background-size: 480px auto;
+}
+
+@media (max-height: 520px) {
+  [data-controls='touch'] .clock-season {
+    flex: none;
+  }
+
+  [data-controls='touch'] .clock-season-name {
+    display: none;
+  }
+
+  [data-controls='touch'] .clock-season-icon {
+    width: 12px;
+    height: 12px;
+    background-position-x: calc(-1px * var(--icon-x));
+    background-size: 320px auto;
+  }
+
+  [data-controls='touch'] .clock-sign {
+    flex-wrap: nowrap;
+    width: max-content;
+    margin-left: 2px;
+  }
+}
+
+[data-controls='touch'] .clock-sign {
+  column-gap: 4px;
+}

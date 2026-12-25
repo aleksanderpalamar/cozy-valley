@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -60,6 +60,28 @@ const addNeeds = (data) => ({ ...data, needs: { satiety: 100, hydration: 100 } }
 
 const listNpcsOnce = (data) => ({ ...data, metNpcs: [...new Set(data.metNpcs)] });
 
+const CALM_DAY = Object.freeze(['sunny', 'sunny', 'partly-cloudy']);
+const SEED_FACTOR = 7_919;
+
+const createCalmDay = (day) => ({
+  day,
+  blocks: CALM_DAY.map((weather) => ({ weather, intensity: 0.5 })),
+});
+
+const deriveSeed = ({ clock, balance, stamina }) =>
+  (clock.day * SEED_FACTOR + Math.floor(clock.minutes * 1_000) + balance + Math.floor(stamina)) %
+  2 ** 32;
+
+const addSeasons = (data) => ({
+  ...data,
+  calendar: { firstDay: data.clock.day },
+  climate: {
+    seed: deriveSeed(data),
+    today: createCalmDay(data.clock.day),
+    tomorrow: createCalmDay(data.clock.day + 1),
+  },
+});
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -69,4 +91,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   6: addBonds,
   7: addNeeds,
   8: listNpcsOnce,
+  9: addSeasons,
 });

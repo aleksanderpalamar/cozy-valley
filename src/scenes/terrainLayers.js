@@ -54,15 +54,18 @@ const shapedTiles = (map, { terrains, sheetRow }) => {
   );
 };
 
-export const createEmptyLayer = (scene, map) =>
+export const createEmptyLayer = (scene, map, textureKey) =>
   createLayer(
     scene,
     map.terrain.map((tiles) => tiles.map(() => NO_TILE)),
+    textureKey,
   );
 
-export const createTerrainLayers = (scene, map, ground) => {
-  createLayer(scene, groundTiles(map, GROUND_VARIANTS[ground]));
-  SHEET_ROWS.filter(occursIn(map)).forEach((sheet) => createLayer(scene, shapedTiles(map, sheet)));
+export const createTerrainLayers = (scene, map, ground, textureKey) => {
+  createLayer(scene, groundTiles(map, GROUND_VARIANTS[ground]), textureKey);
+  SHEET_ROWS.filter(occursIn(map)).forEach((sheet) =>
+    createLayer(scene, shapedTiles(map, sheet), textureKey),
+  );
 };
 
 export const createCollisionLayer = (scene, { solid }) => {

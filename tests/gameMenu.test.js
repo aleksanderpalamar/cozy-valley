@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ControlsMode } from '../src/controls/controlsPreference.js';
 import { MenuChoice, adaptNotice, describeControls } from '../src/controls/controlsMessages.js';
+import { EffectsMode, createVisualEffects } from '../src/effects/visualEffects.js';
 import { createGameMenu } from '../src/controls/gameMenu.js';
 import { Notice } from '../src/saves/saveMessages.js';
 
@@ -13,7 +14,8 @@ const createScene = (answers, { leaves = true } = {}) => {
       controls.mode = mode;
     },
   };
-  const scene = { asked, controls, departures: 0 };
+  const effects = createVisualEffects(() => ({ getItem: () => null, setItem: () => {} }));
+  const scene = { asked, controls, effects, departures: 0 };
   const dialog = {
     async ask({ title }) {
       asked.push(title);
@@ -24,7 +26,7 @@ const createScene = (answers, { leaves = true } = {}) => {
     scene.departures += 1;
     return !leaves;
   };
-  scene.menu = createGameMenu({ dialog, controls, leaveGame });
+  scene.menu = createGameMenu({ dialog, controls, effects, leaveGame });
   return scene;
 };
 
@@ -40,6 +42,13 @@ test('voltar ou fechar a escolha dos controles não muda o modo', async () => {
   await scene.menu.openControls();
   await scene.menu.openControls();
   assert.equal(scene.controls.mode, ControlsMode.AUTO);
+});
+
+test('os efeitos visuais podem ser reduzidos pelo menu da partida', async () => {
+  const scene = createScene([MenuChoice.EFFECTS, EffectsMode.REDUCED, MenuChoice.EFFECTS, null, MenuChoice.CLOSE]);
+  await scene.menu.open();
+  assert.equal(scene.effects.isReduced, true);
+  assert.deepEqual(scene.asked, ['Menu', 'Efeitos visuais', 'Menu', 'Efeitos visuais', 'Menu']);
 });
 
 test('ir para o menu inicial encerra o menu da partida', async () => {

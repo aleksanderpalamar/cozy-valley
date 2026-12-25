@@ -7,6 +7,7 @@ import { selectedItemOf } from '../domain/selection.js';
 import { withEffort } from '../domain/stamina.js';
 import { Effort } from '../domain/staminaConfig.js';
 import { Terrain } from '../domain/terrain.js';
+import { seasonOf } from '../domain/time/calendar.js';
 import { createGameStore } from '../gameStore.js';
 
 const ACTION_EFFORTS = Object.freeze({
@@ -44,7 +45,8 @@ export const createFarmingSession = ({
     const isSame =
       state.inventory === previous.inventory && state.selectedSlot === previous.selectedSlot;
     if (!isSame) renderInventory(state);
-    if (havePlotsChanged(previous.plots, state.plots)) renderPlots(state.plots);
+    const hasTurned = seasonOf(state) !== seasonOf(previous);
+    if (hasTurned || havePlotsChanged(previous.plots, state.plots)) renderPlots(state.plots);
   });
   renderInventory(store.state);
   if (store.state.plots.size > 0) renderPlots(store.state.plots);

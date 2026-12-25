@@ -8,6 +8,7 @@ import { craft } from '../../src/domain/crafting.js';
 import { gather, inspectPoint } from '../../src/domain/exploration.js';
 import { applyItem } from '../../src/domain/farmActions.js';
 import { createGameState } from '../../src/domain/gameState.js';
+import { Habitat, chooseFish, readMoment } from '../../src/domain/fish.js';
 import { findGatherSpots } from '../../src/domain/gathering.js';
 import { strikeNode } from '../../src/domain/harvesting.js';
 import { adoptAnimal, collectProduct, fillTrough } from '../../src/domain/husbandry.js';
@@ -85,7 +86,7 @@ export const OPERATIONS = Object.freeze({
   accept: (state, { any }) => acceptQuest(state, any(Object.values(QuestId))),
   complete: (state, { any }) => completeQuest(state, any(Object.values(QuestId))),
   gather: (state, { any }) => gather(state, any(SPOTS)),
-  catchFish: (state) => pickUpFish(state),
+  catchFish: (state, { random }) => pickUpFish(state, random),
   farm,
   store,
   chop,
@@ -114,11 +115,12 @@ export const OPERATIONS = Object.freeze({
   },
   mend: (state, { any }) => done(mendScene(state, any(Object.keys(SCENES)))),
   wait: (state, { index }) => done(passTime(state, (index(8) + 0.37) * GAME_HOUR)),
+  letDaysPass: (state) => done(passTime(state, 50.21 * GAME_HOUR)),
   sleep: (state) => done(restUntil(state, advanceClock(state.clock, 8 * GAME_HOUR))),
 });
 
-const pickUpFish = (state) => {
-  const addition = pickUp(state, [{ itemId: ItemId.DEW_MINNOW, quantity: 1 }]);
+const pickUpFish = (state, random) => {
+  const addition = pickUp(state, [{ itemId: chooseFish(Habitat.LAKE, readMoment(state), random), quantity: 1 }]);
   return addition.ok ? done({ ...state, inventory: addition.inventory }) : addition;
 };
 
@@ -126,7 +128,7 @@ export const createChooser = (random) => {
   const index = (length) => Math.floor(random() * length);
   const any = (values) => values[index(values.length)];
   const tile = () => ({ column: index(48), row: index(36) });
-  return { index, any, tile };
+  return { index, any, tile, random };
 };
 
 export const createWealthyState = () => {

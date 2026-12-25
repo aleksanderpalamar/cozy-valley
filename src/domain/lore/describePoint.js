@@ -9,6 +9,7 @@ const describe = (label, position, pages, details) =>
     gives: null,
     lingering: null,
     isNotebook: false,
+    isForecast: false,
     ...details,
   });
 

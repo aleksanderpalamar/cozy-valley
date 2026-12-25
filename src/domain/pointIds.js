@@ -4,6 +4,7 @@ export const PointId = Object.freeze({
   FARM_MARKER: 'farm-marker',
   ROAD_MARKER: 'road-marker',
   VILLAGE_FOUNTAIN: 'village-fountain',
+  VILLAGE_BOARD: 'village-board',
   LIBRARY_GLOBE: 'library-globe',
   RUINS_MURAL: 'ruins-mural',
   RUINS_OBELISK: 'ruins-obelisk',

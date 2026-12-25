@@ -1,10 +1,12 @@
 import { placesIn } from './agendaBlocks.js';
 import { isMet } from './conditions.js';
 import { Direction } from './direction.js';
+import { habit } from './habit.js';
 import { ChoiceId } from './lore/storyIds.js';
 import { NpcId } from './npcs.js';
 import { QuestId } from './questIds.js';
 import { RegionId } from './regionIds.js';
+import { WEATHER_HABITS } from './weatherHabits.js';
 
 const { UP, LEFT, RIGHT } = Direction;
 const cantina = placesIn(RegionId.CANTINA);
@@ -12,12 +14,10 @@ const road = placesIn(RegionId.ROAD);
 const LUNCH_BLOCK = 1;
 const EVENING_BLOCK = 5;
 
-const habit = (npcId, blockIndex, when, ...stops) =>
-  Object.freeze({ npcId, blockIndex, when, stops: Object.freeze(stops), route: null });
-
 const afterInvitation = Object.freeze({ completed: [QuestId.TABLE] });
 
 export const HABITS = Object.freeze([
+  ...WEATHER_HABITS,
   habit(NpcId.CORA, LUNCH_BLOCK, afterInvitation, cantina(17, 13, 24, LEFT)),
   habit(NpcId.PINGO, LUNCH_BLOCK, afterInvitation, cantina(20, 13, 24, LEFT)),
   habit(
