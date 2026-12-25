@@ -65,7 +65,6 @@ const LOOKS = Object.freeze({
   [Prop.PEBBLES]: look({ flat: true, lift: 1 }),
   [Prop.SHED]: look({ columns: 6 }),
   [Prop.COOP]: look({ columns: 4 }),
-  [Prop.STORAGE_CHEST]: look({ columns: 2 }),
   [Prop.WORKBENCH]: look({ columns: 3 }),
   [Prop.TOOL_RACK]: look({ flat: true, lift: 6 }),
   [Prop.WOOD_PILE]: look({ columns: 2 }),

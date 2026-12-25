@@ -93,7 +93,6 @@ export const Prop = Object.freeze({
   GATE: 'gate',
   SHED: 'shed',
   COOP: 'coop',
-  STORAGE_CHEST: 'storage-chest',
   WORKBENCH: 'workbench',
   TOOL_RACK: 'tool-rack',
   WOOD_PILE: 'wood-pile',

@@ -7,6 +7,8 @@ import { countItem, createInventory } from '../src/domain/inventory.js';
 import { ITEM_WEIGHTS } from '../src/domain/itemWeights.js';
 import { ItemId } from '../src/domain/items.js';
 import { capacityOf, weighSlots } from '../src/domain/load.js';
+import { Prop } from '../src/domain/props.js';
+import { resolveInteraction } from '../src/domain/interaction.js';
 import { regionMapOf } from '../src/domain/regionMaps.js';
 import { RegionId } from '../src/domain/regions.js';
 import { STRUCTURES, StructureKind } from '../src/domain/structures.js';
@@ -82,4 +84,36 @@ test('a mochila mostra a carga e deixa comer o alimento escolhido', () => {
   assert.equal(countItem(store.state.inventory, ItemId.TURNIP), 0);
   session.eat();
   assert.equal(store.state.stamina, 70);
+});
+
+const chestsIn = (regionId) =>
+  findFixtures(regionMapOf(regionId), regionId).filter(({ fixtureId }) => fixtureId === FixtureId.CHEST);
+
+test('casa e galpão têm um único baú, do mesmo tamanho', () => {
+  [RegionId.HOME, RegionId.SHED].forEach((regionId) => {
+    const props = regionMapOf(regionId).props.filter(({ type }) => type === Prop.CHEST);
+    assert.equal(props.length, 1, regionId);
+    const [chest] = chestsIn(regionId);
+    assert.deepEqual([chest.column, chest.row], [props[0].column, props[0].row]);
+  });
+});
+
+test('o baú abre pela frente e pelo lado', () => {
+  [RegionId.HOME, RegionId.SHED].forEach((regionId) => {
+    const map = regionMapOf(regionId);
+    const fixtures = findFixtures(map, regionId);
+    const [{ column, row }] = chestsIn(regionId);
+    [
+      [column, row + 1],
+      [column + 1, row],
+    ].forEach(([standColumn, standRow]) => {
+      assert.equal(map.solid[standRow][standColumn], false);
+      const position = { x: standColumn * 16 + 8, y: standRow * 16 + 8 };
+      assert.equal(resolveInteraction(position, { fixtures })?.fixtureId, FixtureId.CHEST);
+    });
+  });
+});
+
+test('o baú da gruta continua sendo só parte da história', () => {
+  assert.equal(chestsIn(RegionId.CAVE).length, 0);
 });

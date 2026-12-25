@@ -12,21 +12,20 @@ export const FixtureId = Object.freeze({
 
 const fixture = (fixtureId, width, label) => Object.freeze({ fixtureId, width, label });
 
-const BED = fixture(FixtureId.BED, 2, 'Dormir');
-const BED_HEIGHT = 3;
+const BED = Object.freeze({ ...fixture(FixtureId.BED, 2, 'Dormir'), height: 3 });
+const CHEST = Object.freeze({ ...fixture(FixtureId.CHEST, 1, 'Abrir o baú'), height: 1 });
+const CHEST_REGIONS = Object.freeze([RegionId.HOME, RegionId.SHED]);
 
 const FIXTURES = Object.freeze({
-  [Prop.STORAGE_CHEST]: fixture(FixtureId.CHEST, 2, 'Abrir o baú'),
   [Prop.WORKBENCH]: fixture(FixtureId.WORKBENCH, 3, 'Usar a bancada'),
   [Prop.TROUGH]: fixture(FixtureId.TROUGH, 3, 'Encher o comedouro'),
   [Prop.NEST]: fixture(FixtureId.NEST, 2, 'Recolher o ovo'),
 });
 
-const findBeds = (map) =>
+const findWide = (map, wanted, { fixtureId, width, height, label }) =>
   map.props
-    .filter(({ type }) => type === Prop.BED)
+    .filter(({ type }) => type === wanted)
     .map(({ column, row }) => {
-      const { width, label, fixtureId } = BED;
       const left = column * TILE_SIZE;
       const bottom = (row + 1) * TILE_SIZE;
       return {
@@ -39,7 +38,7 @@ const findBeds = (map) =>
         area: {
           left,
           right: left + width * TILE_SIZE,
-          top: bottom - BED_HEIGHT * TILE_SIZE,
+          top: bottom - height * TILE_SIZE,
           bottom,
         },
       };
@@ -62,5 +61,6 @@ const findFurniture = (map) =>
 
 export const findFixtures = (map, regionId) => [
   ...findFurniture(map),
-  ...(regionId === RegionId.HOME ? findBeds(map) : []),
+  ...(CHEST_REGIONS.includes(regionId) ? findWide(map, Prop.CHEST, CHEST) : []),
+  ...(regionId === RegionId.HOME ? findWide(map, Prop.BED, BED) : []),
 ];
