@@ -1,6 +1,4 @@
-import { toSpotId } from '../domain/gathering.js';
-import { advanceAnimals } from '../domain/husbandry.js';
-import { advanceLand, resolveLand } from '../domain/land.js';
+import { resolveLand } from '../domain/land.js';
 
 const describeLayout = ({ land, homestead, plots }) =>
   JSON.stringify([
@@ -22,16 +20,6 @@ export const createLandscape = ({ regionId, map, store }) => {
     notify(current);
   };
 
-  const advance = (elapsedMs, occupiedTiles) => {
-    const { land, homestead } = store.state;
-    const occupied = occupiedTiles.map((tile) => toSpotId(regionId, tile));
-    const next = {
-      land: advanceLand(land, elapsedMs, occupied),
-      homestead: advanceAnimals(homestead, elapsedMs),
-    };
-    if (next.land !== land || next.homestead !== homestead) store.update(next);
-  };
-
   return {
     get current() {
       return current;
@@ -40,9 +28,5 @@ export const createLandscape = ({ regionId, map, store }) => {
       notify = listener;
     },
     refresh,
-    update(elapsedMs, occupiedTiles) {
-      advance(elapsedMs, occupiedTiles);
-      refresh();
-    },
   };
 };

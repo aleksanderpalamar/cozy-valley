@@ -3,16 +3,22 @@ import { Direction } from '../../src/domain/direction.js';
 import { createGameState } from '../../src/domain/gameState.js';
 import { addItem } from '../../src/domain/inventory.js';
 import { ItemId } from '../../src/domain/items.js';
-import { NPC_ROUTES } from '../../src/domain/npcRoutes.js';
-import { createRoutine } from '../../src/domain/npcRoutine.js';
+import { placeNpc } from '../../src/domain/npcDay.js';
 import { NpcId } from '../../src/domain/npcs.js';
 import { QuestId, QuestStatus } from '../../src/domain/quests.js';
 import { RegionId } from '../../src/domain/regions.js';
 
+const createSavedRoutine = (npcId, clock) => {
+  const { route, npcId: _, ...routine } = placeNpc(npcId, clock);
+  return routine;
+};
+
 export const createAdvancedState = () => {
   const fresh = createGameState();
+  const clock = { day: 3, minutes: 612.25 };
   return {
     ...fresh,
+    clock,
     plots: new Map([
       ['28,10', { moistureMs: 5272.19, crop: { cropId: CropId.TURNIP, growthMs: 6727.8 } }],
       ['29,10', { moistureMs: 0, crop: null }],
@@ -22,7 +28,7 @@ export const createAdvancedState = () => {
     economy: { ...fresh.economy, balance: 145 },
     quests: { [QuestId.SOUP]: QuestStatus.COMPLETED, [QuestId.LANTERN]: QuestStatus.ACTIVE },
     metNpcs: [NpcId.AMORA, NpcId.TICO],
-    routines: { [NpcId.TICO]: createRoutine(NPC_ROUTES[NpcId.TICO]) },
+    routines: { [NpcId.TICO]: createSavedRoutine(NpcId.TICO, clock) },
     location: { regionId: RegionId.VILLAGE, column: 20.25, row: 23.5, facing: Direction.LEFT },
   };
 };

@@ -19,10 +19,16 @@ const NEIGHBORS = Object.freeze({
   '0,0': null,
 });
 
-const isOnPlace = (point) => (place) =>
+const isInside = ({ x, y }, { left, right, top, bottom }) =>
+  x >= left && x <= right && y >= top && y <= bottom;
+
+const isNear = (point, place) =>
   Math.abs(point.x - place.x) <= PLACE_REACH.side &&
   point.y >= place.y - PLACE_REACH.above &&
   point.y <= place.y + PLACE_REACH.below;
+
+const isOnPlace = (point) => (place) =>
+  place.area ? isInside(point, place.area) : isNear(point, place);
 
 const findTapped = (point, places) => {
   const tapped = Object.entries(places).flatMap(([group, list]) =>

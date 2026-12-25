@@ -1,4 +1,4 @@
-import { advanceGathered, gather, inspectPoint, visitRegion } from '../domain/exploration.js';
+import { gather, inspectPoint, visitRegion } from '../domain/exploration.js';
 import { POINTS, PointId } from '../domain/points.js';
 import { createPanelSession } from '../hud/panelSession.js';
 import { NotebookAction, closeOption, listNotes, readNote } from './notebook.js';
@@ -57,11 +57,6 @@ export const createExplorationSession = ({ store, presenter }) => {
       if (state === store.state) return false;
       store.update(state);
       return true;
-    },
-    advance(elapsedMs) {
-      const { exploration } = store.state;
-      const advanced = advanceGathered(exploration, elapsedMs);
-      if (advanced !== exploration) store.update({ exploration: advanced });
     },
   };
 };

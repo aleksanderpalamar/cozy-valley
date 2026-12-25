@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -15,4 +15,32 @@ const addHomestead = (data) => ({
   homestead: { buildings: [], animals: [], lastId: 0 },
 });
 
-export const SAVE_MIGRATIONS = Object.freeze({ 1: addExploration, 2: addHomestead });
+const DEFAULT_CLOCK = Object.freeze({ day: 1, minutes: 540 });
+const MOISTURE_CHANGE = Object.freeze({ from: 12_000, to: 360_000 });
+const GROWTH_CHANGES = Object.freeze({
+  turnip: Object.freeze({ from: 8_000, to: 120_000 }),
+  pumpkin: Object.freeze({ from: 14_000, to: 240_000 }),
+  radish: Object.freeze({ from: 5_000, to: 60_000 }),
+});
+
+const rescale = (value, { from, to }) => (value * to) / from;
+
+const rescaleCrop = (crop) =>
+  crop && { ...crop, growthMs: rescale(crop.growthMs, GROWTH_CHANGES[crop.cropId]) };
+
+const addClock = (data) => ({
+  ...data,
+  clock: { ...DEFAULT_CLOCK },
+  routines: {},
+  plots: data.plots.map((plot) => ({
+    ...plot,
+    moistureMs: rescale(plot.moistureMs, MOISTURE_CHANGE),
+    crop: rescaleCrop(plot.crop),
+  })),
+});
+
+export const SAVE_MIGRATIONS = Object.freeze({
+  1: addExploration,
+  2: addHomestead,
+  3: addClock,
+});

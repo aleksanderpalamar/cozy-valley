@@ -2,6 +2,7 @@ import { BagPage } from '../bag/bagSession.js';
 import { findBuilding } from '../domain/construction.js';
 import { FixtureId, findFixtures } from '../domain/fixtures.js';
 import { collectProduct, fillTrough, findResidents, isHungry } from '../domain/husbandry.js';
+import { isNightAt } from '../domain/time/dayPeriod.js';
 import { STRUCTURES } from '../domain/structures.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { liftProduce } from '../farming/actionEffects.js';
@@ -21,11 +22,14 @@ const resolveTroughFrame = ({ kind, feed }) => {
   return feed > STRUCTURES[kind].troughSize / 2 ? 'trough-2' : 'trough-1';
 };
 
-export const createHomestead = (scene, { map, buildingId, store, announcer, props, bag }) => {
-  const fixtures = findFixtures(map);
+export const createHomestead = (scene, context) => {
+  const { regionId, map, buildingId, store, announcer, props, bag, rest } = context;
+  const fixtures = findFixtures(map, regionId);
   const nests = fixtures.filter(({ fixtureId }) => fixtureId === FixtureId.NEST);
   const troughs = fixtures.filter(({ fixtureId }) => fixtureId === FixtureId.TROUGH);
-  const view = createAnimalsView(scene, map);
+  const view = createAnimalsView(scene, map, {
+    isSleepy: () => isNightAt(store.state.clock),
+  });
   const announce = (text) => announcer.announce(text, MESSAGE_DURATION_MS);
 
   const residents = () => findResidents(store.state.homestead, buildingId);
@@ -84,6 +88,8 @@ export const createHomestead = (scene, { map, buildingId, store, announcer, prop
           return bag.openChest(buildingId);
         case FixtureId.WORKBENCH:
           return bag.open(BagPage.CRAFT);
+        case FixtureId.BED:
+          return rest.open();
         case FixtureId.TROUGH:
           return feed();
         default:

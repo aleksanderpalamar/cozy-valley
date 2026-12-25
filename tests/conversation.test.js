@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { isMet } from '../src/domain/conditions.js';
 import { ConversationAction, NpcMark, resolveConversation, resolveNpcMark } from '../src/domain/conversation.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { addItem } from '../src/domain/inventory.js';
@@ -7,6 +8,7 @@ import { ItemId } from '../src/domain/items.js';
 import { NpcId } from '../src/domain/npcs.js';
 import { QuestId, QuestStatus, acceptQuest, completeQuest } from '../src/domain/quests.js';
 import { RegionId } from '../src/domain/regions.js';
+import { atTime } from '../src/domain/time/timeConfig.js';
 
 const { AMORA, BENTO, TICO } = NpcId;
 const known = () => ({ ...createGameState(), metNpcs: [AMORA, BENTO, TICO] });
@@ -32,11 +34,33 @@ test('a conversa muda conforme o estado da missão', () => {
 
   assert.equal(new Set(conversations.map(({ text }) => text)).size, 4);
   assert.deepEqual(conversations.map(actionsOf), [
-    [ConversationAction.ACCEPT_QUEST, ConversationAction.ASK, ConversationAction.CLOSE],
-    [ConversationAction.ASK, ConversationAction.CLOSE],
-    [ConversationAction.DELIVER_QUEST, ConversationAction.ASK, ConversationAction.CLOSE],
-    [ConversationAction.ASK, ConversationAction.CLOSE],
+    [ConversationAction.ACCEPT_QUEST, ConversationAction.ASK_DAY, ConversationAction.ASK, ConversationAction.CLOSE],
+    [ConversationAction.ASK_DAY, ConversationAction.ASK, ConversationAction.CLOSE],
+    [ConversationAction.DELIVER_QUEST, ConversationAction.ASK_DAY, ConversationAction.ASK, ConversationAction.CLOSE],
+    [ConversationAction.ASK_DAY, ConversationAction.ASK, ConversationAction.CLOSE],
   ]);
+});
+
+test('à noite os moradores têm uma fala própria da hora', () => {
+  const by = (hours) => ({
+    ...createGameState(),
+    metNpcs: Object.values(NpcId),
+    quests: Object.fromEntries(Object.values(QuestId).map((id) => [id, QuestStatus.COMPLETED])),
+    clock: { day: 1, minutes: atTime(hours) },
+  });
+  Object.values(NpcId).forEach((npcId) =>
+    assert.notEqual(
+      resolveConversation(by(22), npcId).text,
+      resolveConversation(by(10), npcId).text,
+      npcId,
+    ),
+  );
+});
+
+test('uma fala pode esperar o vale ganhar alguns dias', () => {
+  const on = (day) => ({ ...createGameState(), clock: { day, minutes: 0 } });
+  assert.equal(isMet(on(2), { fromDay: 3 }), false);
+  assert.equal(isMet(on(3), { fromDay: 3 }), true);
 });
 
 test('só o comerciante oferece a loja', () => {

@@ -13,7 +13,7 @@ const centerOf = ({ column, row }) => ({
   y: (row + 0.5) * TILE_SIZE,
 });
 
-const tileAt = ({ x, y }) => ({
+export const tileAt = ({ x, y }) => ({
   column: Math.floor(x / TILE_SIZE),
   row: Math.floor(y / TILE_SIZE),
 });

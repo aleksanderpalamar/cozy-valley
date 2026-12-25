@@ -21,9 +21,9 @@ const FINAL_PHASES = Object.freeze([CAUGHT, ESCAPED, RETRIEVED]);
 
 export const isFishingOver = ({ phase }) => FINAL_PHASES.includes(phase);
 
-export const castLine = (habitat, random) => ({
+export const castLine = (habitat, period, random) => ({
   phase: CASTING,
-  fishId: chooseFish(habitat, random),
+  fishId: chooseFish(habitat, period, random),
   remainingMs: CAST_MS,
   waitMs: MIN_WAIT_MS + random() * EXTRA_WAIT_MS,
 });

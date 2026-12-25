@@ -5,6 +5,7 @@ import { countItem } from '../src/domain/inventory.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { ItemId } from '../src/domain/items.js';
 import { PointId } from '../src/domain/points.js';
+import { passTime } from '../src/domain/time/passTime.js';
 import { createExplorationSession } from '../src/exploration/explorationSession.js';
 import { createGameStore } from '../src/gameStore.js';
 
@@ -60,7 +61,7 @@ test('coletar guarda o item e o tempo devolve o lugar', () => {
   assert.deepEqual(seen.gathered, [ItemId.SHELL]);
   assert.equal(seen.failures.length, 1);
 
-  session.advance(1000);
+  store.update(passTime(store.state, 1000));
   session.gather(spot);
   assert.equal(countItem(store.state.inventory, ItemId.SHELL), 2);
 });

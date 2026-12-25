@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { CropId } from '../src/domain/crops.js';
+import { NpcId } from '../src/domain/npcs.js';
+import { MOISTURE_MS, isMature, resolveStage } from '../src/domain/plots.js';
+import { describeClock } from '../src/domain/time/clock.js';
 import { LoadStatus } from '../src/saves/loadResult.js';
 import { SaveProblem, createSaveCodec } from '../src/saves/saveCodec.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
@@ -58,8 +62,20 @@ test('ao gravar depois de migrar, o save original fica guardado como cópia ante
   assert.deepEqual(storage.slots.previous, oldSave);
 });
 
+const LEGACY_PLOTS = [
+  { column: 28, row: 10, moistureMs: 6000, crop: { cropId: CropId.TURNIP, growthMs: 8000 } },
+  { column: 29, row: 10, moistureMs: 0, crop: { cropId: CropId.PUMPKIN, growthMs: 42_000 } },
+  { column: 30, row: 10, moistureMs: 12_000, crop: null },
+];
+const LEGACY_ROUTINE = { x: 744, y: 264, stopIndex: 0, restMs: 10, facing: 'down', activity: 'idle' };
+
+const versionThreeData = () => {
+  const { clock, ...data } = captureSaveData(createAdvancedState());
+  return { ...data, plots: LEGACY_PLOTS, routines: { [NpcId.TICO]: LEGACY_ROUTINE } };
+};
+
 const versionTwoData = () => {
-  const { land, homestead, ...data } = captureSaveData(createAdvancedState());
+  const { land, homestead, ...data } = versionThreeData();
   return { ...data, inventory: data.inventory.slice(0, 12) };
 };
 
@@ -71,14 +87,27 @@ const versionOneData = () => {
 for (const [version, createData] of [
   [1, versionOneData],
   [2, versionTwoData],
+  [3, versionThreeData],
 ]) {
-  test(`um save da versão ${version} abre com a mochila maior e os sistemas novos em branco`, () => {
+  test(`um save da versão ${version} abre no horário padrão, sem perder progresso`, () => {
     const oldCodec = createSaveCodec({ version, migrations: {}, isValid: () => true });
     const raw = oldCodec.seal({ data: createData(), revision: 9, savedAt: 20 });
     const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
 
     assert.equal(opened.ok, true);
     assert.equal(opened.save.revision, 9);
-    assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+    const { clock, plots, routines, ...progress } = restoreGameState(opened.save.data);
+    const { clock: _, plots: __, routines: ___, ...expected } = createAdvancedState();
+    assert.deepEqual(progress, expected);
+    assert.deepEqual(describeClock(clock), { day: 1, time: '09:00' });
+    assert.deepEqual(routines, {});
   });
 }
+
+test('as plantas antigas mantêm o estágio e a umidade na nova escala de tempo', () => {
+  const [turnip, pumpkin, wetSoil] = SAVE_MIGRATIONS[3](versionThreeData()).plots;
+  assert.equal(resolveStage(turnip.crop), 1);
+  assert.equal(turnip.moistureMs, MOISTURE_MS / 2);
+  assert.equal(isMature(pumpkin), true);
+  assert.deepEqual(wetSoil, { column: 30, row: 10, moistureMs: MOISTURE_MS, crop: null });
+});

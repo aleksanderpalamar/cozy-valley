@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { EffectFrame, PLAYER_FRAME, TextureKey } from '../assets.js';
-import { FEET_CENTER_OFFSET_Y, toLocation, toPixels } from '../domain/location.js';
+import { FEET_CENTER_OFFSET_Y, tilesUnderFeet, toLocation, toPixels } from '../domain/location.js';
 import { resolveMotion } from '../domain/movement.js';
 import { resolveTarget } from '../domain/targeting.js';
 import { TILE_SIZE } from '../domain/terrain.js';
@@ -65,10 +65,7 @@ export class Player {
   }
 
   get tiles() {
-    const { left, right, top, bottom } = this.sprite.body;
-    const columns = new Set([left, right - 1].map((x) => Math.floor(x / TILE_SIZE)));
-    const rows = new Set([top, bottom - 1].map((y) => Math.floor(y / TILE_SIZE)));
-    return [...rows].flatMap((row) => [...columns].map((column) => ({ column, row })));
+    return tilesUnderFeet(this.location);
   }
 
   get target() {

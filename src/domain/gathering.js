@@ -1,10 +1,9 @@
 import { ItemId } from './items.js';
 import { Prop } from './props.js';
 import { TILE_SIZE } from './terrain.js';
+import { GAME_HOUR } from './time/timeConfig.js';
 
-const MINUTE_MS = 60_000;
-
-const gatherable = (itemId, minutes) => Object.freeze({ itemId, respawnMs: minutes * MINUTE_MS });
+const gatherable = (itemId, hours) => Object.freeze({ itemId, respawnMs: hours * GAME_HOUR });
 
 export const GATHERABLES = Object.freeze({
   [Prop.SHELL]: gatherable(ItemId.SHELL, 4),

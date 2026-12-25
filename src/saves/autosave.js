@@ -27,6 +27,7 @@ const MILESTONE_FIELDS = Object.freeze(['economy', 'inventory', 'quests', 'metNp
 const isMilestone = (state, previous) =>
   MILESTONE_FIELDS.some((field) => state[field] !== previous[field]) ||
   state.location?.regionId !== previous.location?.regionId ||
+  state.clock.day !== previous.clock.day ||
   haveDiscoveriesChanged(previous.exploration, state.exploration) ||
   hasLandChanged(previous.land, state.land) ||
   hasHomesteadChanged(previous.homestead, state.homestead) ||

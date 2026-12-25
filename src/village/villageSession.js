@@ -1,8 +1,10 @@
 import { buyItem, sellItem } from '../domain/commerce.js';
 import { ConversationAction, createOption, resolveConversation } from '../domain/conversation.js';
 import { QUEST_LINES } from '../domain/dialogueLines.js';
+import { describeClosure, isOpenAt } from '../domain/openingHours.js';
 import { QuestStatus, acceptQuest, completeQuest } from '../domain/quests.js';
-import { askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
+import { RegionId } from '../domain/regionIds.js';
+import { askAboutDay, askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { adoptAnimal } from '../domain/husbandry.js';
 import { createPanelSession } from '../hud/panelSession.js';
@@ -39,6 +41,12 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
   const showShop = (text, { action = null, isError = false } = {}) => {
     const options = createShopOptions(store.state, action?.itemId);
     showNode({ text, options }, speaker(), { selected: findSelected(options, action), isError });
+  };
+
+  const openShop = () => {
+    const { clock } = store.state;
+    if (isOpenAt(RegionId.EMPORIUM, clock)) return showShop(SHOP_GREETING);
+    return showReply(`Agora o caixa está dormindo. A loja ${describeClosure(RegionId.EMPORIUM, clock)}!`);
   };
 
   const talk = (npcId) =>
@@ -108,6 +116,8 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
         return talk(speaker());
       case ConversationAction.ASK:
         return showNode(resolveSmallTalk(store.state, speaker()), speaker());
+      case ConversationAction.ASK_DAY:
+        return showNode(askAboutDay(speaker(), resolveScene(speaker()).doing), speaker());
       case ConversationAction.ASK_SUBJECT:
         return askSubject(factId);
       case ConversationAction.ASK_NEIGHBOR:
@@ -122,7 +132,7 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
           QUEST_LINES[questId].delivered,
         );
       case ConversationAction.OPEN_SHOP:
-        return showShop(SHOP_GREETING);
+        return openShop();
       case ConversationAction.BUY:
         return buy(action);
       case ConversationAction.SELL:

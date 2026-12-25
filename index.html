@@ -20,11 +20,15 @@
     <link rel="stylesheet" href="/src/controls.css" />
     <link rel="stylesheet" href="/src/touch.css" />
     <link rel="stylesheet" href="/src/touchLayout.css" />
+    <link rel="stylesheet" href="/src/clock.css" />
     <link rel="stylesheet" href="/src/smallScreens.css" />
   </head>
   <body data-screen="title">
     <main id="game"></main>
-    <section id="quests" aria-label="Missões" hidden></section>
+    <div id="left-corner">
+      <section id="clock" role="img" aria-label="Relógio"></section>
+      <section id="quests" aria-label="Missões" hidden></section>
+    </div>
     <div id="corner">
       <p id="wallet" aria-label="Moedas" hidden></p>
       <button id="save" type="button" tabindex="-1" hidden></button>

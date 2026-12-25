@@ -1,4 +1,4 @@
-[data-screen='title'] :is(#quests, #panel, #bag, #corner, #prompt, #hotbar, #touch-controls) {
+[data-screen='title'] :is(#left-corner, #panel, #bag, #corner, #prompt, #hotbar, #touch-controls) {
   display: none;
 }
 

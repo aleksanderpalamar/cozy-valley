@@ -1,7 +1,7 @@
 import { applyItem } from '../domain/farmActions.js';
 import { HOTBAR_SIZE, createGameState } from '../domain/gameState.js';
 import { ItemId } from '../domain/items.js';
-import { advancePlots, isMature, plotKey } from '../domain/plots.js';
+import { havePlotsChanged, isMature, plotKey } from '../domain/plots.js';
 import { PROPERTY_ID, createArableCheck } from '../domain/property.js';
 import { selectedItemOf } from '../domain/selection.js';
 import { Terrain } from '../domain/terrain.js';
@@ -33,6 +33,7 @@ export const createFarmingSession = ({
     const isSame =
       state.inventory === previous.inventory && state.selectedSlot === previous.selectedSlot;
     if (!isSame) renderInventory(state);
+    if (havePlotsChanged(previous.plots, state.plots)) renderPlots(state.plots);
   });
   renderInventory(store.state);
   if (store.state.plots.size > 0) renderPlots(store.state.plots);
@@ -56,14 +57,8 @@ export const createFarmingSession = ({
       const result = attempt(target);
       if (result.ok) {
         store.update({ plots: result.plots, inventory: result.inventory });
-        renderPlots(result.plots);
       }
       presenter.showResult(result, target);
-    },
-    advance(elapsedMs) {
-      const { plots, changed } = advancePlots(store.state.plots, elapsedMs);
-      store.update({ plots });
-      if (changed) renderPlots(plots);
     },
     destroy: unsubscribe,
   };

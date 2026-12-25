@@ -43,7 +43,7 @@ const setUp = ({
           tools: { use: record('farm') },
           village: { greet: record('greet') },
           exploration: { inspect: record('inspect'), gather: record('gather') },
-          gate: { leaveTo: record('leave') },
+          doors: { enter: ({ destination }) => record('leave')(destination) },
         }),
     },
   );

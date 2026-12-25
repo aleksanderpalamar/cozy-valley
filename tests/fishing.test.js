@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createEconomy } from '../src/domain/commerce.js';
-import { FISH, Habitat, chooseFish, findHabitat, listFish } from '../src/domain/fish.js';
+import { FISH, Habitat, chooseFish, findHabitat, listActiveFish, listFish } from '../src/domain/fish.js';
 import {
   BITE_WINDOW_MS,
   FishingPhase,
@@ -13,11 +13,12 @@ import {
   resolveCursor,
 } from '../src/domain/fishing.js';
 import { RegionId, createRegionMap } from '../src/domain/regions.js';
+import { DayPeriod } from '../src/domain/time/dayPeriod.js';
 
 const { FARM, ROAD, BEACH, CAVE, VILLAGE } = RegionId;
 const { CASTING, WAITING, BITE, REELING, CAUGHT, ESCAPED, RETRIEVED } = FishingPhase;
 const half = () => 0.5;
-const cast = (random = half) => castLine(Habitat.RIVER, random);
+const cast = (random = half) => castLine(Habitat.RIVER, DayPeriod.MORNING, random);
 const until = (line, phase) => {
   let current = line;
   for (let guard = 0; guard < 2000 && current.phase !== phase; guard += 1) {
@@ -68,15 +69,30 @@ test('o habitat vem da água à frente', () => {
   assert.equal(findHabitat(FARM, createRegionMap(FARM).map, { column: -1, row: 999 }), null);
 });
 
-test('o sorteio respeita os pesos e nunca sai do habitat', () => {
+test('o sorteio respeita os pesos e só traz quem está ativo no período', () => {
+  Object.values(Habitat).forEach((habitat) =>
+    Object.values(DayPeriod).forEach((period) => {
+      const species = listActiveFish(habitat, period);
+      const drawn = Array.from({ length: 200 }, (_, index) =>
+        chooseFish(habitat, period, () => index / 200),
+      );
+      assert.deepEqual([...new Set(drawn)].sort(), [...species].sort());
+      const count = (itemId) => drawn.filter((entry) => entry === itemId).length;
+      const byWeight = [...species].sort((a, b) => FISH[b].weight - FISH[a].weight);
+      assert.ok(count(byWeight[0]) >= count(byWeight.at(-1)));
+    }),
+  );
+});
+
+test('dá para pescar em toda água a qualquer hora, e cada espécie tem a sua', () => {
   Object.values(Habitat).forEach((habitat) => {
-    const species = listFish(habitat);
-    const drawn = Array.from({ length: 200 }, (_, index) => chooseFish(habitat, () => index / 200));
-    assert.deepEqual([...new Set(drawn)].sort(), [...species].sort());
-    const count = (itemId) => drawn.filter((entry) => entry === itemId).length;
-    const byWeight = [...species].sort((a, b) => FISH[b].weight - FISH[a].weight);
-    assert.ok(count(byWeight[0]) >= count(byWeight.at(-1)));
+    const periods = Object.values(DayPeriod);
+    periods.forEach((period) => assert.ok(listActiveFish(habitat, period).length >= 1, period));
+    const found = new Set(periods.flatMap((period) => listActiveFish(habitat, period)));
+    assert.deepEqual([...found].sort(), listFish(habitat).sort());
   });
+  const activities = Object.values(FISH).map(({ activeIn }) => activeIn.join());
+  assert.ok(new Set(activities).size >= 4);
 });
 
 test('ciclo completo: lançar, esperar, fisgar e capturar', () => {

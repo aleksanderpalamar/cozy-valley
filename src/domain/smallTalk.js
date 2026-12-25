@@ -1,6 +1,7 @@
 import { resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversation.js';
 import { learnFacts } from './exploration.js';
+import { DAY_LINES } from './lore/dayLines.js';
 import { FACTS } from './lore/facts.js';
 import { KNOWLEDGE, findSubjects } from './lore/knowledge.js';
 import { findRelations } from './lore/relations.js';
@@ -50,6 +51,11 @@ export const askAboutSubject = (state, npcId, factId) => {
     options: followUps(),
   };
 };
+
+export const askAboutDay = (npcId, doing) => ({
+  text: DAY_LINES[npcId][doing],
+  options: followUps(),
+});
 
 export const askAboutNeighbor = (npcId, neighborId) => ({
   text: findRelations(npcId).find((relation) => relation.npcId === neighborId).view,

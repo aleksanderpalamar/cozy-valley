@@ -1,12 +1,23 @@
 import { createGameState } from '../domain/gameState.js';
 import { isGatherSpot } from '../domain/gatherSpots.js';
 import { isHarvestNode } from '../domain/harvesting.js';
-import { NPC_ROUTES } from '../domain/npcRoutes.js';
-import { isOnRoute } from '../domain/npcRoutine.js';
 import { STRUCTURES } from '../domain/structures.js';
 import { parsePlotKey, plotKey } from '../domain/plots.js';
 
-const captureRoutine = ({ x, y, stopIndex, restMs, facing, activity }) => ({
+const captureRoutine = ({
+  regionId,
+  blockIndex,
+  mode,
+  x,
+  y,
+  stopIndex,
+  restMs,
+  facing,
+  activity,
+}) => ({
+  regionId,
+  blockIndex,
+  mode,
   x,
   y,
   stopIndex,
@@ -19,6 +30,7 @@ const mapValues = (record, project) =>
   Object.fromEntries(Object.entries(record).map(([key, value]) => [key, project(value)]));
 
 export const captureSaveData = (state) => ({
+  clock: state.clock,
   location: state.location,
   inventory: state.inventory,
   selectedSlot: state.selectedSlot,
@@ -39,11 +51,6 @@ export const captureSaveData = (state) => ({
 const restorePlots = (plots) =>
   new Map(plots.map(({ column, row, ...plot }) => [plotKey({ column, row }), plot]));
 
-const restoreRoutines = (routines) =>
-  Object.fromEntries(
-    Object.entries(routines).filter(([npcId, routine]) => isOnRoute(routine, NPC_ROUTES[npcId])),
-  );
-
 const keepKeys = (record, isKnown) =>
   Object.fromEntries(Object.entries(record).filter(([key]) => isKnown(key)));
 
@@ -61,14 +68,13 @@ const restoreLocation = (location, { buildings }) => {
   return kind && STRUCTURES[kind].interiorId === location.regionId ? location : null;
 };
 
-export const restoreGameState = ({ balance, plots, routines, exploration, land, ...data }) => {
+export const restoreGameState = ({ balance, plots, exploration, land, ...data }) => {
   const fresh = createGameState();
   return {
     ...fresh,
     ...data,
     economy: { ...fresh.economy, balance },
     plots: restorePlots(plots),
-    routines: restoreRoutines(routines),
     exploration: restoreExploration(exploration),
     land: { cleared: keepKeys(land.cleared, isHarvestNode) },
     location: restoreLocation(data.location, data.homestead),

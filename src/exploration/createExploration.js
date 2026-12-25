@@ -50,9 +50,6 @@ export const createExploration = (scene, { regionId, map, landscape, hud, announ
           landscape.current.props.some((prop) => prop.type in GATHERABLES && isSameTile(prop, spot)),
       );
     },
-    update(elapsedMs, interaction) {
-      session.advance(elapsedMs);
-      view.render(interaction);
-    },
+    update: view.render,
   };
 };

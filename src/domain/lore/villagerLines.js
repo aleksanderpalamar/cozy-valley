@@ -3,9 +3,12 @@ import { SpeciesId } from '../livestock.js';
 import { NpcId } from '../npcs.js';
 import { QuestId } from '../questIds.js';
 import { RegionId } from '../regionIds.js';
+import { DayPeriod } from '../time/dayPeriod.js';
 
 const said = (text, when = {}) => Object.freeze({ text, when });
 const after = (...completed) => ({ completed });
+const during = (...periods) => ({ periods });
+const afterDark = during(DayPeriod.NIGHT, DayPeriod.LATE_NIGHT);
 
 export const VILLAGER_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze({
@@ -25,6 +28,7 @@ export const VILLAGER_LINES = Object.freeze({
         'Desde que o sino voltou, aparece gente na praça no fim da tarde. Movimento! Se achar coisa da praia ou da gruta, eu compro.',
         after(QuestId.BELL),
       ),
+      said('De noite o vale vende silêncio, e esse eu não consigo pôr na prateleira.', afterDark),
       said(
         'Como vão as galinhas? Ovo da fazenda some da prateleira antes do meio-dia. Se faltar ração, rabanete picado resolve.',
         { raises: SpeciesId.HEN },
@@ -44,6 +48,7 @@ export const VILLAGER_LINES = Object.freeze({
         'O Tico não larga aquela lanterna. Você faz bem para esta vila, sabia?',
         after(QuestId.SOUP, QuestId.LANTERN),
       ),
+      said('A lua já está na janela. Fique o tempo que quiser, querida, aqui ninguém conta as horas.', afterDark),
       said('Olhe só quem veio ver a tia! A Jasmim diz que é pelas flores do balcão. Eu finjo que acredito.', {
         near: NpcId.JASMIM,
       }),
@@ -64,6 +69,7 @@ export const VILLAGER_LINES = Object.freeze({
         'Com a lanterna, contei doze vaga-lumes e uma coruja brava. A melhor noite da minha vida!',
         after(QuestId.SOUP, QuestId.LANTERN),
       ),
+      said('Fico de olho na mata até as nove. Já vi três vaga-lumes e um que era só o poste.', afterDark),
       said('Reunião do Clube dos Exploradores! O Pingo trouxe a ata. A ata é uma concha.', {
         near: NpcId.PINGO,
       }),
@@ -74,6 +80,7 @@ export const VILLAGER_LINES = Object.freeze({
       'Silêncio, por gen… ah, uma visita! Perdão, é o costume. Celina, bibliotecária. Você deve ser a neta. Seu avô devolvia os livros em dia. Espero que seja de família.',
     idle: Object.freeze([
       said('Um boato é só um fato que ainda não preencheu a ficha. Se descobrir alguma coisa por aí, venha me contar.'),
+      said('À noite eu leio com uma vela só. O livro rende mais quando a gente não corre.', afterDark),
       said('Vim conferir as letras da fonte. A chuva apaga um tiquinho por ano, então eu copio antes dela.', {
         regionId: RegionId.VILLAGE,
       }),
@@ -87,6 +94,7 @@ export const VILLAGER_LINES = Object.freeze({
       'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. Seu broto é lindo, sabia? Está com cara de quem quer sol.',
     idle: Object.freeze([
       said('Cada flor tem uma hora em que fica com a cor certa. O difícil é estar olhando bem nessa hora.'),
+      said('No escuro toda flor é azul. Tentei pintar isso e gastei a tinta azul inteira.', afterDark),
       said('Vim atrás de lavanda-do-mar. Ela só cresce onde o vento é salgado. Colha com carinho, que ela volta.', {
         regionId: RegionId.BEACH,
       }),
@@ -104,6 +112,7 @@ export const VILLAGER_LINES = Object.freeze({
         'Sabe os braseiros? Acenderam sozinhos com o toque! Fiquei parado no meio da praça feito uma coluna. Uma coluna que chora.',
         after(QuestId.BELL),
       ),
+      said('De noite as colunas parecem de pé outra vez. Eu venho só para acreditar um pouco.', afterDark),
       said('Vim pôr os pontos nos is com a Celina. Trouxe provas! Bom, trouxe uma. É pesada.', {
         regionId: RegionId.LIBRARY,
       }),
@@ -116,6 +125,7 @@ export const VILLAGER_LINES = Object.freeze({
     idle: Object.freeze([
       said('Maré vazante, bom dia para conchas. Maré cheia, bom dia para histórias. Pode escolher.'),
       said('O farol e o sino conversam a noite toda. Parecem dois velhos amigos que se encontraram. Nem consigo reclamar do barulho.', after(QuestId.BELL)),
+      said('Noite boa é a que não pede nada. Sente aí, o mar faz a conversa.', afterDark),
       said('Este menino traz metade da praia para dentro de casa, um bolso por vez. Não é, Pingo?', {
         near: NpcId.PINGO,
       }),
@@ -127,6 +137,7 @@ export const VILLAGER_LINES = Object.freeze({
     idle: Object.freeze([
       said('Se você encostar a concha no ouvido, dá para ouvir o mar. Se encostar no mar, dá para ouvir a concha. Eu testei.'),
       said('O colar ficou pronto! A vovó Cora disse que é o mais bonito que já viu, e ela já viu dois!', after(QuestId.NECKLACE)),
+      said('Eu não estou com sono! As conchas é que estão.', afterDark),
       said('Vim à vila em missão oficial! Vovó Cora mandou voltar antes da maré. Faltam muitas ondas ainda.', {
         regionId: RegionId.VILLAGE,
       }),
@@ -138,6 +149,7 @@ export const VILLAGER_LINES = Object.freeze({
     idle: Object.freeze([
       said('Escuta… a água pinga em três notas. Hoje ela está contente.'),
       said('O túnel ficou bonito. Os morcegos agradeceram. Do jeito deles.', after(QuestId.TUNNEL)),
+      said('Lá fora escureceu, não foi? O ar muda. Agora o vale inteiro fala baixo.', afterDark),
       said('Picareta… Pode bater nas pedras com risco de cobre. Elas crescem de novo. Só peça licença antes.', {
         carries: ItemId.PICKAXE,
       }),

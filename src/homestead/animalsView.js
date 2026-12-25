@@ -41,7 +41,7 @@ const registerAnimation = (animations, speciesId, name) => {
   return key;
 };
 
-export const createAnimalsView = (scene, map) => {
+export const createAnimalsView = (scene, map, { isSleepy }) => {
   const floor = listFloor(map);
   const figures = new Map();
 
@@ -52,7 +52,16 @@ export const createAnimalsView = (scene, map) => {
     );
   };
 
+  const settleDown = (figure) => {
+    figure.sprite.setFrame(SPECIES_ROWS[figure.speciesId] * FRAMES_PER_SPECIES);
+    figure.timer = scene.time.delayedCall(MIN_REST_MS, () => wander(figure));
+  };
+
   const wander = (figure) => {
+    if (isSleepy()) {
+      settleDown(figure);
+      return;
+    }
     const { sprite, speciesId } = figure;
     const { column, row } = pick(floor);
     const target = { x: (column + 0.5) * TILE_SIZE, y: (row + 0.9) * TILE_SIZE };

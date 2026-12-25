@@ -17,10 +17,17 @@ const ANIMAL_REACH = 16;
 
 const distanceBetween = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
 
+const clamp = (value, lowest, highest) => Math.min(Math.max(value, lowest), highest);
+
+const closestPointOf = ({ x, y, area }, position) =>
+  area
+    ? { x: clamp(position.x, area.left, area.right), y: clamp(position.y, area.top, area.bottom) }
+    : { x, y };
+
 const within = (position, places, reach, kind) =>
   places
     .map((place) => ({
-      distance: distanceBetween(place, position),
+      distance: distanceBetween(closestPointOf(place, position), position),
       interaction: { kind, ...place },
     }))
     .filter(({ distance }) => distance <= reach);

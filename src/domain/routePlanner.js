@@ -62,6 +62,14 @@ const planLeg = (start, goal) => {
   return waypoints.slice(1, -1);
 };
 
+export const planTrip = (start, goal) =>
+  Object.freeze([
+    passThrough(start.regionId, start),
+    passThrough(start.regionId, start),
+    ...planLeg(start, goal),
+    passThrough(goal.regionId, goal),
+  ]);
+
 const isRepeated = (stop, index, route) => {
   const previous = route[index - 1];
   return (

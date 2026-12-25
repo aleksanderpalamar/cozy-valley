@@ -41,6 +41,9 @@ export const createDialog = (element, { onOpen = () => {} } = {}) => {
     });
 
   return {
+    get isOpen() {
+      return element.open;
+    },
     ask: (content) => present(content, (choose) => [createOptionList(content.options, choose)]),
     askSlot: (content) =>
       present(content, (choose) => [

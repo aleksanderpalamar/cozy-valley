@@ -10,6 +10,7 @@ import { RECIPES } from '../src/domain/recipes.js';
 import { RegionId } from '../src/domain/regions.js';
 import { StructureKind } from '../src/domain/structures.js';
 import { createVillageSession } from '../src/village/villageSession.js';
+import { atTime } from '../src/domain/time/timeConfig.js';
 import { createLandscape } from '../src/world/landscape.js';
 import {
   createStockedStore,
@@ -63,7 +64,7 @@ test('comprar para revender ou fabricar para revender nunca gera moedas do nada'
 });
 
 test('o Bento só entrega a galinha quando há vaga no galinheiro', () => {
-  const store = createStockedStore();
+  const store = createStockedStore([], { clock: { day: 1, minutes: atTime(10) } });
   const shop = openShop(store);
   shop.pick(/^Galinha/);
   assert.equal(store.state.homestead.animals.length, 0);
@@ -78,7 +79,7 @@ test('o Bento só entrega a galinha quando há vaga no galinheiro', () => {
 });
 
 test('a mesma ferramenta não é vendida duas vezes', () => {
-  const store = createStockedStore();
+  const store = createStockedStore([], { clock: { day: 1, minutes: atTime(10) } });
   const shop = openShop(store);
   shop.pick(/^Machado/);
   shop.pick(/^Machado/);
@@ -103,20 +104,18 @@ test('o Pingo pede peixes a quem terminou o colar e leva a vara', () => {
   assert.equal(statusOf([[ItemId.FISHING_ROD, 1]]), QuestStatus.AVAILABLE);
 });
 
-test('a paisagem avisa uma vez por mudança e alimenta o tempo dos animais', () => {
-  const fed = { ...farmWithHen.homestead, animals: [{ ...hen, fedMs: 1000 }] };
-  const store = createStockedStore([], { homestead: fed });
+test('a paisagem avisa uma vez por mudança', () => {
+  const store = createStockedStore([]);
   const landscape = createLandscape({ regionId: RegionId.FARM, map: farmMap, store });
   const seen = [];
   landscape.onChange((map) => seen.push(map));
 
-  landscape.update(400, []);
+  landscape.refresh();
   assert.equal(seen.length, 0);
-  assert.equal(store.state.homestead.animals[0].fedMs, 600);
 
   store.update({ land: { cleared: { 'farm:18,13': null } } });
-  landscape.update(16, []);
-  landscape.update(16, []);
+  landscape.refresh();
+  landscape.refresh();
   assert.equal(seen.length, 1);
   assert.equal(farmMap.solid[13][18], true);
   assert.equal(landscape.current.solid[13][18], false);

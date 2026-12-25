@@ -1,77 +1,97 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { Doing } from '../src/domain/agendaBlocks.js';
 import { Direction } from '../src/domain/direction.js';
 import { Activity } from '../src/domain/movement.js';
 import { resolveInteraction } from '../src/domain/interaction.js';
 import { NpcId } from '../src/domain/npcs.js';
-import { locateNpc } from '../src/domain/npcRoutes.js';
+import { isAtHome } from '../src/domain/npcDay.js';
 import { regionMapOf } from '../src/domain/regionMaps.js';
 import { RegionId } from '../src/domain/regions.js';
 import { TILE_SIZE } from '../src/domain/terrain.js';
+import { advanceClock, toGameTime } from '../src/domain/time/clock.js';
+import { atTime } from '../src/domain/time/timeConfig.js';
 import { createVillagerCrowd } from '../src/village/villagerCrowd.js';
 
 const FRAME_MS = 50;
-const FIVE_MINUTES = 300_000;
-const createCrowd = (routines, regionId = RegionId.VILLAGE) =>
-  createVillagerCrowd({ regionId, routines });
+const at = (...time) => ({ day: 1, minutes: atTime(...time) });
+const startCrowd = ({ clock = at(10), regionId = RegionId.VILLAGE, routines } = {}) => {
+  const crowd = createVillagerCrowd({ regionId, clock, routines });
+  let now = clock;
+  return {
+    crowd,
+    get now() {
+      return now;
+    },
+    live(realMs, { frameMs = FRAME_MS, player = null, watch = () => {} } = {}) {
+      for (let elapsed = 0; elapsed < realMs; elapsed += frameMs) {
+        now = advanceClock(now, toGameTime(frameMs));
+        crowd.advance(now, frameMs, player);
+        watch(now);
+      }
+    },
+  };
+};
+const everyone = Object.values(NpcId);
 
-test('os moradores circulam por cinco minutos sem pisar em obstáculos nem parar no mesmo lugar', () => {
-  const crowd = createCrowd();
-  const visited = new Map(Object.values(NpcId).map((npcId) => [npcId, new Set()]));
-  const regions = new Map(Object.values(NpcId).map((npcId) => [npcId, new Set()]));
+test('num dia inteiro ninguém pisa em obstáculo, se repete ou para em cima de outro', () => {
+  const scenario = startCrowd({ clock: at(5) });
+  const { crowd } = scenario;
+  const regions = new Map(everyone.map((npcId) => [npcId, new Set()]));
   let closest = Infinity;
 
-  for (let elapsed = 0; elapsed < FIVE_MINUTES; elapsed += FRAME_MS) {
-    crowd.advance(FRAME_MS, null);
-    const everyone = Object.entries(crowd.routines);
-    everyone.forEach(([npcId, { x, y, activity }], index) => {
-      const regionId = locateNpc(npcId, crowd.routines);
-      const column = Math.floor(x / TILE_SIZE);
-      const row = Math.floor(y / TILE_SIZE);
-      assert.equal(regionMapOf(regionId).solid[row][column], false, `${npcId} ${regionId}`);
-      visited.get(npcId).add(`${column},${row}`);
-      regions.get(npcId).add(regionId);
-      everyone.slice(index + 1).forEach(([otherId, other]) => {
-        const isApart = locateNpc(otherId, crowd.routines) !== regionId;
-        if (isApart || activity !== Activity.IDLE || other.activity !== Activity.IDLE) return;
-        closest = Math.min(closest, Math.hypot(other.x - x, other.y - y));
+  scenario.live(24 * 60_000, {
+    frameMs: 100,
+    watch() {
+      const present = Object.entries(crowd.routines);
+      assert.equal(present.length, everyone.length);
+      present.forEach(([npcId, npc], index) => {
+        const { x, y, regionId } = npc;
+        const { solid } = regionMapOf(regionId);
+        assert.equal(solid[Math.floor(y / TILE_SIZE)][Math.floor(x / TILE_SIZE)], false, npcId);
+        regions.get(npcId).add(regionId);
+        present.slice(index + 1).forEach(([otherId, other]) => {
+          const areResting = [npc, other].every(
+            (one) => one.activity === Activity.IDLE && !isAtHome(one),
+          );
+          if (other.regionId !== regionId || !areResting) return;
+          const distance = Math.hypot(other.x - x, other.y - y);
+          assert.ok(distance >= TILE_SIZE, `${npcId} e ${otherId}`);
+          closest = Math.min(closest, distance);
+        });
       });
-    });
-  }
+    },
+  });
 
-  assert.equal(visited.get(NpcId.BENTO).size, 1);
-  assert.ok(visited.get(NpcId.TICO).size >= 100);
+  assert.ok(closest < Infinity);
+  assert.ok(regions.get(NpcId.BENTO).has(RegionId.CANTINA));
   assert.ok(regions.get(NpcId.NILO).has(RegionId.LIBRARY));
   assert.ok(regions.get(NpcId.PINGO).has(RegionId.VILLAGE));
-  assert.ok(closest >= TILE_SIZE, `${closest}`);
+  assert.ok(regions.get(NpcId.JASMIM).has(RegionId.BEACH));
 });
 
-test('só aparecem na região os moradores que estão nela', () => {
-  const crowd = createCrowd();
+test('só aparecem na região os moradores que estão nela, e fora de casa', () => {
+  const { crowd } = startCrowd();
   assert.deepEqual(crowd.villagers.map(({ npcId }) => npcId), [NpcId.BENTO, NpcId.TICO]);
-  assert.equal(Object.keys(crowd.routines).length, Object.values(NpcId).length);
+  assert.equal(Object.keys(crowd.routines).length, everyone.length);
+  assert.deepEqual(startCrowd({ clock: at(2), regionId: RegionId.CANTINA }).crowd.villagers, []);
 });
 
 test('amigos parados lado a lado se olham e sabem que estão juntos', () => {
-  const beside = (npcId, stopIndex, x) => [
-    npcId,
-    { ...createCrowd().routines[npcId], stopIndex, x, y: 300, restMs: 5000 },
-  ];
-  const routines = Object.fromEntries([beside(NpcId.CORA, 0, 300), beside(NpcId.PINGO, 0, 328)]);
-  const crowd = createCrowd(routines, RegionId.BEACH);
+  const { crowd } = startCrowd({ clock: at(12, 30), regionId: RegionId.BEACH });
 
-  assert.equal(crowd.find(NpcId.CORA).facing, Direction.RIGHT);
-  assert.equal(crowd.find(NpcId.PINGO).facing, Direction.LEFT);
+  assert.equal(crowd.find(NpcId.CORA).facing, Direction.LEFT);
+  assert.equal(crowd.find(NpcId.PINGO).facing, Direction.RIGHT);
   assert.deepEqual(crowd.companionsOf(NpcId.CORA), [NpcId.PINGO]);
 });
 
 test('os encontros combinados nas rotinas acontecem de verdade', () => {
-  const crowd = createCrowd();
+  const scenario = startCrowd({ clock: at(5) });
   const meetings = new Set();
-  for (let elapsed = 0; elapsed < 4 * FIVE_MINUTES; elapsed += 250) {
-    crowd.advance(250, null);
-    crowd.meetings.forEach((pair) => meetings.add(pair.join()));
-  }
+  scenario.live(24 * 60_000, {
+    frameMs: 250,
+    watch: () => scenario.crowd.meetings.forEach((pair) => meetings.add(pair.join())),
+  });
   [
     [NpcId.CELINA, NpcId.NILO],
     [NpcId.CORA, NpcId.PINGO],
@@ -82,11 +102,12 @@ test('os encontros combinados nas rotinas acontecem de verdade', () => {
 });
 
 test('quem está ao alcance da conversa espera parado enquanto o jogador fica perto', () => {
-  const crowd = createCrowd();
-  while (crowd.find(NpcId.TICO).activity !== Activity.WALKING) crowd.advance(FRAME_MS, null);
+  const scenario = startCrowd();
+  const { crowd } = scenario;
+  while (crowd.find(NpcId.TICO).activity !== Activity.WALKING) scenario.live(FRAME_MS);
   const { x, y } = crowd.find(NpcId.TICO);
   const player = { x: x + 28, y };
-  for (let elapsed = 0; elapsed < 60_000; elapsed += FRAME_MS) crowd.advance(FRAME_MS, player);
+  scenario.live(60_000, { player });
 
   assert.equal(crowd.find(NpcId.TICO).x, x);
   assert.equal(resolveInteraction(player, { villagers: crowd.villagers }).npcId, NpcId.TICO);
@@ -94,9 +115,16 @@ test('quem está ao alcance da conversa espera parado enquanto o jogador fica pe
 });
 
 test('ao voltar para a região, cada morador continua de onde estava', () => {
-  const crowd = createCrowd();
-  for (let elapsed = 0; elapsed < 20_000; elapsed += FRAME_MS) crowd.advance(FRAME_MS, null);
-  const returned = createCrowd(crowd.routines);
+  const scenario = startCrowd();
+  scenario.live(20_000);
+  const returned = startCrowd({ clock: scenario.now, routines: scenario.crowd.routines });
 
-  assert.deepEqual(returned.villagers, crowd.villagers);
+  assert.deepEqual(returned.crowd.villagers, scenario.crowd.villagers);
+});
+
+test('a atividade do momento acompanha a agenda', () => {
+  assert.equal(startCrowd().crowd.doingOf(NpcId.TICO), Doing.WORK);
+  const lunch = startCrowd({ clock: at(13, 30), regionId: RegionId.CANTINA });
+  assert.equal(lunch.crowd.doingOf(NpcId.TICO), Doing.MEAL);
+  assert.equal(lunch.crowd.doingOf(NpcId.CORA), null);
 });

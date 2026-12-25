@@ -50,9 +50,8 @@ export const createFarming = (scene, { regionId, map, landscape, player, hotbar,
     },
     selectSlot: session.selectSlot,
     isFacingRipe: () => session.hasRipeCrop(player.target),
-    update(elapsedMs) {
+    update() {
       const { target } = player;
-      session.advance(elapsedMs);
       player.revealBehind(player.facing === Direction.UP && session.hasCrop(target));
       if (session.isWorkable(target)) marker.show(target, session.canUse(target));
       else marker.hide();

@@ -1,12 +1,12 @@
 import { InteractionKind } from '../domain/interaction.js';
 
 export const performInteraction = (interaction, context) => {
-  const { tools, village, exploration, gate, homestead } = context;
+  const { tools, village, exploration, doors, homestead } = context;
   switch (interaction?.kind) {
     case InteractionKind.TALK:
       return village.greet(interaction.npcId);
     case InteractionKind.DOOR:
-      return gate.leaveTo(interaction.destination);
+      return doors.enter(interaction);
     case InteractionKind.INSPECT:
       return exploration.inspect(interaction.pointId);
     case InteractionKind.GATHER:

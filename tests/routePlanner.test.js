@@ -1,14 +1,36 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { NPC_ROUTES } from '../src/domain/npcRoutes.js';
+import { Doing } from '../src/domain/agendaBlocks.js';
+import { routeOf } from '../src/domain/npcAgenda.js';
 import { advanceRoutine, createRoutine, isOnRoute } from '../src/domain/npcRoutine.js';
 import { NpcId } from '../src/domain/npcs.js';
-import { NPC_SCHEDULES } from '../src/domain/npcSchedules.js';
+import { NPC_AGENDAS } from '../src/domain/npcSchedules.js';
 import { findPoints } from '../src/domain/points.js';
 import { RegionId } from '../src/domain/regions.js';
-import { findPath, findPortals, planRoute } from '../src/domain/routePlanner.js';
+import { findPath, findPortals, planRoute, planTrip } from '../src/domain/routePlanner.js';
+import { regionMapOf } from '../src/domain/regionMaps.js';
 import { createWorldMap } from '../src/domain/worldMap.js';
+import { reachableTiles, tileKey } from './support/reachableTiles.js';
 
+const tilesBetween = (from, to) => {
+  const length = Math.max(Math.abs(to.column - from.column), Math.abs(to.row - from.row));
+  return Array.from({ length: length + 1 }, (_, index) => ({
+    column: from.column + Math.sign(to.column - from.column) * index,
+    row: from.row + Math.sign(to.row - from.row) * index,
+  }));
+};
+
+const routesOf = (npcId) => NPC_AGENDAS[npcId].map((_, index) => routeOf(npcId, index));
+const allRoutes = Object.keys(NPC_AGENDAS).flatMap((npcId) =>
+  routesOf(npcId).map((route, index) => [`${npcId} ${index}`, route]),
+);
+const allCommutes = Object.keys(NPC_AGENDAS).flatMap((npcId) => {
+  const routes = routesOf(npcId);
+  return routes.map((route, index) => [
+    `${npcId} até ${index}`,
+    planTrip(routes.at(index - 1).at(-1), route[0]),
+  ]);
+});
 const mapFrom = (rows) => createWorldMap(rows).map;
 
 test('o caminho contorna obstáculos e só anda em linha reta', () => {
@@ -52,9 +74,9 @@ test('uma rota entre regiões passa pelas portas e saídas que as ligam', () => 
 test('os moradores só trocam de região por uma passagem que existe', () => {
   const isSameTile = (first, second) => first.column === second.column && first.row === second.row;
   let crossings = 0;
-  Object.entries(NPC_ROUTES).forEach(([npcId, route]) =>
-    route.forEach((stop, index) => {
-      const next = route[(index + 1) % route.length];
+  allCommutes.forEach(([npcId, route]) =>
+    route.slice(0, -1).forEach((stop, index) => {
+      const next = route[index + 1];
       if (stop.regionId === next.regionId) return;
       crossings += 1;
       const portal = findPortals(stop.regionId).find(
@@ -78,7 +100,7 @@ test('ao fim do trecho, o morador reaparece do outro lado da passagem', () => {
 });
 
 test('uma posição guardada só vale se ainda estiver sobre a rota', () => {
-  const route = NPC_ROUTES[NpcId.TICO];
+  const route = routeOf(NpcId.TICO, 1);
   const routine = createRoutine(route);
   assert.equal(isOnRoute(routine, route), true);
   assert.equal(isOnRoute({ ...routine, y: routine.y + 40 }, route), false);
@@ -88,8 +110,8 @@ test('uma posição guardada só vale se ainda estiver sobre a rota', () => {
 test('ninguém descansa em cima de uma passagem nem na frente de um ponto de interesse', () => {
   const PASSAGE_CLEARANCE = 2;
   const POINT_CLEARANCE = 1;
-  Object.entries(NPC_SCHEDULES).forEach(([npcId, stops]) =>
-    stops.forEach(({ regionId, column, row }) => {
+  Object.entries(NPC_AGENDAS).forEach(([npcId, agenda]) =>
+    agenda.filter(({ doing }) => doing !== Doing.HOME).flatMap(({ stops }) => stops).forEach(({ regionId, column, row }) => {
       const distanceTo = (x, y) => Math.hypot(column - x, row - y);
       findPortals(regionId).forEach(({ tile }) =>
         assert.ok(distanceTo(tile.column, tile.row) >= PASSAGE_CLEARANCE, `${npcId} ${column},${row}`),
@@ -97,6 +119,25 @@ test('ninguém descansa em cima de uma passagem nem na frente de um ponto de int
       findPoints(regionId).forEach(({ x, y, pointId }) =>
         assert.ok(distanceTo(x / 16 - 0.5, y / 16 - 0.5) >= POINT_CLEARANCE, `${npcId} ${pointId}`),
       );
+    }),
+  );
+});
+
+test('compromissos e deslocamentos têm caminho livre, em trechos retos', () => {
+  const reachable = new Map();
+  const reachableIn = (regionId) => {
+    if (!reachable.has(regionId)) reachable.set(regionId, reachableTiles(regionMapOf(regionId)));
+    return reachable.get(regionId);
+  };
+  const isBlocked = (regionId) => (tile) => !reachableIn(regionId).has(tileKey(tile));
+  const loops = allRoutes.map(([label, route]) => [label, [...route, route[0]]]);
+
+  [...loops, ...allCommutes].forEach(([label, route]) =>
+    route.slice(0, -1).forEach((from, index) => {
+      const to = route[index + 1];
+      if (from.regionId !== to.regionId) return;
+      assert.ok(from.column === to.column || from.row === to.row, `${label} ${index}`);
+      assert.deepEqual(tilesBetween(from, to).filter(isBlocked(from.regionId)), [], `${label} ${index}`);
     }),
   );
 });

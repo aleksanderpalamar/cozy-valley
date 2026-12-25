@@ -23,6 +23,8 @@ import { SceneKey } from './scenes/sceneKeys.js';
 import { switchScene } from './scenes/switchScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
 import { TravelScene } from './scenes/TravelScene.js';
+import { createStopwatch } from './time/stopwatch.js';
+import { createTimekeeper } from './time/timekeeper.js';
 import { createStatusDisplay } from './statusDisplay.js';
 
 const controls = createControls(window);
@@ -58,14 +60,23 @@ createInstall({
 const gameMenu = createGameMenu({ dialog, controls, leaveGame: saves.leaveGame });
 const createInput = (scene) =>
   combineInputs([createKeyboardInput(scene), createTouchInput(hud.touchControls)]);
-const services = { status, hud, store, controls, viewport, createInput };
+const stopwatch = createStopwatch({ now: () => performance.now() });
+const timekeeper = createTimekeeper({
+  store,
+  stopwatch,
+  isRunning: () => saves.isPlaying() && !dialog.isOpen && !document.hidden,
+});
+const services = { status, hud, store, controls, viewport, timekeeper, createInput };
 
 bindStatus(store, hud);
 offline.connect();
 onTap(document.querySelector('#menu-button'), gameMenu.open);
 document.querySelector('#title-controls').addEventListener('click', gameMenu.openControls);
 controls.onChange(hud.touchControls.release);
-watchInterruptions(window, hud.touchControls.release);
+watchInterruptions(window, () => {
+  hud.touchControls.release();
+  stopwatch.reset();
+});
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -84,6 +95,8 @@ const game = new Phaser.Game({
     ...Object.values(RegionId).map((regionId) => new RegionScene(regionId, services)),
   ],
 });
+
+game.events.on(Phaser.Core.Events.STEP, timekeeper.tick);
 
 const stopFitting = watchCanvasSize(game, document.querySelector('#game'));
 

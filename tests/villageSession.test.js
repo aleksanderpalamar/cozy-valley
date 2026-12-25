@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { Doing } from '../src/domain/agendaBlocks.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { addItem, countItem } from '../src/domain/inventory.js';
 import { learnFacts } from '../src/domain/exploration.js';
@@ -7,14 +8,19 @@ import { FactId } from '../src/domain/lore/facts.js';
 import { ItemId } from '../src/domain/items.js';
 import { NpcId } from '../src/domain/npcs.js';
 import { QUESTS, QuestId, QuestStatus, resolveQuestStatus } from '../src/domain/quests.js';
+import { atTime } from '../src/domain/time/timeConfig.js';
 import { createGameStore } from '../src/gameStore.js';
 import { createVillageSession } from '../src/village/villageSession.js';
 
 const setUp = () => {
-  const store = createGameStore(createGameState());
+  const store = createGameStore({
+    ...createGameState(),
+    clock: { day: 1, minutes: atTime(10) },
+  });
   const seen = { panels: [], quests: [], facts: [] };
   const session = createVillageSession({
     store,
+    resolveScene: () => ({ doing: Doing.WORK }),
     presenter: {
       renderPanel: (panel) => seen.panels.push(panel),
       showQuestChange: (questId, status) => seen.quests.push({ questId, status }),
@@ -180,4 +186,36 @@ test('missões das regiões novas: colar, lâmpadas e o sino', () => {
   finish(NpcId.NILO, ItemId.BELL_TONGUE, 1);
   assert.equal(resolveQuestStatus(store.state, QuestId.BELL), QuestStatus.COMPLETED);
   assert.ok(store.state.exploration.facts.includes(FactId.BELL_VOICE));
+});
+
+test('fora do expediente o Bento conversa, avisa quando reabre e não vende', () => {
+  const { store, session, panel, pick } = setUp();
+  store.update({ metNpcs: [NpcId.BENTO], clock: { day: 1, minutes: atTime(21) } });
+  session.talk(NpcId.BENTO);
+  pick(/Ver mercadorias/);
+  assert.match(panel().text, /abre amanhã às 08:00/);
+  assert.equal(panel().options.length, 1);
+
+  store.update({ clock: { day: 2, minutes: atTime(8) } });
+  session.talk(NpcId.BENTO);
+  pick(/Ver mercadorias/);
+  assert.ok(panel().options.some(({ label }) => /Sementes/.test(label)));
+});
+
+test('quem já está comprando termina a compra depois do horário', () => {
+  const { store, session, panel, pick } = setUp();
+  store.update({ metNpcs: [NpcId.BENTO], clock: { day: 1, minutes: atTime(19, 59) } });
+  session.talk(NpcId.BENTO);
+  pick(/Ver mercadorias/);
+  store.update({ clock: { day: 1, minutes: atTime(20, 1) } });
+  pick(/Sementes de rabanete/);
+  assert.match(panel().text, /Comprado/);
+});
+
+test('perguntar pelo dia conta o que o morador está fazendo agora', () => {
+  const { store, session, panel, pick } = setUp();
+  store.update({ metNpcs: [NpcId.BENTO] });
+  session.talk(NpcId.BENTO);
+  pick(/E o seu dia/);
+  assert.match(panel().text, /Expediente/);
 });

@@ -3,15 +3,18 @@ import { resolveTripArrival } from '../domain/doors.js';
 import { NO_INTENT } from '../domain/movement.js';
 import { REGIONS, createRegionMap } from '../domain/regions.js';
 import { TILE_SIZE } from '../domain/terrain.js';
+import { sleepUntilMorning } from '../domain/time/passTime.js';
 import { adaptNotice } from '../controls/controlsMessages.js';
 import { bindControls } from '../input/bindControls.js';
 import { Player } from '../player/Player.js';
+import { greetMorning } from '../rest/restSession.js';
 import { createInteractions } from '../world/createInteractions.js';
 import { createLandscape } from '../world/landscape.js';
 import { createTravelGate } from '../world/travelGate.js';
 import { bindWorldTaps } from '../world/worldTaps.js';
 import { createAmbience } from './ambience.js';
 import { createAnnouncer } from './announcer.js';
+import { createDaylight } from './daylight.js';
 import { createGameplay } from './createGameplay.js';
 import { createLightsView } from './lightsView.js';
 import { createMotes } from './motes.js';
@@ -25,7 +28,7 @@ import { createCollisionLayer } from './terrainLayers.js';
 const NOTICE_DURATION_MS = 9000;
 
 export class RegionScene extends Phaser.Scene {
-  constructor(regionId, { status, hud, store, controls, viewport, createInput }) {
+  constructor(regionId, { status, hud, store, controls, viewport, timekeeper, createInput }) {
     super(regionId);
     this.regionId = regionId;
     this.status = status;
@@ -33,6 +36,7 @@ export class RegionScene extends Phaser.Scene {
     this.store = store;
     this.controls = controls;
     this.viewport = viewport;
+    this.timekeeper = timekeeper;
     this.createInput = createInput;
   }
 
@@ -43,10 +47,12 @@ export class RegionScene extends Phaser.Scene {
     this.regionHud = null;
     this.landscape = null;
     this.lights = null;
+    this.daylight = null;
     this.gate = null;
   }
 
-  create(trip) {
+  create(plan) {
+    const trip = plan.isAsleep ? this.wakeUp() : plan;
     const result = createRegionMap(this.regionId);
     if (!result.ok) {
       this.status.show(result.error);
@@ -65,7 +71,9 @@ export class RegionScene extends Phaser.Scene {
 
     const announcer = createAnnouncer(this.time, this.status);
     const context = this.setUpGameplay({ map, announcer, props }, trip);
-    this.lights = createLightsView(this, { ...context, world, isDark });
+    const scenery = { ...context, world, isDark };
+    this.lights = createLightsView(this, scenery);
+    this.daylight = createDaylight(this, { ...scenery, interior: region.interior });
     this.setUpPhysics(world, props);
     setUpRegionCamera(this, { map, world, sprite: this.player.sprite, viewport: this.viewport });
     const greeting = this.gameplay.exploration.arrive() ? welcome : '';
@@ -83,8 +91,9 @@ export class RegionScene extends Phaser.Scene {
     this.gate = createTravelGate({ regionId, map, onLeave: (next) => this.leave(next) });
     this.player = new Player(this, arrival, { readIntent });
     const { player, gate } = this;
+    const onSleep = () => gate.leaveTo({ regionId, doorId: regionId, isAsleep: true });
     const world = { regionId, buildingId, map, landscape };
-    const context = { ...world, player, gate, announcer, store, hud, controls, props };
+    const context = { ...world, player, gate, announcer, store, hud, controls, props, onSleep };
     this.gameplay = createGameplay(this, context);
     this.interactions = createInteractions({ player, gameplay: this.gameplay });
     const { gameplay, interactions } = this;
@@ -114,27 +123,36 @@ export class RegionScene extends Phaser.Scene {
     camera.fadeOut(FADE_MS);
   }
 
+  wakeUp() {
+    const { regionId, store } = this;
+    store.update(sleepUntilMorning(store.state));
+    const { clock, location } = store.state;
+    return { regionId, resumeAt: location, notice: greetMorning(clock) };
+  }
+
   saveLocation() {
     const { regionId, buildingId, player } = this;
     const place = buildingId === null ? { regionId } : { regionId, buildingId };
     this.store.update({ location: { ...place, ...player.location } });
   }
 
-  update(_time, elapsedMs) {
+  update(_time, frameMs) {
     if (!this.player) return;
     const { farming, village, exploration, fishing, building, homestead, doors } = this.gameplay;
+    const { elapsedMs } = this.timekeeper;
     this.player.update();
     this.saveLocation();
-    this.landscape.update(elapsedMs, this.player.tiles);
-    farming.update(elapsedMs);
-    fishing.update(elapsedMs);
+    this.landscape.refresh();
+    farming.update();
+    fishing.update(frameMs);
     building.update();
     homestead.update();
     const interaction = this.interactions.find();
     village.update(elapsedMs, village.talkingTo ?? interaction?.npcId ?? null);
     doors.update(interaction);
-    exploration.update(elapsedMs, interaction);
+    exploration.update(interaction);
     this.lights.update();
+    this.daylight.update();
     this.regionHud.render(interaction);
     this.gate.check(this.player.tile);
   }

@@ -22,8 +22,6 @@
 }
 
 [data-controls='touch'] #quests {
-  top: calc(var(--edge) + var(--safe-top));
-  left: calc(var(--edge) + var(--safe-left));
   max-width: min(240px, calc(100vw - 170px));
   box-sizing: border-box;
 }

@@ -1,5 +1,6 @@
 import { ItemId } from './items.js';
 import { StructureKind } from './structures.js';
+import { GAME_HOUR } from './time/timeConfig.js';
 
 export const SpeciesId = Object.freeze({ HEN: 'hen' });
 
@@ -13,7 +14,7 @@ export const SPECIES = Object.freeze({
     price: 90,
     feed: ItemId.FEED,
     product: ItemId.EGG,
-    productMs: 90_000,
+    productMs: 1.5 * GAME_HOUR,
     names: [
       'Pipoca',
       'Canjica',

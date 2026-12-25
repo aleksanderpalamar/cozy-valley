@@ -1,7 +1,8 @@
 import { EffectFrame, TextureKey } from '../assets.js';
 import { findDoors } from '../domain/doors.js';
 import { InteractionKind } from '../domain/interaction.js';
-import { locateNpc } from '../domain/npcRoutes.js';
+import { locateNpc } from '../domain/npcDay.js';
+import { describeClosure, isOpenAt } from '../domain/openingHours.js';
 import { NpcId } from '../domain/npcs.js';
 import { REGIONS } from '../domain/regions.js';
 import { Depth } from '../scenes/depth.js';
@@ -10,8 +11,9 @@ import { resolveQuestMarkFrame } from '../village/questMarks.js';
 const MARK_HEIGHT = 40;
 const MARK_BOB_PIXELS = 2;
 const MARK_BOB_MS = 300;
+const MESSAGE_DURATION_MS = 3000;
 
-export const createDoorsView = (scene, { regionId, buildingId, landscape, store, controls }) => {
+export const createDoorsView = (scene, { regionId, buildingId, landscape, store, controls, gate, announcer }) => {
   let doors = [];
   let marks = new Map();
 
@@ -34,9 +36,17 @@ export const createDoorsView = (scene, { regionId, buildingId, landscape, store,
   const resolveResidentMark = ({ destination }) => {
     if (!REGIONS[destination.regionId].interior) return null;
     const frames = Object.values(NpcId)
-      .filter((npcId) => locateNpc(npcId, store.state.routines) === destination.regionId)
+      .filter((npcId) => locateNpc(npcId, store.state) === destination.regionId)
       .map((npcId) => resolveQuestMarkFrame(store.state, npcId));
     return frames.find((frame) => frame !== null) ?? null;
+  };
+
+  const describeAccess = (door) => {
+    const { regionId: placeId } = door.destination;
+    const { clock } = store.state;
+    if (isOpenAt(placeId, clock)) return { ...door, isClosed: false };
+    const label = `Fechado: ${REGIONS[placeId].name}, ${describeClosure(placeId, clock)}`;
+    return { ...door, isClosed: true, label };
   };
 
   const renderMark = (door, nearbyDoorId) => {
@@ -51,7 +61,11 @@ export const createDoorsView = (scene, { regionId, buildingId, landscape, store,
   return {
     sync,
     get doors() {
-      return doors;
+      return doors.map(describeAccess);
+    },
+    enter({ label, isClosed, destination }) {
+      if (isClosed) announcer.announce(label, MESSAGE_DURATION_MS);
+      else gate.leaveTo(destination);
     },
     update(interaction) {
       const nearby = interaction?.kind === InteractionKind.DOOR ? interaction : null;

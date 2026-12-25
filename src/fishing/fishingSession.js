@@ -10,6 +10,7 @@ import {
 import { addItem, countRoom } from '../domain/inventory.js';
 import { ItemId } from '../domain/items.js';
 import { selectedItemOf } from '../domain/selection.js';
+import { periodOf } from '../domain/time/dayPeriod.js';
 
 const ignore = () => {};
 
@@ -56,7 +57,7 @@ export const createFishingSession = ({
         presenter.showFailure(FailureReason.NO_WATER);
         return true;
       }
-      const cast = castLine(habitat, random);
+      const cast = castLine(habitat, periodOf(store.state.clock), random);
       if (countRoom(store.state.inventory, cast.fishId) === 0) {
         presenter.showFailure(FailureReason.INVENTORY_FULL);
         return true;

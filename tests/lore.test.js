@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { NPC_LINES, QUEST_LINES } from '../src/domain/dialogueLines.js';
+import { Doing } from '../src/domain/agendaBlocks.js';
+import { DAY_LINES } from '../src/domain/lore/dayLines.js';
 import { FACTS, FactId } from '../src/domain/lore/facts.js';
 import { KNOWLEDGE, Stance } from '../src/domain/lore/knowledge.js';
 import { RELATIONS, RelationKind, findRelations } from '../src/domain/lore/relations.js';
 import { NPCS, NpcId } from '../src/domain/npcs.js';
-import { NPC_ROUTES } from '../src/domain/npcRoutes.js';
+import { NPC_AGENDAS } from '../src/domain/npcSchedules.js';
 import { POINTS } from '../src/domain/points.js';
 import { QUESTS } from '../src/domain/quests.js';
 
@@ -15,21 +17,28 @@ const textsOf = (npcId) => [
   NPC_LINES[npcId].intro,
   ...NPC_LINES[npcId].idle.map(({ text }) => text),
   ...Object.values(KNOWLEDGE[npcId]).flatMap(({ pages }) => pages.map(({ text }) => text)),
+  ...Object.values(DAY_LINES[npcId]),
   ...findRelations(npcId).map(({ view }) => view),
   ...Object.entries(QUESTS)
     .filter(([, { giver }]) => giver === npcId)
     .flatMap(([questId]) => Object.values(QUEST_LINES[questId])),
 ];
 
-test('todo morador tem profissão, interesse, falas, rota e conhecimentos', () => {
+test('todo morador tem profissão, interesse, falas, agenda e conhecimentos', () => {
   npcIds.forEach((npcId) => {
     const { name, role, interest } = NPCS[npcId];
     assert.ok(name && role && interest, npcId);
     assert.ok(NPC_LINES[npcId].idle.length >= 3, npcId);
-    assert.ok(NPC_ROUTES[npcId].length > 0, npcId);
+    assert.ok(NPC_AGENDAS[npcId].length > 0, npcId);
     assert.ok(Object.keys(KNOWLEDGE[npcId]).length >= 3, npcId);
   });
   assert.equal(new Set(npcIds.map((npcId) => NPCS[npcId].name)).size, npcIds.length);
+});
+
+test('todo morador sabe contar o que faz em cada parte do dia', () => {
+  npcIds.forEach((npcId) =>
+    Object.values(Doing).forEach((doing) => assert.ok(DAY_LINES[npcId][doing], `${npcId} ${doing}`)),
+  );
 });
 
 test('ninguém vive isolado e cada relação é vista pelos dois lados', () => {

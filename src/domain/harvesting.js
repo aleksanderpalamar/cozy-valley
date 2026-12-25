@@ -7,8 +7,9 @@ import { Prop } from './props.js';
 import { RegionId } from './regionIds.js';
 import { regionMapOf } from './regionMaps.js';
 import { isSameTile, isWithin } from './tiles.js';
+import { GAME_HOUR } from './time/timeConfig.js';
 
-const REGROWTH_MS = 6 * 60_000;
+const REGROWTH_MS = 6 * GAME_HOUR;
 const ANYWHERE = Object.freeze({ left: 0, top: 0, right: Infinity, bottom: Infinity });
 const HARVEST_AREAS = Object.freeze({
   [RegionId.ROAD]: Object.freeze({ left: 49, top: 3, right: 76, bottom: 13 }),

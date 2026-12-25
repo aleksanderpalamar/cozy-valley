@@ -5,6 +5,8 @@ import { createGameState } from '../src/domain/gameState.js';
 import { FactId } from '../src/domain/lore/facts.js';
 import { PointId } from '../src/domain/points.js';
 import { RegionId, createRegionMap } from '../src/domain/regions.js';
+import { NpcId } from '../src/domain/npcs.js';
+import { resumeNpc } from '../src/domain/npcDay.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { SaveProblem, createSaveCodec } from '../src/saves/saveCodec.js';
 import { createAdvancedState } from './support/saveFixtures.js';
@@ -117,7 +119,8 @@ test('uma rotina que não cabe mais na rota recomeça, sem invalidar o save', ()
   const opened = codec.open(codec.seal({ data: { ...data, routines }, revision: 1, savedAt: 1 }));
 
   assert.equal(opened.ok, true);
-  assert.deepEqual(restoreGameState(opened.save.data).routines, {});
+  const { routines: restored, clock } = restoreGameState(opened.save.data);
+  assert.equal(resumeNpc(NpcId.TICO, restored.tico, clock).stopIndex, 0);
 });
 
 const housed = () => ({

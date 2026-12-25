@@ -1,6 +1,7 @@
 import { CROPS, LAST_STAGE } from './crops.js';
+import { GAME_HOUR } from './time/timeConfig.js';
 
-export const MOISTURE_MS = 12_000;
+export const MOISTURE_MS = 6 * GAME_HOUR;
 
 export const plotKey = ({ column, row }) => `${column},${row}`;
 
@@ -40,6 +41,6 @@ export const havePlotsChanged = (before, after) => {
 };
 
 export const advancePlots = (plots, elapsedMs) => {
-  const advanced = new Map([...plots].map(([key, plot]) => [key, advancePlot(plot, elapsedMs)]));
-  return { plots: advanced, changed: havePlotsChanged(plots, advanced) };
+  if (![...plots.values()].some(isWet)) return plots;
+  return new Map([...plots].map(([key, plot]) => [key, advancePlot(plot, elapsedMs)]));
 };

@@ -9,7 +9,11 @@ const plot = (moistureMs, growthMs = 0) => ({
   crop: { cropId: CropId.TURNIP, growthMs },
 });
 const plotsWith = (value) => new Map([['1,1', value]]);
-const advance = (value, elapsedMs) => advancePlots(plotsWith(value), elapsedMs);
+const advance = (value, elapsedMs) => {
+  const before = plotsWith(value);
+  const plots = advancePlots(before, elapsedMs);
+  return { plots, changed: havePlotsChanged(before, plots) };
+};
 
 test('a planta cresce somente enquanto a terra está molhada', () => {
   const dry = advance(plot(0), stageMs);

@@ -2,13 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Direction } from '../src/domain/direction.js';
 import { Activity } from '../src/domain/movement.js';
-import { NPC_ROUTES, locateNpc } from '../src/domain/npcRoutes.js';
+import { DELIVERY_ROUTE } from '../src/domain/deliveryRoute.js';
 import { NPC_SPEED, advanceRoutine, createRoutine, isDelivering } from '../src/domain/npcRoutine.js';
-import { NpcId } from '../src/domain/npcs.js';
 import { findDoors } from '../src/domain/doors.js';
 import { RegionId, createRegionMap } from '../src/domain/regions.js';
 import { TILE_SIZE } from '../src/domain/terrain.js';
-import { reachableTiles, tileKey } from './support/reachableTiles.js';
 
 const route = [
   { column: 1, row: 1, pauseMs: 100 },
@@ -67,52 +65,12 @@ test('para e olha para quem chega perto, retomando a rota depois', () => {
   assert.ok(advanceRoutine(attentive, route, 100, free).x > rested.x);
 });
 
-const regionOf = (npcId) => locateNpc(npcId, {});
-
-const reachableByRegion = new Map();
-const reachableIn = (regionId) => {
-  if (!reachableByRegion.has(regionId)) {
-    reachableByRegion.set(regionId, reachableTiles(createRegionMap(regionId).map));
-  }
-  return reachableByRegion.get(regionId);
-};
-
-const tilesBetween = (from, to) => {
-  const length = Math.max(Math.abs(to.column - from.column), Math.abs(to.row - from.row));
-  return Array.from({ length: length + 1 }, (_, index) => ({
-    column: from.column + Math.sign(to.column - from.column) * index,
-    row: from.row + Math.sign(to.row - from.row) * index,
-  }));
-};
-
-test('cada morador tem uma rota livre de obstáculos, em trechos retos', () => {
-  assert.deepEqual(Object.keys(NPC_ROUTES).sort(), Object.values(NpcId).sort());
-  Object.entries(NPC_ROUTES).forEach(([npcId, stops]) => {
-    stops.forEach((from, index) => {
-      const to = stops[(index + 1) % stops.length];
-      if (from.regionId !== to.regionId) return;
-      const reachable = reachableIn(from.regionId);
-      assert.ok(from.column === to.column || from.row === to.row, `${npcId} ${index}`);
-      const blocked = tilesBetween(from, to).filter((tile) => !reachable.has(tileKey(tile)));
-      assert.deepEqual(blocked, [], `${npcId} ${index}`);
-    });
-  });
-});
-
-test('a cozinheira fica na cantina e o feirante não sai da barraca', () => {
-  const tiles = new Set(NPC_ROUTES[NpcId.BENTO].map(tileKey));
-
-  assert.equal(regionOf(NpcId.AMORA), RegionId.CANTINA);
-  assert.equal(regionOf(NpcId.BENTO), RegionId.VILLAGE);
-  assert.equal(tiles.size, 1);
-});
-
 test('o carteiro entrega em todas as outras casas da vila, ao lado da porta', () => {
   const { map } = createRegionMap(RegionId.VILLAGE);
   const doors = findDoors(RegionId.VILLAGE, map).filter(
     ({ destination }) => destination.regionId !== RegionId.POST_OFFICE,
   );
-  const deliveries = NPC_ROUTES[NpcId.TICO].filter(({ isDelivery }) => isDelivery);
+  const deliveries = DELIVERY_ROUTE.filter(({ isDelivery }) => isDelivery);
   const isBeside = (door) => (stop) => {
     const x = (stop.column + 0.5) * TILE_SIZE;
     const y = (stop.row + 0.5) * TILE_SIZE;

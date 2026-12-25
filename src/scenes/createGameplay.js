@@ -6,6 +6,7 @@ import { createFishing } from '../fishing/createFishing.js';
 import { createHarvesting } from '../harvesting/createHarvesting.js';
 import { createHomestead } from '../homestead/createHomestead.js';
 import { createDialogs } from '../hud/dialogs.js';
+import { createRest } from '../rest/createRest.js';
 import { createVillage } from '../village/createVillage.js';
 import { createDoorsView } from '../world/doorsView.js';
 
@@ -33,9 +34,10 @@ export const createGameplay = (scene, context) => {
       building.start(kind);
     },
   });
-  const homestead = createHomestead(scene, { ...context, bag });
+  const rest = createRest(scene, context);
+  const homestead = createHomestead(scene, { ...context, bag, rest });
   const doors = createDoorsView(scene, context);
-  dialogs = createDialogs([village.session, exploration.session, bag, fishing.session]);
+  dialogs = createDialogs([village.session, exploration.session, bag, rest, fishing.session]);
   hud.panel.onChoose(dialogs.choose);
 
   return {

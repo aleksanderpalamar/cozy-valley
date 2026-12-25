@@ -45,12 +45,45 @@ Durante uma construção, ande ou toque nos lados da raposinha para mudar o luga
 
 Os controles aparecem sozinhos quando a tela de toque é a entrada principal do aparelho. Em notebooks com tela de toque, eles aparecem ao tocar e somem ao usar o mouse ou o teclado. Em **Controles**, no menu inicial e no menu da partida, dá para mostrar ou esconder sempre. A escolha fica guardada no aparelho, separada dos saves.
 
+## Dia e noite
+
+O relógio no canto superior esquerdo mostra o dia, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
+
+- **Pausa**: o tempo para no menu inicial, com o menu ou uma janela de confirmação abertos e quando o jogo fica em segundo plano. Com o jogo fechado, nada avança. Conversas, loja e mochila não pausam.
+- **Dormir**: perto da cama, em casa, use **E** ou toque nela. Depois de confirmar, a raposinha acorda às 06:00, e plantas, animais e vegetação seguem o ritmo deles enquanto isso.
+- **Sem pressa**: ninguém desmaia nem perde nada por ficar acordado. A noite também é boa para passear.
+- **Peixes**: cada espécie tem seu período, e toda água tem peixe a qualquer hora.
+
+| Lugar | Horário |
+|---|---|
+| Cantina | 06:00 às 22:00 |
+| Correio | 07:00 às 19:00 |
+| Empório e barraca do Bento | 08:00 às 20:00 |
+| Biblioteca | 09:00 às 18:30 |
+| Ateliê | 10:00 às 17:30 |
+
+Uma porta fechada diz quando volta a abrir. Quem já está dentro pode sair quando quiser.
+
+### Ajustar o tempo
+
+- `src/domain/time/timeConfig.js`: duração do dia (`REAL_MINUTES_PER_DAY`), hora de acordar e primeira manhã.
+- `src/domain/time/dayPeriod.js`: início de cada período, do amanhecer à madrugada.
+- `src/domain/time/daylight.js`: cor da luz e horário de lâmpadas e janelas.
+- `src/domain/nightLights.js`: onde cada objeto ilumina.
+- `src/domain/openingHours.js`: horário dos estabelecimentos.
+- `src/domain/villageAgendas.js` e `src/domain/npcSchedules.js`: o dia de cada morador.
+- `src/domain/crops.js` e `src/domain/plots.js`: crescimento das plantas e umidade da terra, em horas do vale.
+
+As falas podem depender do período (`periods`), do que o morador está fazendo (`doing`) e do dia (`fromDay`), em `src/domain/conditions.js`.
+
 ## Cultivo
 
 1. Prepare a terra do canteiro com a enxada.
 2. Escolha as sementes e plante.
 3. Regue: a planta só cresce enquanto a terra está molhada. Quando ela clarear, regue de novo.
 4. Com a planta madura, use qualquer item nela para colher.
+
+Com a terra molhada, o rabanete leva 3 horas do vale, o nabo 6 e a abóbora 12. Uma rega dura 6 horas.
 
 ## Pesca
 
@@ -66,7 +99,7 @@ São nove espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 
 - Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar o primeiro machado, a primeira picareta e a vara. O Bento também vende as três.
 - O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
-- Na fazenda, o que você limpa continua limpo e vira terra cultivável. Fora dela, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de alguns minutos.
+- Na fazenda, o que você limpa continua limpo e vira terra cultivável. Fora dela, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
 - Receitas ficam em **Mochila → Fabricar**. Faltando material ou espaço, nada é consumido.
 
 ## Construção e animais
@@ -81,7 +114,7 @@ São nove espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 - `src/domain/recipes.js`: receitas.
 - `src/domain/structures.js`: construções, custos e tamanho.
 - `src/domain/livestock.js`: espécies, o que produzem e onde moram.
-- `src/domain/fish.js`: peixes, onde vivem e a dificuldade.
+- `src/domain/fish.js`: peixes, onde vivem, em que período e a dificuldade.
 - `src/domain/harvesting.js`: o que cada ferramenta derruba e onde é permitido.
 
 ## Regiões
@@ -99,13 +132,15 @@ As regiões se ligam pelas saídas nas bordas do mapa, sempre nos dois sentidos,
 
 ## Vila
 
-O Bento fica na barraca, a Dona Amora na cantina e o Tico entrega cartas de porta em porta. Os outros moradores andam entre as regiões e se encontram pelo caminho. Todos param quando você chega perto.
+Cada morador tem o próprio dia: trabalha, come, passeia, visita os amigos e volta para casa à noite, andando entre as regiões. O Bento alterna a barraca e o empório, a Dona Amora cuida da cantina e o Tico entrega cartas de porta em porta. Todos param quando você chega perto.
 
 - **Bento**, comerciante: vende sementes e compra a colheita.
 - **Dona Amora**, cozinheira: pede rabanetes para a sopa.
 - **Tico**, carteiro e explorador: precisa de uma abóbora, depois da sopa pronta.
 
 - **Celina**, bibliotecária; **Jasmim**, florista; **Nilo**, restaurador das ruínas; **Cora**, guardiã do farol; **Pingo**, catador de conchas; **Breu**, lampioneiro da gruta.
+
+Em **E o seu dia?**, o morador conta o que está fazendo naquela hora.
 
 Em **Conversar**, cada morador fala dos vizinhos que conhece e dos assuntos que você já descobriu, com a própria opinião.
 
@@ -114,7 +149,7 @@ O balão `!` indica missão nova e o `✔`, entrega pronta.
 ## Exploração
 
 - Um brilho marca o que ainda não foi examinado. Chegue perto e use **E**.
-- Conchas, lavanda-do-mar, cogumelos-lume e cristais de orvalho podem ser colhidos e nascem de novo depois de alguns minutos.
+- Conchas, lavanda-do-mar, cogumelos-lume e cristais de orvalho podem ser colhidos e nascem de novo depois de algumas horas do vale.
 - As descobertas viram anotações no **caderno do avô**, na estante de casa. Não há ordem certa.
 
 ### Ampliar a história
@@ -123,7 +158,7 @@ O balão `!` indica missão nova e o `✔`, entrega pronta.
 - `src/domain/lore/relations.js`: quem conhece quem, com a visão dos dois lados.
 - `src/domain/lore/*Knowledge.js`: o que cada morador sabe e se viu, acredita ou duvida.
 - `src/domain/lore/*Points.js`: objetos que podem ser examinados.
-- `src/domain/npcSchedules.js`: paradas da rotina; o caminho entre elas é calculado.
+- `src/domain/lore/dayLines.js`: o que cada morador conta sobre o próprio dia.
 
 Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqueada.
 
@@ -131,7 +166,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
-Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. As plantas não crescem enquanto o jogo está fechado.
+Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia e a hora ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
 O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
@@ -184,8 +219,11 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/exploration`: pontos de interesse, coletas e caderno.
 - `src/bag`: mochila, baú, fabricação e escolha da construção.
 - `src/fishing`, `src/harvesting`, `src/building`, `src/homestead`: pesca, coleta com ferramentas, posicionamento de construções e animais.
+- `src/domain/time`: relógio, períodos, luz do dia e passagem do tempo por todos os sistemas.
+- `src/time`: cronômetro real que move o relógio e respeita as pausas.
+- `src/rest`: a cama e o descanso.
 - `src/village`: moradores, conversas, loja e missões.
-- `src/hud`: inventário, carteira, missões e painel de conversa.
+- `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
 - `src/saves`: formato, validação, migração e gravação da partida.
 - `src/install`: convite de instalação e orientações por plataforma.
 - `src/offline`: Service Worker, cache versionado e avisos de atualização.
@@ -193,4 +231,4 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/gameStore.js`: estado único do jogo.
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
-- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34) e controles de toque (`controls.png`).
+- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34), controles de toque (`controls.png`) e relógio (`clock.png`).

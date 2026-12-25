@@ -5,6 +5,7 @@ import { createGameState } from '../src/domain/gameState.js';
 import { countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { MOISTURE_MS, resolveStage } from '../src/domain/plots.js';
+import { passTime } from '../src/domain/time/passTime.js';
 import { QuestId, QuestStatus, acceptQuest } from '../src/domain/quests.js';
 import { RegionId } from '../src/domain/regions.js';
 import { createWorldMap } from '../src/domain/worldMap.js';
@@ -60,7 +61,8 @@ test('ida e volta preserva inventário, moedas, missões e cultivo', () => {
 test('a plantação continua crescendo enquanto o jogador está em outra região', () => {
   const store = createGameStore(createGameState());
   plantTurnip(enter(farm, store).session);
-  enter(road, store).session.advance(MOISTURE_MS);
+  enter(road, store);
+  store.update(passTime(store.state, MOISTURE_MS));
 
   const { crop } = store.state.plots.get('1,0');
   assert.equal(crop.growthMs, MOISTURE_MS);

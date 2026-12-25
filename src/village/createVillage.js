@@ -27,10 +27,18 @@ const describePanel = (panel) =>
 
 export const createVillage = (scene, context) => {
   const { regionId, player, hud, announcer, store, isBusy } = context;
-  const crowd = createVillagerCrowd({ regionId, routines: store.state.routines });
+  const crowd = createVillagerCrowd({
+    regionId,
+    clock: store.state.clock,
+    routines: store.state.routines,
+  });
   const session = createVillageSession({
     store,
-    resolveScene: (npcId) => ({ regionId, companions: crowd.companionsOf(npcId) }),
+    resolveScene: (npcId) => ({
+      regionId,
+      companions: crowd.companionsOf(npcId),
+      doing: crowd.doingOf(npcId),
+    }),
     presenter: {
       renderPanel: (panel) => hud.panel.render(describePanel(panel)),
       showFacts: (factIds) => announcer.announce(describeNotes(factIds), MESSAGE_DURATION_MS),
@@ -80,7 +88,7 @@ export const createVillage = (scene, context) => {
     },
     greet,
     update(elapsedMs, nearbyNpcId) {
-      crowd.advance(elapsedMs, player.position, session.speaker());
+      crowd.advance(store.state.clock, elapsedMs, player.position, session.speaker());
       saveRoutines();
       view.render(crowd.villagers, resolveMarkFrame(nearbyNpcId));
     },

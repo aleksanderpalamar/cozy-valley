@@ -3,11 +3,14 @@ import { Direction } from '../domain/direction.js';
 import { HOTBAR_SIZE, INVENTORY_CAPACITY } from '../domain/gameState.js';
 import { FactId } from '../domain/lore/facts.js';
 import { Activity } from '../domain/movement.js';
+import { NPC_AGENDAS } from '../domain/npcSchedules.js';
+import { NpcMode } from '../domain/npcDay.js';
 import { NpcId } from '../domain/npcs.js';
 import { plotKey } from '../domain/plots.js';
 import { PointId } from '../domain/points.js';
 import { QuestId, QuestStatus } from '../domain/quests.js';
 import { RegionId } from '../domain/regions.js';
+import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isCount, isDuration, isKnown, isRecord, isSlotList } from './schemaChecks.js';
 
@@ -44,8 +47,19 @@ const isLocation = (location) =>
     Number.isFinite(location.row) &&
     isKnown(Direction, location.facing));
 
-const isRoutine = (routine) =>
+const isClock = (clock) =>
+  isRecord(clock) &&
+  isCount(clock.day) &&
+  clock.day >= 1 &&
+  isDuration(clock.minutes) &&
+  clock.minutes < DAY_MINUTES;
+
+const isRoutine = (npcId, routine) =>
   isRecord(routine) &&
+  isKnown(RegionId, routine.regionId) &&
+  isCount(routine.blockIndex) &&
+  routine.blockIndex < NPC_AGENDAS[npcId].length &&
+  isKnown(NpcMode, routine.mode) &&
   Number.isFinite(routine.x) &&
   Number.isFinite(routine.y) &&
   isCount(routine.stopIndex) &&
@@ -55,7 +69,7 @@ const isRoutine = (routine) =>
 
 const isRoutineBook = (routines) =>
   isRecord(routines) &&
-  Object.entries(routines).every(([npcId, routine]) => isKnown(NpcId, npcId) && isRoutine(routine));
+  Object.entries(routines).every(([npcId, routine]) => isKnown(NpcId, npcId) && isRoutine(npcId, routine));
 
 const isUniqueList = (catalog, values) =>
   Array.isArray(values) &&
@@ -72,6 +86,7 @@ const isExploration = (exploration) =>
 
 export const isValidSaveData = (data) =>
   isRecord(data) &&
+  isClock(data.clock) &&
   isLocation(data.location) &&
   isSlotList(data.inventory, INVENTORY_CAPACITY) &&
   isCount(data.selectedSlot) &&

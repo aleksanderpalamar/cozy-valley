@@ -12,6 +12,7 @@ export const ConversationAction = Object.freeze({
   SELL: 'sell',
   ADOPT: 'adopt',
   ASK: 'ask',
+  ASK_DAY: 'ask-day',
   ASK_SUBJECT: 'ask-subject',
   ASK_NEIGHBOR: 'ask-neighbor',
   TALK: 'talk',
@@ -61,10 +62,13 @@ export const resolveConversation = (state, npcId, scene = {}) => {
   const shop = NPCS[npcId].isMerchant
     ? [createOption('Ver mercadorias', ConversationAction.OPEN_SHOP)]
     : [];
-  const chat = createOption('Conversar', ConversationAction.ASK);
+  const chat = [
+    createOption('E o seu dia?', ConversationAction.ASK_DAY),
+    createOption('Conversar', ConversationAction.ASK),
+  ];
   return {
     text: topic.text,
-    options: [...topic.options, ...shop, chat, createOption('Até logo', ConversationAction.CLOSE)],
+    options: [...topic.options, ...shop, ...chat, createOption('Até logo', ConversationAction.CLOSE)],
   };
 };
 

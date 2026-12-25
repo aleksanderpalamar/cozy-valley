@@ -1,5 +1,4 @@
-#panel,
-#quests {
+#panel {
   position: fixed;
 }
 
@@ -144,8 +143,6 @@
 }
 
 #quests {
-  top: 16px;
-  left: 16px;
   max-width: 240px;
   padding: 8px 14px;
 }
