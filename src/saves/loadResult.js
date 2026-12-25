@@ -1,4 +1,4 @@
-import { SaveProblem } from './saveCodec.js';
+import { SaveProblem, isDamage } from './saveCodec.js';
 
 export const LoadStatus = Object.freeze({
   EMPTY: 'empty',
@@ -29,7 +29,7 @@ const resolveUnsaved = ({ current, farewell }, codec) => {
     : { status: LoadStatus.EMPTY };
 };
 
-export const resolveLoad = (records, codec) => {
+const resolveStatus = (records, codec) => {
   const current = codec.open(records.current);
   const previous = codec.open(records.previous);
   if (current.ok) {
@@ -46,10 +46,18 @@ export const resolveLoad = (records, codec) => {
   if (previous.problem === SaveProblem.UNSUPPORTED) {
     return { status: LoadStatus.NEWER_VERSION, raw: records.previous };
   }
-  if (current.problem === SaveProblem.CORRUPTED) {
-    return { status: LoadStatus.DAMAGED, raw: records.current };
+  if (isDamage(current.problem)) {
+    return { status: LoadStatus.DAMAGED, raw: records.current, issues: current.issues };
   }
-  return previous.problem === SaveProblem.CORRUPTED
-    ? { status: LoadStatus.DAMAGED, raw: records.previous }
+  return isDamage(previous.problem)
+    ? { status: LoadStatus.DAMAGED, raw: records.previous, issues: previous.issues }
     : resolveUnsaved(records, codec);
 };
+
+export const findDamaged = ({ current, damaged }, codec) =>
+  isDamage(codec.open(current).problem) ? current : (damaged ?? null);
+
+export const resolveLoad = (records, codec) => ({
+  ...resolveStatus(records, codec),
+  damaged: findDamaged(records, codec),
+});

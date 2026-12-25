@@ -37,6 +37,7 @@ export const countBuildings = ({ buildings }, kind) =>
   buildings.filter((building) => building.kind === kind).length;
 
 export const checkCosts = (state, kind) => {
+  if (!Object.hasOwn(STRUCTURES, kind)) return failure(FailureReason.NOT_USABLE);
   const { materials, coins, limit } = STRUCTURES[kind];
   if (countBuildings(state.homestead, kind) >= limit) return failure(FailureReason.LIMIT_REACHED);
   if (!hasIngredients(state, materials)) return failure(FailureReason.MISSING_INGREDIENTS);

@@ -32,12 +32,12 @@
   background: #f3bb5d;
 }
 
-#save:is([data-status='failed'], [data-status='conflict'], [data-status='off']) {
+#save:is([data-status='failed'], [data-status='conflict'], [data-status='invalid'], [data-status='off']) {
   background: #f6cfae;
   color: #a93b45;
 }
 
-#save:is([data-status='failed'], [data-status='conflict'], [data-status='off'])::before {
+#save:is([data-status='failed'], [data-status='conflict'], [data-status='invalid'], [data-status='off'])::before {
   background: #a93b45;
 }
 

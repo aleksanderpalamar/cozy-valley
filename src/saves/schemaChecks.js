@@ -7,6 +7,8 @@ export const isRecord = (value) =>
 
 export const isKnown = (catalog, value) => Object.values(catalog).includes(value);
 export const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
+export const isInside = ({ columns, rows }, { column, row }) =>
+  isCount(column) && column < columns && isCount(row) && row < rows;
 export const isDuration = (value) => Number.isFinite(value) && value >= 0;
 
 const isWater = ({ itemId, water }) =>

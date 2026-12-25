@@ -12,7 +12,7 @@ import { createAdvancedState } from './support/saveFixtures.js';
 
 const openSlot = (options, slotId = SlotId.FIRST) =>
   createIndexedDbStorage(options).slot(slotId);
-const recordsWith = (records) => ({ current: null, previous: null, farewell: null, ...records });
+const recordsWith = (records) => ({ current: null, previous: null, farewell: null, damaged: null, ...records });
 const EMPTY = recordsWith({});
 const createVault = (factory) =>
   createSaveVault({
@@ -99,6 +99,7 @@ test('a despedida fica em registro próprio e sobrevive ao fechamento', async ()
     current: 1,
     previous: 2,
     farewell: 3,
+    damaged: null,
   });
 });
 
@@ -143,7 +144,7 @@ test('o save único da versão anterior vai inteiro para o primeiro slot', async
   const records = { current: seal(8), previous: seal(7), farewell: { parents: [], save: null } };
   await seedSingleSave(factory, records);
 
-  assert.deepEqual(await openSlot({ factory }).read(), records);
+  assert.deepEqual(await openSlot({ factory }).read(), recordsWith(records));
   assert.deepEqual(await openSlot({ factory }, SlotId.SECOND).read(), EMPTY);
   assert.deepEqual(await openSlot({ factory }, SlotId.THIRD).read(), EMPTY);
   const loaded = await createVault(factory).load();

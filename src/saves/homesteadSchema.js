@@ -1,7 +1,13 @@
+import { countBuildings } from '../domain/construction.js';
 import { SPECIES, SpeciesId } from '../domain/livestock.js';
+import { PROPERTY_ID } from '../domain/property.js';
+import { regionMapOf } from '../domain/regionMaps.js';
 import { STRUCTURES, StructureKind, coveredTiles } from '../domain/structures.js';
 import { tileKey } from '../domain/tiles.js';
-import { isCount, isDuration, isKnown, isRecord, isSlotList } from './schemaChecks.js';
+import { isCount, isDuration, isInside, isKnown, isRecord, isSlotList } from './schemaChecks.js';
+
+const MAX_NAME_LENGTH = 40;
+const ID_PATTERNS = Object.freeze({ building: /^b([1-9]\d*)$/, animal: /^a([1-9]\d*)$/ });
 
 const areUnique = (values) => new Set(values).size === values.length;
 
@@ -10,25 +16,36 @@ export const isLand = (land) =>
   isRecord(land.cleared) &&
   Object.values(land.cleared).every((remaining) => remaining === null || isDuration(remaining));
 
-const isId = (value) => typeof value === 'string' && value.length > 0;
+const isIssuedId = (pattern, id, lastId) => {
+  const [, number] = (typeof id === 'string' && id.match(pattern)) || [];
+  return number !== undefined && Number(number) <= lastId;
+};
 
-const isBuilding = (building) =>
+const isBuilding = (lastId) => (building) =>
   isRecord(building) &&
-  isId(building.buildingId) &&
+  isIssuedId(ID_PATTERNS.building, building.buildingId, lastId) &&
   isKnown(StructureKind, building.kind) &&
-  isCount(building.column) &&
-  isCount(building.row) &&
+  isInside(regionMapOf(PROPERTY_ID), building) &&
   isSlotList(building.storage, STRUCTURES[building.kind].storageSlots) &&
   isCount(building.feed) &&
   building.feed <= STRUCTURES[building.kind].troughSize;
 
-const isAnimal = (animal) =>
+const isName = (name) =>
+  typeof name === 'string' && name.length > 0 && name.length <= MAX_NAME_LENGTH;
+
+const isAnimal = (lastId) => (animal) =>
   isRecord(animal) &&
-  isId(animal.animalId) &&
+  isIssuedId(ID_PATTERNS.animal, animal.animalId, lastId) &&
   isKnown(SpeciesId, animal.speciesId) &&
-  isId(animal.name) &&
+  isName(animal.name) &&
   isDuration(animal.fedMs) &&
+  animal.fedMs <= SPECIES[animal.speciesId].productMs &&
   typeof animal.hasProduct === 'boolean';
+
+const areWithinLimits = (buildings) =>
+  Object.values(StructureKind).every(
+    (kind) => countBuildings({ buildings }, kind) <= STRUCTURES[kind].limit,
+  );
 
 const hasOwnTiles = (buildings) => areUnique(buildings.flatMap(coveredTiles).map(tileKey));
 
@@ -43,10 +60,11 @@ export const isHomestead = (homestead) =>
   isRecord(homestead) &&
   isCount(homestead.lastId) &&
   Array.isArray(homestead.buildings) &&
-  homestead.buildings.every(isBuilding) &&
+  homestead.buildings.every(isBuilding(homestead.lastId)) &&
+  areWithinLimits(homestead.buildings) &&
   areUnique(homestead.buildings.map(({ buildingId }) => buildingId)) &&
   hasOwnTiles(homestead.buildings) &&
   Array.isArray(homestead.animals) &&
-  homestead.animals.every(isAnimal) &&
+  homestead.animals.every(isAnimal(homestead.lastId)) &&
   areUnique(homestead.animals.map(({ animalId }) => animalId)) &&
   areHoused(homestead.animals, homestead.buildings);

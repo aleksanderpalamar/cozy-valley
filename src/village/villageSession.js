@@ -56,7 +56,8 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
 
   const continueTalk = () => {
     const npcId = speaker();
-    store.update({ metNpcs: [...store.state.metNpcs, npcId] });
+    const { metNpcs } = store.state;
+    if (!metNpcs.includes(npcId)) store.update({ metNpcs: [...metNpcs, npcId] });
     talk(npcId);
   };
 

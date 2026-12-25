@@ -1,11 +1,14 @@
-import { LoadStatus, resolveLoad, tokenOf } from './loadResult.js';
+import { LoadStatus, findDamaged, resolveLoad, tokenOf } from './loadResult.js';
 import { SaveProblem } from './saveCodec.js';
 
 export const SaveOutcome = Object.freeze({
   SAVED: 'saved',
   CONFLICT: 'conflict',
   FAILED: 'failed',
+  INVALID: 'invalid',
 });
+
+const NEVER_SHOWN = Symbol('never-shown');
 
 const revisionOf = (raw) => (Number.isSafeInteger(raw?.revision) ? raw.revision : null);
 
@@ -14,6 +17,7 @@ const nextRevision = ({ current, previous }) =>
 
 export const createSaveVault = ({ storage, codec, reportError = console.error }) => {
   let observedToken = null;
+  let shownToken = NEVER_SHOWN;
   let parentTokens = [];
   let lastRevision = 0;
 
@@ -25,9 +29,15 @@ export const createSaveVault = ({ storage, codec, reportError = console.error })
   const rotate = (data) => (records) => ({
     current: codec.seal({ data, revision: nextRevision(records), savedAt: Date.now() }),
     previous: isWorthKeeping(records.current) ? records.current : records.previous,
+    damaged: findDamaged(records, codec),
   });
 
-  const bury = () => ({ current: codec.createTombstone(), previous: null, farewell: null });
+  const bury = () => ({
+    current: codec.createTombstone(),
+    previous: null,
+    farewell: null,
+    damaged: null,
+  });
 
   const isEmpty = (records) => resolveLoad(records, codec).status === LoadStatus.EMPTY;
 
@@ -56,12 +66,28 @@ export const createSaveVault = ({ storage, codec, reportError = console.error })
     }
   };
 
+  const writeData = async (data, canReplace) => {
+    const issues = codec.findIssues(data);
+    if (issues.length > 0) {
+      reportError(new Error(`Partida inconsistente, não gravada: ${issues.join(', ')}`));
+      return SaveOutcome.INVALID;
+    }
+    return write(rotate(data), canReplace);
+  };
+
+  const isObserved = ({ current }) => tokenOf(current) === observedToken;
+  const isAsShown = (records) =>
+    shownToken === NEVER_SHOWN ||
+    isObserved(records) ||
+    tokenOf(records.current) === shownToken;
+
   return {
     async load() {
       try {
         const records = await storage.read();
         const result = resolveLoad(records, codec);
         observe(records.current);
+        shownToken = observedToken;
         parentTokens = [observedToken, tokenOf(result.origin)];
         return result;
       } catch (error) {
@@ -70,6 +96,7 @@ export const createSaveVault = ({ storage, codec, reportError = console.error })
       }
     },
     async stash(data) {
+      if (codec.findIssues(data).length > 0) return;
       const save = codec.seal({ data, revision: lastRevision + 1, savedAt: Date.now() });
       try {
         await storage.stash({ parents: parentTokens, save });
@@ -79,15 +106,17 @@ export const createSaveVault = ({ storage, codec, reportError = console.error })
     },
     async peek() {
       try {
-        return resolveLoad(await storage.read(), codec);
+        const records = await storage.read();
+        shownToken = tokenOf(records.current);
+        return resolveLoad(records, codec);
       } catch (error) {
         reportError(error);
         return { status: LoadStatus.UNREADABLE };
       }
     },
-    save: (data) => write(rotate(data), ({ current }) => tokenOf(current) === observedToken),
-    fill: (data) => write(rotate(data), isEmpty),
-    replace: (data) => write(rotate(data), () => true),
-    erase: () => write(bury, () => true),
+    save: (data) => writeData(data, isObserved),
+    fill: (data) => writeData(data, isEmpty),
+    replace: (data) => writeData(data, isAsShown),
+    erase: () => write(bury, isAsShown),
   };
 };

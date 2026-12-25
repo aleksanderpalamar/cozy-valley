@@ -1,5 +1,6 @@
 import { LoadStatus } from './loadResult.js';
 import { SaveChoice, IMPORT_FAILURE, describeImportProblem } from './saveMessages.js';
+import { EXPORT_WITH_DAMAGED } from './recoveryMessages.js';
 import { SlotPurpose, describeImportOver } from './slotMessages.js';
 
 export const createBackupFlows = ({ store, picker, session, dialog, backup }) => {
@@ -14,12 +15,18 @@ export const createBackupFlows = ({ store, picker, session, dialog, backup }) =>
     }
   };
 
+  const exportSlot = async ({ slotId, save, damaged }) => {
+    const choice = damaged === null ? SaveChoice.EXPORT : await dialog.ask(EXPORT_WITH_DAMAGED);
+    if (choice === SaveChoice.EXPORT) backup.exportSave(save, slotId);
+    if (choice === SaveChoice.DOWNLOAD_RAW) backup.downloadRaw(damaged);
+  };
+
   return {
     async exportBackup() {
       if (session.isPlaying) await session.settle();
       const { choice, slot } = await picker.pick(SlotPurpose.EXPORT);
       if (choice === SaveChoice.EXPORT_CURRENT) backup.exportCurrent(store.state);
-      if (slot !== null) backup.exportSave(slot.save, slot.slotId);
+      if (slot !== null) await exportSlot(slot);
     },
     async importBackup() {
       const picked = await backup.pick();

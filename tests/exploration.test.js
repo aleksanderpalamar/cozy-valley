@@ -24,7 +24,9 @@ const fill = (state) => ({
   ...state,
   inventory: state.inventory.map((slot) => slot ?? { itemId: ItemId.PUMPKIN, quantity: 99 }),
 });
-const spot = { spotId: 'beach:1,1', itemId: ItemId.SHELL, respawnMs: 1000 };
+const spot = findGatherSpots(RegionId.BEACH, createRegionMap(RegionId.BEACH).map).find(
+  ({ itemId }) => itemId === ItemId.SHELL,
+);
 
 test('cada ponto de interesse está sobre o objeto que descreve e ao alcance do jogador', () => {
   Object.entries(POINTS).forEach(([pointId, { regionId, prop, column, row }]) => {
@@ -89,7 +91,7 @@ test('coletar guarda o item e o lugar só volta a render depois de um tempo', ()
   assert.equal(countItem(taken.state.inventory, ItemId.SHELL), 1);
   assert.equal(gather(taken.state, spot).reason, FailureReason.ALREADY_GATHERED);
 
-  const waiting = advanceGathered(taken.state.exploration, 400);
+  const waiting = advanceGathered(taken.state.exploration, spot.respawnMs - 600);
   assert.deepEqual(waiting.gathered, { [spot.spotId]: 600 });
   const restored = advanceGathered(waiting, 600);
   assert.deepEqual(restored.gathered, {});

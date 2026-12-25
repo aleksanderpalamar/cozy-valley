@@ -17,7 +17,9 @@ export const hearChapter = (state, chapterId) => {
 };
 
 export const makeChoice = (state, choiceId, answerId) => {
-  if (isDecided(state, choiceId) || !CHOICES[choiceId]?.answers[answerId]) return state;
+  const isKnown =
+    Object.hasOwn(CHOICES, choiceId) && Object.hasOwn(CHOICES[choiceId].answers, answerId);
+  if (!isKnown || isDecided(state, choiceId)) return state;
   return withStory(state, { choices: { ...state.story.choices, [choiceId]: answerId } });
 };
 

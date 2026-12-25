@@ -238,10 +238,13 @@ Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após 
 
 O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
-- **Cópia anterior**: se o save atual estiver danificado, o jogo recupera o anterior.
+- **Cópia anterior**: se o save atual estiver danificado, o jogo oferece continuar do anterior e guarda o original para você baixar.
+- **Partida inconsistente**: se algo der errado durante o jogo, ele avisa e não grava por cima do último save bom.
 - **Save único das versões anteriores**: vai para o primeiro slot ao abrir o jogo.
 - **Save ilegível ou de versão mais nova**: nada é apagado sem a sua confirmação.
-- **Duas abas no mesmo slot**: só a que salvou por último continua gravando; a outra avisa.
+- **Duas abas no mesmo slot**: só a que salvou por último continua gravando; a outra avisa. Um slot que mudou em outra aba também não pode ser substituído ou excluído sem ser mostrado de novo.
+
+Cada save leva um resumo SHA-256 que revela corrupção e edições casuais. Ele não é um anti-cheat: veja os limites, os cabeçalhos para publicar e a fronteira do futuro multiplayer em [docs/seguranca.md](docs/seguranca.md).
 
 ### Mudar o formato
 
@@ -296,7 +299,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/saves`: formato, validação, migração e gravação da partida.
 - `src/install`: convite de instalação e orientações por plataforma.
 - `src/offline`: Service Worker, cache versionado e avisos de atualização.
-- `build`: plugin do Vite que gera o `sw.js` com a lista de arquivos do build.
+- `build`: plugins do Vite que geram o `sw.js`, com a lista de arquivos do build, e a Content Security Policy da página.
 - `src/gameStore.js`: estado único do jogo.
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.

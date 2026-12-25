@@ -7,42 +7,34 @@ import { NPC_AGENDAS } from '../domain/npcSchedules.js';
 import { NpcMode } from '../domain/npcDay.js';
 import { MAX_NEED, Need } from '../domain/needsConfig.js';
 import { NpcId } from '../domain/npcs.js';
-import { plotKey } from '../domain/plots.js';
+import { MOISTURE_MS, plotKey } from '../domain/plots.js';
 import { PointId } from '../domain/points.js';
-import { QuestId, QuestStatus } from '../domain/quests.js';
+import { PROPERTY_ID } from '../domain/property.js';
+import { regionMapOf } from '../domain/regionMaps.js';
 import { RegionId } from '../domain/regions.js';
 import { BAG_CAPACITIES, HOME_CHEST } from '../domain/loadConfig.js';
 import { MAX_STAMINA } from '../domain/staminaConfig.js';
 import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { areBonds } from './bondsSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
+import { isProgressCoherent, isQuestLog } from './progressSchema.js';
 import { isStory } from './storySchema.js';
-import { isCount, isDuration, isKnown, isRecord, isSlotList } from './schemaChecks.js';
-
-export { isRecord };
-
-const STORED_QUEST_STATUSES = Object.freeze([QuestStatus.ACTIVE, QuestStatus.COMPLETED]);
+import { isCount, isDuration, isInside, isKnown, isRecord, isSlotList } from './schemaChecks.js';
 
 const isCrop = (crop) =>
   crop === null || (isRecord(crop) && isKnown(CropId, crop.cropId) && isDuration(crop.growthMs));
 
 const isPlot = (plot) =>
   isRecord(plot) &&
-  isCount(plot.column) &&
-  isCount(plot.row) &&
+  isInside(regionMapOf(PROPERTY_ID), plot) &&
   isDuration(plot.moistureMs) &&
+  plot.moistureMs <= MOISTURE_MS &&
   isCrop(plot.crop);
 
 const isPlotList = (plots) =>
   Array.isArray(plots) &&
   plots.every(isPlot) &&
   new Set(plots.map(plotKey)).size === plots.length;
-
-const isQuestLog = (quests) =>
-  isRecord(quests) &&
-  Object.entries(quests).every(
-    ([questId, status]) => isKnown(QuestId, questId) && STORED_QUEST_STATUSES.includes(status),
-  );
 
 const isLocation = (location) =>
   location === null ||
@@ -93,27 +85,45 @@ const areNeeds = (needs) =>
   isRecord(needs) &&
   Object.values(Need).every((need) => isDuration(needs[need]) && needs[need] <= MAX_NEED);
 
-export const isValidSaveData = (data) =>
-  isRecord(data) &&
-  isClock(data.clock) &&
-  isLocation(data.location) &&
-  isSlotList(data.inventory, INVENTORY_CAPACITY) &&
-  isCount(data.selectedSlot) &&
-  data.selectedSlot < HOTBAR_SIZE &&
-  isCount(data.bagLevel) &&
-  data.bagLevel < BAG_CAPACITIES.length &&
-  isSlotList(data.homeChest, HOME_CHEST.slots) &&
-  isDuration(data.stamina) &&
-  data.stamina <= MAX_STAMINA &&
-  areNeeds(data.needs) &&
-  isCount(data.balance) &&
-  isPlotList(data.plots) &&
-  isQuestLog(data.quests) &&
-  Array.isArray(data.metNpcs) &&
-  data.metNpcs.every((npcId) => isKnown(NpcId, npcId)) &&
-  isRoutineBook(data.routines) &&
-  isExploration(data.exploration) &&
-  isStory(data.story) &&
-  areBonds(data.bonds) &&
-  isLand(data.land) &&
-  isHomestead(data.homestead);
+const isBelow = (value, limit) => isCount(value) && value < limit;
+
+const SECTION_CHECKS = Object.freeze({
+  clock: ({ clock }) => isClock(clock),
+  location: ({ location }) => isLocation(location),
+  inventory: ({ inventory }) => isSlotList(inventory, INVENTORY_CAPACITY),
+  selectedSlot: ({ selectedSlot }) => isBelow(selectedSlot, HOTBAR_SIZE),
+  bagLevel: ({ bagLevel }) => isBelow(bagLevel, BAG_CAPACITIES.length),
+  homeChest: ({ homeChest }) => isSlotList(homeChest, HOME_CHEST.slots),
+  stamina: ({ stamina }) => isDuration(stamina) && stamina <= MAX_STAMINA,
+  needs: ({ needs }) => areNeeds(needs),
+  balance: ({ balance }) => isCount(balance),
+  plots: ({ plots }) => isPlotList(plots),
+  quests: ({ quests }) => isQuestLog(quests),
+  metNpcs: ({ metNpcs }) => isUniqueList(NpcId, metNpcs),
+  routines: ({ routines }) => isRoutineBook(routines),
+  exploration: ({ exploration }) => isExploration(exploration),
+  story: ({ story }) => isStory(story),
+  bonds: ({ bonds }) => areBonds(bonds),
+  land: ({ land }) => isLand(land),
+  homestead: ({ homestead }) => isHomestead(homestead),
+});
+
+const COHERENCE_CHECKS = Object.freeze({ progress: isProgressCoherent });
+const NOT_A_SAVE = Object.freeze(['format']);
+
+const listFailures = (checks, data) =>
+  Object.keys(checks).filter((section) => !checks[section](data));
+
+export const SAVE_SECTIONS = Object.freeze([
+  ...NOT_A_SAVE,
+  ...Object.keys(SECTION_CHECKS),
+  ...Object.keys(COHERENCE_CHECKS),
+]);
+
+export const findSaveIssues = (data) => {
+  if (!isRecord(data)) return NOT_A_SAVE;
+  const failures = listFailures(SECTION_CHECKS, data);
+  return failures.length > 0 ? failures : listFailures(COHERENCE_CHECKS, data);
+};
+
+export const isValidSaveData = (data) => findSaveIssues(data).length === 0;

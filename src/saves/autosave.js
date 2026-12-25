@@ -15,12 +15,14 @@ export const SaveStatus = Object.freeze({
   SAVED: 'saved',
   FAILED: 'failed',
   CONFLICT: 'conflict',
+  INVALID: 'invalid',
 });
 
 const OUTCOME_STATUSES = Object.freeze({
   [SaveOutcome.SAVED]: SaveStatus.SAVED,
   [SaveOutcome.FAILED]: SaveStatus.FAILED,
   [SaveOutcome.CONFLICT]: SaveStatus.CONFLICT,
+  [SaveOutcome.INVALID]: SaveStatus.INVALID,
 });
 
 const MILESTONE_FIELDS = Object.freeze([

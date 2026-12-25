@@ -1,12 +1,21 @@
 import { LoadStatus } from './loadResult.js';
+import { describeRecovery } from './recoveryMessages.js';
 import { SAVE_FAILURE, SaveChoice, describeRescue } from './saveMessages.js';
 import { SlotPurpose, describeNewGameOver, describeSaveOver } from './slotMessages.js';
 
 export const createGameFlows = ({ picker, session, dialog, backup, backups }) => {
   const isOccupied = ({ status }) => status !== LoadStatus.EMPTY;
 
-  const open = async ({ slotId }) => {
-    const { trip, status, raw } = await session.resume(slotId);
+  const acceptsRecovery = async ({ status, save, damaged }) => {
+    if (status !== LoadStatus.RECOVERED || damaged === null) return true;
+    const choice = await dialog.ask(describeRecovery(save));
+    if (choice === SaveChoice.DOWNLOAD_RAW) backup.downloadRaw(damaged);
+    return choice === SaveChoice.RECOVER;
+  };
+
+  const open = async (slot) => {
+    if (!(await acceptsRecovery(slot))) return null;
+    const { trip, status, raw } = await session.resume(slot.slotId);
     if (trip !== null || status === LoadStatus.EMPTY) return trip;
     const choice = await dialog.ask(describeRescue(status));
     if (choice === SaveChoice.DOWNLOAD_RAW) backup.downloadRaw(raw);

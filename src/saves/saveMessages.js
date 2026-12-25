@@ -16,6 +16,7 @@ export const SaveChoice = Object.freeze({
   RETRY: 'retry',
   PLAY_UNSAVED: 'play-unsaved',
   DOWNLOAD_RAW: 'download-raw',
+  RECOVER: 'recover',
   TITLE: 'title',
   LEAVE: 'leave',
   CLOSE: 'close',
@@ -39,6 +40,7 @@ export const STATUS_LABELS = Object.freeze({
   [SaveStatus.SAVED]: 'Salvar',
   [SaveStatus.FAILED]: 'Não salvo',
   [SaveStatus.CONFLICT]: 'Outra aba',
+  [SaveStatus.INVALID]: 'Não salvo',
 });
 
 const STATUS_TEXTS = Object.freeze({
@@ -49,6 +51,8 @@ const STATUS_TEXTS = Object.freeze({
     'Não consegui salvar. Vou tentar de novo em instantes. Se continuar, exporte um backup.',
   [SaveStatus.CONFLICT]:
     'Este slot mudou em outra aba, então esta parou de salvar. Para continuar de lá, volte ao menu inicial; para guardar esta partida, salve em outro slot.',
+  [SaveStatus.INVALID]:
+    'Algo nesta partida ficou inconsistente, então não gravei por cima do seu último save bom. Volte ao menu inicial e continue dele.',
 });
 
 const describeStatus = ({ status, savedAt }) =>
@@ -69,7 +73,7 @@ export const describeMenu = (autosave, slotId) => ({
 const RESCUE_TEXTS = Object.freeze({
   [LoadStatus.DAMAGED]: {
     title: 'Não consegui ler seu progresso',
-    text: 'O save e a cópia de segurança estão danificados. Nada foi apagado: você pode baixar os dados, importar um backup ou usar o slot para outra partida.',
+    text: 'O save e a cópia de segurança estão danificados ou têm dados que não combinam com o jogo. Nada foi apagado: você pode baixar os dados, importar um backup ou usar o slot para outra partida.',
   },
   [LoadStatus.NEWER_VERSION]: {
     title: 'Save de outra versão do jogo',
@@ -108,18 +112,23 @@ export const UNSAVED_WARNING = Object.freeze({
 
 const ACKNOWLEDGE = [option(SaveChoice.CLOSE, 'Entendi')];
 
+const IMPORT_PROBLEMS = Object.freeze({
+  [SaveProblem.UNSUPPORTED]: 'Este backup é de uma versão mais nova do jogo.',
+  [SaveProblem.INCONSISTENT]:
+    'Este backup tem dados que não combinam com as regras do jogo, como itens ou quantidades impossíveis.',
+  [SaveProblem.CORRUPTED]:
+    'Este arquivo não é um backup válido do Cozy Valley, está danificado ou é grande demais.',
+});
+
 export const describeImportProblem = (problem) => ({
   title: 'Backup não importado',
-  text:
-    problem === SaveProblem.UNSUPPORTED
-      ? 'Este backup é de uma versão mais nova do jogo. Seu progresso não mudou.'
-      : 'Este arquivo não é um backup válido do Cozy Valley ou está danificado. Seu progresso não mudou.',
+  text: `${IMPORT_PROBLEMS[problem]} Seu progresso não mudou.`,
   options: ACKNOWLEDGE,
 });
 
 export const IMPORT_FAILURE = Object.freeze({
   title: 'Backup não importado',
-  text: 'O navegador não conseguiu gravar o backup. Seu progresso não mudou.',
+  text: 'O slot pode ter mudado em outra aba ou o navegador recusou a gravação. Seu progresso não mudou.',
   options: ACKNOWLEDGE,
 });
 

@@ -34,7 +34,7 @@ export const createAdvancedState = () => {
 };
 
 export const createMemoryStorage = (records = {}) => {
-  const slots = { current: null, previous: null, farewell: null, ...records };
+  const slots = { current: null, previous: null, farewell: null, damaged: null, ...records };
   const storage = {
     slots,
     writes: 0,

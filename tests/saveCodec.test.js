@@ -54,7 +54,7 @@ const rejects = (name, change) =>
   test(`recusa conteúdo inválido mesmo com assinatura correta: ${name}`, () => {
     const data = { ...captureSaveData(createAdvancedState()), ...change };
     const raw = codec.seal({ data, revision: 1, savedAt: 1 });
-    assert.equal(codec.open(viaJson(raw)).problem, SaveProblem.CORRUPTED);
+    assert.equal(codec.open(viaJson(raw)).problem, SaveProblem.INCONSISTENT);
   });
 
 rejects('moedas negativas', { balance: -1 });

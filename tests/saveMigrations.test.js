@@ -4,7 +4,7 @@ import { CropId } from '../src/domain/crops.js';
 import { ChapterId, ChoiceId, MomentId } from '../src/domain/lore/storyIds.js';
 import { ItemId } from '../src/domain/items.js';
 import { resolvePace } from '../src/domain/pace.js';
-import { isValidSaveData } from '../src/saves/saveSchema.js';
+import { findSaveIssues, isValidSaveData } from '../src/saves/saveSchema.js';
 import { NpcId } from '../src/domain/npcs.js';
 import { MOISTURE_MS, isMature, resolveStage } from '../src/domain/plots.js';
 import { describeClock } from '../src/domain/time/clock.js';
@@ -15,13 +15,14 @@ import { SAVE_MIGRATIONS, SAVE_VERSION } from '../src/saves/saveMigrations.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
 import { createAdvancedState, createMemoryStorage } from './support/saveFixtures.js';
 
-const isValid = ({ purse }) => Number.isInteger(purse?.coins) && typeof purse.owner === 'string';
+const findIssues = ({ purse }) =>
+  Number.isInteger(purse?.coins) && typeof purse.owner === 'string' ? [] : ['purse'];
 const migrations = {
   1: ({ coins }) => ({ purse: { coins } }),
   2: ({ purse }) => ({ purse: { ...purse, owner: 'raposinha' } }),
 };
-const oldCodec = createSaveCodec({ version: 1, migrations: {}, isValid: () => true });
-const newCodec = createSaveCodec({ version: 3, migrations, isValid });
+const oldCodec = createSaveCodec({ version: 1, migrations: {}, findIssues: () => [] });
+const newCodec = createSaveCodec({ version: 3, migrations, findIssues });
 const oldSave = oldCodec.seal({ data: { coins: 42 }, revision: 5, savedAt: 10 });
 
 test('há uma migração para cada versão anterior à atual', () => {
@@ -45,11 +46,11 @@ test('confere a integridade antes de migrar', () => {
 });
 
 test('migração ausente ou com defeito protege o save em vez de condená-lo', () => {
-  const missing = createSaveCodec({ version: 3, migrations: { 1: migrations[1] }, isValid });
+  const missing = createSaveCodec({ version: 3, migrations: { 1: migrations[1] }, findIssues });
   const broken = createSaveCodec({
     version: 2,
     migrations: { 1: ({ purse }) => purse.coins },
-    isValid,
+    findIssues,
   });
   assert.equal(missing.open(oldSave).problem, SaveProblem.UNSUPPORTED);
   assert.equal(broken.open(oldSave).problem, SaveProblem.UNSUPPORTED);
@@ -114,7 +115,7 @@ for (const [version, createData] of [
   [3, versionThreeData],
 ]) {
   test(`um save da versão ${version} abre no horário padrão, sem perder progresso`, () => {
-    const oldCodec = createSaveCodec({ version, migrations: {}, isValid: () => true });
+    const oldCodec = createSaveCodec({ version, migrations: {}, findIssues: () => [] });
     const raw = oldCodec.seal({ data: createData(), revision: 9, savedAt: 20 });
     const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
 
@@ -138,9 +139,9 @@ test('as plantas antigas mantêm o estágio e a umidade na nova escala de tempo'
 
 test('um save da versão 4 ganha energia cheia e o baú de casa, sem perder itens pesados', () => {
   const heavy = Array(24).fill({ itemId: ItemId.STONE, quantity: 99 });
-  const codec = createSaveCodec({ version: 4, migrations: {}, isValid: () => true });
+  const codec = createSaveCodec({ version: 4, migrations: {}, findIssues: () => [] });
   const sealed = codec.seal({ data: { ...versionFourData(), inventory: heavy }, revision: 1, savedAt: 1 });
-  const { save } = createSaveCodec({ version: SAVE_VERSION, migrations: SAVE_MIGRATIONS, isValid: isValidSaveData }).open(sealed);
+  const { save } = createSaveCodec({ version: SAVE_VERSION, migrations: SAVE_MIGRATIONS, findIssues: findSaveIssues }).open(sealed);
   const state = restoreGameState(save.data);
   assert.equal(state.stamina, 100);
   assert.deepEqual(state.homeChest, Array(20).fill(null));
@@ -149,7 +150,7 @@ test('um save da versão 4 ganha energia cheia e o baú de casa, sem perder iten
 });
 
 test('um save da versão 5 começa as histórias do zero e mantém todo o resto', () => {
-  const codec = createSaveCodec({ version: 5, migrations: {}, isValid: () => true });
+  const codec = createSaveCodec({ version: 5, migrations: {}, findIssues: () => [] });
   const raw = codec.seal({ data: versionFiveData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
@@ -178,7 +179,7 @@ test('capítulos, escolhas e momentos são salvos, e valores desconhecidos são 
 });
 
 test('um save da versão 6 mantém a história e começa os laços em branco', () => {
-  const codec = createSaveCodec({ version: 6, migrations: {}, isValid: () => true });
+  const codec = createSaveCodec({ version: 6, migrations: {}, findIssues: () => [] });
   const raw = codec.seal({ data: versionSixData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
@@ -186,7 +187,7 @@ test('um save da versão 6 mantém a história e começa os laços em branco', (
 });
 
 test('um save da versão 7 acorda sem fome e sem sede, com o resto igual', () => {
-  const codec = createSaveCodec({ version: 7, migrations: {}, isValid: () => true });
+  const codec = createSaveCodec({ version: 7, migrations: {}, findIssues: () => [] });
   const raw = codec.seal({ data: versionSevenData(), revision: 4, savedAt: 7 });
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);

@@ -30,6 +30,7 @@ const withAnimals = (state, animals, changes = {}) => ({
 });
 
 export const adoptAnimal = (state, speciesId) => {
+  if (!Object.hasOwn(SPECIES, speciesId)) return failure(FailureReason.NOT_USABLE);
   const { homestead, economy } = state;
   const species = SPECIES[speciesId];
   const home = findHome(homestead, speciesId);

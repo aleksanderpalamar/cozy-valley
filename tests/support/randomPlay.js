@@ -1,0 +1,146 @@
+import { createArableCheck } from '../../src/domain/property.js';
+import { answerScene, mendScene } from '../../src/domain/bonds.js';
+import { HOME_CHEST_ID, findChest, updateChest } from '../../src/domain/chests.js';
+import { buyItem, sellItem } from '../../src/domain/commerce.js';
+import { build, dismantle } from '../../src/domain/construction.js';
+import { consumeAt } from '../../src/domain/consume.js';
+import { craft } from '../../src/domain/crafting.js';
+import { gather, inspectPoint } from '../../src/domain/exploration.js';
+import { applyItem } from '../../src/domain/farmActions.js';
+import { createGameState } from '../../src/domain/gameState.js';
+import { findGatherSpots } from '../../src/domain/gathering.js';
+import { strikeNode } from '../../src/domain/harvesting.js';
+import { adoptAnimal, collectProduct, fillTrough } from '../../src/domain/husbandry.js';
+import { ItemId } from '../../src/domain/items.js';
+import { resolveLand } from '../../src/domain/land.js';
+import { pickUp } from '../../src/domain/load.js';
+import { CHAPTERS } from '../../src/domain/lore/chapters.js';
+import { CHOICES } from '../../src/domain/lore/choices.js';
+import { SCENES } from '../../src/domain/lore/scenes.js';
+import { NpcId } from '../../src/domain/npcs.js';
+import { PointId } from '../../src/domain/points.js';
+import { QuestId, acceptQuest, completeQuest } from '../../src/domain/quests.js';
+import { RECIPES } from '../../src/domain/recipes.js';
+import { RegionId } from '../../src/domain/regions.js';
+import { regionMapOf } from '../../src/domain/regionMaps.js';
+import { restUntil } from '../../src/domain/rest.js';
+import { moveStack } from '../../src/domain/storage.js';
+import { hearChapter, makeChoice } from '../../src/domain/story.js';
+import { StructureKind } from '../../src/domain/structures.js';
+import { advanceClock } from '../../src/domain/time/clock.js';
+import { passTime } from '../../src/domain/time/passTime.js';
+import { GAME_HOUR } from '../../src/domain/time/timeConfig.js';
+import { fillContainer } from '../../src/domain/waterActions.js';
+
+const FARM = RegionId.FARM;
+const FAR_AWAY = [{ column: 40, row: 17 }];
+const SPOTS = Object.values(RegionId).flatMap((id) => findGatherSpots(id, regionMapOf(id)));
+
+export const createRandom = (seed) => {
+  let value = seed;
+  return () => {
+    value = (value * 1_664_525 + 1_013_904_223) % 2 ** 32;
+    return value / 2 ** 32;
+  };
+};
+
+const done = (state) => ({ ok: true, state });
+
+const farm = (state, { any, tile }) => {
+  const itemId = any(state.inventory)?.itemId ?? null;
+  const isTillable = createArableCheck(FARM, resolveLand(regionMapOf(FARM), FARM, state));
+  const target = state.plots.size > 0 && any([true, false]) ? any(plotTiles(state)) : tile();
+  const result = applyItem({ ...state, itemId, target, isTillable });
+  if (!result.ok) return result;
+  const { plots, inventory } = result;
+  return done({ ...state, plots, inventory });
+};
+
+const plotTiles = ({ plots }) =>
+  [...plots.keys()].map((key) => {
+    const [column, row] = key.split(',').map(Number);
+    return { column, row };
+  });
+
+const store = (state, { any, index }) => {
+  const chestId = any([HOME_CHEST_ID, ...state.homestead.buildings.map((item) => item.buildingId)]);
+  const { slots, capacity } = findChest(state, chestId);
+  const result = moveStack(state.inventory, slots, index(24), capacity);
+  if (!result.ok) return result;
+  return done(updateChest({ ...state, inventory: result.from }, chestId, result.to));
+};
+
+const chop = (state, { any }) => {
+  const map = resolveLand(regionMapOf(FARM), FARM, state);
+  const { column, row } = any(map.props);
+  const itemId = any([ItemId.AXE, ItemId.PICKAXE]);
+  const target = { column, row };
+  return strikeNode(state, { regionId: FARM, map, target, itemId, strikes: 9 }) ?? { ok: false };
+};
+
+export const OPERATIONS = Object.freeze({
+  buy: (state, { any }) => buyItem(state, any(Object.values(ItemId))),
+  sell: (state, { any }) => sellItem(state, any(Object.values(ItemId))),
+  craft: (state, { any }) => craft(state, any(Object.keys(RECIPES))),
+  accept: (state, { any }) => acceptQuest(state, any(Object.values(QuestId))),
+  complete: (state, { any }) => completeQuest(state, any(Object.values(QuestId))),
+  gather: (state, { any }) => gather(state, any(SPOTS)),
+  catchFish: (state) => pickUpFish(state),
+  farm,
+  store,
+  chop,
+  consume: (state, { index }) => consumeAt(state, index(24)),
+  fillContainer,
+  build: (state, { any, tile }) =>
+    build(state, {
+      map: regionMapOf(FARM),
+      kind: any(Object.values(StructureKind)),
+      ...tile(),
+      playerTiles: FAR_AWAY,
+    }),
+  dismantle: (state, { any }) => dismantle(state, any(state.homestead.buildings)?.buildingId),
+  adopt: (state) => adoptAnimal(state, 'hen'),
+  feed: (state, { any }) => fillTrough(state, any(state.homestead.buildings)?.buildingId),
+  collect: (state, { any }) => collectProduct(state, any(state.homestead.animals)?.animalId),
+  inspect: (state, { any }) => inspectPoint(state, any(Object.values(PointId))),
+  hear: (state, { any }) => done(hearChapter(state, any(Object.keys(CHAPTERS)))),
+  choose: (state, { any }) => {
+    const choiceId = any(Object.keys(CHOICES));
+    return done(makeChoice(state, choiceId, any(Object.keys(CHOICES[choiceId].answers))));
+  },
+  answer: (state, { any }) => {
+    const sceneId = any(Object.keys(SCENES));
+    return done(answerScene(state, sceneId, any(Object.keys(SCENES[sceneId].answers))));
+  },
+  mend: (state, { any }) => done(mendScene(state, any(Object.keys(SCENES)))),
+  wait: (state, { index }) => done(passTime(state, (index(8) + 0.37) * GAME_HOUR)),
+  sleep: (state) => done(restUntil(state, advanceClock(state.clock, 8 * GAME_HOUR))),
+});
+
+const pickUpFish = (state) => {
+  const addition = pickUp(state, [{ itemId: ItemId.DEW_MINNOW, quantity: 1 }]);
+  return addition.ok ? done({ ...state, inventory: addition.inventory }) : addition;
+};
+
+export const createChooser = (random) => {
+  const index = (length) => Math.floor(random() * length);
+  const any = (values) => values[index(values.length)];
+  const tile = () => ({ column: index(48), row: index(36) });
+  return { index, any, tile };
+};
+
+export const createWealthyState = () => {
+  const state = createGameState();
+  const supplies = [ItemId.PLANK, ItemId.BRICK, ItemId.NAILS, ItemId.ROPE, ItemId.FEED];
+  const inventory = state.inventory.map((slot, index) =>
+    index > 3 && supplies[index - 4] ? { itemId: supplies[index - 4], quantity: 60 } : slot,
+  );
+  const supplied = {
+    ...state,
+    inventory,
+    metNpcs: Object.values(NpcId),
+    economy: { ...state.economy, balance: 5_000 },
+  };
+  const coop = { kind: StructureKind.COOP, column: 22, row: 26, playerTiles: FAR_AWAY };
+  return build(supplied, { map: regionMapOf(FARM), ...coop }).state;
+};

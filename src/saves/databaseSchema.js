@@ -7,6 +7,7 @@ export const RecordName = Object.freeze({
   CURRENT: 'current',
   PREVIOUS: 'previous',
   FAREWELL: 'farewell',
+  DAMAGED: 'damaged',
 });
 
 export const recordKey = (slotId, name) => `${slotId}/${name}`;

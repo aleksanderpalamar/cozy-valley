@@ -49,7 +49,10 @@ export const createEconomy = () => ({
   },
 });
 
-export const earnCoins = (economy, coins) => ({ ...economy, balance: economy.balance + coins });
+export const earnCoins = (economy, coins) => ({
+  ...economy,
+  balance: Math.min(Number.MAX_SAFE_INTEGER, economy.balance + coins),
+});
 
 const settle = (state, inventory, price, coins) => ({
   ok: true,
@@ -58,8 +61,9 @@ const settle = (state, inventory, price, coins) => ({
 });
 
 export const buyItem = (state, itemId) => {
-  const price = state.economy.buyPrices[itemId];
-  if (price === undefined) return failure(FailureReason.NOT_FOR_SALE);
+  const { buyPrices } = state.economy;
+  if (!Object.hasOwn(buyPrices, itemId)) return failure(FailureReason.NOT_FOR_SALE);
+  const price = buyPrices[itemId];
   if (isAlreadyOwned(state.inventory, itemId)) return failure(FailureReason.ALREADY_OWNED);
   if (state.economy.balance < price) return failure(FailureReason.NOT_ENOUGH_COINS);
 
@@ -68,9 +72,10 @@ export const buyItem = (state, itemId) => {
 };
 
 export const sellItem = (state, itemId) => {
-  const price = state.economy.sellPrices[itemId];
-  if (price === undefined) return failure(FailureReason.NOT_BOUGHT_HERE);
+  const { sellPrices } = state.economy;
+  if (!Object.hasOwn(sellPrices, itemId)) return failure(FailureReason.NOT_BOUGHT_HERE);
 
+  const price = sellPrices[itemId];
   const removal = removeItem(state.inventory, itemId, 1);
   return removal.ok ? settle(state, removal.inventory, price, price) : removal;
 };

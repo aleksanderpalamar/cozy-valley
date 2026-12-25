@@ -50,6 +50,8 @@ const ENABLED_STATUSES = Object.freeze({
 
 const placeOf = ({ location }) => REGIONS[location?.regionId ?? RegionId.FARM].name;
 
+const summarizeSave = ({ savedAt, data }) => [formatDate(savedAt), `${data.balance} moedas`];
+
 const describeContent = ({ status, save }) => {
   switch (status) {
     case LoadStatus.EMPTY:
@@ -58,10 +60,15 @@ const describeContent = ({ status, save }) => {
       return { title: 'Save danificado', details: ['Não consegui ler esta partida'] };
     case LoadStatus.NEWER_VERSION:
       return { title: 'Outra versão', details: ['Salvo por uma versão mais nova do jogo'] };
+    case LoadStatus.RECOVERED:
+      return {
+        title: placeOf(save.data),
+        details: [...summarizeSave(save), 'Cópia anterior: o save recente está danificado'],
+      };
     default:
       return {
         title: placeOf(save.data),
-        details: [formatDate(save.savedAt), `${save.data.balance} moedas`],
+        details: summarizeSave(save),
       };
   }
 };
@@ -127,6 +134,6 @@ export const describeErase = (slot, isActive) => ({
 
 export const ERASE_FAILURE = Object.freeze({
   title: 'Slot não excluído',
-  text: 'O navegador não conseguiu excluir a partida. Ela continua guardada.',
+  text: 'O slot pode ter mudado em outra aba ou o navegador recusou. A partida continua guardada.',
   options: [option(SaveChoice.CLOSE, 'Entendi')],
 });

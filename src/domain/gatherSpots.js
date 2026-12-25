@@ -5,13 +5,15 @@ import { regionMapOf } from './regionMaps.js';
 let knownSpots = null;
 
 const collectSpots = () =>
-  new Set(
-    Object.values(RegionId).flatMap((regionId) =>
-      findGatherSpots(regionId, regionMapOf(regionId)).map(({ spotId }) => spotId),
-    ),
+  new Map(
+    Object.values(RegionId)
+      .flatMap((regionId) => findGatherSpots(regionId, regionMapOf(regionId)))
+      .map((spot) => [spot.spotId, spot]),
   );
 
-export const isGatherSpot = (spotId) => {
+export const findGatherSpot = (spotId) => {
   knownSpots ??= collectSpots();
-  return knownSpots.has(spotId);
+  return knownSpots.get(spotId) ?? null;
 };
+
+export const isGatherSpot = (spotId) => findGatherSpot(spotId) !== null;

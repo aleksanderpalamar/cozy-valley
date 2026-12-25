@@ -7,14 +7,18 @@ import { QuestId, QuestStatus } from '../src/domain/questIds.js';
 import { hearChapter, keepMoment } from '../src/domain/story.js';
 import { atTime } from '../src/domain/time/timeConfig.js';
 import { countItem } from '../src/domain/inventory.js';
+import { findGatherSpots } from '../src/domain/gathering.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { ItemId } from '../src/domain/items.js';
 import { PointId } from '../src/domain/points.js';
+import { RegionId, createRegionMap } from '../src/domain/regions.js';
 import { passTime } from '../src/domain/time/passTime.js';
 import { createExplorationSession } from '../src/exploration/explorationSession.js';
 import { createGameStore } from '../src/gameStore.js';
 
-const spot = { spotId: 'beach:1,1', itemId: ItemId.SHELL, respawnMs: 1000 };
+const spot = findGatherSpots(RegionId.BEACH, createRegionMap(RegionId.BEACH).map).find(
+  ({ itemId }) => itemId === ItemId.SHELL,
+);
 const setUp = () => {
   const store = createGameStore(createGameState());
   const seen = { panels: [], finds: [], failures: [], gathered: [], moments: [] };
@@ -67,7 +71,7 @@ test('coletar guarda o item e o tempo devolve o lugar', () => {
   assert.deepEqual(seen.gathered, [ItemId.SHELL]);
   assert.equal(seen.failures.length, 1);
 
-  store.update(passTime(store.state, 1000));
+  store.update(passTime(store.state, spot.respawnMs));
   session.gather(spot);
   assert.equal(countItem(store.state.inventory, ItemId.SHELL), 2);
 });

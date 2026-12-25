@@ -1,4 +1,5 @@
 import { FailureReason, failure } from './failureReason.js';
+import { findGatherSpot } from './gatherSpots.js';
 import { pickUp } from './load.js';
 import { POINTS, resolvePage } from './points.js';
 
@@ -58,7 +59,10 @@ export const inspectPoint = (state, pointId) => {
 
 export const isGathered = ({ exploration }, spotId) => spotId in exploration.gathered;
 
-export const gather = (state, { spotId, itemId, respawnMs }) => {
+export const gather = (state, { spotId }) => {
+  const spot = findGatherSpot(spotId);
+  if (spot === null) return failure(FailureReason.NOT_USABLE);
+  const { itemId, respawnMs } = spot;
   if (isGathered(state, spotId)) return failure(FailureReason.ALREADY_GATHERED);
   const addition = pickUp(state, [{ itemId, quantity: ITEMS_PER_FIND }]);
   if (!addition.ok) return addition;

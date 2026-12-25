@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -58,6 +58,8 @@ const addBonds = (data) => ({
 
 const addNeeds = (data) => ({ ...data, needs: { satiety: 100, hydration: 100 } });
 
+const listNpcsOnce = (data) => ({ ...data, metNpcs: [...new Set(data.metNpcs)] });
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -66,4 +68,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   5: addStory,
   6: addBonds,
   7: addNeeds,
+  8: listNpcsOnce,
 });

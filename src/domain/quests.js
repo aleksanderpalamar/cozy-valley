@@ -122,6 +122,7 @@ export const QUESTS = Object.freeze({
 });
 
 export const resolveQuestStatus = (state, questId) => {
+  if (!Object.hasOwn(QUESTS, questId)) return QuestStatus.LOCKED;
   if (state.quests[questId]) return state.quests[questId];
   return isMet(state, QUESTS[questId].requires) ? QuestStatus.AVAILABLE : QuestStatus.LOCKED;
 };

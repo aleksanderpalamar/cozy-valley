@@ -1,6 +1,7 @@
 import { createGameState } from '../domain/gameState.js';
 import { isGatherSpot } from '../domain/gatherSpots.js';
 import { isHarvestNode } from '../domain/harvesting.js';
+import { regionMapOf } from '../domain/regionMaps.js';
 import { STRUCTURES } from '../domain/structures.js';
 import { parsePlotKey, plotKey } from '../domain/plots.js';
 
@@ -29,29 +30,37 @@ const captureRoutine = ({
 const mapValues = (record, project) =>
   Object.fromEntries(Object.entries(record).map(([key, value]) => [key, project(value)]));
 
+const PLAIN_FIELDS = Object.freeze([
+  'clock',
+  'location',
+  'inventory',
+  'selectedSlot',
+  'bagLevel',
+  'homeChest',
+  'stamina',
+  'needs',
+  'quests',
+  'metNpcs',
+  'routines',
+  'exploration',
+  'story',
+  'bonds',
+  'land',
+  'homestead',
+]);
+
+const pickFields = (record) =>
+  Object.fromEntries(PLAIN_FIELDS.map((field) => [field, record[field]]));
+
 export const captureSaveData = (state) => ({
-  clock: state.clock,
-  location: state.location,
-  inventory: state.inventory,
-  selectedSlot: state.selectedSlot,
-  bagLevel: state.bagLevel,
-  homeChest: state.homeChest,
-  stamina: state.stamina,
-  needs: state.needs,
+  ...pickFields(state),
   balance: state.economy.balance,
   plots: [...state.plots].map(([key, { moistureMs, crop }]) => ({
     ...parsePlotKey(key),
     moistureMs,
     crop,
   })),
-  quests: state.quests,
-  metNpcs: state.metNpcs,
   routines: mapValues(state.routines, captureRoutine),
-  exploration: state.exploration,
-  story: state.story,
-  bonds: state.bonds,
-  land: state.land,
-  homestead: state.homestead,
 });
 
 const restorePlots = (plots) =>
@@ -65,24 +74,33 @@ const restoreExploration = ({ gathered, ...exploration }) => ({
   gathered: keepKeys(gathered, isGatherSpot),
 });
 
-const restoreLocation = (location, { buildings }) => {
-  const kind = location && buildings.find(({ buildingId }) => buildingId === location.buildingId)?.kind;
-  const needsBuilding = Object.values(STRUCTURES).some(
-    ({ interiorId }) => interiorId !== null && interiorId === location?.regionId,
-  );
-  if (!needsBuilding) return location;
-  return kind && STRUCTURES[kind].interiorId === location.regionId ? location : null;
+const isOnMap = ({ regionId, column, row }) => {
+  const map = regionMapOf(regionId);
+  return column >= 0 && column < map.columns && row >= 0 && row < map.rows;
 };
 
-export const restoreGameState = ({ balance, plots, exploration, land, ...data }) => {
+const isInsideBuilding = ({ regionId, buildingId }, { buildings }) => {
+  const needsBuilding = Object.values(STRUCTURES).some(({ interiorId }) => interiorId === regionId);
+  if (!needsBuilding) return true;
+  const kind = buildings.find((building) => building.buildingId === buildingId)?.kind;
+  return kind !== undefined && STRUCTURES[kind].interiorId === regionId;
+};
+
+const restoreLocation = (location, homestead) => {
+  if (location === null || !isOnMap(location)) return null;
+  return isInsideBuilding(location, homestead) ? location : null;
+};
+
+export const restoreGameState = ({ balance, plots, ...saved }) => {
   const fresh = createGameState();
+  const data = pickFields(saved);
   return {
     ...fresh,
     ...data,
     economy: { ...fresh.economy, balance },
     plots: restorePlots(plots),
-    exploration: restoreExploration(exploration),
-    land: { cleared: keepKeys(land.cleared, isHarvestNode) },
+    exploration: restoreExploration(data.exploration),
+    land: { cleared: keepKeys(data.land.cleared, isHarvestNode) },
     location: restoreLocation(data.location, data.homestead),
   };
 };
