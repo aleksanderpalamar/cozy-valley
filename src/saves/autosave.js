@@ -22,12 +22,13 @@ const OUTCOME_STATUSES = Object.freeze({
   [SaveOutcome.CONFLICT]: SaveStatus.CONFLICT,
 });
 
-const MILESTONE_FIELDS = Object.freeze(['economy', 'inventory', 'quests', 'metNpcs']);
+const MILESTONE_FIELDS = Object.freeze(['economy', 'inventory', 'quests', 'metNpcs', 'homeChest']);
 
 const isMilestone = (state, previous) =>
   MILESTONE_FIELDS.some((field) => state[field] !== previous[field]) ||
   state.location?.regionId !== previous.location?.regionId ||
   state.clock.day !== previous.clock.day ||
+  state.stamina > previous.stamina ||
   haveDiscoveriesChanged(previous.exploration, state.exploration) ||
   hasLandChanged(previous.land, state.land) ||
   hasHomesteadChanged(previous.homestead, state.homestead) ||

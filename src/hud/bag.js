@@ -1,18 +1,21 @@
 import { BagPage, GRID_COLUMNS } from '../bag/bagSession.js';
 import { HOTBAR_SIZE } from '../domain/gameState.js';
+import { weighStack } from '../domain/load.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createButton, createElement } from './elements.js';
 import { SLOT_LABELS } from './hotbar.js';
+import { createLoadMeter } from './loadMeter.js';
 import { createOptionList } from './optionList.js';
 import { onTap } from './press.js';
 import { createSlotContent, describeSlot } from './slotContent.js';
+import { describeWeight, formatWeight } from './weightText.js';
 
 const TABS = Object.freeze([
   Object.freeze({ page: BagPage.ITEMS, label: 'Mochila' }),
   Object.freeze({ page: BagPage.CRAFT, label: 'Fabricar' }),
   Object.freeze({ page: BagPage.BUILD, label: 'Construir' }),
 ]);
-const HINT = 'Setas ou WASD: escolher · E: confirmar · Q: trocar de página · I ou Esc: fechar';
+const HINT = 'Setas ou WASD: escolher · E: confirmar · C: comer · Q: trocar de página · I ou Esc: fechar';
 const CLOSE_LABEL = 'Fechar';
 
 const createSlot = (slot, index, { selected, held }, choose) => {
@@ -24,6 +27,7 @@ const createSlot = (slot, index, { selected, held }, choose) => {
   const label = SLOT_LABELS[index];
   if (label) button.append(createElement('span', 'hotbar-key', label));
   button.append(...createSlotContent(slot));
+  if (slot) button.append(createElement('span', 'bag-weight', formatWeight(weighStack(slot))));
   return button;
 };
 
@@ -50,7 +54,7 @@ const createGrids = (view, choose) => {
 
 const describeSelection = ({ slots, storage, selected }) => {
   const slot = [...(slots ?? []), ...(storage ?? [])][selected];
-  return slot ? ITEM_CATALOG[slot.itemId].name : '';
+  return slot ? `${ITEM_CATALOG[slot.itemId].name} · ${describeWeight(slot)}` : '';
 };
 
 export const createBag = (container, button) => {
@@ -70,6 +74,23 @@ export const createBag = (container, button) => {
     close.setAttribute('aria-label', CLOSE_LABEL);
     header.append(...tabs, close);
     return header;
+  };
+
+  const createMeters = ({ load, chestLoad }) => {
+    const meters = createElement('div', 'load-meters');
+    meters.append(createLoadMeter('Carga', load));
+    if (chestLoad) meters.append(createLoadMeter('Baú', chestLoad));
+    return meters;
+  };
+
+  const createFooter = (view) => {
+    const footer = createElement('div', 'bag-footer');
+    footer.append(createElement('p', 'bag-caption', describeSelection(view)));
+    if (view.meal === null) return footer;
+    const eat = createButton('bag-eat', () => handlers.onEat());
+    eat.textContent = `Comer (+${view.meal} de energia)`;
+    footer.append(eat);
+    return footer;
   };
 
   const createBody = (view) => {
@@ -92,9 +113,10 @@ export const createBag = (container, button) => {
       container.dataset.page = view.page;
       container.replaceChildren(
         createHeader(view),
+        createMeters(view),
         text,
         createBody(view),
-        createElement('p', 'bag-caption', describeSelection(view)),
+        createFooter(view),
         createElement('p', 'panel-hint', HINT),
       );
       container.scrollTop = scroll;

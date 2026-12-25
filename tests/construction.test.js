@@ -145,8 +145,10 @@ test('desmontar devolve os materiais; galpão com coisas dentro não é desmonta
   const state = richState();
   const fenced = placeAll(state, FENCE, [meadow]);
   const [{ buildingId }] = fenced.homestead.buildings;
-  const cleared = dismantle(fenced, buildingId);
-  assert.equal(countItem(cleared.state.inventory, ItemId.PLANK), 99);
+  assert.equal(dismantle(fenced, buildingId).reason, FailureReason.TOO_HEAVY);
+  const light = { ...fenced, inventory: createGameState().inventory };
+  const cleared = dismantle(light, buildingId);
+  assert.equal(countItem(cleared.state.inventory, ItemId.PLANK), 1);
   assert.deepEqual(cleared.state.homestead.buildings, []);
 
   const shed = placeAll(state, SHED, [meadow]);

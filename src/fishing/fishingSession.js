@@ -7,9 +7,11 @@ import {
   isFishingOver,
   pullLine,
 } from '../domain/fishing.js';
-import { addItem, countRoom } from '../domain/inventory.js';
 import { ItemId } from '../domain/items.js';
+import { pickUp } from '../domain/load.js';
 import { selectedItemOf } from '../domain/selection.js';
+import { exert } from '../domain/stamina.js';
+import { Effort } from '../domain/staminaConfig.js';
 import { periodOf } from '../domain/time/dayPeriod.js';
 
 const ignore = () => {};
@@ -24,11 +26,13 @@ export const createFishingSession = ({
   let line = null;
   let target = null;
 
+  const reel = (itemId) => pickUp(store.state, [{ itemId, quantity: 1 }]);
+
   const finish = ({ phase, fishId }) => {
     line = null;
     presenter.showEnd(phase);
     if (phase !== FishingPhase.CAUGHT) return;
-    const addition = addItem(store.state.inventory, fishId, 1);
+    const addition = reel(fishId);
     if (!addition.ok) {
       presenter.showFailure(addition.reason);
       return;
@@ -58,10 +62,13 @@ export const createFishingSession = ({
         return true;
       }
       const cast = castLine(habitat, periodOf(store.state.clock), random);
-      if (countRoom(store.state.inventory, cast.fishId) === 0) {
-        presenter.showFailure(FailureReason.INVENTORY_FULL);
+      const room = reel(cast.fishId);
+      const effort = room.ok ? exert(store.state, Effort.FISH) : room;
+      if (!effort.ok) {
+        presenter.showFailure(effort.reason);
         return true;
       }
+      store.update({ stamina: effort.state.stamina });
       target = tile;
       line = cast;
       return true;

@@ -2,6 +2,7 @@ import { ConversationAction, createOption } from '../domain/conversation.js';
 import { findHome } from '../domain/husbandry.js';
 import { countItem } from '../domain/inventory.js';
 import { SPECIES } from '../domain/livestock.js';
+import { pickUp } from '../domain/load.js';
 import { isAlreadyOwned } from '../domain/tools.js';
 import { ITEM_CATALOG, SPECIES_ICONS } from '../itemCatalog.js';
 
@@ -37,16 +38,21 @@ const listOwned = (prices, inventory, keptItemId) =>
     ),
   );
 
-export const createShopOptions = ({ economy, inventory, homestead }, keptItemId = null) => [
-  ...listProducts(economy.buyPrices, (itemId, price) =>
+const canBuy = (state, itemId, price) =>
+  state.economy.balance >= price &&
+  !isAlreadyOwned(state.inventory, itemId) &&
+  pickUp(state, [{ itemId, quantity: 1 }]).ok;
+
+export const createShopOptions = (state, keptItemId = null) => [
+  ...listProducts(state.economy.buyPrices, (itemId, price) =>
     createProductOption(itemId, price, ConversationAction.BUY, {
       section: ShopSection.BUY,
-      isAvailable: economy.balance >= price && !isAlreadyOwned(inventory, itemId),
+      isAvailable: canBuy(state, itemId, price),
     }),
   ),
-  ...listAnimals({ economy, homestead }),
-  ...listProducts(listOwned(economy.sellPrices, inventory, keptItemId), (itemId, price) => {
-    const owned = countItem(inventory, itemId);
+  ...listAnimals(state),
+  ...listProducts(listOwned(state.economy.sellPrices, state.inventory, keptItemId), (itemId, price) => {
+    const owned = countItem(state.inventory, itemId);
     return createProductOption(itemId, price, ConversationAction.SELL, {
       section: ShopSection.SELL,
       isAvailable: owned > 0,

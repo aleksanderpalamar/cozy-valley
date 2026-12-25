@@ -17,7 +17,7 @@ body {
 
 #status {
   position: fixed;
-  bottom: 118px;
+  bottom: 148px;
   left: 50%;
   margin: 0;
   max-width: calc(100vw - 64px);
@@ -119,7 +119,7 @@ body {
 
 .hotbar-caption {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 40px);
   left: 50%;
   transform: translateX(-50%);
   color: #fff8e2;

@@ -97,15 +97,15 @@ test('uma construção pronta pode mudar de lugar sem materiais', () => {
 });
 
 test('o baú guarda e devolve pilhas inteiras', () => {
-  const { store, session, view } = setUp([[ItemId.WOOD, 40]], { buildings: [shedAt(22, 26)] });
+  const { store, session, view } = setUp([[ItemId.WOOD, 20]], { buildings: [shedAt(22, 26)] });
   session.openChest('b1');
   assert.equal(view().page, BagPage.CHEST);
   const from = store.state.inventory.findIndex((slot) => slot?.itemId === ItemId.WOOD);
   session.choose(from);
   assert.equal(countItem(store.state.inventory, ItemId.WOOD), 0);
-  assert.equal(countItem(store.state.homestead.buildings[0].storage, ItemId.WOOD), 40);
+  assert.equal(countItem(store.state.homestead.buildings[0].storage, ItemId.WOOD), 20);
   session.choose(24);
-  assert.equal(countItem(store.state.inventory, ItemId.WOOD), 40);
+  assert.equal(countItem(store.state.inventory, ItemId.WOOD), 20);
 });
 
 test('as setas andam pela grade e pela lista sem sair dos limites', () => {

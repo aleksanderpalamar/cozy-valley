@@ -24,6 +24,7 @@ test('sem nada por perto, o botão principal usa o item da mão', () => {
     [ItemId.AXE, 'Cortar'],
     [ItemId.PICKAXE, 'Quebrar'],
     [ItemId.FISHING_ROD, 'Pescar'],
+    [ItemId.TURNIP, 'Comer'],
     [ItemId.SHELL, 'Usar'],
     [null, 'Usar'],
   ];

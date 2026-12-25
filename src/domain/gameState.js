@@ -4,6 +4,8 @@ import { createHomestead } from './homestead.js';
 import { createInventory } from './inventory.js';
 import { ItemId } from './items.js';
 import { createLand } from './land.js';
+import { HOME_CHEST } from './loadConfig.js';
+import { MAX_STAMINA } from './staminaConfig.js';
 import { createClock } from './time/clock.js';
 
 export const HOTBAR_SIZE = 12;
@@ -21,6 +23,9 @@ export const createGameState = () => ({
   plots: new Map(),
   inventory: createInventory(INVENTORY_CAPACITY, STARTING_ITEMS),
   selectedSlot: 0,
+  bagLevel: 0,
+  homeChest: createInventory(HOME_CHEST.slots),
+  stamina: MAX_STAMINA,
   economy: createEconomy(),
   quests: {},
   metNpcs: [],

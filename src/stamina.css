@@ -1,0 +1,100 @@
+#stamina {
+  --face: 2px;
+  position: absolute;
+  right: -3px;
+  bottom: calc(100% + 11px);
+  left: -3px;
+  height: 20px;
+  border: 3px solid #83543f;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 3px #3a2a3d;
+  background: #5f3b38;
+  pointer-events: none;
+}
+
+.stamina-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stamina-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#3a2a3d, #3a2a3d) 25% 0 / 2px 100% no-repeat,
+    linear-gradient(#3a2a3d, #3a2a3d) 60% 0 / 2px 100% no-repeat;
+  opacity: 0.45;
+}
+
+.stamina-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(#bddc74 0 3px, #8abf57 3px 9px, #5f9f4c 9px);
+  transition: width 600ms ease-out;
+}
+
+[data-level='medium'] .stamina-fill {
+  background: linear-gradient(#fbe08d 0 3px, #f3bb5d 3px 9px, #e08f45 9px);
+}
+
+[data-level='low'] .stamina-fill {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 5px, rgb(58 42 61 / 35%) 5px 9px),
+    linear-gradient(#f7bb86 0 3px, #cf6458 3px 9px, #a94655 9px);
+}
+
+.stamina-text {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  color: #fff8e2;
+  font: 700 12px/14px ui-monospace, monospace;
+  text-align: center;
+  text-shadow:
+    1px 0 #3a2a3d,
+    -1px 0 #3a2a3d,
+    0 1px #3a2a3d,
+    0 -1px #3a2a3d;
+}
+
+.stamina-face {
+  --frame: 0;
+  position: absolute;
+  bottom: -5px;
+  left: -8px;
+  width: calc(22 * var(--face));
+  height: calc(18 * var(--face));
+  background: var(--faces) calc(-22 * var(--frame) * var(--face)) 0 / calc(66 * var(--face)) auto no-repeat;
+  image-rendering: pixelated;
+}
+
+[data-level='medium'] .stamina-face {
+  --frame: 1;
+}
+
+[data-level='low'] .stamina-face {
+  --frame: 2;
+  animation: weary 2.4s steps(2) infinite;
+}
+
+[data-resting='true'] :is(#hotbar, #touch-controls, #corner, #prompt, #status) {
+  visibility: hidden;
+}
+
+@keyframes weary {
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamina-fill {
+    transition: none;
+  }
+
+  [data-level='low'] .stamina-face {
+    animation: none;
+  }
+}

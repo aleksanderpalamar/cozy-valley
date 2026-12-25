@@ -25,6 +25,7 @@ Node.js 22.12 ou superior.
 | Espaço ou E | Usa o item no tile à frente, conversa com quem está perto, examina, coleta ou usa a porta |
 | I ou B (ou o botão Mochila) | Abre a mochila, a fabricação e a construção; durante a construção, desiste |
 | Q | Troca de página na mochila |
+| C | Come o alimento escolhido na mochila |
 | Clique em um morador | Conversa, se você estiver perto |
 | W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos, na loja e na mochila |
 
@@ -50,7 +51,7 @@ Os controles aparecem sozinhos quando a tela de toque é a entrada principal do 
 O relógio no canto superior esquerdo mostra o dia, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
 
 - **Pausa**: o tempo para no menu inicial, com o menu ou uma janela de confirmação abertos e quando o jogo fica em segundo plano. Com o jogo fechado, nada avança. Conversas, loja e mochila não pausam.
-- **Dormir**: perto da cama, em casa, use **E** ou toque nela. Depois de confirmar, a raposinha acorda às 06:00, e plantas, animais e vegetação seguem o ritmo deles enquanto isso.
+- **Descansar**: perto da cama, em casa, use **E** ou toque nela. Dá para cochilar 5, 10 ou 30 minutos, descansar 1 hora ou dormir até as 06:00, sempre no tempo do vale. Cada opção mostra quando a raposinha acorda e quanta energia recupera; plantas, animais e vegetação seguem o ritmo deles enquanto isso.
 - **Sem pressa**: ninguém desmaia nem perde nada por ficar acordado. A noite também é boa para passear.
 - **Peixes**: cada espécie tem seu período, e toda água tem peixe a qualquer hora.
 
@@ -76,6 +77,24 @@ Uma porta fechada diz quando volta a abrir. Quem já está dentro pode sair quan
 
 As falas podem depender do período (`periods`), do que o morador está fazendo (`doing`) e do dia (`fromDay`), em `src/domain/conditions.js`.
 
+## Energia e carga
+
+A barra acima dos itens mostra a **energia**, de 0 a 100. A carinha, as listras e o número mudam junto com a cor.
+
+- **O que cansa**: o passar das horas, os golpes de ferramenta, a pesca, a construção e andar com a mochila pesada. Plantar, colher, conversar e fabricar não cansam. Uma ação que não deu certo não gasta nada.
+- **Pouca energia**: os esforços mais pesados param primeiro. Andar, conversar, comer e mexer na mochila é sempre possível. Ninguém desmaia nem perde nada.
+- **Recuperar**: descanse na cama ou coma verduras, ovos, cogumelos e peixes, com o item na mão ou pelo botão **Comer** da mochila.
+- **Peso**: cada item tem o seu, e a mochila aguenta 60 kg. A partir da metade, a raposinha anda aos poucos mais devagar e se cansa mais. No limite, o que não couber fica onde está.
+- **Baús**: o da casa tem 20 espaços e guarda até 200 kg; o de cada galpão, 24 espaços e 400 kg. Quando a mochila começa a pesar, o jogo avisa e lembra do baú.
+
+### Ajustar energia e carga
+
+- `src/domain/itemWeights.js`: peso de cada item, em gramas.
+- `src/domain/loadConfig.js`: limite da mochila por nível (`BAG_CAPACITIES`), baú da casa, velocidade e esforço conforme a carga. O limite do galpão fica em `src/domain/structures.js`.
+- `src/domain/staminaConfig.js`: consumo por hora e por atividade, energia mínima de cada esforço e recuperação no descanso.
+- `src/domain/foods.js`: energia de cada alimento.
+- `src/domain/rest.js`: opções de descanso (`REST_CHOICES`).
+
 ## Cultivo
 
 1. Prepare a terra do canteiro com a enxada.
@@ -100,13 +119,13 @@ São nove espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 - Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar o primeiro machado, a primeira picareta e a vara. O Bento também vende as três.
 - O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
 - Na fazenda, o que você limpa continua limpo e vira terra cultivável. Fora dela, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
-- Receitas ficam em **Mochila → Fabricar**. Faltando material ou espaço, nada é consumido.
+- Receitas ficam em **Mochila → Fabricar**. Faltando material, espaço ou fôlego para carregar, nada é consumido.
 
 ## Construção e animais
 
 - **Mochila → Construir** mostra cerca, portão, galpão e galinheiro. A prévia fica verde onde dá para construir e vermelha onde não dá, com o motivo.
 - O machado desmonta uma construção vazia e devolve o material.
-- O **galpão** tem baú e bancada. O **galinheiro** abriga até quatro galinhas, vendidas pelo Bento.
+- O **galpão** tem baú e bancada, e a casa tem um baú menor desde o começo. O **galinheiro** abriga até quatro galinhas, vendidas pelo Bento.
 - Galinha alimentada bota um ovo no ninho. Sem ração, ela só espera: nenhum animal adoece ou vai embora.
 
 ### Ampliar o catálogo
@@ -166,7 +185,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
-Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia e a hora ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
+Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora e a energia ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
 O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
@@ -222,6 +241,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/domain/time`: relógio, períodos, luz do dia e passagem do tempo por todos os sistemas.
 - `src/time`: cronômetro real que move o relógio e respeita as pausas.
 - `src/rest`: a cama e o descanso.
+- `src/eating` e `src/stamina`: comer com o item na mão e avisos de cansaço e peso.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
 - `src/saves`: formato, validação, migração e gravação da partida.
@@ -231,4 +251,4 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/gameStore.js`: estado único do jogo.
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
-- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34), controles de toque (`controls.png`) e relógio (`clock.png`).
+- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34), controles de toque (`controls.png`), relógio (`clock.png`), carinhas da energia (`faces.png`) e raposinha dormindo (`rest.png`).

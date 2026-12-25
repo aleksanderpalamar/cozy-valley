@@ -1,10 +1,10 @@
 #bag {
   position: fixed;
-  bottom: 122px;
+  bottom: 152px;
   left: 50%;
   box-sizing: border-box;
   width: min(720px, calc(100vw - 24px));
-  max-height: calc(100vh - 150px);
+  max-height: calc(100vh - 180px);
   padding: 12px 16px;
   overflow: auto;
   transform: translateX(-50%);
@@ -80,7 +80,7 @@
 .bag-slot {
   position: relative;
   display: grid;
-  height: 44px;
+  height: 56px;
   padding: 0;
   place-items: center;
   border: 2px solid #a9744a;
@@ -140,8 +140,8 @@
 
 @media (max-width: 660px) {
   #bag {
-    bottom: 176px;
-    max-height: calc(100vh - 204px);
+    bottom: 206px;
+    max-height: calc(100vh - 234px);
     padding: 10px;
   }
 
@@ -151,6 +151,6 @@
   }
 
   .bag-slot {
-    height: 40px;
+    height: 54px;
   }
 }

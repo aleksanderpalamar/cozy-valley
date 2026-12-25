@@ -27,6 +27,9 @@ export const minutesSince = ({ minutes }, startsAt) =>
 export const timeUntil = ({ minutes }, target) =>
   (minutes < target ? target - minutes : target - minutes + DAY_MINUTES) * GAME_MINUTE;
 
+export const timeBetween = (from, to) =>
+  ((to.day - from.day) * DAY_MINUTES + to.minutes - from.minutes) * GAME_MINUTE;
+
 export const formatTime = (minutes) =>
   `${padded(Math.floor(minutes / HOUR_MINUTES))}:${padded(Math.floor(minutes % HOUR_MINUTES))}`;
 

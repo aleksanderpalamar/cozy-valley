@@ -1,8 +1,9 @@
 import { earnCoins } from './commerce.js';
 import { findBuilding, updateBuilding } from './construction.js';
 import { FailureReason, failure } from './failureReason.js';
-import { addItem, countItem, removeItem } from './inventory.js';
+import { countItem, removeItem } from './inventory.js';
 import { SPECIES } from './livestock.js';
+import { pickUp } from './load.js';
 import { STRUCTURES } from './structures.js';
 
 const PRODUCTS_PER_COLLECTION = 1;
@@ -61,7 +62,7 @@ export const collectProduct = (state, animalId) => {
   if (!animal?.hasProduct) return failure(FailureReason.NOTHING_READY);
 
   const { product } = SPECIES[animal.speciesId];
-  const addition = addItem(state.inventory, product, PRODUCTS_PER_COLLECTION);
+  const addition = pickUp(state, [{ itemId: product, quantity: PRODUCTS_PER_COLLECTION }]);
   if (!addition.ok) return addition;
   const next = animals.map((other) => (other === animal ? { ...other, hasProduct: false } : other));
   return {

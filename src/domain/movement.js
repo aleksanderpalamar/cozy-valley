@@ -28,7 +28,8 @@ const resolveFacing = (x, y, currentFacing) => {
   return horizontal ?? vertical ?? currentFacing;
 };
 
-export const resolveMotion = (intent, currentFacing) => {
+export const resolveMotion = (intent, currentFacing, pace = 1) => {
+  const speed = WALK_SPEED * pace;
   const x = resolveAxis(intent.left, intent.right);
   const y = resolveAxis(intent.up, intent.down);
   const length = Math.hypot(x, y);
@@ -38,7 +39,7 @@ export const resolveMotion = (intent, currentFacing) => {
   }
 
   return {
-    velocity: { x: (x / length) * WALK_SPEED, y: (y / length) * WALK_SPEED },
+    velocity: { x: (x / length) * speed, y: (y / length) * speed },
     facing: resolveFacing(x, y, currentFacing),
     activity: Activity.WALKING,
   };

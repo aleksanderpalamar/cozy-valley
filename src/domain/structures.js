@@ -23,6 +23,7 @@ const structure = ({
   interiorId = null,
   doorColumn = null,
   storageSlots = 0,
+  storageWeight = 0,
   stalls = 0,
   troughSize = 0,
 }) =>
@@ -38,6 +39,7 @@ const structure = ({
     interiorId,
     doorColumn,
     storageSlots,
+    storageWeight,
     stalls,
     troughSize,
   });
@@ -60,6 +62,7 @@ export const STRUCTURES = Object.freeze({
     interiorId: RegionId.SHED,
     doorColumn: 2,
     storageSlots: 24,
+    storageWeight: 400_000,
   }),
   [StructureKind.COOP]: structure({
     prop: Prop.COOP,

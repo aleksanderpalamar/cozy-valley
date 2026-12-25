@@ -10,6 +10,8 @@ import { plotKey } from '../domain/plots.js';
 import { PointId } from '../domain/points.js';
 import { QuestId, QuestStatus } from '../domain/quests.js';
 import { RegionId } from '../domain/regions.js';
+import { BAG_CAPACITIES, HOME_CHEST } from '../domain/loadConfig.js';
+import { MAX_STAMINA } from '../domain/staminaConfig.js';
 import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isCount, isDuration, isKnown, isRecord, isSlotList } from './schemaChecks.js';
@@ -91,6 +93,11 @@ export const isValidSaveData = (data) =>
   isSlotList(data.inventory, INVENTORY_CAPACITY) &&
   isCount(data.selectedSlot) &&
   data.selectedSlot < HOTBAR_SIZE &&
+  isCount(data.bagLevel) &&
+  data.bagLevel < BAG_CAPACITIES.length &&
+  isSlotList(data.homeChest, HOME_CHEST.slots) &&
+  isDuration(data.stamina) &&
+  data.stamina <= MAX_STAMINA &&
   isCount(data.balance) &&
   isPlotList(data.plots) &&
   isQuestLog(data.quests) &&

@@ -25,6 +25,7 @@ const setUp = ({
       onTurn: listenTo('turn'),
       onBag: listenTo('bag'),
       onNextPage: listenTo('page'),
+      onEat: listenTo('eat'),
     },
     {
       farming: { selectSlot: record('slot') },

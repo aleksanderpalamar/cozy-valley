@@ -1,5 +1,7 @@
 import { FailureReason, failure } from './failureReason.js';
 import { MAX_STACK, addItem, countRoom } from './inventory.js';
+import { ITEM_WEIGHTS } from './itemWeights.js';
+import { weighSlots } from './load.js';
 
 const leftover = (slot, moved) =>
   slot.quantity > moved ? { ...slot, quantity: slot.quantity - moved } : null;
@@ -21,13 +23,19 @@ export const swapSlots = (slots, from, to) => {
   return replaceSlots(slots, { [from]: first, [to]: second });
 };
 
-export const moveStack = (from, to, index) => {
+const countBearable = (slots, itemId, capacity) =>
+  Math.max(0, Math.floor((capacity - weighSlots(slots)) / ITEM_WEIGHTS[itemId]));
+
+export const moveStack = (from, to, index, capacity = Infinity) => {
   const slot = from[index] ?? null;
   if (slot === null) return failure(FailureReason.NOT_ENOUGH_ITEMS);
-  const moved = Math.min(slot.quantity, countRoom(to, slot.itemId));
-  if (moved === 0) return failure(FailureReason.INVENTORY_FULL);
+  const room = countRoom(to, slot.itemId);
+  if (room === 0) return failure(FailureReason.INVENTORY_FULL);
+  const moved = Math.min(slot.quantity, room, countBearable(to, slot.itemId, capacity));
+  if (moved === 0) return failure(FailureReason.TOO_HEAVY);
   return {
     ok: true,
+    moved,
     from: replaceSlots(from, { [index]: leftover(slot, moved) }),
     to: addItem(to, slot.itemId, moved).inventory,
   };

@@ -5,6 +5,7 @@ import { createHotbar } from './hotbar.js';
 import { createPanel } from './panel.js';
 import { createPrompt } from './prompt.js';
 import { createQuestTracker } from './questTracker.js';
+import { createStaminaBar } from './staminaBar.js';
 import { createTouchControls } from './touchControls.js';
 import { createWallet } from './wallet.js';
 
@@ -13,15 +14,20 @@ export const createHud = (root) => {
   root.body.style.setProperty('--villagers', `url("${ASSETS_PATH}/villagers.png")`);
   root.body.style.setProperty('--controls', `url("${ASSETS_PATH}/controls.png")`);
   root.body.style.setProperty('--clock', `url("${ASSETS_PATH}/clock.png")`);
+  root.body.style.setProperty('--faces', `url("${ASSETS_PATH}/faces.png")`);
   root.body.style.setProperty('--player', `url("${ASSETS_PATH}/player.png")`);
 
   return {
+    showResting(isResting) {
+      root.body.dataset.resting = String(isResting);
+    },
     bag: createBag(root.querySelector('#bag'), root.querySelector('#bag-button')),
     clock: createClockView(root.querySelector('#clock')),
     hotbar: createHotbar(root.querySelector('#hotbar')),
     panel: createPanel(root.querySelector('#panel')),
     prompt: createPrompt(root.querySelector('#prompt')),
     questTracker: createQuestTracker(root.querySelector('#quests')),
+    stamina: createStaminaBar(root.querySelector('#stamina')),
     touchControls: createTouchControls(root),
     wallet: createWallet(root.querySelector('#wallet')),
   };

@@ -6,9 +6,11 @@ import { SPECIES, SpeciesId } from '../src/domain/livestock.js';
 import { MOISTURE_MS, isMature } from '../src/domain/plots.js';
 import { StructureKind } from '../src/domain/structures.js';
 import { describeClock } from '../src/domain/time/clock.js';
-import { passTime, sleepUntilMorning } from '../src/domain/time/passTime.js';
+import { restUntil } from '../src/domain/rest.js';
+import { findNextMorning, passTime } from '../src/domain/time/passTime.js';
 import { GAME_MINUTE, atTime } from '../src/domain/time/timeConfig.js';
 
+const sleepUntilMorning = (state) => restUntil(state, findNextMorning(state.clock));
 const HOUR = 60 * GAME_MINUTE;
 const crop = (cropId, growthMs = 0) => ({ moistureMs: MOISTURE_MS, crop: { cropId, growthMs } });
 const evening = (changes = {}) => ({

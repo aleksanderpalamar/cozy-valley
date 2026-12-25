@@ -5,7 +5,11 @@ import {
   moveBuilding,
   resolveAnchor,
 } from '../domain/construction.js';
+import { withEffort } from '../domain/stamina.js';
+import { Effort } from '../domain/staminaConfig.js';
 import { STRUCTURES } from '../domain/structures.js';
+
+const effortOf = (kind) => (STRUCTURES[kind].interiorId === null ? Effort.ASSEMBLE : Effort.RAISE);
 
 export const createBuildingSession = ({ map, store, player, presenter }) => {
   let plan = null;
@@ -64,7 +68,8 @@ export const createBuildingSession = ({ map, store, player, presenter }) => {
     update,
     confirm() {
       const place = plan.buildingId === null ? build : moveBuilding;
-      const result = place(store.state, placementOf(plan));
+      const placed = place(store.state, placementOf(plan));
+      const result = withEffort(store.state, placed, effortOf(plan.kind));
       if (!result.ok) {
         presenter.showFailure(result.reason);
         return;

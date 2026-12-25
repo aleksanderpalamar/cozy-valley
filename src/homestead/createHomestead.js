@@ -1,4 +1,5 @@
 import { BagPage } from '../bag/bagSession.js';
+import { HOME_CHEST_ID } from '../domain/chests.js';
 import { findBuilding } from '../domain/construction.js';
 import { FixtureId, findFixtures } from '../domain/fixtures.js';
 import { collectProduct, fillTrough, findResidents, isHungry } from '../domain/husbandry.js';
@@ -85,7 +86,7 @@ export const createHomestead = (scene, context) => {
     useFixture(fixture) {
       switch (fixture.fixtureId) {
         case FixtureId.CHEST:
-          return bag.openChest(buildingId);
+          return bag.openChest(buildingId ?? HOME_CHEST_ID);
         case FixtureId.WORKBENCH:
           return bag.open(BagPage.CRAFT);
         case FixtureId.BED:

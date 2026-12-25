@@ -16,14 +16,14 @@
 }
 
 #panel {
-  bottom: 122px;
+  bottom: 152px;
   left: 50%;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 10px 16px;
   box-sizing: border-box;
   width: min(660px, calc(100vw - 24px));
-  max-height: calc(100vh - 150px);
+  max-height: calc(100vh - 180px);
   padding: 14px 16px;
   overflow: auto;
   transform: translateX(-50%);
@@ -177,7 +177,7 @@
 
 #prompt {
   position: fixed;
-  bottom: 118px;
+  bottom: 148px;
   left: 50%;
   max-width: calc(100vw - 32px);
   padding: 8px 16px;
@@ -193,7 +193,7 @@
 }
 
 #prompt:not([hidden]) ~ #status {
-  bottom: 176px;
+  bottom: 206px;
 }
 
 @media (max-width: 660px) {
@@ -205,15 +205,15 @@
 
   #status,
   #prompt {
-    bottom: 172px;
+    bottom: 202px;
   }
 
   #panel {
-    bottom: 176px;
-    max-height: calc(100vh - 204px);
+    bottom: 206px;
+    max-height: calc(100vh - 234px);
   }
 
   #prompt:not([hidden]) ~ #status {
-    bottom: 230px;
+    bottom: 260px;
   }
 }

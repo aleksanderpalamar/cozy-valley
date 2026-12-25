@@ -11,7 +11,7 @@ export const createBag = (scene, { regionId, store, hud, canOpen, building, onBu
     if (session.isOpen() || canOpen()) session.toggle();
   };
 
-  hud.bag.bind({ onToggle: toggle, onPage: session.open, onChoose: session.choose });
+  hud.bag.bind({ onToggle: toggle, onPage: session.open, onChoose: session.choose, onEat: session.eat });
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, session.close);
   return { ...session, toggle };
 };

@@ -1,7 +1,8 @@
 import { CROPS, CropId } from './crops.js';
 import { FailureReason, failure } from './failureReason.js';
-import { addItem, removeItem } from './inventory.js';
+import { removeItem } from './inventory.js';
 import { ItemId } from './items.js';
+import { pickUp } from './load.js';
 import { MOISTURE_MS, createPlot, isMature, isWet, plotKey } from './plots.js';
 
 export const FarmAction = Object.freeze({
@@ -57,9 +58,9 @@ const plant = (cropId) => (context) => {
 };
 
 const harvest = (context) => {
-  const { plot, inventory } = context;
+  const { plot } = context;
   const { produce } = CROPS[plot.crop.cropId];
-  const addition = addItem(inventory, produce, HARVEST_QUANTITY);
+  const addition = pickUp(context, [{ itemId: produce, quantity: HARVEST_QUANTITY }]);
   if (!addition.ok) return addition;
   return success(context, FarmAction.HARVEST, { ...plot, crop: null }, {
     inventory: addition.inventory,
@@ -76,9 +77,9 @@ const ITEM_USES = Object.freeze({
   [ItemId.RADISH_SEEDS]: plant(CropId.RADISH),
 });
 
-export const applyItem = ({ plots, inventory, itemId, target, isTillable }) => {
+export const applyItem = ({ plots, inventory, bagLevel, itemId, target, isTillable }) => {
   const plot = isTillable(target) ? (plots.get(plotKey(target)) ?? null) : null;
-  const context = { plots, inventory, itemId, target, isTillable, plot };
+  const context = { plots, inventory, bagLevel, itemId, target, isTillable, plot };
 
   if (plot && isMature(plot)) return harvest(context);
   if (itemId === null) return failure(FailureReason.NOTHING_SELECTED);

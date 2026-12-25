@@ -29,6 +29,7 @@ const CONFIRM_KEY = 'ENTER';
 const CANCEL_KEY = 'ESC';
 const BAG_KEYS = Object.freeze(['I', 'B']);
 const NEXT_PAGE_KEY = 'Q';
+const EAT_KEY = 'C';
 
 const createOnceHandler = (listener) => {
   const handledEvents = new WeakSet();
@@ -68,6 +69,7 @@ export const createKeyboardInput = (scene) => {
     },
     onBag: (listener) => onPress(BAG_KEYS, listener),
     onNextPage: (listener) => onPress([NEXT_PAGE_KEY], listener),
+    onEat: (listener) => onPress([EAT_KEY], listener),
     onSelectSlot: (listener) =>
       SLOT_KEYS.forEach((codes, slot) => onPress([codes].flat(), () => listener(slot))),
     readIntent: () =>

@@ -38,5 +38,9 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.NO_FEED]: 'Você está sem ração.',
   [FailureReason.TROUGH_FULL]: 'O comedouro já está cheio.',
   [FailureReason.NOTHING_READY]: 'Ainda não tem ovo aqui.',
+  [FailureReason.TOO_HEAVY]: 'Ficaria pesado demais. Que tal guardar algo no baú de casa?',
+  [FailureReason.CHEST_TOO_HEAVY]: 'O baú não aguenta mais peso.',
+  [FailureReason.TOO_TIRED]: 'Estou cansada demais para isso. Um cochilo ou um lanche ajudam.',
+  [FailureReason.NOT_HUNGRY]: 'Estou cheia de energia! Melhor guardar para depois.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

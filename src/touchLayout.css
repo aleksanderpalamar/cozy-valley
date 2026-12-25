@@ -5,7 +5,8 @@
   --safe-bottom: env(safe-area-inset-bottom);
   --safe-left: env(safe-area-inset-left);
   --hotbar-slot: clamp(44px, calc((100vw - 58px) / 6), 52px);
-  --hotbar-height: calc(2 * var(--hotbar-slot) + 21px);
+  --stamina-height: 30px;
+  --hotbar-height: calc(2 * var(--hotbar-slot) + 21px + var(--stamina-height));
   --controls-bottom: calc(var(--hotbar-height) + var(--edge) + 20px + var(--safe-bottom));
   --message-bottom: calc(var(--controls-bottom) + 188px);
 }
@@ -71,7 +72,7 @@
 }
 
 [data-controls='touch'] .bag-slot {
-  height: 46px;
+  height: 56px;
 }
 
 [data-controls='touch'] .bag-header {
@@ -113,7 +114,7 @@
 
 @media (min-width: 960px) {
   [data-controls='touch'] {
-    --hotbar-height: calc(var(--hotbar-slot) + 18px);
+    --hotbar-height: calc(var(--hotbar-slot) + 18px + var(--stamina-height));
   }
 
   [data-controls='touch'][data-screen='game'] #hotbar {

@@ -1,5 +1,6 @@
 import { createBag } from '../bag/createBag.js';
 import { createBuilding } from '../building/createBuilding.js';
+import { createEating } from '../eating/createEating.js';
 import { createExploration } from '../exploration/createExploration.js';
 import { createFarming } from '../farming/createFarming.js';
 import { createFishing } from '../fishing/createFishing.js';
@@ -7,6 +8,7 @@ import { createHarvesting } from '../harvesting/createHarvesting.js';
 import { createHomestead } from '../homestead/createHomestead.js';
 import { createDialogs } from '../hud/dialogs.js';
 import { createRest } from '../rest/createRest.js';
+import { createFatigueNotices } from '../stamina/fatigueNotices.js';
 import { createVillage } from '../village/createVillage.js';
 import { createDoorsView } from '../world/doorsView.js';
 
@@ -23,6 +25,7 @@ export const createGameplay = (scene, context) => {
   const village = createVillage(scene, { ...context, isBusy });
   const exploration = createExploration(scene, context);
   const harvesting = createHarvesting(scene, context);
+  const eating = createEating(scene, { ...context, farming });
   const fishing = createFishing(scene, context);
   const building = createBuilding(scene, context);
   const bag = createBag(scene, {
@@ -39,6 +42,7 @@ export const createGameplay = (scene, context) => {
   const doors = createDoorsView(scene, context);
   dialogs = createDialogs([village.session, exploration.session, bag, rest, fishing.session]);
   hud.panel.onChoose(dialogs.choose);
+  const fatigue = createFatigueNotices({ ...context, isBusy });
 
   return {
     farming,
@@ -50,8 +54,9 @@ export const createGameplay = (scene, context) => {
     homestead,
     doors,
     dialogs,
+    fatigue,
     gate,
     isBusy,
-    tools: createTools([fishing, harvesting, farming]),
+    tools: createTools([fishing, harvesting, eating, farming]),
   };
 };

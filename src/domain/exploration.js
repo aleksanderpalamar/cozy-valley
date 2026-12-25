@@ -1,5 +1,5 @@
 import { FailureReason, failure } from './failureReason.js';
-import { addItem } from './inventory.js';
+import { pickUp } from './load.js';
 import { POINTS, resolvePage } from './points.js';
 
 const ITEMS_PER_FIND = 1;
@@ -41,7 +41,7 @@ export const inspectPoint = (state, pointId) => {
   const explored = learnFacts(markInspected(state, pointId), facts);
   if (itemId === null) return { ok: true, state: explored, text, newFacts, itemId };
 
-  const addition = addItem(state.inventory, itemId, ITEMS_PER_FIND);
+  const addition = pickUp(state, [{ itemId, quantity: ITEMS_PER_FIND }]);
   if (!addition.ok) return addition;
   return {
     ok: true,
@@ -56,7 +56,7 @@ export const isGathered = ({ exploration }, spotId) => spotId in exploration.gat
 
 export const gather = (state, { spotId, itemId, respawnMs }) => {
   if (isGathered(state, spotId)) return failure(FailureReason.ALREADY_GATHERED);
-  const addition = addItem(state.inventory, itemId, ITEMS_PER_FIND);
+  const addition = pickUp(state, [{ itemId, quantity: ITEMS_PER_FIND }]);
   if (!addition.ok) return addition;
   const gathered = { ...state.exploration.gathered, [spotId]: respawnMs };
   return {

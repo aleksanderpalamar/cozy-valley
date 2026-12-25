@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { EffectFrame, PLAYER_FRAME, TextureKey } from '../assets.js';
 import { FEET_CENTER_OFFSET_Y, tilesUnderFeet, toLocation, toPixels } from '../domain/location.js';
-import { resolveMotion } from '../domain/movement.js';
+import { Activity, resolveMotion } from '../domain/movement.js';
 import { resolveTarget } from '../domain/targeting.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { Depth } from '../scenes/depth.js';
@@ -27,6 +27,7 @@ export class Player {
     registerPlayerAnimations(scene.anims);
     this.input = input;
     this.facing = arrival.facing;
+    this.isWalking = false;
     this.shadow = scene.add
       .image(0, 0, TextureKey.PROPS, EffectFrame.SHADOW)
       .setAlpha(SHADOW_ALPHA)
@@ -36,11 +37,18 @@ export class Player {
   }
 
   update() {
-    const { velocity, facing, activity } = resolveMotion(this.input.readIntent(), this.facing);
+    const pace = this.input.readPace();
+    const { velocity, facing, activity } = resolveMotion(
+      this.input.readIntent(),
+      this.facing,
+      pace,
+    );
 
     this.facing = facing;
+    this.isWalking = activity === Activity.WALKING;
     this.sprite.setVelocity(velocity.x, velocity.y);
     this.sprite.play(animationKey(activity, facing), true);
+    this.sprite.anims.timeScale = this.isWalking ? pace : 1;
   }
 
   face(direction) {

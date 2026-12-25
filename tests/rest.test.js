@@ -8,18 +8,18 @@ import { RegionId } from '../src/domain/regions.js';
 import { TapKind, resolveTap } from '../src/domain/tapTarget.js';
 import { atTime } from '../src/domain/time/timeConfig.js';
 import { createGameStore } from '../src/gameStore.js';
-import { createRestSession } from '../src/rest/restSession.js';
+import { createRestSession, greetWaking } from '../src/rest/restSession.js';
 
 const bedsIn = (regionId) =>
   findFixtures(regionMapOf(regionId), regionId).filter(({ fixtureId }) => fixtureId === FixtureId.BED);
 
-const setUp = (clock) => {
-  const store = createGameStore({ ...createGameState(), clock });
-  const seen = { panels: [], sleeps: 0 };
+const setUp = (clock, stamina = 20) => {
+  const store = createGameStore({ ...createGameState(), clock, stamina });
+  const seen = { panels: [], rests: [] };
   const session = createRestSession({
     store,
     render: (panel) => seen.panels.push(panel),
-    onSleep: () => (seen.sleeps += 1),
+    onRest: (rest) => seen.rests.push(rest),
   });
   return { store, session, seen, panel: () => seen.panels.at(-1) };
 };
@@ -56,24 +56,51 @@ test('no toque, qualquer parte da cama responde a quem está ao lado', () => {
   });
 });
 
-test('deitar pede confirmação e conta quando a raposinha vai acordar', () => {
+test('antes de confirmar, a cama mostra a hora, o despertar e a energia de cada descanso', () => {
   const { session, seen, panel } = setUp({ day: 4, minutes: atTime(21, 40) });
   session.open();
-  assert.match(panel().text, /21:40/);
-  assert.match(panel().text, /06:00 do dia 5/);
-  assert.equal(seen.sleeps, 0);
-  session.confirm();
-  assert.equal(seen.sleeps, 1);
-  assert.equal(session.isOpen(), false);
+  assert.match(panel().text, /21:40 do dia 4/);
+  assert.match(panel().text, /energia está em 20/);
+  const rests = panel().options.slice(0, -1);
+  assert.deepEqual(
+    rests.map(({ label }) => label),
+    [
+      'Cochilar 5 minutos',
+      'Cochilar 10 minutos',
+      'Cochilar 30 minutos',
+      'Descansar 1 hora',
+      'Dormir até as 06:00',
+    ],
+  );
+  assert.equal(rests[2].detail, 'acorda 22:10, dia 4 · +6 de energia');
+  assert.equal(rests[4].detail, 'acorda 06:00, dia 5 · +80 de energia');
+  assert.equal(seen.rests.length, 0);
 });
 
-test('de madrugada ela acorda no mesmo dia, e desistir não avança nada', () => {
-  const { store, session, seen, panel } = setUp({ day: 4, minutes: atTime(2) });
+test('cada confirmação pede um descanso só, mesmo com toques repetidos', () => {
+  const { store, session, seen } = setUp({ day: 4, minutes: atTime(21, 40) });
   const before = store.state;
   session.open();
-  assert.match(panel().text, /06:00 do dia 4/);
-  session.choose(1);
-  assert.equal(seen.sleeps, 0);
+  session.choose(3);
+  session.choose(3);
+  session.confirm();
+  assert.deepEqual(seen.rests, [{ minutes: 60, wakesAt: { day: 4, minutes: atTime(22, 40) } }]);
   assert.equal(session.isOpen(), false);
   assert.equal(store.state, before);
+});
+
+test('desistir de deitar não avança nada', () => {
+  const { store, session, seen } = setUp({ day: 4, minutes: atTime(2) });
+  const before = store.state;
+  session.open();
+  session.choose(5);
+  assert.equal(seen.rests.length, 0);
+  assert.equal(session.isOpen(), false);
+  assert.equal(store.state, before);
+});
+
+test('ao acordar, a raposinha comenta a hora ou o dia novo', () => {
+  const wakesAt = { day: 5, minutes: atTime(6) };
+  assert.match(greetWaking({ minutes: null, wakesAt }), /dia 5/);
+  assert.match(greetWaking({ minutes: 30, wakesAt }), /06:00/);
 });

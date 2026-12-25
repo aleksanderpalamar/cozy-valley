@@ -9,6 +9,7 @@ export const INPUT_EVENTS = Object.freeze([
   'onTurn',
   'onBag',
   'onNextPage',
+  'onEat',
   'onSelectSlot',
 ]);
 

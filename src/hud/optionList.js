@@ -12,6 +12,7 @@ const createOptionButton = (option, isSelected, onPress) => {
   button.append(createElement('span', 'panel-label', label));
   if (owned !== undefined) button.append(createElement('span', 'panel-owned', `×${owned}`));
   if (price !== undefined) button.append(createElement('span', 'panel-price', `${price}`));
+  if (option.detail) button.append(createElement('span', 'panel-detail', option.detail));
   if (ingredients) button.append(createIngredientList(ingredients));
   return button;
 };

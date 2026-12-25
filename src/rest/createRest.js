@@ -3,10 +3,10 @@ import { createRestSession } from './restSession.js';
 
 const SPEAKER = Object.freeze({ name: 'Sua cama', role: 'Casa da raposinha' });
 
-export const createRest = (scene, { hud, store, onSleep }) => {
+export const createRest = (scene, { hud, store, onRest }) => {
   const session = createRestSession({
     store,
-    onSleep,
+    onRest,
     render: (panel) => hud.panel.render(panel && { ...panel, speaker: SPEAKER }),
   });
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, session.close);

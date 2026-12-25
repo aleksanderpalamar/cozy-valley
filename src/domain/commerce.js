@@ -1,6 +1,7 @@
 import { FailureReason, failure } from './failureReason.js';
-import { addItem, removeItem } from './inventory.js';
+import { removeItem } from './inventory.js';
 import { ItemId } from './items.js';
+import { pickUp } from './load.js';
 import { isAlreadyOwned } from './tools.js';
 
 const STARTING_BALANCE = 30;
@@ -60,7 +61,7 @@ export const buyItem = (state, itemId) => {
   if (isAlreadyOwned(state.inventory, itemId)) return failure(FailureReason.ALREADY_OWNED);
   if (state.economy.balance < price) return failure(FailureReason.NOT_ENOUGH_COINS);
 
-  const addition = addItem(state.inventory, itemId, 1);
+  const addition = pickUp(state, [{ itemId, quantity: 1 }]);
   return addition.ok ? settle(state, addition.inventory, price, -price) : addition;
 };
 

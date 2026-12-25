@@ -19,6 +19,7 @@ import { createSaves } from './saves/createSaves.js';
 import { BootScene } from './scenes/BootScene.js';
 import { watchCanvasSize } from './scenes/fitCanvas.js';
 import { RegionScene } from './scenes/RegionScene.js';
+import { RestScene } from './scenes/RestScene.js';
 import { SceneKey } from './scenes/sceneKeys.js';
 import { switchScene } from './scenes/switchScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
@@ -64,7 +65,8 @@ const stopwatch = createStopwatch({ now: () => performance.now() });
 const timekeeper = createTimekeeper({
   store,
   stopwatch,
-  isRunning: () => saves.isPlaying() && !dialog.isOpen && !document.hidden,
+  isRunning: () =>
+    saves.isPlaying() && !dialog.isOpen && !document.hidden && !game.scene.isActive(SceneKey.REST),
 });
 const services = { status, hud, store, controls, viewport, timekeeper, createInput };
 
@@ -92,6 +94,7 @@ const game = new Phaser.Game({
     new BootScene({ status }),
     new TitleScene({ status, viewport, chooseTrip: saves.chooseTrip }),
     new TravelScene(),
+    new RestScene({ store, hud }),
     ...Object.values(RegionId).map((regionId) => new RegionScene(regionId, services)),
   ],
 });

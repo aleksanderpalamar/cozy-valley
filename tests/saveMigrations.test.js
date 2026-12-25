@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CropId } from '../src/domain/crops.js';
+import { ItemId } from '../src/domain/items.js';
+import { resolvePace } from '../src/domain/pace.js';
+import { isValidSaveData } from '../src/saves/saveSchema.js';
 import { NpcId } from '../src/domain/npcs.js';
 import { MOISTURE_MS, isMature, resolveStage } from '../src/domain/plots.js';
 import { describeClock } from '../src/domain/time/clock.js';
@@ -69,8 +72,13 @@ const LEGACY_PLOTS = [
 ];
 const LEGACY_ROUTINE = { x: 744, y: 264, stopIndex: 0, restMs: 10, facing: 'down', activity: 'idle' };
 
+const versionFourData = () => {
+  const { stamina, bagLevel, homeChest, ...data } = captureSaveData(createAdvancedState());
+  return data;
+};
+
 const versionThreeData = () => {
-  const { clock, ...data } = captureSaveData(createAdvancedState());
+  const { clock, ...data } = versionFourData();
   return { ...data, plots: LEGACY_PLOTS, routines: { [NpcId.TICO]: LEGACY_ROUTINE } };
 };
 
@@ -110,4 +118,24 @@ test('as plantas antigas mantêm o estágio e a umidade na nova escala de tempo'
   assert.equal(turnip.moistureMs, MOISTURE_MS / 2);
   assert.equal(isMature(pumpkin), true);
   assert.deepEqual(wetSoil, { column: 30, row: 10, moistureMs: MOISTURE_MS, crop: null });
+});
+
+test('um save da versão 4 ganha energia cheia e o baú de casa, sem perder itens pesados', () => {
+  const heavy = Array(24).fill({ itemId: ItemId.STONE, quantity: 99 });
+  const codec = createSaveCodec({ version: 4, migrations: {}, isValid: () => true });
+  const sealed = codec.seal({ data: { ...versionFourData(), inventory: heavy }, revision: 1, savedAt: 1 });
+  const { save } = createSaveCodec({ version: SAVE_VERSION, migrations: SAVE_MIGRATIONS, isValid: isValidSaveData }).open(sealed);
+  const state = restoreGameState(save.data);
+  assert.equal(state.stamina, 100);
+  assert.deepEqual(state.homeChest, Array(20).fill(null));
+  assert.deepEqual(state.inventory, heavy);
+  assert.ok(resolvePace(state) >= 0.4);
+});
+
+test('energia, baú e peso inválidos são recusados', () => {
+  const data = captureSaveData(createAdvancedState());
+  assert.equal(isValidSaveData(data), true);
+  [{ stamina: 101 }, { stamina: -1 }, { stamina: null }, { homeChest: [] }, { bagLevel: 9 }].forEach(
+    (changes) => assert.equal(isValidSaveData({ ...data, ...changes }), false, JSON.stringify(changes)),
+  );
 });

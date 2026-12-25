@@ -1,11 +1,16 @@
-import { checkCosts, findBuilding, updateBuilding } from '../domain/construction.js';
+import { findChest } from '../domain/chests.js';
+import { checkCosts } from '../domain/construction.js';
 import { craft } from '../domain/crafting.js';
 import { FailureReason, failure } from '../domain/failureReason.js';
+import { FOODS, eat } from '../domain/foods.js';
+import { capacityOf, describeLoad } from '../domain/load.js';
 import { PROPERTY_ID } from '../domain/property.js';
-import { moveStack, swapSlots } from '../domain/storage.js';
+import { swapSlots } from '../domain/storage.js';
+import { describeMeal } from '../eating/describeMeal.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { BagAction, listRecipes, listStructures } from './bagPages.js';
+import { TransferStep, transferStack } from './bagTransfer.js';
 
 export const BagPage = Object.freeze({
   ITEMS: 'items',
@@ -29,7 +34,17 @@ export const createBagSession = ({ store, regionId, render, onBuild }) => {
   let view = CLOSED;
   let chestId = null;
 
-  const storageOf = () => findBuilding(store.state.homestead, chestId)?.storage ?? [];
+  const describeChest = (slots) => {
+    const chest = findChest(store.state, chestId);
+    if (chest === null) return { slots, storage: [] };
+    return {
+      slots,
+      storage: chest.slots,
+      chestLoad: describeLoad(chest.slots, chest.capacity),
+    };
+  };
+
+  const describeMealAt = ({ slots, selected }) => FOODS[slots?.[selected]?.itemId] ?? null;
 
   const describe = (page) => {
     const { inventory } = store.state;
@@ -39,7 +54,7 @@ export const createBagSession = ({ store, regionId, render, onBuild }) => {
       case BagPage.BUILD:
         return { options: listStructures(store.state, regionId) };
       case BagPage.CHEST:
-        return { slots: inventory, storage: storageOf() };
+        return describeChest(inventory);
       default:
         return { slots: inventory, storage: [] };
     }
@@ -52,9 +67,11 @@ export const createBagSession = ({ store, regionId, render, onBuild }) => {
       held: null,
       isError: false,
       text: PAGE_TEXTS[page],
+      load: describeLoad(store.state.inventory, capacityOf(store.state)),
       ...describe(page),
       ...changes,
     };
+    view.meal = describeMealAt(view);
     render(view);
   };
 
@@ -105,17 +122,28 @@ export const createBagSession = ({ store, regionId, render, onBuild }) => {
     show(view.page, { selected: index });
   };
 
+  const describeTransfer = ({ step, itemId, moved, left }) => {
+    if (step === TransferStep.NONE || left === 0) return PAGE_TEXTS[BagPage.CHEST];
+    const { name } = ITEM_CATALOG[itemId];
+    return step === TransferStep.STORE
+      ? `Guardei ${moved} de ${name}. O resto não coube no baú.`
+      : `Peguei ${moved} de ${name}. O resto ficou no baú, à sua espera.`;
+  };
+
   const transfer = (index) => {
-    const { inventory } = store.state;
-    const isStoring = index < inventory.length;
-    const [from, to] = isStoring ? [inventory, storageOf()] : [storageOf(), inventory];
-    const position = isStoring ? index : index - inventory.length;
-    if (!from[position]) return show(BagPage.CHEST, { selected: index });
-    const result = moveStack(from, to, position);
+    const result = transferStack(store.state, chestId, index);
     if (!result.ok) return fail(result.reason, index);
-    const [bag, storage] = isStoring ? [result.from, result.to] : [result.to, result.from];
-    store.update({ ...updateBuilding(store.state, chestId, { storage }), inventory: bag });
-    return show(BagPage.CHEST, { selected: index });
+    store.update(result.state);
+    return show(BagPage.CHEST, { selected: index, text: describeTransfer(result) });
+  };
+
+  const eatSelected = () => {
+    if (!view || view.meal === null) return undefined;
+    const { selected } = view;
+    const result = eat(store.state, view.slots[selected].itemId);
+    if (!result.ok) return fail(result.reason, selected);
+    store.update(result.state);
+    return show(view.page, { selected, text: describeMeal(result) });
   };
 
   const choose = (index) => {
@@ -143,6 +171,7 @@ export const createBagSession = ({ store, regionId, render, onBuild }) => {
     toggle: () => (view ? close() : show(BagPage.ITEMS)),
     close,
     choose,
+    eat: eatSelected,
     confirm: () => choose(view?.selected),
     nextPage,
     navigate(step) {

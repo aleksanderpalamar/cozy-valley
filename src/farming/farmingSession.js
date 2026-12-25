@@ -1,11 +1,19 @@
-import { applyItem } from '../domain/farmActions.js';
+import { FarmAction, applyItem } from '../domain/farmActions.js';
 import { HOTBAR_SIZE, createGameState } from '../domain/gameState.js';
 import { ItemId } from '../domain/items.js';
 import { havePlotsChanged, isMature, plotKey } from '../domain/plots.js';
 import { PROPERTY_ID, createArableCheck } from '../domain/property.js';
 import { selectedItemOf } from '../domain/selection.js';
+import { withEffort } from '../domain/stamina.js';
+import { Effort } from '../domain/staminaConfig.js';
 import { Terrain } from '../domain/terrain.js';
 import { createGameStore } from '../gameStore.js';
+
+const ACTION_EFFORTS = Object.freeze({
+  [FarmAction.TILL]: Effort.TILL,
+  [FarmAction.LEVEL]: Effort.TILL,
+  [FarmAction.WATER]: Effort.WATER,
+});
 
 export const createFarmingSession = ({
   regionId = PROPERTY_ID,
@@ -24,9 +32,12 @@ export const createFarmingSession = ({
   };
 
   const attempt = (target) => {
-    const { plots, inventory } = store.state;
-    const itemId = selectedItemOf(store.state);
-    return applyItem({ plots, inventory, itemId, target, isTillable });
+    const { state } = store;
+    const result = applyItem({ ...state, itemId: selectedItemOf(state), target, isTillable });
+    if (!result.ok) return result;
+    const { plots, inventory, ...outcome } = result;
+    const changes = { ...outcome, state: { plots, inventory } };
+    return withEffort(state, changes, ACTION_EFFORTS[result.action] ?? null);
   };
 
   const unsubscribe = store.subscribe((state, previous) => {
@@ -55,9 +66,7 @@ export const createFarmingSession = ({
     },
     use(target) {
       const result = attempt(target);
-      if (result.ok) {
-        store.update({ plots: result.plots, inventory: result.inventory });
-      }
+      if (result.ok) store.update(result.state);
       presenter.showResult(result, target);
     },
     destroy: unsubscribe,

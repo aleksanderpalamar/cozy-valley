@@ -201,3 +201,16 @@ test('o mesmo conteúdo é gravado de novo quando o destino muda', async (t) => 
   await autosave.save();
   assert.equal(saved.length, 2);
 });
+
+test('descansar ou comer grava na hora; cansar espera a gravação periódica', async (t) => {
+  const { store, saved, autosave, vault } = createScenario(t);
+  store.update({ stamina: 50 });
+  autosave.start(vault);
+  store.update({ stamina: 40 });
+  await flush();
+  assert.equal(saved.length, 0);
+  store.update({ stamina: 60 });
+  await flush();
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].stamina, 60);
+});

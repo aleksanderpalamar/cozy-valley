@@ -16,6 +16,7 @@ const createSlotButton = (slot, index, isSelected, select) => {
 
 export const createHotbar = (container) => {
   let select = () => {};
+  let shown = [];
 
   return {
     onSelect(listener) {
@@ -28,7 +29,9 @@ export const createHotbar = (container) => {
       const buttons = inventory.slice(0, HOTBAR_SIZE).map((slot, index) =>
         createSlotButton(slot, index, index === selectedSlot, (chosen) => select(chosen)),
       );
-      container.replaceChildren(createElement('span', 'hotbar-caption', caption), ...buttons);
+      shown.forEach((element) => element.remove());
+      shown = [createElement('span', 'hotbar-caption', caption), ...buttons];
+      container.append(...shown);
       container.hidden = false;
     },
   };

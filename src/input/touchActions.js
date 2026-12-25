@@ -1,4 +1,5 @@
 import { FishingPhase } from '../domain/fishing.js';
+import { isFood } from '../domain/foods.js';
 import { InteractionKind } from '../domain/interaction.js';
 import { ItemId } from '../domain/items.js';
 
@@ -9,6 +10,7 @@ export const TouchAction = Object.freeze({
 });
 
 const DEFAULT_VERB = 'Usar';
+const FOOD_VERB = 'Comer';
 const ITEM_VERBS = Object.freeze({
   [ItemId.HOE]: 'Arar',
   [ItemId.WATERING_CAN]: 'Regar',
@@ -45,8 +47,13 @@ const describeBuilding = (preview) => ({
   secondary: button(TouchAction.CANCEL, 'Desistir'),
 });
 
+const nameUse = (itemId, isRipe) => {
+  if (isRipe) return 'Colher';
+  return isFood(itemId) ? FOOD_VERB : (ITEM_VERBS[itemId] ?? DEFAULT_VERB);
+};
+
 const describeTool = (action, itemId, isRipe) =>
-  button(action, isRipe ? 'Colher' : (ITEM_VERBS[itemId] ?? DEFAULT_VERB), { itemId });
+  button(action, nameUse(itemId, isRipe), { itemId });
 
 const labelInteraction = ({ kind, label }) => {
   switch (kind) {

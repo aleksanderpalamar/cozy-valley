@@ -3,9 +3,15 @@ import { strikeNode } from '../domain/harvesting.js';
 import { ItemId } from '../domain/items.js';
 import { PROPERTY_ID } from '../domain/property.js';
 import { selectedItemOf } from '../domain/selection.js';
+import { withEffort } from '../domain/stamina.js';
+import { Effort } from '../domain/staminaConfig.js';
 import { STRUCTURES } from '../domain/structures.js';
 import { tileKey } from '../domain/tiles.js';
 
+const TOOL_EFFORTS = Object.freeze({
+  [ItemId.AXE]: Effort.CHOP,
+  [ItemId.PICKAXE]: Effort.MINE,
+});
 const UNTOUCHED = Object.freeze({ key: null, strikes: 0 });
 
 const strikeBuilding = (state, building, strikes) => {
@@ -36,10 +42,16 @@ export const createHarvestSession = ({ regionId, landscape, store, showResult })
     use(target) {
       const key = tileKey(target);
       const strikes = damage.key === key ? damage.strikes : 0;
-      const result = strike(target, strikes);
-      damage = result?.ok && result.remaining > 0 ? { key, strikes: strikes + 1 } : UNTOUCHED;
-      if (result === null) return false;
-      if (result.ok) store.update(result.state);
+      const blow = strike(target, strikes);
+      if (blow === null) {
+        damage = UNTOUCHED;
+        return false;
+      }
+      const result = withEffort(store.state, blow, TOOL_EFFORTS[blow.tool] ?? null);
+      if (result.ok) {
+        damage = result.remaining > 0 ? { key, strikes: strikes + 1 } : UNTOUCHED;
+        store.update(result.state);
+      }
       showResult(result, target);
       return true;
     },

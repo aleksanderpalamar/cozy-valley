@@ -1,5 +1,6 @@
 import { FailureReason, failure } from './failureReason.js';
-import { addItem, countItem, removeItems } from './inventory.js';
+import { countItem, removeItems } from './inventory.js';
+import { pickUp } from './load.js';
 import { RECIPES } from './recipes.js';
 import { isAlreadyOwned } from './tools.js';
 
@@ -23,7 +24,7 @@ export const craft = (state, recipeId) => {
 
   const removal = removeItems(state.inventory, ingredients);
   if (!removal.ok) return removal;
-  const addition = addItem(removal.inventory, product.itemId, product.quantity);
+  const addition = pickUp(state, [product], removal.inventory);
   if (!addition.ok) return addition;
   return { ok: true, product, state: { ...state, inventory: addition.inventory } };
 };

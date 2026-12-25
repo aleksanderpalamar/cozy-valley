@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="/src/style.css" />
     <link rel="stylesheet" href="/src/village.css" />
     <link rel="stylesheet" href="/src/bag.css" />
+    <link rel="stylesheet" href="/src/stamina.css" />
+    <link rel="stylesheet" href="/src/load.css" />
     <link rel="stylesheet" href="/src/saves.css" />
     <link rel="stylesheet" href="/src/slots.css" />
     <link rel="stylesheet" href="/src/title.css" />
@@ -41,7 +43,9 @@
     <section id="bag" role="dialog" aria-label="Mochila" hidden></section>
     <button id="prompt" type="button" tabindex="-1" hidden></button>
     <p id="status" role="status">Carregando…</p>
-    <section id="hotbar" aria-label="Inventário" hidden></section>
+    <section id="hotbar" aria-label="Inventário" hidden>
+      <div id="stamina" role="meter" aria-label="Energia"></div>
+    </section>
     <section id="touch-controls" aria-label="Controles de toque">
       <div id="stick" aria-label="Direcional"><span id="stick-knob"></span></div>
       <button id="touch-secondary" class="touch-action" type="button" tabindex="-1" hidden></button>

@@ -2,7 +2,8 @@ import { earnCoins } from './commerce.js';
 import { hasIngredients } from './crafting.js';
 import { Direction } from './direction.js';
 import { FailureReason, failure } from './failureReason.js';
-import { addItems, createInventory, removeItems } from './inventory.js';
+import { createInventory, removeItems } from './inventory.js';
+import { pickUp } from './load.js';
 import { checkPlacement } from './placement.js';
 import { STRUCTURES, coveredTiles } from './structures.js';
 import { isSameTile } from './tiles.js';
@@ -110,7 +111,7 @@ export const dismantle = (state, buildingId) => {
   if (isOccupied(state.homestead, building)) return failure(FailureReason.NOT_EMPTY);
 
   const { materials } = STRUCTURES[building.kind];
-  const addition = addItems(state.inventory, materials);
+  const addition = pickUp(state, materials);
   if (!addition.ok) return addition;
   const buildings = state.homestead.buildings.filter((other) => other !== building);
   return {

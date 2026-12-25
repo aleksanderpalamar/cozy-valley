@@ -5,6 +5,7 @@ import {
   CROP_FRAME,
   ITEM_FRAME,
   PLAYER_FRAME,
+  REST_FRAME,
   TextureKey,
   VILLAGER_FRAME,
 } from '../assets.js';
@@ -26,6 +27,7 @@ export class BootScene extends Phaser.Scene {
     this.load.spritesheet(TextureKey.ITEMS, 'items.png', ITEM_FRAME);
     this.load.spritesheet(TextureKey.VILLAGERS, 'villagers.png', VILLAGER_FRAME);
     this.load.spritesheet(TextureKey.ANIMALS, 'animals.png', ANIMAL_FRAME);
+    this.load.spritesheet(TextureKey.REST, 'rest.png', REST_FRAME);
   }
 
   create() {

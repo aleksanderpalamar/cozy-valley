@@ -1,7 +1,7 @@
 import { FailureReason, failure } from './failureReason.js';
 import { toSpotId } from './gathering.js';
-import { addItems } from './inventory.js';
 import { ItemId } from './items.js';
+import { pickUp } from './load.js';
 import { isOnProperty } from './property.js';
 import { Prop } from './props.js';
 import { RegionId } from './regionIds.js';
@@ -59,7 +59,7 @@ const findStandingProp = (map, target) =>
   map.props.find((prop) => !prop.buildingId && isSameTile(prop, target)) ?? null;
 
 const clear = (state, regionId, target, yields) => {
-  const addition = addItems(state.inventory, yields);
+  const addition = pickUp(state, yields);
   if (!addition.ok) return addition;
   const regrowMs = isOnProperty(regionId, target) ? null : REGROWTH_MS;
   const cleared = { ...state.land.cleared, [toSpotId(regionId, target)]: regrowMs };
@@ -77,6 +77,7 @@ export const strikeNode = (state, { regionId, map, target, itemId, strikes }) =>
   if (itemId !== tool) return failure(NEEDS[tool]);
 
   const remaining = Math.max(0, required - strikes - 1);
-  const result = remaining > 0 ? { ok: true, state } : clear(state, regionId, target, yields);
-  return result.ok ? { ...result, prop, tool, remaining, yields } : result;
+  const result = clear(state, regionId, target, yields);
+  if (!result.ok) return result;
+  return { ...result, state: remaining > 0 ? state : result.state, prop, tool, remaining, yields };
 };

@@ -2,9 +2,10 @@ import { earnCoins } from './commerce.js';
 import { isMet } from './conditions.js';
 import { learnFacts } from './exploration.js';
 import { FailureReason, failure } from './failureReason.js';
-import { addItems, countItem, removeItem } from './inventory.js';
+import { countItem, removeItem } from './inventory.js';
 import { ItemId } from './items.js';
 import { SpeciesId } from './livestock.js';
+import { pickUp } from './load.js';
 import { FactId } from './lore/facts.js';
 import { NpcId } from './npcs.js';
 import { QuestId, QuestStatus } from './questIds.js';
@@ -108,7 +109,7 @@ export const acceptQuest = (state, questId) => {
   if (resolveQuestStatus(state, questId) !== QuestStatus.AVAILABLE) {
     return failure(FailureReason.QUEST_NOT_AVAILABLE);
   }
-  const addition = addItems(state.inventory, QUESTS[questId].startingItems);
+  const addition = pickUp(state, QUESTS[questId].startingItems);
   if (!addition.ok) return addition;
   return withQuestStatus(state, questId, QuestStatus.ACTIVE, { inventory: addition.inventory });
 };
@@ -120,7 +121,7 @@ export const completeQuest = (state, questId) => {
   const { delivery, reward } = QUESTS[questId];
   const removal = removeItem(state.inventory, delivery.itemId, delivery.quantity);
   if (!removal.ok) return removal;
-  const addition = addItems(removal.inventory, reward.items);
+  const addition = pickUp(state, reward.items, removal.inventory);
   if (!addition.ok) return addition;
 
   return withQuestStatus(learnFacts(state, reward.facts), questId, QuestStatus.COMPLETED, {

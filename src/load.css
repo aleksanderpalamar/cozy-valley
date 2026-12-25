@@ -1,0 +1,102 @@
+.load-meters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 10px;
+}
+
+.load-meter {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.load-track {
+  position: relative;
+  flex: 1;
+  min-width: 40px;
+  height: 10px;
+  border: 2px solid #83543f;
+  background: #ebc98a;
+}
+
+.load-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(#cf9d62 0 4px, #a9744a 4px);
+}
+
+.load-meter[data-level='heavy'] .load-fill {
+  background: linear-gradient(#f3bb5d 0 4px, #e08f45 4px);
+}
+
+.load-meter:is([data-level='full'], [data-level='over']) .load-fill {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 4px, rgb(58 42 61 / 35%) 4px 7px),
+    linear-gradient(#cf6458, #a94655);
+}
+
+.bag-weight {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: #ebc98a;
+  font-size: 10px;
+  line-height: 13px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.bag-slot .hotbar-quantity {
+  bottom: 15px;
+}
+
+.bag-slot .item-icon {
+  margin-bottom: 11px;
+}
+
+.bag-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding-top: 8px;
+}
+
+.bag-footer .bag-caption {
+  padding: 0;
+}
+
+.bag-eat {
+  flex: none;
+  padding: 5px 12px;
+  border: 2px solid #3a2a3d;
+  background: #8abf57;
+  color: #3a2a3d;
+  font: inherit;
+  cursor: pointer;
+}
+
+[data-controls='touch'] .bag-eat {
+  min-height: 44px;
+}
+
+.panel-detail {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+@media (max-width: 660px) {
+  .panel-option:has(.panel-detail) {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    padding-block: 5px;
+  }
+}
