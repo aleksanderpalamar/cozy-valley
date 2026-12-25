@@ -5,6 +5,7 @@ import { describeClosure, isOpenAt } from '../domain/openingHours.js';
 import { QuestStatus, acceptQuest, completeQuest } from '../domain/quests.js';
 import { RegionId } from '../domain/regionIds.js';
 import { askAboutDay, askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
+import { answerChoice, tellChapter } from '../domain/storytelling.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { adoptAnimal } from '../domain/husbandry.js';
 import { createPanelSession } from '../hud/panelSession.js';
@@ -66,6 +67,12 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
     presenter.showFacts([factId]);
   };
 
+  const tell = ({ state, newFacts, selected, ...node }) => {
+    store.update(state);
+    showNode(node, speaker(), { selected });
+    if (newFacts.length > 0) presenter.showFacts(newFacts);
+  };
+
   const changeQuest = (transition, questId, status, reply) => {
     const result = transition(store.state, questId);
     if (!result.ok) {
@@ -121,7 +128,11 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
       case ConversationAction.ASK_SUBJECT:
         return askSubject(factId);
       case ConversationAction.ASK_NEIGHBOR:
-        return showNode(askAboutNeighbor(speaker(), neighborId), speaker());
+        return showNode(askAboutNeighbor(store.state, speaker(), neighborId), speaker());
+      case ConversationAction.HEAR:
+        return tell(tellChapter(store.state, action.chapterId, action.page));
+      case ConversationAction.ANSWER:
+        return tell(answerChoice(store.state, action.choiceId, action.answerId));
       case ConversationAction.ACCEPT_QUEST:
         return changeQuest(acceptQuest, questId, QuestStatus.ACTIVE, QUEST_LINES[questId].accepted);
       case ConversationAction.DELIVER_QUEST:

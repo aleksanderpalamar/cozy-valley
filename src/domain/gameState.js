@@ -6,6 +6,7 @@ import { ItemId } from './items.js';
 import { createLand } from './land.js';
 import { HOME_CHEST } from './loadConfig.js';
 import { MAX_STAMINA } from './staminaConfig.js';
+import { createStory } from './story.js';
 import { createClock } from './time/clock.js';
 
 export const HOTBAR_SIZE = 12;
@@ -31,6 +32,7 @@ export const createGameState = () => ({
   metNpcs: [],
   routines: {},
   exploration: createExploration(),
+  story: createStory(),
   land: createLand(),
   homestead: createHomestead(),
   location: null,

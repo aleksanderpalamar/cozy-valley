@@ -22,7 +22,7 @@ const OUTCOME_STATUSES = Object.freeze({
   [SaveOutcome.CONFLICT]: SaveStatus.CONFLICT,
 });
 
-const MILESTONE_FIELDS = Object.freeze(['economy', 'inventory', 'quests', 'metNpcs', 'homeChest']);
+const MILESTONE_FIELDS = Object.freeze(['economy', 'inventory', 'quests', 'metNpcs', 'homeChest', 'story']);
 
 const isMilestone = (state, previous) =>
   MILESTONE_FIELDS.some((field) => state[field] !== previous[field]) ||

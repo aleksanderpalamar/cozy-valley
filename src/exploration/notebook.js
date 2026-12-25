@@ -1,29 +1,132 @@
+import { listChapters } from '../domain/chapters.js';
+import { isMet } from '../domain/conditions.js';
+import { CHOICES } from '../domain/lore/choices.js';
+import { describeAge, findKnownEvents } from '../domain/lore/chronology.js';
 import { FACTS } from '../domain/lore/facts.js';
+import { MOMENTS } from '../domain/lore/moments.js';
+import { PROFILES } from '../domain/lore/profiles.js';
+import { TODAY_PAGE } from '../domain/lore/todayPage.js';
+import { NPCS } from '../domain/npcs.js';
+import { hasHeard, isDecided } from '../domain/story.js';
+import { closeOption, createOption, listAnswers } from './pointOptions.js';
 
 export const NotebookAction = Object.freeze({
   READ_FACT: 'read-fact',
+  READ_NEIGHBOR: 'read-neighbor',
+  READ_MOMENTS: 'read-moments',
+  READ_TIMELINE: 'read-timeline',
+  READ_TODAY: 'read-today',
   BROWSE: 'browse',
-  CLOSE: 'close',
 });
 
-const createOption = (label, type, details = {}) => ({ label, action: { type, ...details } });
+const Section = Object.freeze({ NEIGHBORS: 'Moradores', VALLEY: 'O vale e você' });
+const EVENTS_FOR_TIMELINE = 2;
+const ENTRIES_PER_PAGE = 3;
 
-export const closeOption = () => createOption('Fechar', NotebookAction.CLOSE);
+const backOptions = () => [
+  createOption('Voltar às anotações', NotebookAction.BROWSE),
+  closeOption(),
+];
 
 const countNotes = (known) =>
   known > 0 ? `\nSuas anotações: ${known} de ${Object.keys(FACTS).length}.` : '';
 
-export const listNotes = (text, { exploration }) => {
-  const notes = Object.keys(FACTS)
+const inSection = (section, option) => ({ ...option, section });
+
+const findHeard = (state, npcId) => listChapters(npcId).filter(({ id }) => hasHeard(state, id));
+
+const listFacts = ({ exploration }) =>
+  Object.keys(FACTS)
     .filter((factId) => exploration.facts.includes(factId))
-    .map((factId) => ({
-      ...createOption(FACTS[factId].title, NotebookAction.READ_FACT, { factId }),
-      section: FACTS[factId].kind,
-    }));
-  return { text: `${text}${countNotes(notes.length)}`, options: [...notes, closeOption()] };
+    .map((factId) =>
+      inSection(
+        FACTS[factId].kind,
+        createOption(FACTS[factId].title, NotebookAction.READ_FACT, { factId }),
+      ),
+    );
+
+const listNeighbors = (state) =>
+  Object.keys(NPCS)
+    .filter((npcId) => findHeard(state, npcId).length > 0)
+    .map((npcId) =>
+      inSection(
+        Section.NEIGHBORS,
+        createOption(NPCS[npcId].name, NotebookAction.READ_NEIGHBOR, { npcId }),
+      ),
+    );
+
+const listValleyPages = (state) =>
+  [
+    {
+      isOpen: isMet(state, TODAY_PAGE.when),
+      option: createOption(TODAY_PAGE.title, NotebookAction.READ_TODAY),
+    },
+    {
+      isOpen: findKnownEvents(state).length >= EVENTS_FOR_TIMELINE,
+      option: createOption('O tempo do vale', NotebookAction.READ_TIMELINE),
+    },
+    {
+      isOpen: state.story.moments.length > 0,
+      option: createOption('Momentos guardados', NotebookAction.READ_MOMENTS),
+    },
+  ]
+    .filter(({ isOpen }) => isOpen)
+    .map(({ option }) => inSection(Section.VALLEY, option));
+
+export const listNotes = (text, state) => {
+  const facts = listFacts(state);
+  return {
+    text: `${text}${countNotes(facts.length)}`,
+    options: [...facts, ...listValleyPages(state), ...listNeighbors(state), closeOption()],
+  };
 };
 
-export const readNote = (factId) => ({
-  text: FACTS[factId].summary,
-  options: [createOption('Voltar às anotações', NotebookAction.BROWSE), closeOption()],
-});
+export const readNote = (factId) => ({ text: FACTS[factId].summary, options: backOptions() });
+
+const readPage = (entries, page, type, details = {}) => {
+  const start = page * ENTRIES_PER_PAGE;
+  const next =
+    start + ENTRIES_PER_PAGE < entries.length
+      ? [createOption('Virar a página', type, { ...details, page: page + 1 })]
+      : [];
+  return {
+    text: entries.slice(start, start + ENTRIES_PER_PAGE).join('\n'),
+    options: [...next, ...backOptions()],
+  };
+};
+
+export const readNeighbor = (state, { npcId, page = 0 }) => {
+  const isWellKnown = listChapters(npcId).every(
+    ({ id, isAside }) => isAside || hasHeard(state, id),
+  );
+  const { roots, care, time } = PROFILES[npcId];
+  const entries = [
+    roots,
+    ...findHeard(state, npcId).map(({ summary }) => `· ${summary}`),
+    ...(isWellKnown ? [care, time] : []),
+  ];
+  return readPage(entries, page, NotebookAction.READ_NEIGHBOR, { npcId });
+};
+
+export const readMoments = ({ story }, { page = 0 }) => {
+  const entries = story.moments.map(
+    (momentId) => `${MOMENTS[momentId].title}: ${MOMENTS[momentId].memory}`,
+  );
+  return readPage(entries, page, NotebookAction.READ_MOMENTS);
+};
+
+export const readTimeline = (state, { page = 0 }) => {
+  const entries = findKnownEvents(state).map(
+    (event) => `${describeAge(event)} · ${event.title}: ${event.text}`,
+  );
+  return readPage(entries, page, NotebookAction.READ_TIMELINE);
+};
+
+export const readToday = (state) => {
+  const { choiceId, text } = TODAY_PAGE;
+  if (!isDecided(state, choiceId)) return { text, ...listAnswers(choiceId) };
+  return {
+    text: CHOICES[choiceId].answers[state.story.choices[choiceId]].reply,
+    options: backOptions(),
+  };
+};

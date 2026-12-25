@@ -1,3 +1,5 @@
+import { LEGACY_POINTS } from './lore/legacyPoints.js';
+import { RESTING_PLACES } from './lore/restingPlaces.js';
 import { VILLAGE_POINTS } from './lore/villagePoints.js';
 import { WILDS_POINTS } from './lore/wildsPoints.js';
 import { TILE_SIZE } from './terrain.js';
@@ -5,17 +7,22 @@ import { TILE_SIZE } from './terrain.js';
 export { resolvePage } from './conditions.js';
 export { PointId } from './pointIds.js';
 
-export const POINTS = Object.freeze({ ...VILLAGE_POINTS, ...WILDS_POINTS });
+export const POINTS = Object.freeze({
+  ...VILLAGE_POINTS,
+  ...WILDS_POINTS,
+  ...LEGACY_POINTS,
+  ...RESTING_PLACES,
+});
 
 const FRONT_ROW = 1.5;
 
 export const findPoints = (regionId) =>
   Object.entries(POINTS)
     .filter(([, candidate]) => candidate.regionId === regionId)
-    .map(([pointId, { label, isNotebook, column, row, width }]) => ({
+    .map(([pointId, { label, lingering, column, row, width }]) => ({
       pointId,
       label,
-      isNotebook,
+      isRestful: lingering !== null,
       column,
       row,
       x: (column + width / 2) * TILE_SIZE,

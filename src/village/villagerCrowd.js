@@ -13,8 +13,17 @@ const isOutIn = (regionId) => (npc) => npc.regionId === regionId && !isAtHome(np
 
 const toPair = (first, second) => [first.npcId, second.npcId];
 
-export const createVillagerCrowd = ({ regionId, clock, routines = {} }) => {
-  let everyone = Object.values(NpcId).map((npcId) => resumeNpc(npcId, routines[npcId], clock));
+const NO_HABITS = Object.freeze([]);
+
+export const createVillagerCrowd = ({
+  regionId,
+  clock,
+  routines = {},
+  habits = () => NO_HABITS,
+}) => {
+  let everyone = Object.values(NpcId).map((npcId) =>
+    resumeNpc(npcId, routines[npcId], clock, habits()),
+  );
 
   const listVillagers = () => {
     const present = everyone.filter(isOutIn(regionId));
@@ -23,12 +32,11 @@ export const createVillagerCrowd = ({ regionId, clock, routines = {} }) => {
   let villagers = listVillagers();
   const find = (npcId) => villagers.find((villager) => villager.npcId === npcId) ?? null;
 
-  const advanceOne = (npc, now, elapsedMs, visitor, partnerId) =>
-    advanceNpc(npc, now, elapsedMs, {
-      isSolid: isSolidIn(npc.regionId),
-      visitor: isOutIn(regionId)(npc) ? visitor : null,
-      isEngaged: npc.npcId === partnerId,
-    });
+  const observe = (npc, visitor, partnerId) => ({
+    isSolid: isSolidIn(npc.regionId),
+    visitor: isOutIn(regionId)(npc) ? visitor : null,
+    isEngaged: npc.npcId === partnerId,
+  });
 
   return {
     find,
@@ -55,7 +63,10 @@ export const createVillagerCrowd = ({ regionId, clock, routines = {} }) => {
     },
     isDelivering: isHandingLetter,
     advance(now, elapsedMs, visitor, partnerId = null) {
-      everyone = everyone.map((npc) => advanceOne(npc, now, elapsedMs, visitor, partnerId));
+      const current = habits();
+      everyone = everyone.map((npc) =>
+        advanceNpc(npc, now, elapsedMs, observe(npc, visitor, partnerId), current),
+      );
       villagers = listVillagers();
     },
   };

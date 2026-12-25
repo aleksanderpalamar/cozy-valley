@@ -1,4 +1,4 @@
-import { FactId } from './facts.js';
+import { FactId } from './factIds.js';
 import { PointId } from '../pointIds.js';
 import { Prop } from '../props.js';
 import { RegionId } from '../regionIds.js';

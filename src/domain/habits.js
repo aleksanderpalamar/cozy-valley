@@ -1,0 +1,32 @@
+import { placesIn } from './agendaBlocks.js';
+import { isMet } from './conditions.js';
+import { Direction } from './direction.js';
+import { ChoiceId } from './lore/storyIds.js';
+import { NpcId } from './npcs.js';
+import { QuestId } from './questIds.js';
+import { RegionId } from './regionIds.js';
+
+const { UP, LEFT, RIGHT } = Direction;
+const cantina = placesIn(RegionId.CANTINA);
+const road = placesIn(RegionId.ROAD);
+const LUNCH_BLOCK = 1;
+const EVENING_BLOCK = 5;
+
+const habit = (npcId, blockIndex, when, ...stops) =>
+  Object.freeze({ npcId, blockIndex, when, stops: Object.freeze(stops), route: null });
+
+const afterInvitation = Object.freeze({ completed: [QuestId.TABLE] });
+
+export const HABITS = Object.freeze([
+  habit(NpcId.CORA, LUNCH_BLOCK, afterInvitation, cantina(17, 13, 24, LEFT)),
+  habit(NpcId.PINGO, LUNCH_BLOCK, afterInvitation, cantina(20, 13, 24, LEFT)),
+  habit(
+    NpcId.TICO,
+    EVENING_BLOCK,
+    { chose: { [ChoiceId.FIRST_STEP]: 'go' } },
+    road(44, 9, 16, UP),
+    road(42, 9, 10, RIGHT),
+  ),
+]);
+
+export const findHabits = (state) => HABITS.filter(({ when }) => isMet(state, when));

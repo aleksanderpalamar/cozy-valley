@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { NPC_LINES, QUEST_LINES } from '../src/domain/dialogueLines.js';
 import { Doing } from '../src/domain/agendaBlocks.js';
+import { listChapters } from '../src/domain/chapters.js';
+import { CHAPTERS } from '../src/domain/lore/chapters.js';
+import { CHOICES } from '../src/domain/lore/choices.js';
+import { STORY_LINES } from '../src/domain/lore/storyLines.js';
 import { DAY_LINES } from '../src/domain/lore/dayLines.js';
 import { FACTS, FactId } from '../src/domain/lore/facts.js';
 import { KNOWLEDGE, Stance } from '../src/domain/lore/knowledge.js';
@@ -13,12 +17,16 @@ import { QUESTS } from '../src/domain/quests.js';
 
 const npcIds = Object.values(NpcId);
 const nameOf = (npcId) => NPCS[npcId].name.replace('Dona ', '');
+const repliesTo = (choiceId) =>
+  choiceId === null ? [] : Object.values(CHOICES[choiceId].answers).map(({ reply }) => reply);
 const textsOf = (npcId) => [
   NPC_LINES[npcId].intro,
   ...NPC_LINES[npcId].idle.map(({ text }) => text),
   ...Object.values(KNOWLEDGE[npcId]).flatMap(({ pages }) => pages.map(({ text }) => text)),
   ...Object.values(DAY_LINES[npcId]),
-  ...findRelations(npcId).map(({ view }) => view),
+  ...findRelations(npcId).flatMap(({ view, later }) => (later ? [view, later.view] : [view])),
+  ...STORY_LINES[npcId].map(({ text }) => text),
+  ...listChapters(npcId).flatMap(({ title, pages, choiceId }) => [title, ...pages, ...repliesTo(choiceId)]),
   ...Object.entries(QUESTS)
     .filter(([, { giver }]) => giver === npcId)
     .flatMap(([questId]) => Object.values(QUEST_LINES[questId])),
@@ -96,6 +104,7 @@ test('todo mistério pode ser descoberto explorando ou conversando', () => {
   const sources = new Set([
     ...Object.values(POINTS).flatMap(({ facts }) => facts),
     ...Object.values(QUESTS).flatMap(({ reward }) => reward.facts),
+    ...Object.values(CHAPTERS).flatMap(({ facts }) => facts),
     ...npcIds.flatMap((npcId) =>
       Object.keys(KNOWLEDGE[npcId]).filter((factId) => KNOWLEDGE[npcId][factId].isVolunteered),
     ),

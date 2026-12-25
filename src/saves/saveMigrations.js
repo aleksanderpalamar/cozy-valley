@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -46,9 +46,15 @@ const addStamina = (data) => ({
   stamina: 100,
 });
 
+const addStory = (data) => ({
+  ...data,
+  story: { heard: {}, choices: {}, moments: [] },
+});
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
   3: addClock,
   4: addStamina,
+  5: addStory,
 });

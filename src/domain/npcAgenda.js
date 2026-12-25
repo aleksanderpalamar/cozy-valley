@@ -11,8 +11,11 @@ export const findBlockIndex = (npcId, { minutes }) => {
   return index === -1 ? agenda.length - 1 : index;
 };
 
-export const routeOf = (npcId, blockIndex) => {
-  const block = NPC_AGENDAS[npcId][blockIndex];
+const findHabit = (habits, npcId, blockIndex) =>
+  habits.find((habit) => habit.npcId === npcId && habit.blockIndex === blockIndex);
+
+export const routeOf = (npcId, blockIndex, habits = []) => {
+  const block = findHabit(habits, npcId, blockIndex) ?? NPC_AGENDAS[npcId][blockIndex];
   if (!plannedRoutes.has(block)) plannedRoutes.set(block, block.route ?? planRoute(block.stops));
   return plannedRoutes.get(block);
 };

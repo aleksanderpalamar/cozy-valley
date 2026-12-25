@@ -1,18 +1,6 @@
-export const FactId = Object.freeze({
-  LUMEIROS: 'lumeiros',
-  LAMPLESS_NIGHT: 'lampless-night',
-  SILENT_BELL: 'silent-bell',
-  FOUNTAIN_STONE: 'fountain-stone',
-  FOX_STATUE: 'fox-statue',
-  GRANDFATHER_WALKS: 'grandfather-walks',
-  GRANDFATHER_LETTER: 'grandfather-letter',
-  WOODS_LIGHT: 'woods-light',
-  SEA_LANTERN: 'sea-lantern',
-  DEW_SPRING: 'dew-spring',
-  NAME_WALL: 'name-wall',
-  BOTTLE_LETTER: 'bottle-letter',
-  BELL_VOICE: 'bell-voice',
-});
+import { FactId } from './factIds.js';
+
+export { FactId };
 
 export const FactKind = Object.freeze({
   STORY: 'Histórias',
@@ -74,5 +62,53 @@ export const FACTS = Object.freeze({
   [FactId.BELL_VOICE]: story(
     'A voz do sino',
     'O sino voltou a tocar em Alto-Lume. Naquela noite, uma luz respondeu ao longe, no mar.',
+  ),
+  [FactId.HOUR_LEDGERS]: story(
+    'O livro das horas',
+    'Seu avô encheu catorze cadernos anotando o que cada hora rendia. No último, escreveu que não se lembrava de nenhuma delas.',
+  ),
+  [FactId.DRY_YEAR]: story(
+    'O Ano Seco',
+    'Há catorze anos a água quase sumiu, e não houve colheita. Sem ter o que fazer, seu avô subiu o morro pela primeira vez.',
+  ),
+  [FactId.THREE_SEATS]: story(
+    'A viagem de três',
+    'Seu avô, Amora e Cora planejaram atravessar o mar “na próxima lua”. Passaram quarenta anos planejando.',
+  ),
+  [FactId.THIRD_PLATE]: story(
+    'O terceiro prato',
+    'O terceiro prato de sopa era a desculpa do seu avô para ficar mais um pouco.',
+  ),
+  [FactId.LAST_WALK]: story(
+    'A última caminhada',
+    'Na última noite, seu avô jantou com a Amora, subiu o morro e viu a madrugada com a Cora. Cada um guarda um pedaço dessa noite, e os pedaços não dizem a mesma coisa.',
+  ),
+  [FactId.STORED_LIGHT]: place(
+    'Os nichos do “um dia”',
+    'Os lumeiros enchiam nichos de pedra com luz guardada para um dia especial. Enquanto isso, a nascente enfraquecia.',
+  ),
+  [FactId.LAST_SUPPER]: story(
+    'O jantar das lanternas',
+    'Na Noite sem Lume, Alto-Lume acendeu de uma vez toda a luz guardada e jantou junto, numa mesa só, antes de partir.',
+  ),
+  [FactId.LAST_NAME]: story(
+    'Vésper, a sineira',
+    'O último nome da parede é Vésper. Ela conferiu a passagem de todos, e ninguém ficou para riscar a lanterna dela.',
+  ),
+  [FactId.FARM_ROOTS]: story(
+    'A primeira casa do orvalho',
+    'Vésper seguiu a água morro abaixo e fez a casa onde você mora. Era a avó do seu avô.',
+  ),
+  [FactId.FAR_SHORE]: story(
+    'A outra margem',
+    'Do outro lado do mar, cada guardião ensina a mesma letra miúda ao seguinte. Assim a carta nunca envelhece.',
+  ),
+  [FactId.THREE_AGREEMENTS]: story(
+    'Os três combinados',
+    'No jantar de despedida, Alto-Lume levou só três combinados: escutar antes de responder, pedir licença antes de ajudar e ficar quando não houver mais o que fazer.',
+  ),
+  [FactId.FOURTH_AGREEMENT]: story(
+    'O quarto combinado',
+    'Embaixo da mesa da Amora, seu avô riscou um combinado a mais: “Se falhar, volte.” Foi no domingo em que ele finalmente veio almoçar.',
   ),
 });

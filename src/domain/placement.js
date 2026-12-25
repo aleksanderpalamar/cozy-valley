@@ -63,11 +63,13 @@ const flood = (solid, start) => {
   return visited;
 };
 
-const keepsAccess = (map, state, candidate, needed) => {
+const keepsAccess = (map, state, candidate, { entrances, required }) => {
   const buildings = [...state.homestead.buildings, candidate];
   const next = { ...state, homestead: { ...state.homestead, buildings } };
   const reachable = flood(resolveLand(map, PROPERTY_ID, next).solid, map.exits[0]);
-  return needed.every((tile) => reachable.has(tileKey(tile)));
+  const wasReachable = flood(resolveLand(map, PROPERTY_ID, state).solid, map.exits[0]);
+  const isKept = (tile) => reachable.has(tileKey(tile)) || !wasReachable.has(tileKey(tile));
+  return required.every((tile) => reachable.has(tileKey(tile))) && entrances.every(isKept);
 };
 
 const findTileProblem = (state, land, tiles, playerTiles) => {
@@ -99,8 +101,8 @@ export const checkPlacement = (
   if (doorsteps.some((tile) => land.solid[tile.row]?.[tile.column] ?? true)) {
     return failure(FailureReason.NO_DOORSTEP);
   }
-  const needed = [...entrances, ...doorsteps, ...playerTiles];
-  return keepsAccess(map, state, candidate, needed)
+  const access = { entrances, required: [...doorsteps, ...playerTiles] };
+  return keepsAccess(map, state, candidate, access)
     ? { ok: true }
     : failure(FailureReason.CLOSES_PATH);
 };

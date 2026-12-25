@@ -105,6 +105,17 @@ test('a entrada de cada construção fica sempre livre', () => {
   assert.equal(check(walled, SHED, meadow).reason, FailureReason.NO_DOORSTEP);
 });
 
+test('algo antigo diante de um ponto de interesse não impede novas construções', () => {
+  const mailboxFront = { column: 13, row: 12 };
+  assert.equal(check(richState(), FENCE, mailboxFront).reason, FailureReason.BLOCKS_ENTRANCE);
+  const state = richState();
+  const buildings = [
+    { buildingId: 'b1', kind: FENCE, ...mailboxFront, storage: [], feed: 0 },
+  ];
+  const old = { ...state, homestead: { ...state.homestead, buildings, lastId: 1 } };
+  assert.equal(check(old, FENCE, meadow).ok, true);
+});
+
 const ring = ({ column, row }) =>
   [-1, 0, 1].flatMap((x) =>
     [-1, 0, 1].map((y) => ({ column: column + x, row: row + y })),

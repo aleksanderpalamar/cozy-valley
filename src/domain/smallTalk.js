@@ -1,5 +1,5 @@
-import { resolvePage } from './conditions.js';
-import { ConversationAction, createOption } from './conversation.js';
+import { isMet, resolvePage } from './conditions.js';
+import { ConversationAction, createOption } from './conversationOptions.js';
 import { learnFacts } from './exploration.js';
 import { DAY_LINES } from './lore/dayLines.js';
 import { FACTS } from './lore/facts.js';
@@ -57,7 +57,10 @@ export const askAboutDay = (npcId, doing) => ({
   options: followUps(),
 });
 
-export const askAboutNeighbor = (npcId, neighborId) => ({
-  text: findRelations(npcId).find((relation) => relation.npcId === neighborId).view,
-  options: followUps(),
-});
+export const askAboutNeighbor = (state, npcId, neighborId) => {
+  const { view, later } = findRelations(npcId).find((relation) => relation.npcId === neighborId);
+  return {
+    text: later && isMet(state, later.when) ? later.view : view,
+    options: followUps(),
+  };
+};

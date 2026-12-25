@@ -14,6 +14,7 @@ import { BAG_CAPACITIES, HOME_CHEST } from '../domain/loadConfig.js';
 import { MAX_STAMINA } from '../domain/staminaConfig.js';
 import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
+import { isStory } from './storySchema.js';
 import { isCount, isDuration, isKnown, isRecord, isSlotList } from './schemaChecks.js';
 
 export { isRecord };
@@ -105,5 +106,6 @@ export const isValidSaveData = (data) =>
   data.metNpcs.every((npcId) => isKnown(NpcId, npcId)) &&
   isRoutineBook(data.routines) &&
   isExploration(data.exploration) &&
+  isStory(data.story) &&
   isLand(data.land) &&
   isHomestead(data.homestead);

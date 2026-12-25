@@ -6,6 +6,11 @@ export const QuestId = Object.freeze({
   BELL: 'bell',
   CAKE: 'cake',
   CATCH: 'catch',
+  TABLE: 'table',
+  VERSIONS: 'versions',
+  BOX: 'box',
+  REPLY: 'reply',
+  LAST_LANTERN: 'last-lantern',
 });
 
 export const QuestStatus = Object.freeze({

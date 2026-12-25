@@ -1,4 +1,5 @@
 import { NpcId } from '../npcs.js';
+import { QuestId } from '../questIds.js';
 
 export const RelationKind = Object.freeze({
   FRIENDSHIP: 'friendship',
@@ -10,12 +11,16 @@ export const RelationKind = Object.freeze({
 const { FRIENDSHIP, KINSHIP, WORK, DISAGREEMENT } = RelationKind;
 const { BENTO, AMORA, TICO, CELINA, JASMIM, NILO, CORA, PINGO, BREU } = NpcId;
 
-const relation = (kind, [first, firstView], [second, secondView]) =>
+const relation = (kind, [first, firstView], [second, secondView], later = null) =>
   Object.freeze({
     kind,
+    later,
     between: Object.freeze([first, second]),
     views: Object.freeze({ [first]: firstView, [second]: secondView }),
   });
+
+const changed = (questId, views) =>
+  Object.freeze({ when: Object.freeze({ completed: [questId] }), views: Object.freeze(views) });
 
 export const RELATIONS = Object.freeze([
   relation(
@@ -32,6 +37,10 @@ export const RELATIONS = Object.freeze([
     FRIENDSHIP,
     [AMORA, 'A Cora, seu avô e eu éramos inseparáveis. Ela acha que ele caminhou até o fim porque quis. Eu acho que alguém devia ter pedido para ele descansar. No fundo, nós duas temos saudade.'],
     [CORA, 'A Amora queria seu avô sentado, de cobertor nas pernas. Eu emprestava o barco. Discordamos disso até hoje e, mesmo assim, ela me manda sopa toda semana.'],
+    changed(QuestId.TABLE, {
+      [AMORA]: 'A Cora almoça comigo agora. Continuamos discordando sobre o seu avô. Mas discordar com ela na minha frente é muito melhor que concordar sozinha.',
+      [CORA]: 'Almoço com a Amora. Ela ainda diz que ele devia ter descansado, e eu ainda digo que não. Aí a gente pede mais um prato por ele.',
+    }),
   ),
   relation(
     DISAGREEMENT,
@@ -42,6 +51,10 @@ export const RELATIONS = Object.freeze([
     DISAGREEMENT,
     [BENTO, 'O Breu ainda está sentido comigo. Eu quis vender cristais da gruta em caixinhas. Achei que era uma boa ideia! Ele achou que não.'],
     [BREU, 'O Bento… quis pôr os cristais em caixinhas. Um cristal sozinho apaga em três dias. Ele não sabia. Mas também não perguntou.'],
+    changed(QuestId.BOX, {
+      [BENTO]: 'O Breu me deixou voltar à gruta! Ele me ensina a escutar, e eu ensino a ele o preço do nabo. Acho que saio ganhando.',
+      [BREU]: 'O Bento vem às terças. Traz pão e fala baixo. Agora ele pergunta antes. Eu gosto das perguntas.',
+    }),
   ),
   relation(
     WORK,
@@ -83,11 +96,32 @@ export const RELATIONS = Object.freeze([
     [JASMIM, 'A Cora me avisa quando a lavanda-do-mar abre. Ela diz que as flores e as marés obedecem à mesma lua.'],
     [CORA, 'A Jasmim desce até a praia atrás de lavanda. Leva três flores e deixa trinta. Gosto de quem sabe a conta.'],
   ),
+  relation(
+    WORK,
+    [CORA, 'O Breu cuida da lâmpada na saída do túnel, do lado da praia. Nunca me disse que é por minha causa. Eu nunca perguntei. A gente se entende.'],
+    [BREU, 'A Cora tosse antes de entrar no túnel, para eu não levar susto. É a pessoa mais educada que conheço.'],
+  ),
+  relation(
+    FRIENDSHIP,
+    [JASMIM, 'O Nilo me avisa quando nasce flor nas ruínas. Ele chama de “visita não agendada”.'],
+    [NILO, 'A Jasmim planta nas fendas das pedras. Oficialmente, sou contra. Extraoficialmente, reguei todas hoje cedo.'],
+  ),
+  relation(
+    FRIENDSHIP,
+    [PINGO, 'O Breu sabe os segredos da gruta inteira e me contou um! É que o eco responde melhor se a gente falar “por favor”.'],
+    [BREU, 'O Pingo fala alto. Mas ele traz conchas e espera eu escutar até o fim. Quase ninguém espera.'],
+  ),
+  relation(
+    FRIENDSHIP,
+    [AMORA, 'O Nilo vive de pão seco e entusiasmo. Mando um pote de sopa pelo correio, e o pote volta com uma pedrinha polida de agradecimento.'],
+    [NILO, 'A Dona Amora me manda sopa morro acima. Uma vez chegou ainda quente. Aquilo sim é engenharia.'],
+  ),
 ]);
 
 export const findRelations = (npcId) =>
-  RELATIONS.filter(({ between }) => between.includes(npcId)).map(({ kind, between, views }) => ({
+  RELATIONS.filter(({ between }) => between.includes(npcId)).map(({ kind, between, views, later }) => ({
     npcId: between.find((candidate) => candidate !== npcId),
     kind,
     view: views[npcId],
+    later: later && { when: later.when, view: later.views[npcId] },
   }));

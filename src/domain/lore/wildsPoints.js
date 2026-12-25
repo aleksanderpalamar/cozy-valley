@@ -1,5 +1,5 @@
 import { ItemId } from '../items.js';
-import { FactId } from './facts.js';
+import { FactId } from './factIds.js';
 import { PointId } from '../pointIds.js';
 import { Prop } from '../props.js';
 import { QuestId } from '../questIds.js';
@@ -67,16 +67,6 @@ export const WILDS_POINTS = Object.freeze({
     ],
     { facts: [FactId.FOX_STATUE] },
   ),
-  [PointId.CAVE_NAMES]: point(
-    'Parede riscada',
-    at(RegionId.CAVE, Prop.NAME_WALL, 9, 17, 3),
-    [
-      {
-        text: 'Dezenas de nomes. Ao lado de cada um, uma lanterna riscada, como quem confere uma lista. No fim: “Todos passaram. Levem o que sobrou da luz.”',
-      },
-    ],
-    { facts: [FactId.NAME_WALL] },
-  ),
   [PointId.CAVE_SPRING]: point(
     'Nascente',
     at(RegionId.CAVE, Prop.SPRING, 26, 7, 3),
@@ -114,21 +104,6 @@ export const WILDS_POINTS = Object.freeze({
       },
     ],
     { facts: [FactId.SEA_LANTERN] },
-  ),
-  [PointId.BEACH_BOAT]: point('Barco na areia', at(RegionId.BEACH, Prop.BOAT, 30, 34, 3), [
-    {
-      text: 'O barco se chama “Terceiro Prato”. No banco, marcas de três assentos: dois gastos e um quase novo.',
-    },
-  ]),
-  [PointId.BEACH_BOTTLE]: point(
-    'Garrafa na areia',
-    at(RegionId.BEACH, Prop.BOTTLE, 46, 26),
-    [
-      {
-        text: 'Um papel enrolado, com letra miúda: “Aqui também guardamos a luz. Toda noite escutamos. Quando o sino tocar, a gente responde.” Não tem assinatura.',
-      },
-    ],
-    { facts: [FactId.BOTTLE_LETTER] },
   ),
   [PointId.BEACH_SPYGLASS]: point('Luneta', at(RegionId.BEACH, Prop.SPYGLASS, 43, 17), [
     { text: 'Mar, mar e mais mar. Bem no fundo, uma linha fina que pode ser terra. Ou só vontade de que seja.' },

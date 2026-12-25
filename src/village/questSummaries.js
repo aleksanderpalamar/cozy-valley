@@ -3,12 +3,14 @@ import { QUESTS, QuestStatus, resolveQuestProgress, resolveQuestStatus } from '.
 import { ITEM_CATALOG } from '../itemCatalog.js';
 
 const summarize = (state, questId) => {
-  const { title, giver, delivery } = QUESTS[questId];
+  const { title, giver, delivery, goal } = QUESTS[questId];
   const { current, required } = resolveQuestProgress(state, questId);
   const isReady = current === required;
-  const objective = isReady
-    ? `Entregue para ${NPCS[giver].name}`
-    : `${ITEM_CATALOG[delivery.itemId].name}: ${current}/${required}`;
+  if (isReady) {
+    const verb = goal ? 'Conte para' : 'Entregue para';
+    return { title, objective: `${verb} ${NPCS[giver].name}`, isReady };
+  }
+  const objective = goal?.text ?? `${ITEM_CATALOG[delivery.itemId].name}: ${current}/${required}`;
   return { title, objective, isReady };
 };
 

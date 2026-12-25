@@ -1,3 +1,4 @@
+import { BOND_LINES } from './lore/bondLines.js';
 import { QuestId } from './questIds.js';
 
 export { VILLAGER_LINES as NPC_LINES } from './lore/villagerLines.js';
@@ -66,4 +67,5 @@ export const QUEST_LINES = Object.freeze({
     delivered:
       'Vou apresentar elas para a tina da vovó Cora! Toma estas moedas e duas cordas que eu achei na maré.',
   }),
+  ...BOND_LINES,
 });

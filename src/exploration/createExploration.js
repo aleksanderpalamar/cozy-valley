@@ -5,7 +5,7 @@ import { POINTS, findPoints } from '../domain/points.js';
 import { isSameTile } from '../domain/tiles.js';
 import { REGIONS } from '../domain/regions.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
-import { describeFind, describeItem } from './describeFind.js';
+import { describeFind, describeItem, describeMoment } from './describeFind.js';
 import { createDiscoveriesView } from './discoveriesView.js';
 import { createExplorationSession } from './explorationSession.js';
 
@@ -27,6 +27,7 @@ export const createExploration = (scene, { regionId, map, landscape, hud, announ
     presenter: {
       renderPanel: (panel) => hud.panel.render(describePanel(panel)),
       showFind: (find) => announce(describeFind(find)),
+      showMoment: (momentId) => announce(describeMoment(momentId)),
       showFailure: (reason) => announce(FAILURE_MESSAGES[reason]),
       showGathered(itemId, spot) {
         view.celebrate(spot);

@@ -1,6 +1,6 @@
 import { NpcId } from '../npcs.js';
 import { QuestId } from '../questIds.js';
-import { FactId } from './facts.js';
+import { FactId } from './factIds.js';
 import { Stance, knows, volunteers } from './stance.js';
 
 const { WITNESS, BELIEVES } = Stance;

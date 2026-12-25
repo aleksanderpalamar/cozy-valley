@@ -1,6 +1,7 @@
 import { EffectFrame, TextureKey } from '../assets.js';
 import { findDoors } from '../domain/doors.js';
 import { InteractionKind } from '../domain/interaction.js';
+import { findHabits } from '../domain/habits.js';
 import { locateNpc } from '../domain/npcDay.js';
 import { describeClosure, isOpenAt } from '../domain/openingHours.js';
 import { NpcId } from '../domain/npcs.js';
@@ -36,7 +37,7 @@ export const createDoorsView = (scene, { regionId, buildingId, landscape, store,
   const resolveResidentMark = ({ destination }) => {
     if (!REGIONS[destination.regionId].interior) return null;
     const frames = Object.values(NpcId)
-      .filter((npcId) => locateNpc(npcId, store.state) === destination.regionId)
+      .filter((npcId) => locateNpc(npcId, store.state, findHabits(store.state)) === destination.regionId)
       .map((npcId) => resolveQuestMarkFrame(store.state, npcId));
     return frames.find((frame) => frame !== null) ?? null;
   };

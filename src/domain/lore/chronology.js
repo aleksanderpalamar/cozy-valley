@@ -1,0 +1,28 @@
+import { FactId } from './factIds.js';
+
+const event = (id, yearsAgo, title, text, facts) =>
+  Object.freeze({ id, yearsAgo, title, text, facts: Object.freeze(facts) });
+
+export const CHRONOLOGY = Object.freeze([
+  event('first-light', 300, 'A primeira luz', 'Os lumeiros acham a nascente e aprendem a guardar luz nos cristais de orvalho. O sino toca uma vez por dia, para avisar que o trabalho acabou.', [FactId.LUMEIROS, FactId.DEW_SPRING]),
+  event('stored-light', 160, 'A luz guardada', 'Alto-Lume passa a guardar luz para “um dia”. O sino toca a cada hora, e as mesas vão ficando vazias.', [FactId.STORED_LIGHT]),
+  event('lampless-night', 110, 'A Noite sem Lume', 'A nascente enfraquece. O povo decide partir, acende tudo o que guardou e janta junto uma última vez. Vésper toca o sino até o fim.', [FactId.LAMPLESS_NIGHT, FactId.LAST_SUPPER, FactId.LAST_NAME]),
+  event('three-agreements', 110, 'Os três combinados', 'Na mesa do jantar, o povo escolhe o que levar de Alto-Lume: escutar, pedir licença e ficar.', [FactId.LAST_SUPPER, FactId.THREE_AGREEMENTS]),
+  event('two-paths', 109, 'Dois caminhos', 'Metade desce e funda Flora-Lume em volta da fonte. A outra metade atravessa o mar e promete escutar.', [FactId.FOUNTAIN_STONE, FactId.BOTTLE_LETTER]),
+  event('dew-farm', 105, 'A casa do orvalho', 'Vésper segue a água da nascente e constrói a fazenda onde ela brota.', [FactId.FARM_ROOTS]),
+  event('three-friends', 50, 'Na próxima lua', 'Seu avô, Amora e Cora planejam atravessar o mar. A lua certa não chega.', [FactId.THREE_SEATS]),
+  event('ledgers', 30, 'Os anos contados', 'Seu avô anota o que rende cada hora e recusa os almoços de domingo.', [FactId.HOUR_LEDGERS]),
+  event('dry-year', 14, 'O Ano Seco', 'Sem água não há colheita. Seu avô sobe o morro e, pela primeira vez, passa uma tarde inteira sentado.', [FactId.DRY_YEAR]),
+  event('spring-stones', 13, 'Uma pedra por lua', 'Durante onze anos ele limpa a nascente, sem pressa. Embaixo da última pedra está o badalo.', [FactId.GRANDFATHER_WALKS, FactId.GRANDFATHER_LETTER]),
+  event('first-sunday', 12, 'O domingo em que ele veio', 'Seu avô volta à mesa da Amora, pede perdão e risca o quarto combinado: “Se falhar, volte.”', [FactId.DRY_YEAR, FactId.FOURTH_AGREEMENT]),
+  event('last-walk', 1, 'A última caminhada', 'Uma sopa, um morro e uma madrugada na areia. Depois, a cama de casa.', [FactId.LAST_WALK]),
+  event('bell-voice', 0, 'O sino responde', 'Você devolve a voz a Alto-Lume, e uma luz acende do outro lado do mar.', [FactId.BELL_VOICE]),
+]);
+
+export const findKnownEvents = ({ exploration }) =>
+  CHRONOLOGY.filter(({ facts }) => facts.every((factId) => exploration.facts.includes(factId)));
+
+export const describeAge = ({ yearsAgo }) => {
+  if (yearsAgo === 0) return 'Agora';
+  return yearsAgo === 1 ? 'No último outono' : `Há uns ${yearsAgo} anos`;
+};

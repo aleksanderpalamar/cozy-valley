@@ -7,6 +7,7 @@ import { ItemId } from './items.js';
 import { SpeciesId } from './livestock.js';
 import { pickUp } from './load.js';
 import { FactId } from './lore/facts.js';
+import { ChapterId, ChoiceId } from './lore/storyIds.js';
 import { NpcId } from './npcs.js';
 import { QuestId, QuestStatus } from './questIds.js';
 
@@ -14,11 +15,12 @@ export { QuestId, QuestStatus };
 
 const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
 
-const quest = ({ title, giver, delivery, coins, requires = {}, starting = [], gifts = [], facts = [] }) =>
+const quest = ({ title, giver, delivery = null, goal = null, coins = 0, requires = {}, starting = [], gifts = [], facts = [] }) =>
   Object.freeze({
     title,
     giver,
     delivery,
+    goal,
     requires: Object.freeze(requires),
     startingItems: Object.freeze(starting),
     reward: Object.freeze({
@@ -27,6 +29,8 @@ const quest = ({ title, giver, delivery, coins, requires = {}, starting = [], gi
       facts: Object.freeze(facts),
     }),
   });
+
+const goal = (text, when) => Object.freeze({ text, when: Object.freeze(when) });
 
 export const QUESTS = Object.freeze({
   [QuestId.SOUP]: quest({
@@ -83,6 +87,38 @@ export const QUESTS = Object.freeze({
     coins: 55,
     gifts: [items(ItemId.ROPE, 2)],
   }),
+  [QuestId.TABLE]: quest({
+    title: 'Uma mesa para três',
+    giver: NpcId.AMORA,
+    requires: { heard: [ChapterId.AMORA_SUNDAYS] },
+    goal: goal('Leve o convite à Cora, na praia', { heard: [ChapterId.CORA_INVITE] }),
+  }),
+  [QuestId.VERSIONS]: quest({
+    title: 'Duas versões da mesma noite',
+    giver: NpcId.NILO,
+    requires: { heard: [ChapterId.NILO_PLATES] },
+    goal: goal('Leve o prato à Celina, na biblioteca', { heard: [ChapterId.CELINA_PLATE] }),
+    facts: [FactId.LAST_SUPPER],
+  }),
+  [QuestId.BOX]: quest({
+    title: 'A caixinha vazia',
+    giver: NpcId.BENTO,
+    requires: { heard: [ChapterId.BENTO_BOX] },
+    goal: goal('Leve a caixinha ao Breu, na gruta', { heard: [ChapterId.BREU_BOX] }),
+  }),
+  [QuestId.REPLY]: quest({
+    title: 'Resposta para o mar',
+    giver: NpcId.PINGO,
+    requires: { completed: [QuestId.BELL], facts: [FactId.BOTTLE_LETTER] },
+    goal: goal('Escreva a resposta na garrafa da praia', { decided: [ChoiceId.BOTTLE_REPLY] }),
+    facts: [FactId.FAR_SHORE],
+  }),
+  [QuestId.LAST_LANTERN]: quest({
+    title: 'A lanterna que falta',
+    giver: NpcId.BREU,
+    requires: { facts: [FactId.LAST_NAME, FactId.FARM_ROOTS] },
+    goal: goal('Visite a parede dos nomes, na gruta', { decided: [ChoiceId.LAST_LANTERN] }),
+  }),
 });
 
 export const resolveQuestStatus = (state, questId) => {
@@ -90,9 +126,11 @@ export const resolveQuestStatus = (state, questId) => {
   return isMet(state, QUESTS[questId].requires) ? QuestStatus.AVAILABLE : QuestStatus.LOCKED;
 };
 
-export const resolveQuestProgress = ({ inventory }, questId) => {
-  const { itemId, quantity } = QUESTS[questId].delivery;
-  return { current: Math.min(countItem(inventory, itemId), quantity), required: quantity };
+export const resolveQuestProgress = (state, questId) => {
+  const { goal, delivery } = QUESTS[questId];
+  if (goal) return { current: Number(isMet(state, goal.when)), required: 1 };
+  const { itemId, quantity } = delivery;
+  return { current: Math.min(countItem(state.inventory, itemId), quantity), required: quantity };
 };
 
 export const canDeliver = (state, questId) => {
@@ -114,12 +152,20 @@ export const acceptQuest = (state, questId) => {
   return withQuestStatus(state, questId, QuestStatus.ACTIVE, { inventory: addition.inventory });
 };
 
+const handOver = (inventory, delivery) =>
+  delivery === null
+    ? { ok: true, inventory }
+    : removeItem(inventory, delivery.itemId, delivery.quantity);
+
 export const completeQuest = (state, questId) => {
   if (resolveQuestStatus(state, questId) !== QuestStatus.ACTIVE) {
     return failure(FailureReason.QUEST_NOT_ACTIVE);
   }
+  if (QUESTS[questId].goal && !canDeliver(state, questId)) {
+    return failure(FailureReason.QUEST_NOT_ACTIVE);
+  }
   const { delivery, reward } = QUESTS[questId];
-  const removal = removeItem(state.inventory, delivery.itemId, delivery.quantity);
+  const removal = handOver(state.inventory, delivery);
   if (!removal.ok) return removal;
   const addition = pickUp(state, reward.items, removal.inventory);
   if (!addition.ok) return addition;

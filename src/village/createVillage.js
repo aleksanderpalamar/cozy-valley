@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { EffectFrame } from '../assets.js';
+import { findHabits } from '../domain/habits.js';
 import { NPCS, isWithinReach } from '../domain/npcs.js';
 import { QUESTS, QuestStatus } from '../domain/quests.js';
 import { describeNotes } from '../exploration/describeFind.js';
@@ -14,9 +15,9 @@ const TOO_FAR_MESSAGE = 'Chegue mais perto para conversar.';
 
 const describeQuestChange = (questId, status) => {
   const { title, reward } = QUESTS[questId];
-  return status === QuestStatus.COMPLETED
-    ? `Missão concluída: ${title}! +${reward.coins} moedas`
-    : `Nova missão: ${title}`;
+  if (status !== QuestStatus.COMPLETED) return `Nova missão: ${title}`;
+  const coins = reward.coins > 0 ? ` +${reward.coins} moedas` : '';
+  return `Missão concluída: ${title}!${coins}`;
 };
 
 const describePanel = (panel) =>
@@ -31,6 +32,7 @@ export const createVillage = (scene, context) => {
     regionId,
     clock: store.state.clock,
     routines: store.state.routines,
+    habits: () => findHabits(store.state),
   });
   const session = createVillageSession({
     store,

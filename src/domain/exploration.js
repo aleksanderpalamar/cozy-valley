@@ -35,11 +35,13 @@ const markInspected = (state, pointId) =>
 
 export const inspectPoint = (state, pointId) => {
   const { pages, facts, gives } = POINTS[pointId];
-  const { text } = resolvePage(state, pages);
+  const { text, choiceId = null, momentId = null } = resolvePage(state, pages);
   const newFacts = findNewFacts(state, facts);
   const itemId = gives && !isInspected(state, pointId) ? gives : null;
   const explored = learnFacts(markInspected(state, pointId), facts);
-  if (itemId === null) return { ok: true, state: explored, text, newFacts, itemId };
+  if (itemId === null) {
+    return { ok: true, state: explored, text, choiceId, momentId, newFacts, itemId };
+  }
 
   const addition = pickUp(state, [{ itemId, quantity: ITEMS_PER_FIND }]);
   if (!addition.ok) return addition;
@@ -47,6 +49,8 @@ export const inspectPoint = (state, pointId) => {
     ok: true,
     state: { ...explored, inventory: addition.inventory },
     text,
+    choiceId,
+    momentId,
     newFacts,
     itemId,
   };

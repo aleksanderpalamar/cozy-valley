@@ -47,6 +47,10 @@ test('perto de algo, a interação é a principal e a ferramenta continua à mã
   const labelOf = (interaction) => describe({ interaction }).primary.label;
   assert.equal(labelOf({ kind: InteractionKind.TALK }), 'Conversar');
   assert.equal(labelOf({ kind: InteractionKind.INSPECT, label: 'Mural' }), 'Examinar');
+  assert.equal(
+    labelOf({ kind: InteractionKind.INSPECT, label: 'Tronco na areia', isRestful: true }),
+    'Sentar',
+  );
   assert.equal(labelOf({ kind: InteractionKind.GATHER, itemId: ItemId.SHELL }), 'Pegar');
   assert.equal(labelOf({ kind: InteractionKind.FIXTURE, label: 'Abrir o baú' }), 'Abrir');
   assert.equal(labelOf({ kind: InteractionKind.ANIMAL, label: 'Fazer carinho: Pipoca' }), 'Carinho');

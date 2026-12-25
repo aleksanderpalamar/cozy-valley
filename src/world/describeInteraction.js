@@ -6,7 +6,7 @@ export const describeInteraction = (interaction) => {
     case InteractionKind.DOOR:
       return interaction.label;
     case InteractionKind.INSPECT:
-      return `Examinar: ${interaction.label}`;
+      return `${interaction.isRestful ? 'Parar um pouco' : 'Examinar'}: ${interaction.label}`;
     case InteractionKind.GATHER:
       return `Pegar: ${ITEM_CATALOG[interaction.itemId].name}`;
     case InteractionKind.FIXTURE:

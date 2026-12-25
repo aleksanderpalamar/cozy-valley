@@ -1,40 +1,55 @@
-import { resolvePage } from './conditions.js';
+import { findNextChapter, findPendingChapter } from './chapters.js';
+import { isMet, resolvePage } from './conditions.js';
+import { ConversationAction, createOption } from './conversationOptions.js';
 import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
+import { CHAPTERS } from './lore/chapters.js';
+import { STORY_LINES } from './lore/storyLines.js';
 import { NPCS } from './npcs.js';
 import { QUESTS, QuestStatus, canDeliver, resolveQuestStatus } from './quests.js';
+import { DAY_MINUTES } from './time/timeConfig.js';
 
-export const ConversationAction = Object.freeze({
-  CONTINUE: 'continue',
-  ACCEPT_QUEST: 'accept-quest',
-  DELIVER_QUEST: 'deliver-quest',
-  OPEN_SHOP: 'open-shop',
-  BUY: 'buy',
-  SELL: 'sell',
-  ADOPT: 'adopt',
-  ASK: 'ask',
-  ASK_DAY: 'ask-day',
-  ASK_SUBJECT: 'ask-subject',
-  ASK_NEIGHBOR: 'ask-neighbor',
-  TALK: 'talk',
-  CLOSE: 'close',
-});
+const HALF_DAY = DAY_MINUTES / 2;
 
 export const NpcMark = Object.freeze({
   OFFER: 'offer',
   READY: 'ready',
 });
 
-export const createOption = (label, type, details = {}) => ({ label, action: { type, ...details } });
+export { ConversationAction, createOption };
 
-const findOpenQuest = (state, npcId) =>
-  Object.keys(QUESTS).find(
-    (questId) =>
-      QUESTS[questId].giver === npcId &&
-      [QuestStatus.AVAILABLE, QuestStatus.ACTIVE].includes(resolveQuestStatus(state, questId)),
-  ) ?? null;
+const listOpenQuests = (state, npcId, status) =>
+  Object.keys(QUESTS).filter(
+    (questId) => QUESTS[questId].giver === npcId && resolveQuestStatus(state, questId) === status,
+  );
 
-const resolveIdleText = (state, npcId, scene) =>
-  resolvePage(state, NPC_LINES[npcId].idle, scene).text;
+const findOpenQuest = (state, npcId) => {
+  const active = listOpenQuests(state, npcId, QuestStatus.ACTIVE);
+  const [ready] = active.filter((questId) => canDeliver(state, questId));
+  const [offered] = listOpenQuests(state, npcId, QuestStatus.AVAILABLE);
+  return ready ?? offered ?? active[0] ?? null;
+};
+
+const resolveIdleText = (state, npcId, scene) => {
+  const lines = [
+    resolvePage(state, NPC_LINES[npcId].idle, scene),
+    ...STORY_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
+  ];
+  const halfDays = 2 * state.clock.day + Math.floor(state.clock.minutes / HALF_DAY);
+  return lines[halfDays % lines.length].text;
+};
+
+const listStories = (state, npcId, scene) => {
+  const pending = findPendingChapter(state, npcId);
+  const next = findNextChapter(state, npcId, scene);
+  const hear = (label, chapterId, page) =>
+    createOption(label, ConversationAction.HEAR, { chapterId, page });
+  return [
+    ...(next ? [hear(`Ouvir: ${next.title}`, next.id, 0)] : []),
+    ...(pending
+      ? [hear('Sobre aquela pergunta…', pending.id, CHAPTERS[pending.id].pages.length - 1)]
+      : []),
+  ];
+};
 
 const resolveQuestTopic = (state, questId) => {
   const lines = QUEST_LINES[questId];
@@ -43,7 +58,7 @@ const resolveQuestTopic = (state, questId) => {
     return { text: lines.offer, options: [accept] };
   }
   if (!canDeliver(state, questId)) return { text: lines.waiting, options: [] };
-  const deliver = createOption('Entregar', ConversationAction.DELIVER_QUEST, { questId });
+  const deliver = createOption(lines.deliver ?? 'Entregar', ConversationAction.DELIVER_QUEST, { questId });
   return { text: lines.ready, options: [deliver] };
 };
 
@@ -68,7 +83,13 @@ export const resolveConversation = (state, npcId, scene = {}) => {
   ];
   return {
     text: topic.text,
-    options: [...topic.options, ...shop, ...chat, createOption('Até logo', ConversationAction.CLOSE)],
+    options: [
+      ...topic.options,
+      ...shop,
+      ...listStories(state, npcId, scene),
+      ...chat,
+      createOption('Até logo', ConversationAction.CLOSE),
+    ],
   };
 };
 

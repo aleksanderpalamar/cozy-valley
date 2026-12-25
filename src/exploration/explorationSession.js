@@ -1,35 +1,101 @@
 import { gather, inspectPoint, visitRegion } from '../domain/exploration.js';
+import { CHOICES } from '../domain/lore/choices.js';
 import { POINTS, PointId } from '../domain/points.js';
+import { isDecided, keepMoment, makeChoice } from '../domain/story.js';
 import { createPanelSession } from '../hud/panelSession.js';
-import { NotebookAction, closeOption, listNotes, readNote } from './notebook.js';
+import {
+  NotebookAction,
+  listNotes,
+  readMoments,
+  readNeighbor,
+  readNote,
+  readTimeline,
+  readToday,
+} from './notebook.js';
+import { PointAction, closeOption, listAnswers, listPauses } from './pointOptions.js';
 
 export const createExplorationSession = ({ store, presenter }) => {
+  let pause = null;
   const dialog = createPanelSession({
     render: presenter.renderPanel,
     perform: (action) => perform(action),
   });
+  const showPage = (page) => dialog.open({ pointId: PointId.HOME_NOTEBOOK, ...page });
+
+  const describePoint = (pointId, { text, choiceId }) => {
+    const { isNotebook, lingering } = POINTS[pointId];
+    if (isNotebook) return listNotes(text, store.state);
+    if (lingering) return { text, options: listPauses(pointId) };
+    if (choiceId !== null && !isDecided(store.state, choiceId)) {
+      return { text, ...listAnswers(choiceId) };
+    }
+    return { text, options: [closeOption()] };
+  };
+
+  const remember = (momentId) => {
+    if (momentId === null) return;
+    const state = keepMoment(store.state, momentId);
+    if (state === store.state) return;
+    store.update(state);
+    presenter.showMoment(momentId);
+  };
 
   const inspect = (pointId) => {
     const result = inspectPoint(store.state, pointId);
     if (!result.ok) {
       presenter.showFailure(result.reason);
-      return;
+      return null;
     }
-    const { text, newFacts, itemId } = result;
+    const { newFacts, itemId } = result;
     store.update(result.state);
-    const content = POINTS[pointId].isNotebook
-      ? listNotes(text, store.state)
-      : { text, options: [closeOption()] };
-    dialog.open({ pointId, ...content });
+    dialog.open({ pointId, ...describePoint(pointId, result) });
     if (newFacts.length > 0 || itemId) presenter.showFind({ newFacts, itemId });
+    remember(result.momentId);
+    return result;
   };
 
-  const perform = ({ type, factId }) => {
-    switch (type) {
+  const linger = (pointId) => {
+    const previous = pause?.pointId === pointId ? pause : { count: 0 };
+    const { text } = inspect(pointId);
+    const isNewScene = previous.text !== undefined && previous.text !== text;
+    const { lingering } = POINTS[pointId];
+    pause = { pointId, text, count: previous.count + 1 };
+    if (isNewScene) return;
+    dialog.open({
+      pointId,
+      text: lingering[previous.count % lingering.length],
+      options: listPauses(pointId),
+    });
+  };
+
+  const answer = ({ choiceId, answerId }) => {
+    const { pointId } = dialog.panel;
+    store.update(makeChoice(store.state, choiceId, answerId));
+    dialog.open({
+      pointId,
+      text: CHOICES[choiceId].answers[answerId].reply,
+      options: [closeOption()],
+    });
+  };
+
+  const perform = (action) => {
+    switch (action.type) {
       case NotebookAction.READ_FACT:
-        return dialog.open({ pointId: PointId.HOME_NOTEBOOK, ...readNote(factId) });
+        return showPage(readNote(action.factId));
+      case NotebookAction.READ_NEIGHBOR:
+        return showPage(readNeighbor(store.state, action));
+      case NotebookAction.READ_MOMENTS:
+        return showPage(readMoments(store.state, action));
+      case NotebookAction.READ_TIMELINE:
+        return showPage(readTimeline(store.state, action));
+      case NotebookAction.READ_TODAY:
+        return showPage(readToday(store.state));
       case NotebookAction.BROWSE:
         return inspect(PointId.HOME_NOTEBOOK);
+      case PointAction.STAY:
+        return linger(action.pointId);
+      case PointAction.ANSWER:
+        return answer(action);
       default:
         return dialog.close();
     }

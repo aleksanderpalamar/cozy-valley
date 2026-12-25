@@ -2,27 +2,33 @@ import { countItem } from './inventory.js';
 import { QuestStatus } from './questIds.js';
 import { periodOf } from './time/dayPeriod.js';
 
-const hasAll = (known, required = []) => required.every((entry) => known.includes(entry));
+const hasAll = (known, required) => required.every((entry) => known.includes(entry));
 
-const hasCompleted = (quests, required = []) =>
-  required.every((questId) => quests[questId] === QuestStatus.COMPLETED);
+const areQuests = (quests, required, status) =>
+  required.every((questId) => quests[questId] === status);
 
-const raises = ({ animals }, speciesId) =>
-  animals.some((animal) => animal.speciesId === speciesId);
+const CHECKS = Object.freeze({
+  facts: ({ exploration }, factIds) => hasAll(exploration.facts, factIds),
+  completed: ({ quests }, questIds) => areQuests(quests, questIds, QuestStatus.COMPLETED),
+  active: ({ quests }, questIds) => areQuests(quests, questIds, QuestStatus.ACTIVE),
+  carries: ({ inventory }, itemId) => countItem(inventory, itemId) > 0,
+  raises: ({ homestead }, speciesId) =>
+    homestead.animals.some((animal) => animal.speciesId === speciesId),
+  heard: ({ story }, chapterIds) => hasAll(Object.keys(story.heard), chapterIds),
+  decided: ({ story }, choiceIds) => hasAll(Object.keys(story.choices), choiceIds),
+  chose: ({ story }, answers) =>
+    Object.entries(answers).every(([choiceId, answerId]) => story.choices[choiceId] === answerId),
+  moments: ({ story }, momentIds) => hasAll(story.moments, momentIds),
+  fromDay: ({ clock }, day) => clock.day >= day,
+  periods: ({ clock }, periods) => periods.includes(periodOf(clock)),
+  regionId: (_state, regionId, scene) => scene.regionId === regionId,
+  near: (_state, npcId, scene) => Boolean(scene.companions?.includes(npcId)),
+});
 
-const isTimely = (clock, { periods, fromDay = 0 }) =>
-  clock.day >= fromDay && (!periods || periods.includes(periodOf(clock)));
+export const CONDITIONS = Object.freeze(Object.keys(CHECKS));
 
-export const isMet = (state, when = {}, scene = {}) => {
-  const { quests, exploration, inventory, homestead, clock } = state;
-  if (!hasAll(exploration.facts, when.facts)) return false;
-  if (!hasCompleted(quests, when.completed)) return false;
-  if (when.carries && countItem(inventory, when.carries) === 0) return false;
-  if (when.raises && !raises(homestead, when.raises)) return false;
-  if (!isTimely(clock, when)) return false;
-  if (when.regionId && when.regionId !== scene.regionId) return false;
-  return !when.near || Boolean(scene.companions?.includes(when.near));
-};
+export const isMet = (state, when = {}, scene = {}) =>
+  Object.entries(when).every(([condition, value]) => CHECKS[condition](state, value, scene));
 
 export const resolvePage = (state, pages, scene) =>
   pages.findLast(({ when }) => isMet(state, when, scene)) ?? pages[0];

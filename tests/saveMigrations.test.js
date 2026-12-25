@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CropId } from '../src/domain/crops.js';
+import { ChapterId, ChoiceId, MomentId } from '../src/domain/lore/storyIds.js';
 import { ItemId } from '../src/domain/items.js';
 import { resolvePace } from '../src/domain/pace.js';
 import { isValidSaveData } from '../src/saves/saveSchema.js';
@@ -72,8 +73,13 @@ const LEGACY_PLOTS = [
 ];
 const LEGACY_ROUTINE = { x: 744, y: 264, stopIndex: 0, restMs: 10, facing: 'down', activity: 'idle' };
 
+const versionFiveData = () => {
+  const { story, ...data } = captureSaveData(createAdvancedState());
+  return data;
+};
+
 const versionFourData = () => {
-  const { stamina, bagLevel, homeChest, ...data } = captureSaveData(createAdvancedState());
+  const { stamina, bagLevel, homeChest, ...data } = versionFiveData();
   return data;
 };
 
@@ -130,6 +136,35 @@ test('um save da versão 4 ganha energia cheia e o baú de casa, sem perder iten
   assert.deepEqual(state.homeChest, Array(20).fill(null));
   assert.deepEqual(state.inventory, heavy);
   assert.ok(resolvePace(state) >= 0.4);
+});
+
+test('um save da versão 5 começa as histórias do zero e mantém todo o resto', () => {
+  const codec = createSaveCodec({ version: 5, migrations: {}, isValid: () => true });
+  const raw = codec.seal({ data: versionFiveData(), revision: 4, savedAt: 7 });
+  const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
+  assert.equal(opened.ok, true);
+  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+});
+
+test('capítulos, escolhas e momentos são salvos, e valores desconhecidos são recusados', () => {
+  const story = {
+    heard: { [ChapterId.AMORA_STANDING]: 2 },
+    choices: { [ChoiceId.SUNDAY]: 'close' },
+    moments: [MomentId.BEACH_DUSK],
+  };
+  const data = JSON.parse(JSON.stringify(captureSaveData({ ...createAdvancedState(), story })));
+  assert.equal(isValidSaveData(data), true);
+  assert.deepEqual(restoreGameState(data).story, story);
+  [
+    { heard: { 'nao-existe': 2 } },
+    { heard: { [ChapterId.AMORA_STANDING]: 0 } },
+    { choices: { [ChoiceId.SUNDAY]: 'talvez' } },
+    { choices: { toString: 'close' } },
+    { moments: ['x'] },
+    { moments: [MomentId.BEACH_DUSK, MomentId.BEACH_DUSK] },
+  ].forEach((changes) =>
+    assert.equal(isValidSaveData({ ...data, story: { ...story, ...changes } }), false, JSON.stringify(changes)),
+  );
 });
 
 test('energia, baú e peso inválidos são recusados', () => {

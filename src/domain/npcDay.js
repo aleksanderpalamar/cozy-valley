@@ -14,8 +14,8 @@ const LATE_DEPARTURE_MINUTES = 30;
 
 const enterRegion = (npc) => ({ ...npc, regionId: npc.route[npc.stopIndex].regionId });
 
-const settle = (npcId, blockIndex) => {
-  const route = routeOf(npcId, blockIndex);
+const settle = (npcId, blockIndex, habits) => {
+  const route = routeOf(npcId, blockIndex, habits);
   return enterRegion({
     npcId,
     blockIndex,
@@ -25,8 +25,8 @@ const settle = (npcId, blockIndex) => {
   });
 };
 
-const depart = (npc, blockIndex) => {
-  const [destination] = routeOf(npc.npcId, blockIndex);
+const depart = (npc, blockIndex, habits) => {
+  const [destination] = routeOf(npc.npcId, blockIndex, habits);
   const start = { regionId: npc.regionId, ...tileAt(npc) };
   return {
     ...npc,
@@ -41,36 +41,42 @@ const depart = (npc, blockIndex) => {
 const hasArrived = ({ mode, route, stopIndex }) =>
   mode === NpcMode.COMMUTING && stopIndex === route.length - 1;
 
-export const placeNpc = (npcId, clock) => settle(npcId, findBlockIndex(npcId, clock));
+export const placeNpc = (npcId, clock, habits = []) =>
+  settle(npcId, findBlockIndex(npcId, clock), habits);
 
 const isStillValid = (npcId, { blockIndex }, clock) =>
   blockIndex === findBlockIndex(npcId, clock) ||
   (isLastBlock(npcId, blockIndex, clock) &&
     minutesIntoBlock(npcId, clock) <= LATE_DEPARTURE_MINUTES);
 
-const followAgenda = (npc, clock) => {
+const followAgenda = (npc, clock, habits) => {
   const { npcId, blockIndex } = npc;
   const currentIndex = findBlockIndex(npcId, clock);
   if (currentIndex === blockIndex) return npc;
-  return isStillValid(npcId, npc, clock) ? depart(npc, currentIndex) : placeNpc(npcId, clock);
+  return isStillValid(npcId, npc, clock)
+    ? depart(npc, currentIndex, habits)
+    : placeNpc(npcId, clock, habits);
 };
 
-export const resumeNpc = (npcId, saved, clock) => {
-  if (!saved || !isStillValid(npcId, saved, clock)) return placeNpc(npcId, clock);
-  if (saved.mode === NpcMode.COMMUTING) return depart({ npcId, ...saved }, saved.blockIndex);
-  const route = routeOf(npcId, saved.blockIndex);
+export const resumeNpc = (npcId, saved, clock, habits = []) => {
+  if (!saved || !isStillValid(npcId, saved, clock)) return placeNpc(npcId, clock, habits);
+  if (saved.mode === NpcMode.COMMUTING) {
+    return depart({ npcId, ...saved }, saved.blockIndex, habits);
+  }
+  const route = routeOf(npcId, saved.blockIndex, habits);
   return isOnRoute(saved, route)
     ? enterRegion({ npcId, ...saved, route })
-    : placeNpc(npcId, clock);
+    : placeNpc(npcId, clock, habits);
 };
 
-export const advanceNpc = (npc, clock, elapsedMs, surroundings) => {
-  const current = followAgenda(npc, clock);
+export const advanceNpc = (npc, clock, elapsedMs, surroundings, habits = []) => {
+  const current = followAgenda(npc, clock, habits);
   const moved = enterRegion({
     ...current,
     ...advanceRoutine(current, current.route, elapsedMs, surroundings),
   });
-  return hasArrived(moved) ? { ...settle(npc.npcId, moved.blockIndex), facing: moved.facing } : moved;
+  if (!hasArrived(moved)) return moved;
+  return { ...settle(npc.npcId, moved.blockIndex, habits), facing: moved.facing };
 };
 
 export const isAtHome = ({ npcId, blockIndex, mode }) =>
@@ -79,7 +85,9 @@ export const isAtHome = ({ npcId, blockIndex, mode }) =>
 export const isHandingLetter = ({ mode, route, ...npc }) =>
   mode === NpcMode.SETTLED && isDelivering(npc, route);
 
-export const locateNpc = (npcId, { routines, clock }) => {
-  const npc = routines[npcId] ? { npcId, ...routines[npcId] } : placeNpc(npcId, clock);
+export const locateNpc = (npcId, { routines, clock }, habits = []) => {
+  const npc = routines[npcId]
+    ? { npcId, ...routines[npcId] }
+    : placeNpc(npcId, clock, habits);
   return isAtHome(npc) ? null : npc.regionId;
 };

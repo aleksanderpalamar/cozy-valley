@@ -55,12 +55,12 @@ const nameUse = (itemId, isRipe) => {
 const describeTool = (action, itemId, isRipe) =>
   button(action, nameUse(itemId, isRipe), { itemId });
 
-const labelInteraction = ({ kind, label }) => {
+const labelInteraction = ({ kind, label, isRestful }) => {
   switch (kind) {
     case InteractionKind.TALK:
       return 'Conversar';
     case InteractionKind.INSPECT:
-      return 'Examinar';
+      return isRestful ? 'Sentar' : 'Examinar';
     case InteractionKind.GATHER:
       return 'Pegar';
     case InteractionKind.ANIMAL:

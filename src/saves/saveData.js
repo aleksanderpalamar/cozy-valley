@@ -47,6 +47,7 @@ export const captureSaveData = (state) => ({
   metNpcs: state.metNpcs,
   routines: mapValues(state.routines, captureRoutine),
   exploration: state.exploration,
+  story: state.story,
   land: state.land,
   homestead: state.homestead,
 });

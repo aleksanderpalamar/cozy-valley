@@ -171,6 +171,18 @@ O balão `!` indica missão nova e o `✔`, entrega pronta.
 - Conchas, lavanda-do-mar, cogumelos-lume e cristais de orvalho podem ser colhidos e nascem de novo depois de algumas horas do vale.
 - As descobertas viram anotações no **caderno do avô**, na estante de casa. Não há ordem certa.
 
+## Histórias
+
+O vale tem uma história maior, contada aos pedaços por lugares, objetos e moradores. Ela fala de tempo, empatia, respeito, amor e perdão. Nada nela é obrigatório nem tem prazo.
+
+- **Ouvir**: a partir do segundo dia, cada morador conta a própria história, um capítulo por dia. O capítulo seguinte espera o tempo que for.
+- **Escolhas**: às vezes alguém pede a sua opinião. Não há resposta errada, dá para pensar e responder depois, e o vale se lembra dela nas falas, nos objetos e até nas rotinas.
+- **Missões de vínculo**: recados, reencontros e uma carta para o outro lado do mar. Não pagam moedas.
+- **Parar um pouco**: varanda, lareira, bancos, ruínas, gruta e praia têm lugares para sentar. O relógio segue andando, e cada hora mostra uma cena. Não rende nada, de propósito.
+- **Caderno do avô**: além das anotações, reúne moradores, momentos guardados e a linha do tempo do vale.
+
+A referência completa, com todas as revelações, está em [docs/lore.md](docs/lore.md).
+
 ### Ampliar a história
 
 - `src/domain/lore/facts.js`: o que pode ser descoberto.
@@ -178,6 +190,12 @@ O balão `!` indica missão nova e o `✔`, entrega pronta.
 - `src/domain/lore/*Knowledge.js`: o que cada morador sabe e se viu, acredita ou duvida.
 - `src/domain/lore/*Points.js`: objetos que podem ser examinados.
 - `src/domain/lore/dayLines.js`: o que cada morador conta sobre o próprio dia.
+- `src/domain/lore/stories/*.js`: os capítulos de cada morador.
+- `src/domain/lore/choices.js` e `gatheringChoices.js`: perguntas, respostas e o que se ouve em troca.
+- `src/domain/lore/storyLines.js`: falas que lembram o que já aconteceu.
+- `src/domain/lore/{profiles,chronology,moments,restingPlaces}.js`: perfis, linha do tempo e lugares de descanso.
+- `src/domain/habits.js`: rotinas que mudam com a história.
+- `src/domain/conditions.js`: as condições que qualquer conteúdo pode usar.
 
 Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqueada.
 
