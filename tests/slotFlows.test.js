@@ -17,26 +17,26 @@ test('continuar mostra três slots e só habilita os ocupados', async (t) => {
   ]);
   const [empty, occupied] = asked[0].slots;
   assert.equal(empty.title, 'Vazio');
-  assert.equal(occupied.title, 'Vila de Flora-Lume');
-  assert.match(occupied.details.join(' '), /\d{2}\/\d{2}\/\d{4}.*\d{2}:\d{2}.*145 moedas/);
+  assert.equal(occupied.title, 'Raposinha');
+  assert.match(occupied.details.join(' '), /Vila de Flora-Lume.*\d{2}\/\d{2}\/\d{4}.*\d{2}:\d{2}.*145 moedas/);
 });
 
 test('novo jogo em slot vazio não pede confirmação', async (t) => {
   const { games, script, asked, balanceOf } = await createSlotScenario(t, { [FIRST]: 10 });
-  script.push(pick(THIRD));
+  script.push(pick(THIRD), SaveChoice.START);
   assert.notEqual(await games.startNew(), null);
-  assert.equal(asked.length, 1);
+  assert.equal(asked.length, 2);
   assert.equal(balanceOf(THIRD), 30);
   assert.equal(balanceOf(FIRST), 10);
 });
 
 test('novo jogo em slot ocupado só substitui depois de confirmar', async (t) => {
   const { games, script, balanceOf } = await createSlotScenario(t, { [FIRST]: 10 });
-  script.push(pick(FIRST), SaveChoice.CLOSE);
+  script.push(pick(FIRST), SaveChoice.START, SaveChoice.CLOSE);
   assert.equal(await games.startNew(), null);
   assert.equal(balanceOf(FIRST), 10);
 
-  script.push(pick(FIRST), SaveChoice.REPLACE);
+  script.push(pick(FIRST), SaveChoice.START, SaveChoice.REPLACE);
   assert.notEqual(await games.startNew(), null);
   assert.equal(balanceOf(FIRST), 30);
 });
@@ -84,7 +84,7 @@ test('slot danificado é sinalizado, permite baixar os dados e não é alterado'
 test('com o armazenamento inacessível, dá para tentar de novo ou jogar sem salvar', async (t) => {
   const { games, session, database, script } = await createSlotScenario(t);
   database.slot(SECOND).failure = new Error('disco');
-  script.push(SaveChoice.RETRY, SaveChoice.PLAY_UNSAVED);
+  script.push(SaveChoice.RETRY, SaveChoice.PLAY_UNSAVED, SaveChoice.START);
   assert.notEqual(await games.startNew(), null);
   assert.equal(session.activeSlotId, null);
   assert.equal(session.isPlaying, true);

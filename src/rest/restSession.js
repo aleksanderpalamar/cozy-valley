@@ -11,9 +11,9 @@ const nameRest = (minutes, time) => {
   return minutes < HOUR ? `Cochilar ${minutes} minutos` : `Descansar ${minutes / HOUR} hora`;
 };
 
-export const greetWaking = ({ minutes, wakesAt }) => {
+export const greetWaking = ({ minutes, wakesAt }, { name }) => {
   const { day, time } = describeClock(wakesAt);
-  if (minutes === null) return `Bom dia! É o dia ${day}, e ele é todo seu.`;
+  if (minutes === null) return `Bom dia, ${name}! É o dia ${day}, e ele é todo seu.`;
   return `Que descanso gostoso. São ${time}, e ainda há dia pela frente.`;
 };
 

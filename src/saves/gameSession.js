@@ -1,5 +1,6 @@
 import { createSeed } from '../domain/climate/randomDraw.js';
 import { createGameState } from '../domain/gameState.js';
+import { personalize } from '../domain/protagonist/personalize.js';
 import { RegionId } from '../domain/regions.js';
 import { SaveStatus } from './autosave.js';
 import { LoadStatus } from './loadResult.js';
@@ -7,10 +8,10 @@ import { captureSaveData, restoreGameState } from './saveData.js';
 import { Notice } from './saveMessages.js';
 import { SaveOutcome } from './saveVault.js';
 
-const createTrip = (location, notice) => ({
+const createTrip = ({ location, protagonist }, notice) => ({
   regionId: location?.regionId ?? RegionId.FARM,
   resumeAt: location,
-  notice,
+  notice: personalize(notice, protagonist),
 });
 
 const RESUME_NOTICES = Object.freeze({
@@ -53,12 +54,12 @@ export const createGameSession = ({ store, shelf, autosave, drawSeed = createSee
       return isPlaying;
     },
     isAutosaving,
-    async startNew(slotId, options) {
-      const state = createGameState({ seed: drawSeed() });
-      if (!(await write(slotId, captureSaveData(state), options))) return null;
+    async startNew(slotId, { isReplacing, protagonist }) {
+      const state = createGameState({ seed: drawSeed(), protagonist });
+      if (!(await write(slotId, captureSaveData(state), { isReplacing }))) return null;
       store.update(state);
       activate(slotId, Date.now());
-      return createTrip(null, Notice.CONTROLS);
+      return createTrip(state, Notice.CONTROLS);
     },
     async resume(slotId) {
       const result = await shelf.vaultOf(slotId).load();
@@ -66,12 +67,12 @@ export const createGameSession = ({ store, shelf, autosave, drawSeed = createSee
       if (!notice) return { ...result, trip: null };
       store.update(restoreGameState(result.save.data));
       activate(slotId, result.save.savedAt);
-      return { ...result, trip: createTrip(store.state.location, notice) };
+      return { ...result, trip: createTrip(store.state, notice) };
     },
-    playUnsaved() {
-      store.update(createGameState({ seed: drawSeed() }));
+    playUnsaved(protagonist) {
+      store.update(createGameState({ seed: drawSeed(), protagonist }));
       isPlaying = true;
-      return createTrip(null, Notice.UNSAVED);
+      return createTrip(store.state, Notice.UNSAVED);
     },
     async saveTo(slotId, options) {
       if (isAutosaving(slotId)) {

@@ -3,6 +3,7 @@ import { apologize, respondToScene, shareScene } from '../domain/bonding.js';
 import { ConversationAction, createOption, resolveConversation } from '../domain/conversation.js';
 import { QUEST_LINES } from '../domain/dialogueLines.js';
 import { describeClosure, isOpenAt } from '../domain/openingHours.js';
+import { personalize } from '../domain/protagonist/personalize.js';
 import { QuestStatus, acceptQuest, completeQuest } from '../domain/quests.js';
 import { RegionId } from '../domain/regionIds.js';
 import { askAboutDay, askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
@@ -23,7 +24,12 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
   const speaker = () => dialog.panel?.npcId ?? null;
 
   const showNode = ({ text, options }, npcId, details = {}) =>
-    dialog.open({ npcId, text, options, ...details });
+    dialog.open({
+      npcId,
+      text: personalize(text, store.state.protagonist),
+      options,
+      ...details,
+    });
 
   const showReply = (text, details) =>
     showNode(

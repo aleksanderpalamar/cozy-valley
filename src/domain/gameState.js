@@ -8,6 +8,7 @@ import { ItemId } from './items.js';
 import { createLand } from './land.js';
 import { HOME_CHEST } from './loadConfig.js';
 import { createNeeds } from './needs.js';
+import { createProtagonist } from './protagonist/protagonist.js';
 import { MAX_STAMINA } from './staminaConfig.js';
 import { createStory } from './story.js';
 import { createCalendar } from './time/calendar.js';
@@ -30,7 +31,11 @@ const createSeasons = (clock, seed) => {
   return { calendar, climate: createClimate({ seed, calendar, day: clock.day }) };
 };
 
-export const createGameState = ({ seed = DEFAULT_SEED } = {}) => ({
+export const createGameState = ({
+  seed = DEFAULT_SEED,
+  protagonist = createProtagonist(),
+} = {}) => ({
+  protagonist,
   clock: createClock(),
   ...createSeasons(createClock(), seed),
   plots: new Map(),

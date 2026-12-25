@@ -7,6 +7,7 @@ export const SaveChoice = Object.freeze({
   NEW_GAME: 'new-game',
   CONTINUE: 'continue',
   PICK: 'pick',
+  START: 'start',
   ERASE: 'erase',
   SAVE: 'save',
   EXPORT: 'export',
@@ -26,7 +27,7 @@ export const option = (choice, label) => Object.freeze({ choice, label });
 
 export const Notice = Object.freeze({
   CONTROLS: 'WASD ou setas: mover · números: escolher item · Espaço ou E: usar e conversar · I: mochila',
-  WELCOME_BACK: 'Que bom te ver de volta! O vale está como você deixou.',
+  WELCOME_BACK: 'Que bom te ver de volta, {nome}! O vale está como você deixou.',
   RECOVERED: 'O último save estava danificado. Recuperei a cópia anterior.',
   UNSAVED: 'Jogando sem salvar. Exporte um backup se quiser guardar o progresso.',
 });

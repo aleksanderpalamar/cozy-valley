@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 10;
+export const SAVE_VERSION = 11;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -82,6 +82,14 @@ const addSeasons = (data) => ({
   },
 });
 
+const addProtagonist = (data) => ({
+  ...data,
+  protagonist: {
+    name: 'Raposinha',
+    look: { fur: 'orange', outfit: 'lake', scarf: 'sun', headwear: 'leaf' },
+  },
+});
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -92,4 +100,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   7: addNeeds,
   8: listNpcsOnce,
   9: addSeasons,
+  10: addProtagonist,
 });

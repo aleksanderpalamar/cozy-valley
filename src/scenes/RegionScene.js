@@ -137,7 +137,7 @@ export class RegionScene extends Phaser.Scene {
   wakeUp(rest) {
     const { regionId, store } = this;
     store.update(restUntil(store.state, rest.wakesAt));
-    return { regionId, resumeAt: store.state.location, notice: greetWaking(rest) };
+    return { regionId, resumeAt: store.state.location, notice: greetWaking(rest, store.state.protagonist) };
   }
 
   saveLocation() {

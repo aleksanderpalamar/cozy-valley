@@ -15,7 +15,7 @@ export const VILLAGER_LINES = Object.freeze({
     intro:
       'Croac! Cliente nova, que beleza! Sou o Bento. Vendo semente boa e compro colheita fresca. Pechincha? Só em dia de chuva!',
     idle: Object.freeze([
-      said('O cogumelo no meu chapéu avisa quando vai chover. Hoje ele só quer cochilar. Vai levar alguma coisa?'),
+      said('O cogumelo no meu chapéu avisa quando vai chover. Hoje ele só quer cochilar. Vai levar alguma coisa, {nome}?'),
       said(
         'A vila inteira sentiu o cheiro daquela sopa! Agora todo mundo quer rabanete. Obrigado pela propaganda!',
         after(QuestId.SOUP),
@@ -37,7 +37,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.AMORA]: Object.freeze({
     intro:
-      'Ora, se não é a raposinha da fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta cantina. Você tem o mesmo broto teimoso dele.',
+      'Ora, se não é a raposinha da fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta cantina. Você tem o mesmo {folhinha?broto|jeito} teimoso dele.',
     idle: Object.freeze([
       said('Sente um pouco, querida. Horta e panela têm o mesmo segredo: paciência.'),
       said(
@@ -91,7 +91,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.JASMIM]: Object.freeze({
     intro:
-      'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. Seu broto é lindo, sabia? Está com cara de quem quer sol.',
+      'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. {folhinha?Seu broto é lindo, sabia? Está com cara de quem quer sol.|Suas orelhas são lindas, sabia? Estão com cara de quem quer sol.}',
     idle: Object.freeze([
       said('Cada flor tem uma hora em que fica com a cor certa. O difícil é estar olhando bem nessa hora.'),
       said('No escuro toda flor é azul. Tentei pintar isso e gastei a tinta azul inteira.', afterDark),
@@ -105,7 +105,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.NILO]: Object.freeze({
     intro:
-      'Epa, olhe onde pisa! Brincadeira, pode pisar, essa pedra eu já catalogei. Nilo, restaurador! Bem-vinda a Alto-Lume. Seu avô falava tanto de você que quase pus o seu nome numa coluna.',
+      'Epa, olhe onde pisa! Brincadeira, pode pisar, essa pedra eu já catalogei. Nilo, restaurador! Bem-vinda a Alto-Lume. Seu avô falava tanto de você que quase pus “{nome}” numa coluna.',
     idle: Object.freeze([
       said('Cada pedra caída tem um lugar de onde sente falta. Eu só ajudo a voltar.'),
       said(

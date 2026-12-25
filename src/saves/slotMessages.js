@@ -1,3 +1,4 @@
+import { DEFAULT_LOOK } from '../domain/protagonist/lookCatalog.js';
 import { REGIONS, RegionId } from '../domain/regions.js';
 import { LoadStatus } from './loadResult.js';
 import { SaveChoice, formatDate, option } from './saveMessages.js';
@@ -50,7 +51,11 @@ const ENABLED_STATUSES = Object.freeze({
 
 const placeOf = ({ location }) => REGIONS[location?.regionId ?? RegionId.FARM].name;
 
-const summarizeSave = ({ savedAt, data }) => [formatDate(savedAt), `${data.balance} moedas`];
+const summarizeSave = ({ savedAt, data }) => [
+  placeOf(data),
+  formatDate(savedAt),
+  `${data.balance} moedas`,
+];
 
 const describeContent = ({ status, save }) => {
   switch (status) {
@@ -62,12 +67,12 @@ const describeContent = ({ status, save }) => {
       return { title: 'Outra versão', details: ['Salvo por uma versão mais nova do jogo'] };
     case LoadStatus.RECOVERED:
       return {
-        title: placeOf(save.data),
+        title: save.data.protagonist.name,
         details: [...summarizeSave(save), 'Cópia anterior: o save recente está danificado'],
       };
     default:
       return {
-        title: placeOf(save.data),
+        title: save.data.protagonist.name,
         details: summarizeSave(save),
       };
   }
@@ -86,6 +91,7 @@ export const describeSlots = (purpose, slots, { activeSlotId, isPlaying }) => ({
     status: slot.status,
     isActive: slot.slotId === activeSlotId,
     isEnabled: ENABLED_STATUSES[purpose].includes(slot.status),
+    look: slot.save?.data.protagonist.look ?? DEFAULT_LOOK,
     canErase: slot.status !== LoadStatus.EMPTY,
     ...describeContent(slot),
   })),
@@ -118,7 +124,7 @@ export const describeSaveOver = describeOverwrite(
 export const describeImportOver = (save) =>
   describeOverwrite(
     'Trocar pela partida do backup?',
-    `O backup é de ${formatDate(save.savedAt)}, em ${placeOf(save.data)}, com ${save.data.balance} moedas, e vai ocupar este slot.`,
+    `O backup é de ${save.data.protagonist.name}, salvo em ${formatDate(save.savedAt)}, em ${placeOf(save.data)}, com ${save.data.balance} moedas, e vai ocupar este slot.`,
     'Trocar',
   );
 

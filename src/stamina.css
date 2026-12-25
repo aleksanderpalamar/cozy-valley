@@ -62,7 +62,13 @@
   left: -8px;
   width: calc(22 * var(--face));
   height: calc(18 * var(--face));
-  background: var(--faces) calc(-22 * var(--frame) * var(--face)) 0 / calc(66 * var(--face)) auto no-repeat;
+  overflow: hidden;
+}
+
+.stamina-faces {
+  display: block;
+  width: calc(66 * var(--face));
+  transform: translateX(calc(-22 * var(--frame) * var(--face)));
   image-rendering: pixelated;
 }
 

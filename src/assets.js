@@ -1,16 +1,17 @@
+import { FoxSheet } from './fox/foxSheets.js';
 import { Season } from './domain/time/calendar.js';
 
 export const TextureKey = Object.freeze({
   TERRAIN: 'terrain',
   PROPS: 'props',
-  PLAYER: 'player',
+  PLAYER: FoxSheet.PLAYER,
   CROPS: 'crops',
   ITEMS: 'items',
   VILLAGERS: 'villagers',
   INTERIORS: 'interiors',
   ANIMALS: 'animals',
-  REST: 'rest',
-  CARE: 'care',
+  REST: FoxSheet.REST,
+  CARE: FoxSheet.CARE,
   WEATHER: 'weather',
   FOG: 'fog',
   CLOUDS: 'clouds',
@@ -75,5 +76,3 @@ export const VILLAGER_FRAME = Object.freeze({ frameWidth: 28, frameHeight: 34 })
 export const CROP_FRAME = Object.freeze({ frameWidth: 16, frameHeight: 24 });
 export const ITEM_FRAME = Object.freeze({ frameWidth: 16, frameHeight: 16 });
 export const ANIMAL_FRAME = Object.freeze({ frameWidth: 22, frameHeight: 22 });
-export const REST_FRAME = Object.freeze({ frameWidth: 34, frameHeight: 60 });
-export const PLAYER_FRAME = Object.freeze({ frameWidth: 28, frameHeight: 34 });

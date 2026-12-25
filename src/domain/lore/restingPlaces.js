@@ -23,7 +23,7 @@ export const RESTING_PLACES = Object.freeze({
     seen('A luz baixa atravessa a cerca e deita na terra. Neste degrau, alguém já largou o serviço a esta mesma hora.', during(DUSK)),
     seen('Grilos. Muitos. Nenhum com pressa de terminar a música.', during(NIGHT, LATE_NIGHT)),
     seen('A chuva bate no telhado e escorre pela calha. A horta bebe sozinha. Hoje o regador fica de folga, e você também.', under(Weather.RAIN), MomentId.RAIN_PORCH),
-  ], ['Uma formiga passa com uma folha. Você torce por ela.', 'O vento muda de lado. O broto na sua cabeça também.', 'Você não pensou em nada por um tempo. Foi bom.']),
+  ], ['Uma formiga passa com uma folha. Você torce por ela.', 'O vento muda de lado. {folhinha?O broto na sua cabeça também.|Suas orelhas também.}', 'Você não pensou em nada por um tempo. Foi bom.']),
   [PointId.HOME_HEARTH]: restingPlace('Lareira', at(RegionId.HOME, Prop.FIREPLACE, 15, 11, 3), [
     seen('As brasas dormem. Mesmo assim, o tapete em frente é o lugar mais quente da casa.', {}),
     seen('O fogo estala baixinho. As sombras dos móveis parecem uma família grande, sentada em volta.', during(NIGHT, LATE_NIGHT), MomentId.HEARTH_NIGHT),

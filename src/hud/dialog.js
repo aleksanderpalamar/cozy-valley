@@ -1,3 +1,4 @@
+import { createFoxEditor } from '../creation/foxEditor.js';
 import { createElement } from './elements.js';
 import { createSlotCard } from './slotCard.js';
 
@@ -35,7 +36,14 @@ export const createDialog = (element, { onOpen = () => {} } = {}) => {
         createElement('p', 'dialog-text', text),
         ...createChoices(choose),
       );
-      element.addEventListener('close', () => resolve(answer), { once: true });
+      element.addEventListener(
+        'close',
+        () => {
+          element.replaceChildren();
+          resolve(answer);
+        },
+        { once: true },
+      );
       onOpen();
       element.showModal();
     });
@@ -45,6 +53,7 @@ export const createDialog = (element, { onOpen = () => {} } = {}) => {
       return element.open;
     },
     ask: (content) => present(content, (choose) => [createOptionList(content.options, choose)]),
+    askFox: (content) => present(content, (choose) => [createFoxEditor(content, choose)]),
     askSlot: (content) =>
       present(content, (choose) => [
         createSlotList(content.slots, choose),

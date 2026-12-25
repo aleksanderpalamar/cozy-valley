@@ -1,0 +1,248 @@
+#save-dialog:has(.fox-editor) {
+  width: min(620px, calc(100vw - 32px));
+}
+
+#save-dialog:has(.fox-editor) .dialog-text {
+  margin: 6px 0 12px;
+}
+
+.fox-editor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 20px;
+}
+
+.fox-editor .dialog-options {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.fox-stage {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  align-self: start;
+  justify-items: center;
+  gap: 10px;
+}
+
+.fox-preview {
+  --scale: 6;
+  box-sizing: content-box;
+  width: calc(28px * var(--scale));
+  height: calc(34px * var(--scale));
+  padding: 6px 0 10px;
+  border: 3px solid #83543f;
+  background: linear-gradient(#cfe8ea 0 58%, #8abf57 58% 61%, #74b454 61%);
+  image-rendering: pixelated;
+}
+
+.fox-turns {
+  display: flex;
+  gap: 8px;
+}
+
+.fox-turn {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 2px solid #a9744a;
+  background: #fff8e2;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fox-turn:is(:hover, :focus-visible, [aria-pressed='true']) {
+  border-color: #3a2a3d;
+  outline: none;
+  background: #f3bb5d;
+}
+
+.fox-fields {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fox-name-field {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.fox-name {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 2px solid #a9744a;
+  border-radius: 0;
+  background: #fff8e2;
+  color: #3a2a3d;
+  font: 700 16px/1.4 ui-monospace, monospace;
+}
+
+.fox-name:focus-visible {
+  border-color: #3a2a3d;
+  outline: 2px solid #f3bb5d;
+}
+
+.fox-name[aria-invalid='true'] {
+  border-color: #a93b45;
+}
+
+.fox-problem {
+  color: #a93b45;
+  font-size: 12px;
+}
+
+.fox-problem:empty {
+  display: none;
+}
+
+.swatch-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.swatch-legend {
+  padding: 0 0 4px;
+  font-size: 12px;
+}
+
+.swatch-name {
+  color: #a94655;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.swatch {
+  position: relative;
+  cursor: pointer;
+}
+
+.swatch-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch-chip {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 32px;
+  height: 32px;
+  border: 2px solid #3a2a3d;
+  box-shadow: inset 0 0 0 2px rgb(255 248 226 / 45%);
+  background: var(--ink, #fff8e2);
+  font-size: 13px;
+}
+
+[data-part='headwear'] .swatch-chip {
+  padding: 0 10px;
+}
+
+.swatch-input:checked + .swatch-chip {
+  outline: 3px solid #f3bb5d;
+  box-shadow: inset 0 0 0 3px #fff8e2;
+}
+
+[data-part='headwear'] .swatch-input:checked + .swatch-chip {
+  background: #f3bb5d;
+}
+
+.swatch-input:focus-visible + .swatch-chip {
+  outline: 3px solid #a94655;
+}
+
+.fox-editor [type='submit'] {
+  background: #f3bb5d;
+}
+
+.fox-editor [type='submit']:is(:hover, :focus-visible) {
+  background: #fbe08d;
+}
+
+.fox-editor [type='submit']:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  #save-dialog:has(.fox-editor) {
+    padding-top: 0;
+  }
+
+  #save-dialog:has(.fox-editor) .dialog-title {
+    padding-top: 16px;
+  }
+
+  .fox-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fox-preview {
+    --scale: 3;
+  }
+
+  .fox-stage {
+    padding-block: 6px;
+    background: #f8e8c4;
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fox-turns {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 110px;
+  }
+
+  .fox-turns [aria-pressed] {
+    order: 1;
+    width: 100%;
+  }
+
+  .fox-editor .dialog-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fox-editor [type='submit'] {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .swatch-group:not([data-part='headwear']) .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-height: 520px) {
+  .fox-preview {
+    --scale: 4;
+  }
+}
+
+[data-controls='touch'] .swatch-chip {
+  min-width: 40px;
+  height: 40px;
+}
+
+[data-controls='touch'] .fox-turn {
+  min-width: 48px;
+  min-height: 44px;
+}

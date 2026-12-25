@@ -82,7 +82,7 @@ export const WILDS_POINTS = Object.freeze({
     at(RegionId.CAVE, Prop.CHEST, 7, 37),
     [
       {
-        text: 'Dentro do baú, um badalo de bronze e uma carta: “Se você chegou aqui sem eu contar, eu já sabia. Os lumeiros tiraram o badalo na última noite, para ninguém voltar no escuro atrás de quem já tinha partido. Não foi medo. Foi cuidado. Toque o sino por nós dois. — Vovô”',
+        text: 'Dentro do baú, um badalo de bronze e uma carta: “{nome}, se você chegou aqui sem eu contar, eu já sabia. Os lumeiros tiraram o badalo na última noite, para ninguém voltar no escuro atrás de quem já tinha partido. Não foi medo. Foi cuidado. Toque o sino por nós dois. — Vovô”',
       },
       {
         when: { facts: [FactId.GRANDFATHER_LETTER] },

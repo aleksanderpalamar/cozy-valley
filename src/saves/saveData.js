@@ -31,6 +31,7 @@ const mapValues = (record, project) =>
   Object.fromEntries(Object.entries(record).map(([key, value]) => [key, project(value)]));
 
 const PLAIN_FIELDS = Object.freeze([
+  'protagonist',
   'clock',
   'calendar',
   'climate',

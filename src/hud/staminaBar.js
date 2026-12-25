@@ -1,5 +1,7 @@
 import { StaminaLevel, staminaLevelOf } from '../domain/stamina.js';
 import { MAX_STAMINA } from '../domain/staminaConfig.js';
+import { createSheetCanvas } from '../fox/foxCanvas.js';
+import { FoxSheet } from '../fox/foxSheets.js';
 import { createElement } from './elements.js';
 
 const LEVEL_LABELS = Object.freeze({
@@ -9,18 +11,25 @@ const LEVEL_LABELS = Object.freeze({
 });
 
 export const createStaminaBar = (container) => {
-  if (!container) return { render: () => {} };
+  if (!container) return { render: () => {}, dress: () => {} };
   const fill = createElement('span', 'stamina-fill');
   const track = createElement('span', 'stamina-track');
   const text = createElement('span', 'stamina-text');
+  const face = createElement('span', 'stamina-face');
+  const { canvas, draw } = createSheetCanvas(FoxSheet.FACES, 'stamina-faces');
   let shown = null;
 
   track.append(fill, text);
-  container.replaceChildren(track, createElement('span', 'stamina-face'));
+  face.append(canvas);
+  container.replaceChildren(track, face);
   container.setAttribute('aria-valuemin', '0');
   container.setAttribute('aria-valuemax', String(MAX_STAMINA));
 
   return {
+    dress({ name, look }) {
+      draw(look);
+      container.setAttribute('aria-label', `Energia de ${name}`);
+    },
     render(stamina) {
       const points = Math.round(stamina);
       if (points === shown) return;

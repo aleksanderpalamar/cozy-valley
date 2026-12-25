@@ -58,7 +58,6 @@
   flex: none;
   width: 56px;
   height: 68px;
-  background: var(--player) 0 0 / 224px auto no-repeat;
   image-rendering: pixelated;
 }
 

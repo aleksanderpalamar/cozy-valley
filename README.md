@@ -46,6 +46,21 @@ Durante uma construção, ande ou toque nos lados da raposinha para mudar o luga
 
 Os controles aparecem sozinhos quando a tela de toque é a entrada principal do aparelho. Em notebooks com tela de toque, eles aparecem ao tocar e somem ao usar o mouse ou o teclado. Em **Controles**, no menu inicial e no menu da partida, dá para mostrar ou esconder sempre. A escolha fica guardada no aparelho, separada dos saves.
 
+## Sua raposinha
+
+Em **Novo jogo**, depois de escolher o slot, você dá um nome à raposinha e escolhe a pelagem, a roupinha, o cachecol e se ela usa a folhinha. A prévia mostra as escolhas na hora, gira e anda. **Aparência original** desfaz as cores e **Voltar** não grava nada. Se o slot já tiver uma partida, ela só é trocada depois da confirmação final.
+
+As escolhas são só visuais e ficam guardadas em cada partida. Os moradores usam o nome nas conversas. Partidas antigas continuam com a raposinha original, chamada Raposinha.
+
+### Ampliar o guarda-roupa
+
+1. Inclua a opção em `LOOK_OPTIONS`, em `src/domain/protagonist/lookCatalog.js`.
+2. Dê a ela um nome e as cores em `src/fox/wardrobe.js`. A tela de criação e a validação do save usam essas listas.
+3. Para um chapéu novo, desenhe a camada em `src/fox/parts` e ligue-a em `HATS`, em `src/fox/foxSheets.js`.
+4. Uma categoria nova também precisa de uma migração, para as partidas que já existem.
+
+Nas falas, `{nome}` vira o nome escolhido e `{folhinha?com|sem}` escolhe o texto conforme o chapeuzinho. As marcas valem nas conversas e nos pontos de exploração.
+
 ## Dia e noite
 
 O relógio no canto superior esquerdo mostra a estação, o dia dela, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
@@ -332,6 +347,9 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/scenes/weather` e `src/effects`: chuva, neve, neblina, folhas e a opção de efeitos reduzidos.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
+- `src/fox`: desenho da raposinha em camadas, paletas, poses e texturas, tudo gerado por código.
+- `src/creation`: tela de criação da raposinha.
+- `src/domain/protagonist`: nome, aparência e textos personalizados.
 - `src/saves`: formato, validação, migração e gravação da partida.
 - `src/install`: convite de instalação e orientações por plataforma.
 - `src/offline`: Service Worker, cache versionado e avisos de atualização.
@@ -339,4 +357,4 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/gameStore.js`: estado único do jogo.
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
-- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), folhas de cada estação com o mesmo recorte (`terrain-*.png` e `props-*.png`), efeitos do tempo (`weather`, `fog.png` e `clouds.png`), estações do relógio (`seasons.png`), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34), controles de toque (`controls.png`), relógio (`clock.png`), carinhas da energia (`faces.png`), ícones de fome e sede (`needs.png`), raposinha comendo e bebendo (`care.png`) e raposinha dormindo (`rest.png`).
+- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), folhas de cada estação com o mesmo recorte (`terrain-*.png` e `props-*.png`), efeitos do tempo (`weather`, `fog.png` e `clouds.png`), estações do relógio (`seasons.png`), atlas de objetos (`props`), controles de toque (`controls.png`), relógio (`clock.png`), e ícones de fome e sede (`needs.png`). A raposinha não está aqui: ela é desenhada por `src/fox`.

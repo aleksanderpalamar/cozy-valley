@@ -95,7 +95,7 @@ const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.RESIZE },
   physics: { default: 'arcade' },
   scene: [
-    new BootScene({ status }),
+    new BootScene({ status, store }),
     new TitleScene({ status, viewport, chooseTrip: saves.chooseTrip }),
     new TravelScene(),
     new RestScene({ store, hud }),

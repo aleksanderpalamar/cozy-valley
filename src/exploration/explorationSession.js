@@ -1,5 +1,6 @@
 import { gather, inspectPoint, visitRegion } from '../domain/exploration.js';
 import { CHOICES } from '../domain/lore/choices.js';
+import { personalize } from '../domain/protagonist/personalize.js';
 import { POINTS, PointId } from '../domain/points.js';
 import { isDecided, keepMoment, makeChoice } from '../domain/story.js';
 import { createPanelSession } from '../hud/panelSession.js';
@@ -22,7 +23,9 @@ export const createExplorationSession = ({ store, presenter }) => {
     render: presenter.renderPanel,
     perform: (action) => perform(action),
   });
-  const showPage = (page) => dialog.open({ pointId: PointId.HOME_NOTEBOOK, ...page });
+  const open = ({ text, ...page }) =>
+    dialog.open({ ...page, text: personalize(text, store.state.protagonist) });
+  const showPage = (page) => open({ pointId: PointId.HOME_NOTEBOOK, ...page });
 
   const describePoint = (pointId, { text, choiceId }) => {
     const { isNotebook, isForecast, lingering } = POINTS[pointId];
@@ -53,7 +56,7 @@ export const createExplorationSession = ({ store, presenter }) => {
     }
     const { newFacts, itemId } = result;
     store.update(result.state);
-    dialog.open({ pointId, ...describePoint(pointId, result) });
+    open({ pointId, ...describePoint(pointId, result) });
     if (newFacts.length > 0 || itemId) presenter.showFind({ newFacts, itemId });
     remember(result.momentId);
     return result;
@@ -66,7 +69,7 @@ export const createExplorationSession = ({ store, presenter }) => {
     const { lingering } = POINTS[pointId];
     pause = { pointId, text, count: previous.count + 1 };
     if (isNewScene) return;
-    dialog.open({
+    open({
       pointId,
       text: lingering[previous.count % lingering.length],
       options: listPauses(pointId),
@@ -76,7 +79,7 @@ export const createExplorationSession = ({ store, presenter }) => {
   const answer = ({ choiceId, answerId }) => {
     const { pointId } = dialog.panel;
     store.update(makeChoice(store.state, choiceId, answerId));
-    dialog.open({
+    open({
       pointId,
       text: CHOICES[choiceId].answers[answerId].reply,
       options: [closeOption()],

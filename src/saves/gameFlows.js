@@ -1,3 +1,5 @@
+import { describeCreation } from '../creation/creationMessages.js';
+import { createDraft } from '../creation/draft.js';
 import { LoadStatus } from './loadResult.js';
 import { describeRecovery } from './recoveryMessages.js';
 import { SAVE_FAILURE, SaveChoice, describeRescue } from './saveMessages.js';
@@ -22,8 +24,34 @@ export const createGameFlows = ({ picker, session, dialog, backup, backups }) =>
     return null;
   };
 
+  const isCreated = async (draft, place) =>
+    (await dialog.askFox(describeCreation(draft, place))) === SaveChoice.START &&
+    draft.protagonist !== null;
+
+  const startUnsaved = async (draft) =>
+    (await isCreated(draft)) ? session.playUnsaved(draft.protagonist) : null;
+
+  const startIn = async (slot, draft) => {
+    const place = { slotId: slot.slotId, isOccupied: isOccupied(slot) };
+    while (await isCreated(draft, place)) {
+      if (!(await picker.confirm(slot, describeNewGameOver))) continue;
+      const trip = await session.startNew(slot.slotId, {
+        isReplacing: place.isOccupied,
+        protagonist: draft.protagonist,
+      });
+      if (trip === null) await dialog.ask(SAVE_FAILURE);
+      return trip;
+    }
+    return null;
+  };
+
+  const startWith = ({ choice, slot }, draft) =>
+    choice === SaveChoice.PLAY_UNSAVED ? startUnsaved(draft) : startIn(slot, draft);
+
   const continueWith = async ({ choice, slot }) => {
     switch (choice) {
+      case SaveChoice.PLAY_UNSAVED:
+        return startUnsaved(createDraft());
       case SaveChoice.PICK:
         return open(slot);
       case SaveChoice.IMPORT:
@@ -39,20 +67,17 @@ export const createGameFlows = ({ picker, session, dialog, backup, backups }) =>
 
   return {
     async startNew() {
+      const draft = createDraft();
       for (;;) {
-        const { choice, slot } = await picker.pick(SlotPurpose.NEW_GAME);
-        if (choice === SaveChoice.PLAY_UNSAVED) return session.playUnsaved();
-        if (slot === null) return null;
-        if (!(await picker.confirm(slot, describeNewGameOver))) continue;
-        const trip = await session.startNew(slot.slotId, { isReplacing: isOccupied(slot) });
+        const answer = await picker.pick(SlotPurpose.NEW_GAME);
+        if (answer.choice === SaveChoice.CLOSE) return null;
+        const trip = await startWith(answer, draft);
         if (trip !== null) return trip;
-        await dialog.ask(SAVE_FAILURE);
       }
     },
     async continueGame() {
       for (;;) {
         const answer = await picker.pick(SlotPurpose.CONTINUE);
-        if (answer.choice === SaveChoice.PLAY_UNSAVED) return session.playUnsaved();
         if (answer.choice === SaveChoice.CLOSE) return null;
         const trip = await continueWith(answer);
         if (trip !== null) return trip;
