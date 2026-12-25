@@ -42,6 +42,11 @@ export const FailureReason = Object.freeze({
   CHEST_TOO_HEAVY: 'chest-too-heavy',
   TOO_TIRED: 'too-tired',
   NOT_HUNGRY: 'not-hungry',
+  NOT_THIRSTY: 'not-thirsty',
+  NO_CONTAINER: 'no-container',
+  CONTAINER_FULL: 'container-full',
+  SALT_WATER: 'salt-water',
+  CONTAINER_EMPTY: 'container-empty',
 });
 
 export const failure = (reason) => ({ ok: false, reason });

@@ -12,6 +12,8 @@ export const describeInteraction = (interaction) => {
     case InteractionKind.FIXTURE:
     case InteractionKind.ANIMAL:
       return interaction.label;
+    case InteractionKind.WATER:
+      return `Água: ${interaction.label}`;
     default:
       return null;
   }

@@ -1,3 +1,4 @@
+import { recoveryRateOf, restNeeds } from './needs.js';
 import { recoverStamina } from './stamina.js';
 import { advanceClock, timeBetween } from './time/clock.js';
 import { findNextMorning, passTime } from './time/passTime.js';
@@ -13,8 +14,12 @@ const resolveWaking = (clock, minutes) =>
 export const listRests = (clock) =>
   REST_CHOICES.map((minutes) => ({ minutes, wakesAt: resolveWaking(clock, minutes) }));
 
-export const forecastRest = ({ clock, stamina }, wakesAt) => {
-  const rested = recoverStamina(stamina, timeBetween(clock, wakesAt));
+const recover = ({ stamina, needs }, gameTime) =>
+  recoverStamina(stamina, gameTime, recoveryRateOf(needs));
+
+export const forecastRest = (state, wakesAt) => {
+  const { clock, stamina } = state;
+  const rested = recover(state, timeBetween(clock, wakesAt));
   return { stamina: Math.round(rested), gained: Math.round(rested) - Math.round(stamina) };
 };
 
@@ -24,7 +29,8 @@ export const restUntil = (state, wakesAt) => {
   return {
     ...passTime(state, gameTime),
     clock: wakesAt,
-    stamina: recoverStamina(state.stamina, gameTime),
+    stamina: recover(state, gameTime),
+    needs: restNeeds(state.needs, gameTime),
     routines: {},
   };
 };

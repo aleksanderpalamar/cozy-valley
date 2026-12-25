@@ -1,5 +1,5 @@
+import { UseKind, useKindOf } from '../domain/consume.js';
 import { FishingPhase } from '../domain/fishing.js';
-import { isFood } from '../domain/foods.js';
 import { InteractionKind } from '../domain/interaction.js';
 import { ItemId } from '../domain/items.js';
 
@@ -10,7 +10,7 @@ export const TouchAction = Object.freeze({
 });
 
 const DEFAULT_VERB = 'Usar';
-const FOOD_VERB = 'Comer';
+const USE_VERBS = Object.freeze({ [UseKind.EAT]: 'Comer', [UseKind.DRINK]: 'Beber' });
 const ITEM_VERBS = Object.freeze({
   [ItemId.HOE]: 'Arar',
   [ItemId.WATERING_CAN]: 'Regar',
@@ -49,7 +49,7 @@ const describeBuilding = (preview) => ({
 
 const nameUse = (itemId, isRipe) => {
   if (isRipe) return 'Colher';
-  return isFood(itemId) ? FOOD_VERB : (ITEM_VERBS[itemId] ?? DEFAULT_VERB);
+  return USE_VERBS[useKindOf(itemId)] ?? ITEM_VERBS[itemId] ?? DEFAULT_VERB;
 };
 
 const describeTool = (action, itemId, isRipe) =>
@@ -65,6 +65,8 @@ const labelInteraction = ({ kind, label, isRestful }) => {
       return 'Pegar';
     case InteractionKind.ANIMAL:
       return 'Carinho';
+    case InteractionKind.WATER:
+      return 'Água';
     default:
       return label.match(/^[\p{L}]+/u)?.[0] ?? DEFAULT_VERB;
   }

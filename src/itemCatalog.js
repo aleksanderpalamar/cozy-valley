@@ -40,6 +40,8 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.SHELL_FISH]: entry('Peixe-concha', 34),
   [ItemId.MOON_RAY]: entry('Arraia-lua', 35),
   [ItemId.ECHO_FISH]: entry('Peixe-eco', 36),
+  [ItemId.CANTEEN]: entry('Cantil', 43),
+  [ItemId.BREAD]: entry('Pão caseiro', 44),
 });
 
 export const SPECIES_ICONS = Object.freeze({ [SpeciesId.HEN]: 41 });

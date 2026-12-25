@@ -1,3 +1,4 @@
+import { describeOffer } from '../eating/describeMeal.js';
 import { BagPage, GRID_COLUMNS } from '../bag/bagSession.js';
 import { HOTBAR_SIZE } from '../domain/gameState.js';
 import { weighStack } from '../domain/load.js';
@@ -15,7 +16,7 @@ const TABS = Object.freeze([
   Object.freeze({ page: BagPage.CRAFT, label: 'Fabricar' }),
   Object.freeze({ page: BagPage.BUILD, label: 'Construir' }),
 ]);
-const HINT = 'Setas ou WASD: escolher · E: confirmar · C: comer · Q: trocar de página · I ou Esc: fechar';
+const HINT = 'Setas ou WASD: escolher · E: confirmar · C: comer ou beber · Q: trocar de página · I ou Esc: fechar';
 const CLOSE_LABEL = 'Fechar';
 
 const createSlot = (slot, index, { selected, held }, choose) => {
@@ -88,7 +89,7 @@ export const createBag = (container, button) => {
     footer.append(createElement('p', 'bag-caption', describeSelection(view)));
     if (view.meal === null) return footer;
     const eat = createButton('bag-eat', () => handlers.onEat());
-    eat.textContent = `Comer (+${view.meal} de energia)`;
+    eat.textContent = describeOffer(view.meal);
     footer.append(eat);
     return footer;
   };

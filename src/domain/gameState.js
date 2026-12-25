@@ -6,6 +6,7 @@ import { createInventory } from './inventory.js';
 import { ItemId } from './items.js';
 import { createLand } from './land.js';
 import { HOME_CHEST } from './loadConfig.js';
+import { createNeeds } from './needs.js';
 import { MAX_STAMINA } from './staminaConfig.js';
 import { createStory } from './story.js';
 import { createClock } from './time/clock.js';
@@ -28,6 +29,7 @@ export const createGameState = () => ({
   bagLevel: 0,
   homeChest: createInventory(HOME_CHEST.slots),
   stamina: MAX_STAMINA,
+  needs: createNeeds(),
   economy: createEconomy(),
   quests: {},
   metNpcs: [],

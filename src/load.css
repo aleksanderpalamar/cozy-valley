@@ -61,6 +61,7 @@
 
 .bag-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -73,7 +74,8 @@
 }
 
 .bag-eat {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   padding: 5px 12px;
   border: 2px solid #3a2a3d;
   background: #8abf57;

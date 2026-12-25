@@ -7,6 +7,7 @@ export const InteractionKind = Object.freeze({
   GATHER: 'gather',
   FIXTURE: 'fixture',
   ANIMAL: 'animal',
+  WATER: 'water',
 });
 
 const DOOR_REACH = 18;
@@ -14,6 +15,7 @@ const POINT_REACH = 24;
 const SPOT_REACH = 18;
 const FIXTURE_REACH = 20;
 const ANIMAL_REACH = 16;
+const WATER_REACH = 20;
 
 const distanceBetween = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
 
@@ -42,7 +44,15 @@ const findTalks = (position, villagers) =>
 
 export const resolveInteraction = (
   position,
-  { villagers = [], doors = [], points = [], spots = [], fixtures = [], animals = [] },
+  {
+    villagers = [],
+    doors = [],
+    points = [],
+    spots = [],
+    fixtures = [],
+    animals = [],
+    waters = [],
+  },
 ) => {
   const [nearest] = [
     ...findTalks(position, villagers),
@@ -51,6 +61,7 @@ export const resolveInteraction = (
     ...within(position, spots, SPOT_REACH, InteractionKind.GATHER),
     ...within(position, fixtures, FIXTURE_REACH, InteractionKind.FIXTURE),
     ...within(position, animals, ANIMAL_REACH, InteractionKind.ANIMAL),
+    ...within(position, waters, WATER_REACH, InteractionKind.WATER),
   ].sort((first, second) => first.distance - second.distance);
   return nearest?.interaction ?? null;
 };

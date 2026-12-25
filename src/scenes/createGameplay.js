@@ -7,6 +7,8 @@ import { createFishing } from '../fishing/createFishing.js';
 import { createHarvesting } from '../harvesting/createHarvesting.js';
 import { createHomestead } from '../homestead/createHomestead.js';
 import { createDialogs } from '../hud/dialogs.js';
+import { createHydration } from '../hydration/createHydration.js';
+import { createWaterEffects } from '../hydration/waterEffects.js';
 import { createRest } from '../rest/createRest.js';
 import { createFatigueNotices } from '../stamina/fatigueNotices.js';
 import { createVillage } from '../village/createVillage.js';
@@ -25,13 +27,16 @@ export const createGameplay = (scene, context) => {
   const village = createVillage(scene, { ...context, isBusy });
   const exploration = createExploration(scene, context);
   const harvesting = createHarvesting(scene, context);
-  const eating = createEating(scene, { ...context, farming });
+  const effects = createWaterEffects(scene, context.player);
+  const eating = createEating(scene, { ...context, farming, effects });
+  const hydration = createHydration(scene, { ...context, effects });
   const fishing = createFishing(scene, context);
   const building = createBuilding(scene, context);
   const bag = createBag(scene, {
     ...context,
     canOpen: () => !isBusy(),
     building,
+    onConsume: eating.celebrate,
     onBuild(kind) {
       context.announcer.clear();
       building.start(kind);
@@ -40,7 +45,7 @@ export const createGameplay = (scene, context) => {
   const rest = createRest(scene, context);
   const homestead = createHomestead(scene, { ...context, bag, rest });
   const doors = createDoorsView(scene, context);
-  dialogs = createDialogs([village.session, exploration.session, bag, rest, fishing.session]);
+  dialogs = createDialogs([village.session, exploration.session, bag, rest, hydration.session, fishing.session]);
   hud.panel.onChoose(dialogs.choose);
   const fatigue = createFatigueNotices({ ...context, isBusy });
 
@@ -52,6 +57,7 @@ export const createGameplay = (scene, context) => {
     building,
     bag,
     homestead,
+    hydration,
     doors,
     dialogs,
     fatigue,

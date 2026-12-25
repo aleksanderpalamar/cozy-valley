@@ -5,8 +5,10 @@ import { isMet, resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversationOptions.js';
 import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
 import { BOND_TALK } from './lore/bondTalk.js';
+import { CARE_LINES } from './lore/careLines.js';
 import { CHAPTERS } from './lore/chapters.js';
 import { STORY_LINES } from './lore/storyLines.js';
+import { findLowNeed } from './needs.js';
 import { NPCS } from './npcs.js';
 import { QUESTS, QuestStatus, canDeliver, resolveQuestStatus } from './quests.js';
 import { DAY_MINUTES } from './time/timeConfig.js';
@@ -44,6 +46,8 @@ const listBondLines = (state, npcId, karma) => {
 const resolveIdleText = (state, npcId, scene) => {
   const karma = resolveKarma(state, npcId);
   if (karma === Karma.KNOT) return BOND_TALK[npcId].hurt;
+  const lowNeed = findLowNeed(state.needs);
+  if (lowNeed !== null) return CARE_LINES[npcId][lowNeed];
   const lines = [
     resolvePage(state, NPC_LINES[npcId].idle, scene),
     ...STORY_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),

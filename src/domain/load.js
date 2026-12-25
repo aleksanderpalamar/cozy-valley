@@ -3,6 +3,7 @@ import { addItems } from './inventory.js';
 import { ITEM_WEIGHTS } from './itemWeights.js';
 import { BAG_CAPACITIES, FULL_LOAD, HEAVY_LOAD, LOAD_STRAIN } from './loadConfig.js';
 import { readRamp } from './ramp.js';
+import { weighWater } from './waterContainers.js';
 
 export const LoadLevel = Object.freeze({
   LIGHT: 'light',
@@ -11,7 +12,8 @@ export const LoadLevel = Object.freeze({
   OVER: 'over',
 });
 
-export const weighStack = (slot) => (slot ? ITEM_WEIGHTS[slot.itemId] * slot.quantity : 0);
+export const weighStack = (slot) =>
+  slot ? ITEM_WEIGHTS[slot.itemId] * slot.quantity + weighWater(slot) : 0;
 
 export const weighSlots = (slots) => slots.reduce((total, slot) => total + weighStack(slot), 0);
 

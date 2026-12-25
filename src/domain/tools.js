@@ -7,6 +7,7 @@ export const TOOLS = Object.freeze([
   ItemId.AXE,
   ItemId.PICKAXE,
   ItemId.FISHING_ROD,
+  ItemId.CANTEEN,
 ]);
 
 export const isAlreadyOwned = (inventory, itemId) =>

@@ -35,4 +35,6 @@ export const ItemId = Object.freeze({
   SHELL_FISH: 'shell-fish',
   MOON_RAY: 'moon-ray',
   ECHO_FISH: 'echo-fish',
+  CANTEEN: 'canteen',
+  BREAD: 'bread',
 });

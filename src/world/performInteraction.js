@@ -1,7 +1,7 @@
 import { InteractionKind } from '../domain/interaction.js';
 
 export const performInteraction = (interaction, context) => {
-  const { tools, village, exploration, doors, homestead } = context;
+  const { tools, village, exploration, doors, homestead, hydration } = context;
   switch (interaction?.kind) {
     case InteractionKind.TALK:
       return village.greet(interaction.npcId);
@@ -15,6 +15,8 @@ export const performInteraction = (interaction, context) => {
       return homestead.useFixture(interaction);
     case InteractionKind.ANIMAL:
       return homestead.pet(interaction);
+    case InteractionKind.WATER:
+      return hydration.session.open(interaction);
     default:
       return tools.use();
   }

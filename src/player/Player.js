@@ -5,6 +5,7 @@ import { Activity, resolveMotion } from '../domain/movement.js';
 import { resolveTarget } from '../domain/targeting.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { Depth } from '../scenes/depth.js';
+import { GESTURE_MS } from './gestures.js';
 import { animationKey, registerPlayerAnimations } from './playerAnimations.js';
 
 const FEET = Object.freeze({ width: 10, height: 6, offsetX: 9 });
@@ -28,6 +29,9 @@ export class Player {
     this.input = input;
     this.facing = arrival.facing;
     this.isWalking = false;
+    this.gesture = null;
+    this.gestureTimer = null;
+    this.clock = scene.time;
     this.shadow = scene.add
       .image(0, 0, TextureKey.PROPS, EffectFrame.SHADOW)
       .setAlpha(SHADOW_ALPHA)
@@ -47,8 +51,17 @@ export class Player {
     this.facing = facing;
     this.isWalking = activity === Activity.WALKING;
     this.sprite.setVelocity(velocity.x, velocity.y);
-    this.sprite.play(animationKey(activity, facing), true);
+    if (this.isWalking) this.gesture = null;
+    this.sprite.play(animationKey(this.gesture ?? activity, facing), true);
     this.sprite.anims.timeScale = this.isWalking ? pace : 1;
+  }
+
+  perform(gesture) {
+    this.gestureTimer?.remove();
+    this.gesture = gesture;
+    this.gestureTimer = this.clock.delayedCall(GESTURE_MS, () => {
+      this.gesture = null;
+    });
   }
 
   face(direction) {

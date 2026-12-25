@@ -1,5 +1,6 @@
 import { weighStack } from '../domain/load.js';
 import { ITEM_WEIGHTS } from '../domain/itemWeights.js';
+import { CONTAINERS, isContainer, waterIn } from '../domain/waterContainers.js';
 
 const GRAMS_PER_KILO = 1_000;
 
@@ -11,5 +12,10 @@ export const formatWeight = (grams) =>
 
 export const formatLoad = ({ weight, capacity }) => `${inKilos(weight)} / ${inKilos(capacity)} kg`;
 
+const describeContent = (slot) =>
+  isContainer(slot.itemId)
+    ? `${waterIn(slot)} de ${CONTAINERS[slot.itemId].capacity} goles`
+    : `${formatWeight(ITEM_WEIGHTS[slot.itemId])} cada`;
+
 export const describeWeight = (slot) =>
-  `${formatWeight(ITEM_WEIGHTS[slot.itemId])} cada · ${formatWeight(weighStack(slot))} no total`;
+  `${describeContent(slot)} · ${formatWeight(weighStack(slot))} no total`;

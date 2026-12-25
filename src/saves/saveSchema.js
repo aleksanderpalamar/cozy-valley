@@ -5,6 +5,7 @@ import { FactId } from '../domain/lore/facts.js';
 import { Activity } from '../domain/movement.js';
 import { NPC_AGENDAS } from '../domain/npcSchedules.js';
 import { NpcMode } from '../domain/npcDay.js';
+import { MAX_NEED, Need } from '../domain/needsConfig.js';
 import { NpcId } from '../domain/npcs.js';
 import { plotKey } from '../domain/plots.js';
 import { PointId } from '../domain/points.js';
@@ -88,6 +89,10 @@ const isExploration = (exploration) =>
   isRecord(exploration.gathered) &&
   Object.values(exploration.gathered).every(isDuration);
 
+const areNeeds = (needs) =>
+  isRecord(needs) &&
+  Object.values(Need).every((need) => isDuration(needs[need]) && needs[need] <= MAX_NEED);
+
 export const isValidSaveData = (data) =>
   isRecord(data) &&
   isClock(data.clock) &&
@@ -100,6 +105,7 @@ export const isValidSaveData = (data) =>
   isSlotList(data.homeChest, HOME_CHEST.slots) &&
   isDuration(data.stamina) &&
   data.stamina <= MAX_STAMINA &&
+  areNeeds(data.needs) &&
   isCount(data.balance) &&
   isPlotList(data.plots) &&
   isQuestLog(data.quests) &&

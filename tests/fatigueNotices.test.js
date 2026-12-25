@@ -59,3 +59,16 @@ test('o aviso de peso aumenta com a carga e lembra do baú de casa', () => {
   notices.update();
   assert.match(said[1], /muito pesada.*baú de casa/);
 });
+
+test('fome e sede avisam uma vez cada, com gentileza e sem se atropelar', () => {
+  const { store, said, notices } = setUp();
+  notices.update();
+  store.update({ needs: { satiety: 24, hydration: 24 } });
+  Array.from({ length: 5 }, notices.update);
+  assert.equal(said.length, 2);
+  assert.match(said[0], /lanche/);
+  assert.match(said[1], /água/);
+  store.update({ needs: { satiety: 10, hydration: 5 } });
+  notices.update();
+  assert.equal(said.length, 2);
+});

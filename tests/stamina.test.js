@@ -6,6 +6,7 @@ import { createGameState } from '../src/domain/gameState.js';
 import { countItem, createInventory } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { WALK_SPEED, resolveMotion } from '../src/domain/movement.js';
+import { spendNeeds } from '../src/domain/needs.js';
 import { resolvePace } from '../src/domain/pace.js';
 import {
   StaminaLevel,
@@ -68,6 +69,7 @@ test('uma ação que falhou não cobra energia nem esconde o motivo', () => {
   assert.deepEqual(result.state, {
     plots: 'x',
     stamina: MAX_STAMINA - EFFORTS[Effort.WATER].cost,
+    needs: spendNeeds(rested().needs, EFFORTS[Effort.WATER].cost),
   });
   assert.equal(result.action, 'water');
   assert.equal(withEffort(rested({ stamina: 0 }), done, null), done);
@@ -127,7 +129,7 @@ test('comer recupera energia, gasta um alimento e respeita o limite', () => {
     inventory: createInventory(24, [stack(ItemId.TURNIP, 2), stack(ItemId.STONE, 1)]),
   });
   const meal = eat(state, ItemId.TURNIP);
-  assert.equal(meal.state.stamina, 40 + FOODS[ItemId.TURNIP]);
+  assert.equal(meal.state.stamina, 40 + FOODS[ItemId.TURNIP].stamina);
   assert.equal(countItem(meal.state.inventory, ItemId.TURNIP), 1);
   assert.equal(eat({ ...state, stamina: 95 }, ItemId.TURNIP).state.stamina, MAX_STAMINA);
   assert.equal(eat({ ...state, stamina: 100 }, ItemId.TURNIP).reason, FailureReason.NOT_HUNGRY);

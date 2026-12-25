@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/src/village.css" />
     <link rel="stylesheet" href="/src/bag.css" />
     <link rel="stylesheet" href="/src/stamina.css" />
+    <link rel="stylesheet" href="/src/needs.css" />
     <link rel="stylesheet" href="/src/load.css" />
     <link rel="stylesheet" href="/src/saves.css" />
     <link rel="stylesheet" href="/src/slots.css" />
@@ -44,7 +45,11 @@
     <button id="prompt" type="button" tabindex="-1" hidden></button>
     <p id="status" role="status">Carregando…</p>
     <section id="hotbar" aria-label="Inventário" hidden>
-      <div id="stamina" role="meter" aria-label="Energia"></div>
+      <div id="vitals">
+        <div id="stamina" role="meter" aria-label="Energia"></div>
+        <div id="satiety" class="need-meter" role="meter" aria-label="Saciedade"></div>
+        <div id="hydration" class="need-meter" role="meter" aria-label="Hidratação"></div>
+      </div>
     </section>
     <section id="touch-controls" aria-label="Controles de toque">
       <div id="stick" aria-label="Direcional"><span id="stick-knob"></span></div>

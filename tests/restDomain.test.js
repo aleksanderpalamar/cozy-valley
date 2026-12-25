@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createGameState } from '../src/domain/gameState.js';
 import { REST_CHOICES, forecastRest, listRests, restUntil } from '../src/domain/rest.js';
+import { recoveryRateOf } from '../src/domain/needs.js';
 import { recoverStamina } from '../src/domain/stamina.js';
 import { describeClock } from '../src/domain/time/clock.js';
 import { GAME_MINUTE, atTime } from '../src/domain/time/timeConfig.js';
@@ -40,7 +41,7 @@ test('descansar avança o mundo, recupera energia e não cansa ao mesmo tempo', 
   const state = { ...tired(at(1, 13)), routines: { tico: {} } };
   const woken = restUntil(state, at(1, 14));
   assert.deepEqual(woken.clock, at(1, 14));
-  assert.equal(woken.stamina, recoverStamina(20, 60 * GAME_MINUTE));
+  assert.equal(woken.stamina, recoverStamina(20, 60 * GAME_MINUTE, recoveryRateOf(state.needs)));
   assert.deepEqual(woken.routines, {});
   assert.equal(woken.inventory, state.inventory);
 });

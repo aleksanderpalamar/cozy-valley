@@ -22,10 +22,10 @@ Node.js 22.12 ou superior.
 |---|---|
 | WASD ou setas | Move o personagem |
 | 1 a 9, 0, - e = (ou clique) | Escolhe o item do inventário |
-| Espaço ou E | Usa o item no tile à frente, conversa com quem está perto, examina, coleta ou usa a porta |
+| Espaço ou E | Usa, come ou bebe o item da mão, conversa com quem está perto, bebe ou coleta água, examina, coleta ou usa a porta |
 | I ou B (ou o botão Mochila) | Abre a mochila, a fabricação e a construção; durante a construção, desiste |
 | Q | Troca de página na mochila |
-| C | Come o alimento escolhido na mochila |
+| C | Come ou bebe o item escolhido na mochila |
 | Clique em um morador | Conversa, se você estiver perto |
 | W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos, na loja e na mochila |
 
@@ -79,7 +79,7 @@ As falas podem depender do período (`periods`), do que o morador está fazendo 
 
 ## Energia e carga
 
-A barra acima dos itens mostra a **energia**, de 0 a 100. A carinha, as listras e o número mudam junto com a cor.
+A barra da raposinha, acima dos itens, mostra a **energia**, de 0 a 100. A carinha, as listras e o número mudam junto com a cor.
 
 - **O que cansa**: o passar das horas, os golpes de ferramenta, a pesca, a construção e andar com a mochila pesada. Plantar, colher, conversar e fabricar não cansam. Uma ação que não deu certo não gasta nada.
 - **Pouca energia**: os esforços mais pesados param primeiro. Andar, conversar, comer e mexer na mochila é sempre possível. Ninguém desmaia nem perde nada.
@@ -92,8 +92,27 @@ A barra acima dos itens mostra a **energia**, de 0 a 100. A carinha, as listras 
 - `src/domain/itemWeights.js`: peso de cada item, em gramas.
 - `src/domain/loadConfig.js`: limite da mochila por nível (`BAG_CAPACITIES`), baú da casa, velocidade e esforço conforme a carga. O limite do galpão fica em `src/domain/structures.js`.
 - `src/domain/staminaConfig.js`: consumo por hora e por atividade, energia mínima de cada esforço e recuperação no descanso.
-- `src/domain/foods.js`: energia de cada alimento.
 - `src/domain/rest.js`: opções de descanso (`REST_CHOICES`).
+
+## Fome e sede
+
+A maçã e a gota ao lado da energia mostram **saciedade** e **hidratação**, de 0 a 100. Elas descem devagar com as horas do vale e um pouco mais com o esforço.
+
+- **Sem castigo**: nada acontece quando ficam baixas. Ninguém desmaia, anda mais devagar, perde itens ou fica mal com os vizinhos. O jogo lembra uma vez, e os moradores notam quando você passa para conversar.
+- **Estar bem ajuda**: cada uma a partir de 60 faz o descanso render 15% a mais. Dormir gasta metade e nunca faz acordar com fome ou sede.
+- **Comer**: com o alimento na mão ou pela mochila. Verduras também hidratam, peixes sustentam mais, e o Bento vende pão. Se quase nada fosse aproveitado, a raposinha guarda a comida.
+- **Beber**: no poço da vila ou de frente para a água dos lagos, do rio e da gruta, escolha **Beber água** ou **Coletar água**. A água do mar é salgada.
+- **Cantil**: feito com 1 abóbora e 4 fibras ou comprado do Bento. Leva 5 goles, de 200 g cada, para beber em qualquer lugar.
+
+De frente para a margem, a vara continua pescando e a comida na mão continua sendo comida; com qualquer outro item, a ação é a da água.
+
+### Ajustar fome e sede
+
+- `src/domain/needsConfig.js`: consumo por hora e por esforço, faixas, gasto durante o sono e bônus de descanso.
+- `src/domain/foods.js`: saciedade, hidratação e energia de cada alimento.
+- `src/domain/waterSources.js`: fontes e quanto cada uma hidrata.
+- `src/domain/waterContainers.js`: recipientes, capacidade, peso e hidratação de cada gole.
+- `src/domain/lore/careLines.js` e `waterScenes.js`: falas de cuidado e cenas à beira d'água.
 
 ## Cultivo
 
@@ -215,7 +234,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
-Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora e a energia ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
+Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a energia, a fome, a sede e a água de cada cantil ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
 O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
@@ -271,7 +290,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/domain/time`: relógio, períodos, luz do dia e passagem do tempo por todos os sistemas.
 - `src/time`: cronômetro real que move o relógio e respeita as pausas.
 - `src/rest`: a cama e o descanso.
-- `src/eating` e `src/stamina`: comer com o item na mão e avisos de cansaço e peso.
+- `src/eating`, `src/hydration` e `src/stamina`: comer e beber com o item na mão, fontes de água e avisos de cansaço, peso, fome e sede.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
 - `src/saves`: formato, validação, migração e gravação da partida.
@@ -281,4 +300,4 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/gameStore.js`: estado único do jogo.
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
-- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34), controles de toque (`controls.png`), relógio (`clock.png`), carinhas da energia (`faces.png`) e raposinha dormindo (`rest.png`).
+- `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), atlas de objetos (`props`) e personagem (`player.png`, quadros de 28 × 34), controles de toque (`controls.png`), relógio (`clock.png`), carinhas da energia (`faces.png`), ícones de fome e sede (`needs.png`), raposinha comendo e bebendo (`care.png`) e raposinha dormindo (`rest.png`).

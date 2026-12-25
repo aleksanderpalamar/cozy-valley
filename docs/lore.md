@@ -352,6 +352,12 @@ Os quatro combinados viram gestos. Em cada cena (“Passar um tempo junto”), a
 | Pingo | Ele não quer outra concha. Quer que a número quatro tenha importado.<br>Ele está vendo se você sabe esperar.<br>É uma pergunta séria. Merece uma resposta do tamanho dela. |
 | Breu | Ele se culpa por ter ficado calado. Um puxão de orelha pesaria demais.<br>Um passo pequeno também é um passo. Ele não quer aplauso.<br>Ele não pergunta das lâmpadas. |
 
+## Cuidar de si
+
+Comer e beber são pausas pequenas, do tipo que Alto-Lume esqueceu de fazer. O jogo não pune quem esquece: o corpo avisa uma vez, e os vizinhos percebem, cada um do seu jeito (`src/domain/lore/careLines.js`). Ninguém dá sermão. Quem oferece pão ou aponta o poço está só repetindo o terceiro combinado: ficar por perto.
+
+A água doce liga o vale inteiro. A mesma nascente da gruta desce até o lago, o rio e o poço. O mar é o único que não mata a sede, e Cora gosta dele assim mesmo.
+
 ## Regras para continuar a história
 
 1. **Um capítulo por dia, por morador.** Não há prazo: o próximo espera quanto for preciso.

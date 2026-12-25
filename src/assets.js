@@ -8,6 +8,7 @@ export const TextureKey = Object.freeze({
   INTERIORS: 'interiors',
   ANIMALS: 'animals',
   REST: 'rest',
+  CARE: 'care',
 });
 
 export const EffectFrame = Object.freeze({

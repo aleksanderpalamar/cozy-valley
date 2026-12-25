@@ -1,4 +1,5 @@
 import { ItemId } from './items.js';
+import { describeArea } from './placeArea.js';
 import { Prop } from './props.js';
 import { RegionId } from './regionIds.js';
 import { selectedItemOf } from './selection.js';
@@ -26,22 +27,8 @@ const FIXTURES = Object.freeze({
 });
 
 const describeWide = ({ column, row }, { fixtureId, width, height, label }) => {
-  const left = column * TILE_SIZE;
-  const bottom = (row + 1) * TILE_SIZE;
-  return {
-    fixtureId,
-    label,
-    column,
-    row,
-    x: left,
-    y: bottom,
-    area: {
-      left,
-      right: left + width * TILE_SIZE,
-      top: bottom - height * TILE_SIZE,
-      bottom,
-    },
-  };
+  const area = describeArea({ column, row }, { width, height });
+  return { fixtureId, label, column, row, x: area.left, y: area.bottom, area };
 };
 
 const findWide = (map, wanted, details) =>

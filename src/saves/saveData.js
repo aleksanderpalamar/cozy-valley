@@ -37,6 +37,7 @@ export const captureSaveData = (state) => ({
   bagLevel: state.bagLevel,
   homeChest: state.homeChest,
   stamina: state.stamina,
+  needs: state.needs,
   balance: state.economy.balance,
   plots: [...state.plots].map(([key, { moistureMs, crop }]) => ({
     ...parsePlotKey(key),

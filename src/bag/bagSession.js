@@ -1,8 +1,8 @@
 import { findChest } from '../domain/chests.js';
 import { checkCosts } from '../domain/construction.js';
+import { consumeAt, describeUse } from '../domain/consume.js';
 import { craft } from '../domain/crafting.js';
 import { FailureReason, failure } from '../domain/failureReason.js';
-import { FOODS, eat } from '../domain/foods.js';
 import { capacityOf, describeLoad } from '../domain/load.js';
 import { PROPERTY_ID } from '../domain/property.js';
 import { swapSlots } from '../domain/storage.js';
@@ -30,7 +30,7 @@ const PAGE_TEXTS = Object.freeze({
 });
 const CLOSED = null;
 
-export const createBagSession = ({ store, regionId, render, onBuild }) => {
+export const createBagSession = ({ store, regionId, render, onBuild, onConsume = () => {} }) => {
   let view = CLOSED;
   let chestId = null;
 
@@ -44,7 +44,8 @@ export const createBagSession = ({ store, regionId, render, onBuild }) => {
     };
   };
 
-  const describeMealAt = ({ slots, selected }) => FOODS[slots?.[selected]?.itemId] ?? null;
+  const describeMealAt = ({ slots, selected }) =>
+    slots ? describeUse(store.state, selected) : null;
 
   const describe = (page) => {
     const { inventory } = store.state;
@@ -140,9 +141,10 @@ export const createBagSession = ({ store, regionId, render, onBuild }) => {
   const eatSelected = () => {
     if (!view || view.meal === null) return undefined;
     const { selected } = view;
-    const result = eat(store.state, view.slots[selected].itemId);
+    const result = consumeAt(store.state, selected);
     if (!result.ok) return fail(result.reason, selected);
     store.update(result.state);
+    onConsume(result);
     return show(view.page, { selected, text: describeMeal(result) });
   };
 

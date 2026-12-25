@@ -75,7 +75,7 @@ test('a mochila mostra a carga e deixa comer o alimento escolhido', () => {
   assert.equal(view().meal, null);
   session.choose(1);
   session.choose(0);
-  assert.ok(view().meal > 0);
+  assert.equal(view().meal.gains.stamina, 10);
   session.eat();
   assert.equal(countItem(store.state.inventory, ItemId.TURNIP), 1);
   assert.equal(store.state.stamina, 50 + 10);

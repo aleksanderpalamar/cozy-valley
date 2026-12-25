@@ -25,6 +25,7 @@ test('sem nada por perto, o botão principal usa o item da mão', () => {
     [ItemId.PICKAXE, 'Quebrar'],
     [ItemId.FISHING_ROD, 'Pescar'],
     [ItemId.TURNIP, 'Comer'],
+    [ItemId.CANTEEN, 'Beber'],
     [ItemId.SHELL, 'Usar'],
     [null, 'Usar'],
   ];
@@ -46,6 +47,7 @@ test('perto de algo, a interação é a principal e a ferramenta continua à mã
 
   const labelOf = (interaction) => describe({ interaction }).primary.label;
   assert.equal(labelOf({ kind: InteractionKind.TALK }), 'Conversar');
+  assert.equal(labelOf({ kind: InteractionKind.WATER, label: 'Poço da vila' }), 'Água');
   assert.equal(labelOf({ kind: InteractionKind.INSPECT, label: 'Mural' }), 'Examinar');
   assert.equal(
     labelOf({ kind: InteractionKind.INSPECT, label: 'Tronco na areia', isRestful: true }),

@@ -73,8 +73,13 @@ const LEGACY_PLOTS = [
 ];
 const LEGACY_ROUTINE = { x: 744, y: 264, stopIndex: 0, restMs: 10, facing: 'down', activity: 'idle' };
 
+const versionSevenData = () => {
+  const { needs, ...data } = captureSaveData(createAdvancedState());
+  return data;
+};
+
 const versionSixData = () => {
-  const { bonds, ...data } = captureSaveData(createAdvancedState());
+  const { bonds, ...data } = versionSevenData();
   return data;
 };
 
@@ -178,6 +183,38 @@ test('um save da versão 6 mantém a história e começa os laços em branco', (
   const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
   assert.equal(opened.ok, true);
   assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+});
+
+test('um save da versão 7 acorda sem fome e sem sede, com o resto igual', () => {
+  const codec = createSaveCodec({ version: 7, migrations: {}, isValid: () => true });
+  const raw = codec.seal({ data: versionSevenData(), revision: 4, savedAt: 7 });
+  const opened = createSaveCodec().open(JSON.parse(JSON.stringify(raw)));
+  assert.equal(opened.ok, true);
+  assert.deepEqual(restoreGameState(opened.save.data), createAdvancedState());
+});
+
+test('necessidades e água dos cantis são salvas, e valores inválidos são recusados', () => {
+  const state = createAdvancedState();
+  const canteen = { itemId: ItemId.CANTEEN, quantity: 1, water: 3 };
+  const homeChest = state.homeChest.with(0, { ...canteen, water: 1 });
+  const inventory = state.inventory.with(23, canteen);
+  const needs = { satiety: 41.5, hydration: 12 };
+  const data = JSON.parse(JSON.stringify(captureSaveData({ ...state, needs, inventory, homeChest })));
+  assert.equal(isValidSaveData(data), true);
+  const restored = restoreGameState(data);
+  assert.deepEqual(restored.needs, needs);
+  assert.deepEqual([restored.inventory[23].water, restored.homeChest[0].water], [3, 1]);
+  [
+    { needs: null },
+    { needs: { satiety: 101, hydration: 5 } },
+    { needs: { satiety: 5 } },
+    { needs: { satiety: -1, hydration: 5 } },
+    ...[{ water: 6 }, { water: -1 }, { water: 1.5 }, { quantity: 2 }, { itemId: ItemId.TURNIP }].map(
+      (changes) => ({ inventory: data.inventory.with(23, { ...canteen, ...changes }) }),
+    ),
+  ].forEach((changes) =>
+    assert.equal(isValidSaveData({ ...data, ...changes }), false, JSON.stringify(changes)),
+  );
 });
 
 test('os laços são salvos, e valores desconhecidos são recusados', () => {

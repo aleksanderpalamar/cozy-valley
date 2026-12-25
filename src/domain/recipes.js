@@ -9,6 +9,7 @@ export const RecipeId = Object.freeze({
   ROPE: 'rope',
   NAILS: 'nails',
   FEED: 'feed',
+  CANTEEN: 'canteen',
 });
 
 export const RecipeSection = Object.freeze({
@@ -44,6 +45,12 @@ export const RECIPES = Object.freeze({
     items(ItemId.FISHING_ROD, 1),
     items(ItemId.STICK, 4),
     items(ItemId.ROPE, 1),
+  ),
+  [RecipeId.CANTEEN]: recipe(
+    TOOLS,
+    items(ItemId.CANTEEN, 1),
+    items(ItemId.PUMPKIN, 1),
+    items(ItemId.FIBER, 4),
   ),
   [RecipeId.PLANK]: recipe(MATERIALS, items(ItemId.PLANK, 2), items(ItemId.WOOD, 1)),
   [RecipeId.BRICK]: recipe(MATERIALS, items(ItemId.BRICK, 1), items(ItemId.STONE, 2)),

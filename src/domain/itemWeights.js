@@ -37,4 +37,6 @@ export const ITEM_WEIGHTS = Object.freeze({
   [ItemId.SHELL_FISH]: 1_400,
   [ItemId.LANTERN_CARP]: 1_800,
   [ItemId.MOON_RAY]: 3_500,
+  [ItemId.CANTEEN]: 300,
+  [ItemId.BREAD]: 250,
 });

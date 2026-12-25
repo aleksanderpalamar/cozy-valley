@@ -68,7 +68,7 @@ export const createFishingSession = ({
         presenter.showFailure(effort.reason);
         return true;
       }
-      store.update({ stamina: effort.state.stamina });
+      store.update({ stamina: effort.state.stamina, needs: effort.state.needs });
       target = tile;
       line = cast;
       return true;

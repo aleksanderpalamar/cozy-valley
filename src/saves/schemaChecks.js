@@ -1,5 +1,6 @@
-import { MAX_STACK } from '../domain/inventory.js';
+import { stackLimitOf } from '../domain/inventory.js';
 import { ItemId } from '../domain/items.js';
+import { CONTAINERS, isContainer } from '../domain/waterContainers.js';
 
 export const isRecord = (value) =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -8,13 +9,18 @@ export const isKnown = (catalog, value) => Object.values(catalog).includes(value
 export const isCount = (value) => Number.isSafeInteger(value) && value >= 0;
 export const isDuration = (value) => Number.isFinite(value) && value >= 0;
 
+const isWater = ({ itemId, water }) =>
+  water === undefined ||
+  (isContainer(itemId) && isCount(water) && water <= CONTAINERS[itemId].capacity);
+
 const isSlot = (slot) =>
   slot === null ||
   (isRecord(slot) &&
     isKnown(ItemId, slot.itemId) &&
     isCount(slot.quantity) &&
     slot.quantity > 0 &&
-    slot.quantity <= MAX_STACK);
+    slot.quantity <= stackLimitOf(slot.itemId) &&
+    isWater(slot));
 
 export const isSlotList = (slots, capacity) =>
   Array.isArray(slots) && slots.length === capacity && slots.every(isSlot);

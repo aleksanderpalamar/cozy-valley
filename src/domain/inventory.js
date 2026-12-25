@@ -1,14 +1,18 @@
 import { FailureReason, failure } from './failureReason.js';
+import { isContainer } from './waterContainers.js';
 
 export const MAX_STACK = 99;
+
+export const stackLimitOf = (itemId) => (isContainer(itemId) ? 1 : MAX_STACK);
 
 const isValidQuantity = (quantity) => Number.isInteger(quantity) && quantity > 0;
 
 const toSlot = (itemId, quantity) => (quantity > 0 ? { itemId, quantity } : null);
 
 const roomFor = (slot, itemId) => {
-  if (slot === null) return MAX_STACK;
-  return slot.itemId === itemId ? MAX_STACK - slot.quantity : 0;
+  const limit = stackLimitOf(itemId);
+  if (slot === null) return limit;
+  return slot.itemId === itemId ? limit - slot.quantity : 0;
 };
 
 export const createInventory = (capacity, items = []) =>
@@ -59,7 +63,7 @@ export const removeItem = (inventory, itemId, quantity) => {
 
   let remaining = quantity;
   const slots = inventory.map((slot) => {
-    if (slot?.itemId !== itemId) return slot;
+    if (slot?.itemId !== itemId || remaining === 0) return slot;
     const removed = Math.min(remaining, slot.quantity);
     remaining -= removed;
     return toSlot(itemId, slot.quantity - removed);

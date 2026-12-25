@@ -20,6 +20,8 @@ export const createEconomy = () => ({
     [ItemId.ROPE]: 8,
     [ItemId.NAILS]: 9,
     [ItemId.FEED]: 4,
+    [ItemId.BREAD]: 16,
+    [ItemId.CANTEEN]: 45,
   },
   sellPrices: {
     [ItemId.RADISH]: 12,

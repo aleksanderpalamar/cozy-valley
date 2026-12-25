@@ -1,4 +1,6 @@
 import { LoadLevel, capacityOf, describeLoad } from '../domain/load.js';
+import { NeedLevel, needLevelOf } from '../domain/needs.js';
+import { Need } from '../domain/needsConfig.js';
 import { StaminaLevel, staminaLevelOf } from '../domain/stamina.js';
 
 const NOTICE_DURATION_MS = 4200;
@@ -12,13 +14,29 @@ const LOAD_NOTICES = Object.freeze({
   [LoadLevel.OVER]: 'Você está pesada demais! Guarde alguns itens no baú de casa para andar melhor.',
 });
 
+const SATIETY_NOTICES = Object.freeze({
+  [NeedLevel.LOW]: 'A barriga roncou baixinho. Quando der vontade, um lanche cai bem.',
+});
+const HYDRATION_NOTICES = Object.freeze({
+  [NeedLevel.LOW]: 'Um gole de água fresca viria bem. Sem pressa: o poço e o rio esperam.',
+});
+
 const createWatch = (read, notices) => {
   let level = read();
-  return () => {
-    const next = read();
-    if (next === level) return null;
-    level = next;
-    return { text: notices[level] ?? null };
+  let waiting = null;
+  return {
+    look() {
+      const next = read();
+      if (next === level) return;
+      level = next;
+      waiting = notices[level] ?? null;
+    },
+    isWaiting: () => waiting !== null,
+    take() {
+      const text = waiting;
+      waiting = null;
+      return text;
+    },
   };
 };
 
@@ -27,18 +45,16 @@ export const createFatigueNotices = ({ store, announcer, isBusy }) => {
   const watches = [
     createWatch(readLoad, LOAD_NOTICES),
     createWatch(() => staminaLevelOf(store.state.stamina), STAMINA_NOTICES),
+    createWatch(() => needLevelOf(store.state.needs[Need.SATIETY]), SATIETY_NOTICES),
+    createWatch(() => needLevelOf(store.state.needs[Need.HYDRATION]), HYDRATION_NOTICES),
   ];
-  let waiting = null;
 
   return {
     update() {
-      watches.forEach((look) => {
-        const change = look();
-        if (change) waiting = change.text;
-      });
-      if (waiting === null || isBusy() || announcer.isShowing) return;
-      announcer.announce(waiting, NOTICE_DURATION_MS);
-      waiting = null;
+      watches.forEach((watch) => watch.look());
+      const next = watches.find((watch) => watch.isWaiting());
+      if (!next || isBusy() || announcer.isShowing) return;
+      announcer.announce(next.take(), NOTICE_DURATION_MS);
     },
   };
 };
