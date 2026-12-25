@@ -1,12 +1,14 @@
 import { gather, inspectPoint, visitRegion } from '../domain/exploration.js';
 import { CHOICES } from '../domain/lore/choices.js';
-import { personalize } from '../domain/protagonist/personalize.js';
+import { composeLine } from '../domain/protagonist/composeLine.js';
+import { narratorVoice } from '../domain/protagonist/voice.js';
 import { POINTS, PointId } from '../domain/points.js';
 import { isDecided, keepMoment, makeChoice } from '../domain/story.js';
 import { createPanelSession } from '../hud/panelSession.js';
 import {
   NotebookAction,
   listNotes,
+  readAcquaintances,
   readBonds,
   readMoments,
   readNeighbor,
@@ -24,7 +26,7 @@ export const createExplorationSession = ({ store, presenter }) => {
     perform: (action) => perform(action),
   });
   const open = ({ text, ...page }) =>
-    dialog.open({ ...page, text: personalize(text, store.state.protagonist) });
+    dialog.open({ ...page, text: composeLine(text, narratorVoice(store.state.protagonist)) });
   const showPage = (page) => open({ pointId: PointId.HOME_NOTEBOOK, ...page });
 
   const describePoint = (pointId, { text, choiceId }) => {
@@ -94,6 +96,8 @@ export const createExplorationSession = ({ store, presenter }) => {
         return showPage(readNeighbor(store.state, action));
       case NotebookAction.READ_BONDS:
         return showPage(readBonds(store.state, action));
+      case NotebookAction.READ_ACQUAINTANCES:
+        return showPage(readAcquaintances(store.state, action));
       case NotebookAction.READ_MOMENTS:
         return showPage(readMoments(store.state, action));
       case NotebookAction.READ_TIMELINE:

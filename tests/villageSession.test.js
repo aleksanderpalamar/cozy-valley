@@ -40,6 +40,7 @@ test('conversar abre o painel, apresenta o morador uma vez e pode ser fechado', 
 
   session.talk(NpcId.AMORA);
   const intro = panel().text;
+  pick(/Meu nome é/);
   pick(/Continuar/);
   assert.notEqual(panel().text, intro);
   assert.deepEqual(store.state.metNpcs, [NpcId.AMORA]);
@@ -58,6 +59,7 @@ test('missão completa: aceitar, entregar e receber uma única recompensa', () =
   const balance = store.state.economy.balance;
 
   session.talk(NpcId.AMORA);
+  pick(/Meu nome é/);
   pick(/Continuar/);
   pick(/Aceitar/);
   session.close();
@@ -83,6 +85,7 @@ test('a loja compra e vende mantendo o painel aberto e a opção escolhida', () 
   give(ItemId.TURNIP, 1);
 
   session.talk(NpcId.BENTO);
+  pick(/Meu nome é/);
   pick(/Continuar/);
   pick(/mercadorias/);
   pick(/Sementes de rabanete/);
@@ -101,6 +104,7 @@ test('compra sem saldo mostra o erro e não muda o estado', () => {
   const { store, session, panel, pick } = setUp();
   store.update({ economy: { ...store.state.economy, balance: 0 } });
   session.talk(NpcId.BENTO);
+  pick(/Meu nome é/);
   pick(/Continuar/);
   pick(/mercadorias/);
   const before = store.state;
@@ -113,6 +117,7 @@ test('compra sem saldo mostra o erro e não muda o estado', () => {
 test('a navegação percorre as opções em ciclo e confirma a escolhida', () => {
   const { session, panel, pick } = setUp();
   session.talk(NpcId.BENTO);
+  pick(/Meu nome é/);
   pick(/Continuar/);
   const last = panel().options.length - 1;
 

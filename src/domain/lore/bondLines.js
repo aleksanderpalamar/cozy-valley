@@ -11,7 +11,7 @@ export const BOND_LINES = Object.freeze({
     ready: 'Você está com cheiro de sal. Então foi lá? E ela… o que ela disse?',
     deliver: 'Contar que a Cora vem',
     delivered:
-      'Uma concha era um convite?! Eu tenho uma gaveta cheia delas! Quantos almoços, minha nossa… Bom. Ao meio-dia são três pratos. E um banquinho alto para o menino.',
+      'Uma concha era um convite, {nome}?! Eu tenho uma gaveta cheia delas! Quantos almoços, minha nossa… Bom. Ao meio-dia são três pratos. E um banquinho alto para o menino.',
   }),
   [QuestId.VERSIONS]: lines({
     offer:
@@ -21,7 +21,7 @@ export const BOND_LINES = Object.freeze({
     ready: 'Você está com cara de quem viu a Celina levantar da cadeira. O que ela disse do meu prato?',
     deliver: 'Contar sobre o jantar',
     delivered:
-      'Um jantar… Todas as luzes acesas, a cidade inteira numa mesa só, e depois lavaram a louça. Eles não perderam a luz. Eles gastaram. Preciso me sentar. De novo.',
+      'Um jantar… Todas as luzes acesas, a cidade inteira numa mesa só, e depois lavaram a louça. Eles não perderam a luz. Eles gastaram, {nome}. Preciso me sentar. De novo.',
   }),
   [QuestId.BOX]: lines({
     offer:
@@ -31,7 +31,7 @@ export const BOND_LINES = Object.freeze({
     ready: 'Você voltou da gruta! Ele… jogou a caixinha longe? Pode falar. Eu sou forte. Mais ou menos.',
     deliver: 'Contar o que o Breu disse',
     delivered:
-      'Eu posso voltar? E ele vai me mostrar onde pisar? Ora! Aquelas moedas separadas, já sei para que servem: vou comprar pão para levar. Pão não se leva em caixinha.',
+      'Eu posso voltar, {nome}? E ele vai me mostrar onde pisar? Ora! Aquelas moedas separadas, já sei para que servem: vou comprar pão para levar. Pão não se leva em caixinha.',
   }),
   [QuestId.REPLY]: lines({
     offer:
@@ -41,7 +41,7 @@ export const BOND_LINES = Object.freeze({
     ready: 'A garrafa SUMIU! Foi o mar ou foi você? Foram os dois? O que você escreveu?',
     deliver: 'Contar o que escreveu',
     delivered:
-      'Que bonito! E olha! OLHA! Já tem outra garrafa na areia, com a mesma letra pequenininha! A vovó Cora disse que não dá tempo. Eu disse que o mar conhece um atalho.',
+      'Que bonito, {nome}! E olha! OLHA! Já tem outra garrafa na areia, com a mesma letra pequenininha! A vovó Cora disse que não dá tempo. Eu disse que o mar conhece um atalho.',
   }),
   [QuestId.LAST_LANTERN]: lines({
     offer:
@@ -51,6 +51,6 @@ export const BOND_LINES = Object.freeze({
     ready: 'Eu ouvi você lá. Não o que fez. Só que ficou um tempo.',
     deliver: 'Contar o que fez',
     delivered:
-      'Ela esperou todo mundo passar. Seu avô esperou você. E você… veio no seu tempo. Acho que é assim que se guarda a luz. Passando.',
+      'Ela esperou todo mundo passar. Seu avô esperou você. E você, {nome}… veio no seu tempo. Acho que é assim que se guarda a luz. Passando.',
   }),
 });

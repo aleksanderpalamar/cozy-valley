@@ -67,6 +67,13 @@
   min-width: 0;
 }
 
+.look-name-block {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+
 .look-name-field {
   display: grid;
   gap: 4px;
@@ -150,7 +157,7 @@
   font-size: 13px;
 }
 
-:is([data-part='physique'], [data-part='gender'], [data-part='headwear'], [data-part='hairStyle']) .swatch-chip {
+:is([data-part='physique'], [data-part='gender'], [data-part='pronouns'], [data-part='agreement'], [data-part='headwear'], [data-part='hairStyle']) .swatch-chip {
   padding: 0 10px;
 }
 
@@ -172,12 +179,49 @@
   box-shadow: inset 0 0 0 3px #fff8e2;
 }
 
-:is([data-part='physique'], [data-part='gender'], [data-part='headwear'], [data-part='hairStyle']) .swatch-input:checked + .swatch-chip {
+:is([data-part='physique'], [data-part='gender'], [data-part='pronouns'], [data-part='agreement'], [data-part='headwear'], [data-part='hairStyle']) .swatch-input:checked + .swatch-chip {
   background: #f3bb5d;
 }
 
 .swatch-input:focus-visible + .swatch-chip {
   outline: 3px solid #a94655;
+}
+
+.pronoun-choices {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pronoun-custom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  padding-left: 10px;
+  border-left: 3px solid #f3bb5d;
+}
+
+.pronoun-custom[hidden] {
+  display: none;
+}
+
+.pronoun-custom > :is(.swatch-group, .look-problem, .pronoun-sample) {
+  grid-column: 1 / -1;
+}
+
+.pronoun-sample,
+.look-privacy {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pronoun-sample:empty {
+  display: none;
+}
+
+.pronoun-sample {
+  color: #83543f;
 }
 
 .look-editor [type='submit'] {
@@ -196,10 +240,11 @@
 @media (min-width: 900px) {
   .look-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 4px;
   }
 
   .look-fields
-    > :not([data-part='hairColor'], [data-part='outfit'], [data-part='scarf'], [data-part='headwear']) {
+    > :not(.look-name-block, [data-part='physique'], [data-part='hairColor'], [data-part='outfit'], [data-part='scarf'], [data-part='headwear']) {
     grid-column: 1 / -1;
   }
 }
@@ -259,7 +304,7 @@
     padding-inline: 4px;
   }
 
-  .swatch-group:not(:is([data-part='physique'], [data-part='gender'], [data-part='headwear'], [data-part='hairStyle'])) .swatches {
+  .swatch-group:not(:is([data-part='physique'], [data-part='gender'], [data-part='pronouns'], [data-part='agreement'], [data-part='headwear'], [data-part='hairStyle'])) .swatches {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
   }

@@ -6,6 +6,7 @@ export const createSaveMenu = ({
   autosave,
   games,
   backups,
+  character,
   onRestart,
   onLeave,
 }) => {
@@ -43,6 +44,9 @@ export const createSaveMenu = ({
       case SaveChoice.SAVE:
         await games.saveNow();
         return true;
+      case SaveChoice.CHARACTER:
+        await character.revise();
+        return false;
       case SaveChoice.EXPORT:
         await backups.exportBackup();
         return true;

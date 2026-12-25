@@ -11,7 +11,7 @@ export const QUEST_LINES = Object.freeze({
     waiting: 'A panela já está no fogo baixinho. Quando tiver três rabanetes, é só trazer.',
     ready: 'Esse cheirinho de terra fresca... São os meus rabanetes?',
     delivered:
-      'Perfeitos! Fique com estas moedas e umas sementes de abóbora. O Tico anda atrás de uma, vá falar com ele.',
+      'Perfeitos, {nome}! Fique com estas moedas e umas sementes de abóbora. O Tico anda atrás de uma, vá falar com ele.',
   }),
   [QuestId.LANTERN]: Object.freeze({
     offer:
@@ -20,7 +20,7 @@ export const QUEST_LINES = Object.freeze({
     waiting: 'Cadê a abóbora? Eu já desenhei a careta. Olha só que medo! Grrr!',
     ready: 'UAU! Essa abóbora é do tamanho da minha cabeça! É para mim?',
     delivered:
-      'A melhor lanterna do mundo! Toma, juntei estas moedas e achei umas sementes de nabo na mata. Agora você é da equipe!',
+      'A melhor lanterna do mundo! Toma, juntei estas moedas e achei umas sementes de nabo na mata. Agora {nome} é da equipe!',
   }),
   [QuestId.NECKLACE]: Object.freeze({
     offer:
@@ -29,12 +29,12 @@ export const QUEST_LINES = Object.freeze({
     waiting: 'Cinco conchas! Uma para cada dia em que ela me deixou comer sobremesa primeiro.',
     ready: 'Cinco! E nenhuma tem nome? Você perguntou?',
     delivered:
-      'Vai ficar lindo! Toma, são as moedas do meu cofrinho e umas sementes que vieram boiando.',
+      'Vai ficar lindo, {nome}! Toma, são as moedas do meu cofrinho e umas sementes que vieram boiando.',
   }),
   [QuestId.TUNNEL]: Object.freeze({
     offer:
       'As lâmpadas do túnel estão apagadas. Um cogumelo-lume dentro do vidro brilha a estação inteira. Eu precisava de quatro… se não for incômodo.',
-    accepted: 'Obrigado. Eles crescem no chão da gruta. Colha e agradeça. Eles escutam.',
+    accepted: 'Obrigado, {nome}. Eles crescem no chão da gruta. Colha e agradeça. Eles escutam.',
     waiting: 'Sem pressa. O escuro espera. Ele é bom nisso.',
     ready: 'Quatro luzinhas… posso?',
     delivered:
@@ -47,7 +47,7 @@ export const QUEST_LINES = Object.freeze({
     waiting: 'Nada do badalo? Tudo bem. Ele já esperou tanto que aprendeu a ter paciência. Eu é que não.',
     ready: 'Isso no seu bolso… esse brilho… não me diga que é…',
     delivered:
-      'É ELE! Seu avô achou? E guardou para você? Me dê um minuto, entrou pó no meu olho. Escute só: hoje Alto-Lume volta a ter voz.',
+      'É ELE! Seu avô achou? E guardou para você? Me dê um minuto, entrou pó no meu olho. Escute só, {nome}: hoje Alto-Lume volta a ter voz.',
   }),
   [QuestId.CAKE]: Object.freeze({
     offer:
@@ -56,14 +56,14 @@ export const QUEST_LINES = Object.freeze({
     waiting: 'O forno espera, {querida|querido|meu bem}. Dois ovos, sem pressa. As galinhas têm o relógio delas.',
     ready: 'Olhe só essas cascas! São os ovos do meu bolo?',
     delivered:
-      'Guardo uma fatia para você. Tome estas moedas e um saquinho de ração, com um beijo meu para as meninas.',
+      'Guardo uma fatia para você, {nome}. Tome estas moedas e um saquinho de ração, com um beijo meu para as meninas.',
   }),
   [QuestId.CATCH]: Object.freeze({
     offer:
       'Uma vara de pesca! De verdade! Eu quero ver uma sardinha-maré de perto, mas elas fogem do meu pé. Você pesca duas no píer?',
     accepted: 'Oba! Quando a boia afundar, puxa! Eu fico quietinho. Bem… quase.',
     waiting: 'Já pescou? E agora? E agora?',
-    ready: 'Elas brilham mesmo! São duas? São para mim?',
+    ready: 'Elas brilham mesmo, {nome}! São duas? São para mim?',
     delivered:
       'Vou apresentar elas para a tina da vovó Cora! Toma estas moedas e duas cordas que eu achei na maré.',
   }),

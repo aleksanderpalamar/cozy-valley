@@ -8,6 +8,7 @@ export const SaveChoice = Object.freeze({
   CONTINUE: 'continue',
   PICK: 'pick',
   START: 'start',
+  CHARACTER: 'character',
   ERASE: 'erase',
   SAVE: 'save',
   EXPORT: 'export',
@@ -65,6 +66,7 @@ export const describeMenu = (autosave, slotId) => ({
   options: [
     option(SaveChoice.CLOSE, 'Voltar ao jogo'),
     option(SaveChoice.SAVE, 'Salvar agora'),
+    option(SaveChoice.CHARACTER, 'Sua personagem'),
     option(SaveChoice.EXPORT, 'Exportar backup'),
     option(SaveChoice.IMPORT, 'Importar backup'),
     option(SaveChoice.TITLE, 'Menu inicial'),

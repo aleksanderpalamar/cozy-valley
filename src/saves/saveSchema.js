@@ -18,6 +18,7 @@ import { MAX_STAMINA } from '../domain/staminaConfig.js';
 import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { areBonds } from './bondsSchema.js';
 import { areSeasonsCoherent, isCalendar, isClimate } from './climateSchema.js';
+import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
 import { isStory } from './storySchema.js';
@@ -105,6 +106,7 @@ const SECTION_CHECKS = Object.freeze({
   plots: ({ plots }) => isPlotList(plots),
   quests: ({ quests }) => isQuestLog(quests),
   metNpcs: ({ metNpcs }) => isUniqueList(NpcId, metNpcs),
+  confidences: ({ confidences }) => areConfidences(confidences),
   routines: ({ routines }) => isRoutineBook(routines),
   exploration: ({ exploration }) => isExploration(exploration),
   story: ({ story }) => isStory(story),
@@ -113,7 +115,11 @@ const SECTION_CHECKS = Object.freeze({
   homestead: ({ homestead }) => isHomestead(homestead),
 });
 
-const COHERENCE_CHECKS = Object.freeze({ progress: isProgressCoherent, seasons: areSeasonsCoherent });
+const COHERENCE_CHECKS = Object.freeze({
+  progress: isProgressCoherent,
+  seasons: areSeasonsCoherent,
+  privacy: areConfidencesCoherent,
+});
 const NOT_A_SAVE = Object.freeze(['format']);
 
 const listFailures = (checks, data) =>

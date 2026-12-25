@@ -1,6 +1,7 @@
 import { createSeed } from '../domain/climate/randomDraw.js';
 import { createGameState } from '../domain/gameState.js';
-import { personalize } from '../domain/protagonist/personalize.js';
+import { composeLine } from '../domain/protagonist/composeLine.js';
+import { narratorVoice } from '../domain/protagonist/voice.js';
 import { RegionId } from '../domain/regions.js';
 import { SaveStatus } from './autosave.js';
 import { LoadStatus } from './loadResult.js';
@@ -11,7 +12,7 @@ import { SaveOutcome } from './saveVault.js';
 const createTrip = ({ location, protagonist }, notice) => ({
   regionId: location?.regionId ?? RegionId.FARM,
   resumeAt: location,
-  notice: personalize(notice, protagonist),
+  notice: composeLine(notice, narratorVoice(protagonist)),
 });
 
 const RESUME_NOTICES = Object.freeze({

@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 12;
+export const SAVE_VERSION = 13;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -119,6 +119,12 @@ const humanizeProtagonist = (data) => ({
   },
 });
 
+const addConfidences = (data) => ({
+  ...data,
+  protagonist: { ...data.protagonist, pronouns: { kind: 'undisclosed' } },
+  confidences: {},
+});
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -131,4 +137,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   9: addSeasons,
   10: addProtagonist,
   11: humanizeProtagonist,
+  12: addConfidences,
 });

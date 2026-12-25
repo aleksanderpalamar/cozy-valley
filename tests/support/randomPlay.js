@@ -1,3 +1,7 @@
+import { Topic, confide, meet, reviseProtagonist } from '../../src/domain/acquaintance.js';
+import { GENDERS } from '../../src/domain/protagonist/gender.js';
+import { PRONOUN_KINDS, PronounKind, createPronouns } from '../../src/domain/protagonist/pronouns.js';
+import { createProtagonist } from '../../src/domain/protagonist/protagonist.js';
 import { createArableCheck } from '../../src/domain/property.js';
 import { answerScene, mendScene } from '../../src/domain/bonds.js';
 import { HOME_CHEST_ID, findChest, updateChest } from '../../src/domain/chests.js';
@@ -33,6 +37,7 @@ import { passTime } from '../../src/domain/time/passTime.js';
 import { GAME_HOUR } from '../../src/domain/time/timeConfig.js';
 import { fillContainer } from '../../src/domain/waterActions.js';
 
+const DISCLOSED_AT_ONCE = PRONOUN_KINDS.filter((kind) => kind !== PronounKind.CUSTOM);
 const FARM = RegionId.FARM;
 const FAR_AWAY = [{ column: 40, row: 17 }];
 const SPOTS = Object.values(RegionId).flatMap((id) => findGatherSpots(id, regionMapOf(id)));
@@ -114,6 +119,19 @@ export const OPERATIONS = Object.freeze({
     return done(answerScene(state, sceneId, any(Object.keys(SCENES[sceneId].answers))));
   },
   mend: (state, { any }) => done(mendScene(state, any(Object.keys(SCENES)))),
+  meet: (state, { any }) => done(meet(state, any(Object.values(NpcId)), [any(Object.values(Topic))])),
+  confide: (state, { any }) =>
+    done(confide(state, any(Object.values(NpcId)), any(Object.values(Topic)))),
+  revise: (state, { any }) =>
+    done(
+      reviseProtagonist(
+        state,
+        createProtagonist({
+          gender: any(GENDERS),
+          pronouns: createPronouns(any(DISCLOSED_AT_ONCE)),
+        }),
+      ),
+    ),
   wait: (state, { index }) => done(passTime(state, (index(8) + 0.37) * GAME_HOUR)),
   letDaysPass: (state) => done(passTime(state, 50.21 * GAME_HOUR)),
   sleep: (state) => done(restUntil(state, advanceClock(state.clock, 8 * GAME_HOUR))),

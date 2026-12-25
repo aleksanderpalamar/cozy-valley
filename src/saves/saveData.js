@@ -44,6 +44,7 @@ const PLAIN_FIELDS = Object.freeze([
   'needs',
   'quests',
   'metNpcs',
+  'confidences',
   'routines',
   'exploration',
   'story',

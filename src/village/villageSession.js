@@ -1,9 +1,11 @@
+import { villagerVoice } from '../domain/acquaintance.js';
 import { buyItem, sellItem } from '../domain/commerce.js';
 import { apologize, respondToScene, shareScene } from '../domain/bonding.js';
 import { ConversationAction, createOption, resolveConversation } from '../domain/conversation.js';
 import { QUEST_LINES } from '../domain/dialogueLines.js';
+import { introduce, resolveAboutMe, tellAboutMe } from '../domain/introductions.js';
 import { describeClosure, isOpenAt } from '../domain/openingHours.js';
-import { personalize } from '../domain/protagonist/personalize.js';
+import { composeLine } from '../domain/protagonist/composeLine.js';
 import { QuestStatus, acceptQuest, completeQuest } from '../domain/quests.js';
 import { RegionId } from '../domain/regionIds.js';
 import { askAboutDay, askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
@@ -26,7 +28,7 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
   const showNode = ({ text, options }, npcId, details = {}) =>
     dialog.open({
       npcId,
-      text: personalize(text, store.state.protagonist),
+      text: composeLine(text, villagerVoice(store.state, npcId)),
       options,
       ...details,
     });
@@ -60,11 +62,9 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
   const talk = (npcId) =>
     showNode(resolveConversation(store.state, npcId, resolveScene(npcId)), npcId);
 
-  const continueTalk = () => {
-    const npcId = speaker();
-    const { metNpcs } = store.state;
-    if (!metNpcs.includes(npcId)) store.update({ metNpcs: [...metNpcs, npcId] });
-    talk(npcId);
+  const open = ({ state, ...node }) => {
+    store.update(state);
+    showNode(node, speaker());
   };
 
   const askSubject = (factId) => {
@@ -127,8 +127,12 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
   const perform = (action) => {
     const { type, questId, factId, neighborId } = action;
     switch (type) {
-      case ConversationAction.CONTINUE:
-        return continueTalk();
+      case ConversationAction.INTRODUCE:
+        return open(introduce(store.state, speaker(), action.topics));
+      case ConversationAction.ABOUT_ME:
+        return showNode(resolveAboutMe(store.state, speaker()), speaker());
+      case ConversationAction.CONFIDE:
+        return open(tellAboutMe(store.state, speaker(), action.topic));
       case ConversationAction.TALK:
         return talk(speaker());
       case ConversationAction.ASK:

@@ -1,11 +1,12 @@
 import { LOOK_PARTS } from '../domain/protagonist/lookCatalog.js';
 import { MAX_NAME_LENGTH } from '../domain/protagonist/name.js';
 import { createElement } from '../hud/elements.js';
-import { NAME_PROBLEMS } from './creationMessages.js';
+import { NAME_PROBLEMS, PRIVACY_NOTE } from './creationMessages.js';
 import { createGenderChoices } from './genderChoices.js';
 import { createLookPreview } from './lookPreview.js';
 import { createLookChoices } from './lookChoices.js';
 import { createPhysiqueChoices } from './physiqueChoices.js';
+import { createPronounChoices } from './pronounChoices.js';
 
 const PROBLEM_ID = 'look-name-problem';
 
@@ -25,7 +26,9 @@ const createNameField = (draft, onRename) => {
   problem.setAttribute('role', 'alert');
   const field = createElement('label', 'look-name-field', 'Nome');
   field.append(input);
-  return { field, input, problem };
+  const element = createElement('div', 'look-name-block');
+  element.append(field, problem);
+  return { element, input, problem };
 };
 
 const createAction = (label, type, onClick = () => {}) => {
@@ -43,6 +46,10 @@ export const createLookEditor = ({ draft, back, start }, choose) => {
   const name = createNameField(draft, (text) => update(() => draft.rename(text)));
   const physiques = createPhysiqueChoices(draft, (option) => update(() => draft.embody(option)));
   const genders = createGenderChoices((option) => update(() => draft.identify(option)));
+  const pronouns = createPronounChoices({
+    onPick: (option) => update(() => draft.addressAs(option)),
+    onSpell: (words) => update(() => draft.spell(words)),
+  });
   const choices = LOOK_PARTS.map((part) => [
     part,
     createLookChoices(part, (option) => update(() => draft.wear(part, option))),
@@ -52,18 +59,20 @@ export const createLookEditor = ({ draft, back, start }, choose) => {
     const { problem, physique, gender, look } = draft;
     name.problem.textContent = problem === null ? '' : NAME_PROBLEMS[problem];
     name.input.setAttribute('aria-invalid', String(problem !== null));
-    startButton.disabled = problem !== null;
+    startButton.disabled = draft.protagonist === null;
     physiques.render(physique);
     genders.render(gender);
+    pronouns.render(draft);
     choices.forEach(([part, { render: renderChoice }]) => renderChoice(look[part]));
   };
 
   const fields = createElement('div', 'look-fields');
   fields.append(
-    name.field,
-    name.problem,
+    name.element,
     physiques.element,
     genders.element,
+    pronouns.element,
+    createElement('p', 'look-privacy', PRIVACY_NOTE),
     ...choices.map(([, { element }]) => element),
   );
   const actions = createElement('div', 'dialog-options');
@@ -76,7 +85,7 @@ export const createLookEditor = ({ draft, back, start }, choose) => {
   editor.append(createLookPreview(draft), fields, actions);
   editor.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (draft.problem === null) choose(start.choice);
+    if (draft.protagonist !== null) choose(start.choice);
   });
   render();
   return editor;

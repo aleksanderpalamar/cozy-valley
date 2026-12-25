@@ -25,7 +25,7 @@ test('no primeiro encontro cada morador se apresenta com uma fala própria', () 
   const intros = [AMORA, BENTO, TICO].map((npcId) => resolveConversation(createGameState(), npcId));
 
   assert.equal(new Set(intros.map(({ text }) => text)).size, 3);
-  intros.forEach((intro) => assert.deepEqual(actionsOf(intro), [ConversationAction.CONTINUE]));
+  intros.forEach((intro) => assert.deepEqual(actionsOf(intro), [ConversationAction.INTRODUCE]));
 });
 
 test('a conversa muda conforme o estado da missão', () => {

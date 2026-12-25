@@ -6,6 +6,7 @@ import { resolvePreviewFrame, turn } from '../src/creation/previewPose.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { GENDERS, Gender } from '../src/domain/protagonist/gender.js';
 import { PHYSIQUES, Physique } from '../src/domain/protagonist/physique.js';
+import { PronounKind, createPronouns } from '../src/domain/protagonist/pronouns.js';
 import { createProtagonist, isProtagonist } from '../src/domain/protagonist/protagonist.js';
 import { SaveChoice } from '../src/saves/saveMessages.js';
 import { createSaveCodec } from '../src/saves/saveCodec.js';
@@ -17,6 +18,7 @@ const FLORA = createProtagonist({
   name: 'Flora',
   physique: Physique.TYPE_B,
   gender: Gender.NON_BINARY,
+  pronouns: createPronouns(PronounKind.THEY),
   look: {
     skin: 'brown',
     hairStyle: 'afro',
@@ -27,10 +29,11 @@ const FLORA = createProtagonist({
   },
 });
 
-const dress = (choice, { name, physique, gender, look } = FLORA) => ({ draft }) => {
+const dress = (choice, { name, physique, gender, pronouns, look } = FLORA) => ({ draft }) => {
   draft.rename(name);
   draft.embody(physique);
   draft.identify(gender);
+  draft.addressAs(pronouns.kind);
   Object.entries(look).forEach(([part, option]) => draft.wear(part, option));
   return choice;
 };
@@ -245,18 +248,19 @@ test('um save sem protagonista ganha a personagem padrão e mais nada muda', asy
 test('aparência ou nome adulterado deixa o save inválido, mesmo com o resumo refeito', async (t) => {
   const { database } = await createSlotScenario(t, { [FIRST]: 145 });
   const { data } = database.slot(FIRST).slots.current;
-  const { physique, gender, look } = data.protagonist;
+  const { physique, gender, pronouns, look } = data.protagonist;
   const seal = (protagonist) =>
     createSaveCodec({ findIssues: () => [] }).seal({ data: { ...data, protagonist }, revision: 1, savedAt: 1 });
   assert.equal(createSaveCodec().open(seal(data.protagonist)).ok, true);
   [
-    { name: '<script>', physique, gender, look },
-    { name: 'Flora', physique, gender, look: { ...look, skin: 'neon' } },
-    { name: 'Flora', physique, gender, look: { ...look, speed: 2 } },
-    { name: 'Flora', physique, gender },
-    { name: 'Flora', physique, look },
-    { name: 'Flora', gender, look },
-    { name: 'Flora', physique, gender: 'neon', look },
+    { name: '<script>', physique, gender, pronouns, look },
+    { name: 'Flora', physique, gender, pronouns, look: { ...look, skin: 'neon' } },
+    { name: 'Flora', physique, gender, pronouns, look: { ...look, speed: 2 } },
+    { name: 'Flora', physique, gender, pronouns },
+    { name: 'Flora', physique, pronouns, look },
+    { name: 'Flora', gender, pronouns, look },
+    { name: 'Flora', physique, gender: 'neon', pronouns, look },
+    { name: 'Flora', physique, gender, look },
     null,
   ].forEach((protagonist) => assert.equal(createSaveCodec().open(seal(protagonist)).ok, false));
 });

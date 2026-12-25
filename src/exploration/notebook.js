@@ -9,6 +9,7 @@ import { TODAY_PAGE } from '../domain/lore/todayPage.js';
 import { NPCS } from '../domain/npcs.js';
 import { hasHeard, isDecided } from '../domain/story.js';
 import { describeBond, describeCharisma } from '../village/describeBond.js';
+import { describeAcquaintance } from './describeAcquaintance.js';
 import { closeOption, createOption, listAnswers } from './pointOptions.js';
 
 export const NotebookAction = Object.freeze({
@@ -18,6 +19,7 @@ export const NotebookAction = Object.freeze({
   READ_TIMELINE: 'read-timeline',
   READ_TODAY: 'read-today',
   READ_BONDS: 'read-bonds',
+  READ_ACQUAINTANCES: 'read-acquaintances',
   BROWSE: 'browse',
 });
 
@@ -67,6 +69,10 @@ const listValleyPages = (state) =>
     {
       isOpen: findKnownEvents(state).length >= EVENTS_FOR_TIMELINE,
       option: createOption('O tempo do vale', NotebookAction.READ_TIMELINE),
+    },
+    {
+      isOpen: state.metNpcs.length > 0,
+      option: createOption('Quem me conhece', NotebookAction.READ_ACQUAINTANCES),
     },
     {
       isOpen: Object.keys(state.bonds.answers).length > 0,
@@ -123,6 +129,14 @@ export const readBonds = (state, { page = 0 }) => {
   ];
   return readPage(entries, page, NotebookAction.READ_BONDS, { size: BONDS_PER_PAGE });
 };
+
+export const readAcquaintances = (state, { page = 0 }) =>
+  readPage(
+    state.metNpcs.map((npcId) => describeAcquaintance(state, npcId)),
+    page,
+    NotebookAction.READ_ACQUAINTANCES,
+    { size: BONDS_PER_PAGE },
+  );
 
 export const readMoments = ({ story }, { page = 0 }) => {
   const entries = story.moments.map(

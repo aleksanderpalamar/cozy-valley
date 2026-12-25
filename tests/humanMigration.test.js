@@ -34,7 +34,13 @@ test('um save da versão 11 vira gente sem perder nome, roupa nem progresso', ()
   assert.deepEqual([save.version, save.revision, save.savedAt], [SAVE_VERSION, 8, 30]);
   assert.deepEqual(save.data, {
     ...structuredClone(data),
-    protagonist: { name: 'Raposa do Vale', physique: 'type-a', gender: 'undisclosed', look: HUMAN_LOOK },
+    protagonist: {
+      name: 'Raposa do Vale',
+      physique: 'type-a',
+      gender: 'undisclosed',
+      pronouns: { kind: 'undisclosed' },
+      look: HUMAN_LOOK,
+    },
   });
 });
 

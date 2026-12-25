@@ -4,6 +4,7 @@ import { createTitleView } from '../hud/titleView.js';
 import { createAutosave } from './autosave.js';
 import { createBackup } from './backup.js';
 import { createBackupFlows } from './backupFlows.js';
+import { createCharacterFlow } from './characterFlow.js';
 import { createGameFlows } from './gameFlows.js';
 import { createGameSession } from './gameSession.js';
 import { createIndexedDbStorage } from './indexedDbStorage.js';
@@ -37,7 +38,17 @@ export const createSaves = ({ store, page, dialog, onRestart, onLeave }) => {
   const backups = createBackupFlows({ store, picker, session, dialog, backup });
   const games = createGameFlows({ picker, session, dialog, backup, backups });
   const title = createTitleMenu({ view: createTitleView(page.document), games });
-  const menu = createSaveMenu({ dialog, session, autosave, games, backups, onRestart, onLeave });
+  const character = createCharacterFlow({ store, dialog });
+  const menu = createSaveMenu({
+    dialog,
+    session,
+    autosave,
+    games,
+    backups,
+    character,
+    onRestart,
+    onLeave,
+  });
   const button = createSaveButton(page.document.querySelector('#save'), {
     labels: STATUS_LABELS,
     onPress: menu.open,

@@ -4,10 +4,12 @@ import { findNextChapter, findPendingChapter } from './chapters.js';
 import { isMet, resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversationOptions.js';
 import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
+import { listAboutMe, resolveIntroduction } from './introductions.js';
 import { BOND_TALK } from './lore/bondTalk.js';
 import { CARE_LINES } from './lore/careLines.js';
 import { CHAPTERS } from './lore/chapters.js';
 import { SEASON_LINES } from './lore/seasonLines.js';
+import { CIRCLE_LINES } from './lore/circleLines.js';
 import { STORY_LINES } from './lore/storyLines.js';
 import { findLowNeed } from './needs.js';
 import { NPCS } from './npcs.js';
@@ -53,6 +55,7 @@ const resolveIdleText = (state, npcId, scene) => {
     resolvePage(state, NPC_LINES[npcId].idle, scene),
     ...STORY_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
     ...SEASON_LINES[npcId].filter(({ when }) => isMet(state, when)),
+    ...CIRCLE_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...listBondLines(state, npcId, karma),
   ];
   const halfDays = 2 * state.clock.day + Math.floor(state.clock.minutes / HALF_DAY);
@@ -84,12 +87,7 @@ const resolveQuestTopic = (state, questId) => {
 };
 
 export const resolveConversation = (state, npcId, scene = {}) => {
-  if (!state.metNpcs.includes(npcId)) {
-    return {
-      text: NPC_LINES[npcId].intro,
-      options: [createOption('Continuar', ConversationAction.CONTINUE)],
-    };
-  }
+  if (!state.metNpcs.includes(npcId)) return resolveIntroduction(state, npcId);
 
   const questId = findOpenQuest(state, npcId);
   const topic = questId
@@ -109,6 +107,7 @@ export const resolveConversation = (state, npcId, scene = {}) => {
       ...shop,
       ...listStories(state, npcId, scene),
       ...listBondOptions(state, npcId),
+      ...listAboutMe(state, npcId),
       ...chat,
       createOption('Até logo', ConversationAction.CLOSE),
     ],

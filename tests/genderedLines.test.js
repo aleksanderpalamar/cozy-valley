@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
-import { Gender } from '../src/domain/protagonist/gender.js';
-import { personalize } from '../src/domain/protagonist/personalize.js';
+import { composeLine } from '../src/domain/protagonist/composeLine.js';
+import { PronounKind, createPronouns } from '../src/domain/protagonist/pronouns.js';
+import { narratorVoice } from '../src/domain/protagonist/voice.js';
 import { createProtagonist } from '../src/domain/protagonist/protagonist.js';
 
 const SOURCES = new URL('../src/', import.meta.url);
 const FORMS = /\{([^|{}?]*)\|([^|{}]*)\|([^|{}]*)\}/g;
-const MARKED = /\{(?!nome\}|folhinha\?)[^{}$\n]*\|[^{}\n]*\}/g;
+const MARKED = /\{(?!folhinha\?)[^{}$\n]*\|[^{}\n]*\}/g;
 const SPOKEN_FOLDERS = ['domain/lore/', 'domain/dialogueLines.js'];
+const COMPOSED_FILES = ['creation/pronounChoices.js'];
 const LOOSE_VOCATIVES = /, (querida|querido|menina|menino|moça|moço)[,.!?]/i;
 
 const files = readdirSync(SOURCES, { recursive: true })
@@ -38,11 +40,11 @@ test('ninguém chama a personagem no feminino ou masculino fora das marcas', () 
 });
 
 test('a forma neutra não usa vocativo feminino nem masculino', () => {
-  const ari = createProtagonist({ name: 'Ari', gender: Gender.NON_BINARY });
+  const ari = createProtagonist({ name: 'Ari', pronouns: createPronouns(PronounKind.THEY) });
   spoken.forEach(({ name, code }) =>
     [...code.matchAll(FORMS)].forEach(([mark]) =>
       assert.doesNotMatch(
-        personalize(mark, ari),
+        composeLine(mark, narratorVoice(ari)),
         /\b(querid[ao]|menin[ao]|moç[ao]|net[ao]|bem-vind[ao]|amig[ao]|séri[ao])\b/i,
         name,
       ),
@@ -54,7 +56,7 @@ test('as marcas de gênero só existem em textos que passam pela personalizaçã
   files
     .filter((file) => !spoken.includes(file))
     .forEach(({ name, code }) => {
-      if (name === 'domain/protagonist/personalize.js') return;
+      if (COMPOSED_FILES.includes(name)) return;
       const literals = code.match(/'[^'\n]*'/g) ?? [];
       literals.forEach((literal) => assert.doesNotMatch(literal, FORMS, name));
     });

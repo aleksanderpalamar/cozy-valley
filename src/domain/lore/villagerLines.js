@@ -13,7 +13,7 @@ const afterDark = during(DayPeriod.NIGHT, DayPeriod.LATE_NIGHT);
 export const VILLAGER_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze({
     intro:
-      'Opa! {Cliente nova|Cliente novo|Gente nova}, que beleza! Sou o Bento. Vendo semente boa e compro colheita fresca. Pechincha? Só em dia de chuva!',
+      'Opa! Gente nova, que beleza! Sou o Bento. Vendo semente boa e compro colheita fresca. Pechincha? Só em dia de chuva! E você, como se chama?',
     idle: Object.freeze([
       said('O cogumelo no meu chapéu avisa quando vai chover. Hoje ele só quer cochilar. Vai levar alguma coisa, {nome}?'),
       said(
@@ -37,7 +37,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.AMORA]: Object.freeze({
     intro:
-      'Ora, se não é {a menina|o menino|a criança} da fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta cantina. Você tem o mesmo jeito teimoso dele{folhinha?, e a mesma folhinha na cabeça|}.',
+      'Ora, então é você que veio para a fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta cantina. Você tem o mesmo jeito teimoso dele{folhinha?, e a mesma folhinha na cabeça|}. Como gosta que chamem você?',
     idle: Object.freeze([
       said('Sente um pouco, {querida|querido|meu bem}. Horta e panela têm o mesmo segredo: paciência.'),
       said(
@@ -56,7 +56,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.TICO]: Object.freeze({
     intro:
-      '{Parada|Parado|Alto} aí! Ah, é você, {a menina|o menino|a pessoa nova} da fazenda! Eu sou o Tico, o maior explorador da vila. Tá, o menor também.',
+      'Alto aí! Ah, é você, a pessoa nova da fazenda! Eu sou o Tico, o maior explorador da vila. Tá, o menor também. Que nome eu escrevo no mapa?',
     idle: Object.freeze([
       said(
         'Tem alguma coisa piscando na mata de noite. Eu ia lá ver... mas a Dona Amora está sem sopa, e ninguém explora de barriga vazia!',
@@ -77,7 +77,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.CELINA]: Object.freeze({
     intro:
-      'Silêncio, por gen… ah, uma visita! Perdão, é o costume. Celina, bibliotecária. {Você deve ser a neta.|Você deve ser o neto.|Você veio da fazenda, não é?} Seu avô devolvia os livros em dia. Espero que seja de família.',
+      'Silêncio, por gen… ah, uma visita! Perdão, é o costume. Celina, bibliotecária. Você veio da fazenda, não é? Seu avô devolvia os livros em dia. Espero que seja de família. A quem devo a visita?',
     idle: Object.freeze([
       said('Um boato é só um fato que ainda não preencheu a ficha. Se descobrir alguma coisa por aí, venha me contar.'),
       said('À noite eu leio com uma vela só. O livro rende mais quando a gente não corre.', afterDark),
@@ -91,7 +91,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.JASMIM]: Object.freeze({
     intro:
-      'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. {folhinha?Sua folhinha é linda, sabia? Está com cara de quem quer sol.|Seu cabelo é lindo, sabia? Está com cara de quem quer sol.}',
+      'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. {folhinha?Sua folhinha é linda, sabia? Está com cara de quem quer sol.|Seu cabelo é lindo, sabia? Está com cara de quem quer sol.} Como você se chama?',
     idle: Object.freeze([
       said('Cada flor tem uma hora em que fica com a cor certa. O difícil é estar olhando bem nessa hora.'),
       said('No escuro toda flor é azul. Tentei pintar isso e gastei a tinta azul inteira.', afterDark),
@@ -105,7 +105,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.NILO]: Object.freeze({
     intro:
-      'Epa, olhe onde pisa! Brincadeira, pode pisar, essa pedra eu já catalogei. Nilo, restaurador! {Bem-vinda|Bem-vindo|Boas-vindas} a Alto-Lume. Seu avô falava tanto de você que quase pus “{nome}” numa coluna.',
+      'Epa, olhe onde pisa! Brincadeira, pode pisar, essa pedra eu já catalogei. Nilo, restaurador! Boas-vindas a Alto-Lume. Seu avô falava tanto de você que quase pus uma coluna em sua homenagem. Diga o seu nome, para eu não errar a placa.',
     idle: Object.freeze([
       said('Cada pedra caída tem um lugar de onde sente falta. Eu só ajudo a voltar.'),
       said(
@@ -121,7 +121,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.CORA]: Object.freeze({
     intro:
-      'Pode chegar, a areia não morde. Sou a Cora, cuido deste farol, ou ele cuida de mim. Você anda igualzinho ao seu avô: olhando para tudo, menos para o chão.',
+      'Pode chegar, a areia não morde. Sou a Cora, cuido deste farol, ou ele cuida de mim. Você anda do mesmo jeito que o seu avô: olhando para tudo, menos para o chão. Que nome eu digo ao mar?',
     idle: Object.freeze([
       said('Maré vazante, bom dia para conchas. Maré cheia, bom dia para histórias. Pode escolher.'),
       said('O farol e o sino conversam a noite toda. Parecem dois velhos amigos que se encontraram. Nem consigo reclamar do barulho.', after(QuestId.BELL)),
@@ -133,7 +133,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.PINGO]: Object.freeze({
     intro:
-      'Você é {a moça|o moço|a pessoa nova} da fazenda! O Tico me contou! Eu sou o Pingo e tenho cento e doze conchas. Cento e treze. Achei uma agora, enquanto falava!',
+      'Você é a pessoa nova da fazenda! O Tico me contou! Eu sou o Pingo e tenho cento e doze conchas. Cento e treze. Achei uma agora, enquanto falava! Qual é o seu nome?',
     idle: Object.freeze([
       said('Se você encostar a concha no ouvido, dá para ouvir o mar. Se encostar no mar, dá para ouvir a concha. Eu testei.'),
       said('O colar ficou pronto! A vovó Cora disse que é o mais bonito que já viu, e ela já viu dois!', after(QuestId.NECKLACE)),
@@ -145,7 +145,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.BREU]: Object.freeze({
     intro:
-      'Ah. Oi. Não ouvi você chegar… e eu ouço tudo. Sou o Breu. Cuido das lâmpadas daqui. Pode falar baixo? O eco repete, e depois eu fico com vergonha por nós dois.',
+      'Ah. Oi. Não ouvi você chegar… e eu ouço tudo. Sou o Breu. Cuido das lâmpadas daqui. Pode falar baixo? O eco repete, e depois eu fico com vergonha por nós dois. O seu nome… também pode ser baixinho.',
     idle: Object.freeze([
       said('Escuta… a água pinga em três notas. Hoje ela está contente.'),
       said('O túnel ficou bonito. Os morcegos agradeceram. Do jeito deles.', after(QuestId.TUNNEL)),

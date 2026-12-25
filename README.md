@@ -48,9 +48,13 @@ Os controles aparecem sozinhos quando a tela de toque é a entrada principal do 
 
 ## Sua personagem
 
-Em **Novo jogo**, depois de escolher o slot, você dá um nome a quem herda a fazenda do avô e escolhe a aparência (Tipo A ou Tipo B), a identidade de gênero (homem, mulher, não binário ou prefiro não informar), o tom de pele, o penteado, a cor do cabelo, a roupinha, o cachecol e se usa a folhinha no cabelo. A prévia mostra as escolhas na hora, gira e anda. **Aparência original** desfaz essas escolhas e **Voltar** não grava nada. Se o slot já tiver uma partida, ela só é trocada depois da confirmação final.
+Em **Novo jogo**, depois de escolher o slot, você dá um nome a quem herda a fazenda do avô e escolhe a aparência (Tipo A ou Tipo B), a identidade de gênero (homem, mulher, não binário ou prefiro não informar), os pronomes, o tom de pele, o penteado, a cor do cabelo, a roupinha, o cachecol e se usa a folhinha no cabelo. A prévia mostra as escolhas na hora, gira e anda. **Aparência original** desfaz essas escolhas e **Voltar** não grava nada. Se o slot já tiver uma partida, ela só é trocada depois da confirmação final.
 
-O tipo muda só o corpo desenhado em todas as poses, e a identidade muda só o jeito como os moradores falam com você: sem uma identidade informada, ou na opção não binária, as falas usam construções neutras. Uma escolha nunca altera a outra, e nenhuma muda habilidades, reputação, preços ou missões. Todo cabelo, cor e acessório serve para os dois tipos; o Tipo B só começa com outro penteado, até você escolher o seu. As outras escolhas são visuais, e todas ficam guardadas em cada partida. Os moradores usam o nome nas conversas. Partidas antigas continuam de onde pararam, com o mesmo nome, a mesma roupinha, o mesmo cachecol e a mesma folhinha; a cor da antiga pelagem vira a cor de cabelo mais parecida. Elas ficam no Tipo A, que mantém o desenho, e com a identidade não informada.
+O tipo muda só o corpo desenhado em todas as poses. Os pronomes (ele/dele, ela/dela, elu/delu, personalizados ou não informados) definem a concordância das falas; na opção personalizada você escreve o pronome e a posse e escolhe o tratamento. Com elu/delu, ou sem pronomes informados, as falas usam construções neutras, e sem pronomes os moradores usam o nome. Uma escolha nunca altera nem sugere a outra, e nenhuma muda habilidades, reputação, preços ou missões.
+
+Cada morador só sabe o que você contou a ele. Na apresentação você diz o nome e, se quiser, os pronomes; depois, **Falar sobre mim** permite contar os pronomes ou a identidade a quem você escolher. A página **Quem me conhece**, no caderno da casa, mostra o que cada um sabe. Em **Salvar → Sua personagem** dá para rever nome, aparência, identidade e pronomes sem mexer no progresso: quem já sabia passa a usar a mudança, e o que deixa de ser informado é esquecido por todos.
+
+Todo cabelo, cor e acessório serve para os dois tipos; o Tipo B só começa com outro penteado, até você escolher o seu. As outras escolhas são visuais, e todas ficam guardadas em cada partida. Os moradores usam o nome nas conversas. Partidas antigas continuam de onde pararam, com o mesmo nome, a mesma roupinha, o mesmo cachecol e a mesma folhinha; a cor da antiga pelagem vira a cor de cabelo mais parecida. Elas ficam no Tipo A, que mantém o desenho, e com a identidade e os pronomes não informados. Quem já tinha escolhido uma identidade continua com ela; os pronomes começam não informados, porque o jogo não os deduz.
 
 ### Ampliar o guarda-roupa
 
@@ -350,7 +354,8 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
 - `src/people`: desenho da protagonista e dos moradores em camadas de pele, cabelo, roupa e acessórios, com paletas, poses e texturas geradas por código. Cada morador tem o seu arquivo em `src/people/villagers`.
 - `src/creation`: tela de criação da personagem.
-- `src/domain/protagonist`: nome, aparência e textos personalizados.
+- `src/domain/protagonist`: nome, aparência, pronomes e composição das falas.
+- `src/domain/acquaintance.js`: o que cada morador sabe sobre a personagem.
 - `src/saves`: formato, validação, migração e gravação da partida.
 - `src/install`: convite de instalação e orientações por plataforma.
 - `src/offline`: Service Worker, cache versionado e avisos de atualização.
