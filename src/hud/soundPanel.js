@@ -1,11 +1,18 @@
 import { MAX_VOLUME } from '../audio/volumeSetting.js';
 import { createElement } from './elements.js';
 
+const showLevel = (slider, { volume }) =>
+  slider.style.setProperty('--level', String(volume / MAX_VOLUME));
+
 const createSlider = (label, group) => {
   const slider = createElement('input', 'sound-slider');
   Object.assign(slider, { type: 'range', min: '0', max: String(MAX_VOLUME), step: '1' });
   slider.value = String(group.volume);
-  slider.addEventListener('input', () => group.setVolume(Number(slider.value)));
+  showLevel(slider, group);
+  slider.addEventListener('input', () => {
+    group.setVolume(Number(slider.value));
+    showLevel(slider, group);
+  });
   const field = createElement('label', 'sound-label', label);
   field.append(slider);
   return field;
