@@ -56,5 +56,6 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.CAN_EMPTY]: 'O regador está vazio. Encha no poço, no rio, no lago ou em um barril.',
   [FailureReason.CAN_FULL]: 'O regador já está cheio.',
   [FailureReason.SALTY_FOR_PLANTS]: 'A água do mar é salgada. As plantas preferem água doce.',
+  [FailureReason.NEEDS_LESSON]: 'Isso se aprende com calma, na biblioteca da vila.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

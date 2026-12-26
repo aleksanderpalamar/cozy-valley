@@ -25,7 +25,7 @@ import {
 } from './support/randomPlay.js';
 
 const SEEDS = [1, 7, 42, 2026, 314];
-const STEPS = 1500;
+const STEPS = 2000;
 const HOSTILE_IDS = ['__proto__', 'constructor', 'toString', 'x', '', null, undefined, {}];
 
 const play = (seed, visit) => {

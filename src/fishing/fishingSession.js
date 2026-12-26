@@ -9,6 +9,8 @@ import {
   isFishingOver,
   pullLine,
 } from '../domain/fishing.js';
+import { Practice } from '../domain/library/libraryIds.js';
+import { checkPractice } from '../domain/library/learning.js';
 import { ItemId } from '../domain/items.js';
 import { pickUp } from '../domain/load.js';
 import { selectedItemOf } from '../domain/selection.js';
@@ -75,6 +77,11 @@ export const createFishingSession = ({
     isOpen: () => line !== null,
     cast(tile) {
       if (selectedItemOf(store.state) !== ItemId.FISHING_ROD) return false;
+      const lesson = checkPractice(store.state, Practice.FISHING);
+      if (!lesson.ok) {
+        presenter.showFailure(lesson.reason, lesson.lessonId);
+        return true;
+      }
       const habitat = findHabitat(regionId, landscape.current, tile);
       if (habitat === null) {
         presenter.showFailure(FailureReason.NO_WATER);

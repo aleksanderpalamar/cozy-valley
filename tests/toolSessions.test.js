@@ -5,6 +5,8 @@ import { Direction } from '../src/domain/direction.js';
 import { FailureReason } from '../src/domain/failureReason.js';
 import { FishingPhase } from '../src/domain/fishing.js';
 import { HARVESTABLES } from '../src/domain/harvesting.js';
+import { createLibrary } from '../src/domain/library/reading.js';
+import { LessonId } from '../src/domain/library/libraryIds.js';
 import { countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { Prop } from '../src/domain/props.js';
@@ -67,14 +69,17 @@ test('o machado desmonta uma construção vazia e devolve os materiais', () => {
 const water = { column: 12, row: 23 };
 const setUpFishing = (stacks) => {
   const store = createStockedStore(stacks);
-  const seen = { failures: [], catches: [], ends: [] };
+  const seen = { failures: [], lessons: [], catches: [], ends: [] };
   const session = createFishingSession({
     store,
     regionId: RegionId.FARM,
     landscape: createTestLandscape(store),
     random: () => 0,
     presenter: {
-      showFailure: (reason) => seen.failures.push(reason),
+      showFailure(reason, lessonId) {
+        seen.failures.push(reason);
+        if (lessonId) seen.lessons.push(lessonId);
+      },
       showCatch: (itemId) => seen.catches.push(itemId),
       showEnd: (phase) => seen.ends.push(phase),
     },
@@ -183,4 +188,16 @@ test('mudar de lugar preserva a construção', () => {
   assert.equal(shed.buildingId, 'b1');
   assert.equal(shed.column, 21);
   assert.equal(session.isActive(), false);
+});
+
+test('sem ter lido sobre pesca, a vara só indica o livro e nada é gasto', () => {
+  const { store, session, seen } = setUpFishing([[ItemId.FISHING_ROD, 1]]);
+  store.update({ library: createLibrary() });
+  holdItem(store, ItemId.FISHING_ROD);
+  const before = store.state;
+  assert.equal(session.cast(water), true);
+  assert.equal(session.isOpen(), false);
+  assert.equal(store.state, before);
+  assert.deepEqual(seen.failures, [FailureReason.NEEDS_LESSON]);
+  assert.deepEqual(seen.lessons, [LessonId.FISHING_BASICS]);
 });

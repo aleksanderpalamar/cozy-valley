@@ -1,6 +1,6 @@
 import { BagPage } from '../bag/bagSession.js';
 import { createCueFollower } from '../audio/createCueFollower.js';
-import { createBagCue, cueOfPanel } from '../domain/soundscape/screenCues.js';
+import { createBagCue, cueOfPanel, cueOfReader } from '../domain/soundscape/screenCues.js';
 import { SoundCue } from '../domain/soundscape/soundCues.js';
 
 const withSound = (view, nameCue, announce) => {
@@ -16,6 +16,7 @@ export const addHudSounds = (hud, announce) => ({
   ...hud,
   panel: withSound(hud.panel, cueOfPanel, announce),
   bag: withSound(hud.bag, createBagCue(BagPage.CHEST), announce),
+  reader: withSound(hud.reader, cueOfReader, announce),
 });
 
 export const bindDialogSounds = (dialog, announce) => {

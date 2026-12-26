@@ -238,7 +238,7 @@ A loja e a mochila mostram a época, a duração e a colheita prevista de cada s
 
 ## Pesca
 
-Com a **vara de pesca** na mão, use **E** de frente para a água.
+Primeiro leia “O primeiro arremesso”, na estante de pesca da [biblioteca](#biblioteca). Depois, com a **vara de pesca** na mão, use **E** de frente para a água.
 
 1. Espere a boia afundar.
 2. Quando aparecer o `!`, use **E** para fisgar.
@@ -280,6 +280,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 
 - **Mochila → Construir** mostra cerca, portão, baú, galpão e galinheiro. A prévia fica verde onde dá para construir e vermelha onde não dá, com o motivo.
 - Construir pede um **martelo** na mochila, feito com 2 gravetos, 3 pedras e 1 fibra ou comprado do Bento. Ele aparece antes dos materiais em cada construção e não é consumido: só gasta um uso. Com ele na mão, usar abre direto a página **Construir**. Mudar uma construção de lugar não pede martelo.
+- Cada projeto pede também um capítulo do **Manual de quem constrói**, na [biblioteca](#biblioteca). A página **Construir** mostra qual. O que já está de pé continua funcionando, muda de lugar e é desmontado sem estudo.
 - O machado desmonta uma construção vazia e devolve o material.
 - O **galpão** tem baú e bancada, e a casa tem um baú desde o começo. Faltou espaço? Fabrique outros **baús** (8 tábuas e 2 pregos) e coloque onde quiser na fazenda. O machado desmonta um baú vazio, e **Mudar de lugar** leva o baú com tudo dentro. O **galinheiro** abriga até quatro galinhas, vendidas pelo Bento.
 - Galinha alimentada bota um ovo no ninho. Sem ração, ela só espera: nenhum animal adoece ou vai embora.
@@ -322,6 +323,32 @@ Em **E o seu dia?**, o morador conta o que está fazendo naquela hora.
 Em **Conversar**, cada morador fala dos vizinhos que conhece e dos assuntos que você já descobriu, com a própria opinião.
 
 O balão `!` indica missão nova e o `✔`, entrega pronta.
+
+## Biblioteca
+
+Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichário do acervo ou na mesa de leitura. O fichário mostra todos os livros, e a mesa, os que você já começou.
+
+- São doze livros curtos e ilustrados: pesca, construção, agricultura, animais, natureza, recursos, matemática, filosofia, convivência, história do vale e Vivaldi.
+- Ler não gasta nada, e o relógio do vale espera. Dá para fechar quando quiser e voltar à mesma página.
+- **Concluir o capítulo**, na última página, registra o conhecimento, que não se perde. Reler é livre.
+- Só pesca e construção pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
+
+| Capítulo | Libera |
+|---|---|
+| A linha e a água, 1 | Pescar |
+| Manual de quem constrói, 1 e 2 | Cerca e portão |
+| Manual de quem constrói, 1 e 3 | Baú |
+| Manual de quem constrói, 1, 2 e 4 | Galpão e galinheiro |
+
+O que você aprendeu fica no **Caderno de conhecimentos**, na biblioteca e em **Mochila → Almanaque**. As perguntas dos livros são opcionais: não dão nota e aceitam quantas tentativas você quiser.
+
+No teclado, **A/D** viram a página, **W/S** escolhem, **E** confirma, **Q** muda o tamanho da letra e **Esc** fecha. No toque, use os botões; **Aa** muda a letra.
+
+Partidas anteriores à biblioteca já recebem os conhecimentos de pesca e construção.
+
+### Ampliar o acervo
+
+O passo a passo, as regras de escrita e as fontes estão em [docs/biblioteca.md](docs/biblioteca.md).
 
 ## Exploração
 
@@ -373,7 +400,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
-Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil e regador ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
+Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil e regador, os livros e os conhecimentos ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
 Em **Menu → Salvar** dá para ver o último save, salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Se algo impedir o salvamento, o botão **Menu** avisa. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
@@ -438,6 +465,8 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/eating`, `src/hydration` e `src/stamina`: comer e beber com o item na mão, fontes de água e avisos de cansaço, peso, fome e sede.
 - `src/scenes/weather` e `src/effects`: chuva, neve, neblina, folhas e a opção de efeitos reduzidos.
 - `src/village`: moradores, conversas, loja e missões.
+- `src/domain/library`: livros, capítulos, conhecimentos, requisitos e progresso da leitura.
+- `src/library`: textos e ilustrações do acervo, caderno e sessão de leitura.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
 - `src/people`: desenho da protagonista e dos moradores em camadas de pele, cabelo, roupa e acessórios, com paletas, poses e texturas geradas por código. Cada morador tem o seu arquivo em `src/people/villagers`.
 - `src/creation`: tela de criação da personagem.

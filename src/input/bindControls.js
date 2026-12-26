@@ -14,8 +14,8 @@ export const bindControls = (input, context) => {
   input.onConfirm(dialogs.confirm);
   input.onCancel(() => (dialogs.isOpen() ? dialogs.close() : building.cancel()));
   input.onNavigate(dialogs.navigate);
-  input.onTurn(bag.turn);
-  input.onNextPage(bag.nextPage);
+  input.onTurn(dialogs.turn);
+  input.onNextPage(dialogs.nextPage);
   input.onEat(bag.eat);
   input.onBag(() => {
     if (!gate.isLeaving()) bag.toggle();

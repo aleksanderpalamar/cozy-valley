@@ -15,6 +15,7 @@ import { createArableCheck } from '../src/domain/property.js';
 import { RegionId } from '../src/domain/regions.js';
 import { reachableTiles } from './support/reachableTiles.js';
 import { farm, landOf, passDays, strike, useItem } from './support/wildScenario.js';
+import { withPracticalLessons } from './support/learned.js';
 
 const NEW_FIELD = { column: 32, row: 28 };
 const FAR_AWAY = [{ column: 40, row: 17 }];
@@ -28,13 +29,13 @@ const takeDown = ({ state, planks }, fence) => {
   return { state: { ...result.state, inventory }, planks: planks + 1 };
 };
 const startWithHammer = () => {
-  const state = createGameState();
+  const state = withPracticalLessons(createGameState());
   return { ...state, inventory: addItem(state.inventory, ItemId.HAMMER, 1).inventory };
 };
 const takeDownGarden = () => gardenFences.reduce(takeDown, { state: startWithHammer(), planks: 0 });
 
 test('uma horta nova, longe da antiga: arar, plantar, regar, crescer e colher', () => {
-  let { state } = useItem(createGameState(), ItemId.HOE, NEW_FIELD);
+  let { state } = useItem(withPracticalLessons(createGameState()), ItemId.HOE, NEW_FIELD);
   state = useItem(state, ItemId.TURNIP_SEEDS, NEW_FIELD).state;
   while (!isMature(state.plots.get(plotKey(NEW_FIELD)))) {
     const watered = useItem(state, ItemId.WATERING_CAN, NEW_FIELD);

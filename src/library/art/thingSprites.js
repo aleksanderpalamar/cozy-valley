@@ -1,0 +1,22 @@
+import { sprite } from './brushes.js';
+
+export const FLOAT = sprite('..w..', '.rrr.', 'rrrrr', 'wwwww', '.www.');
+export const ROD = sprite('...................bb', '................bbb..', '.............bbb.....', '..........bbb........', '.......bbb...........', '....bbb..............', '..ddd................', '.daad................', 'dd.a.................', 'd....................');
+export const PLANKS = sprite('bbbbbbbbbbbbbbbbbb', 'bbdbbbbbbbbdbbbbbd', 'dddddddddddddddddd', 'bbbbbbbbbbbbbbbbbb', 'bbbbbbdbbbbbbbdbbd', 'dddddddddddddddddd');
+export const LOG = sprite('.ddddddddddddd', 'dpddddddddddde', 'pbpdddedddddde', 'pbpddddddeddde', 'dpdeeeeeeeeeee', '.eeeeeeeeeeee.');
+export const BRICKS = sprite('....hhhhhh....', '....haaaaa....', 'hhhhhhhhhhhhhh', 'haaaaahhaaaaaa', 'aaaaaaaaaaaaaa');
+export const ROPE = sprite('..yyyyyy..', '.yooooooy.', 'yo.yyyy.oy', 'yo.oooo.oy', '.yooooooy.', '..yyyyyy.y', '........yy');
+export const HAMMER = sprite('.aaaaaaaa.', 'ahhhhhhhaa', 'ahhhhhhhaa', '.aaabbaaa.', '....bd....', '....bd....', '....bd....', '....bd....', '....bd....', '....bd....');
+export const HOE = sprite('aaaa....', 'ahhhb...', '.aa.bd..', '....bd..', '.....bd.', '.....bd.', '......bd', '......bd');
+export const CAN = sprite('....aaaa....', '...a....a...', 'h.aaaaaaaa..', 'hhauuuuuuaa.', '.hhauuuuua.a', '..hauuuuua.a', '...auuuuuaa.', '...aaaaaaa..');
+export const POT = sprite('..ooyooyo..', '.aaaaaaaaa.', 'aahhhhhhhaa', '.ahhhhhhha.', '.ahhhhhhha.', '.aaaaaaaaa.', '..aaaaaaa..');
+export const CUP = sprite('.dddd...', 'pppppp..', 'pppppppp', 'pppppp.p', 'ppppppp.', '.pppp...');
+export const COIN = sprite('.yyyy.', 'yywwyy', 'ywyyoy', 'ywyyoy', 'yyooyy', '.yyyy.');
+export const CLOCK = sprite('...bbbbbb...', '..bwwwwwwb..', '.bwwwkwwwwb.', 'bwwwwkwwwwwb', 'bwwwwkwwwwwb', 'bwwwwkkkkwwb', 'bwwwwwwwwwwb', 'bwwwwwwwwwwb', '.bwwwwwwwwb.', '..bwwwwwwb..', '...bbbbbb...');
+export const HOURGLASS = sprite('bbbbbbbbbb', '.swwwwwws.', '.syyyyyys.', '..syyyys..', '...syys...', '....ys....', '...swys...', '..swwyws..', '.swwyyyws.', '.syyyyyys.', 'bbbbbbbbbb');
+export const LETTER = sprite('wwwwwwwwwwwwww', 'wpwwwwwwwwwwpw', 'wwpwwwwwwwwpww', 'wwwpwwrrwwpwww', 'wwwwprrrrpwwww', 'wwwwwwrrwwwwww', 'wwwwwwwwwwwwww', 'pppppppppppppp');
+export const BOOK = sprite('.rrrrrrrrr', 'rirrrrrrrr', 'rirryyyrrr', 'rirrrrrrrr', 'rirrrrrrrr', 'rirrrrrrrr', 'rwwwwwwwww', '.rrrrrrrrr');
+export const OPEN_BOOK = sprite('.wwwww..wwwww.', 'wwaaaawwaaaaww', 'wwwwwwwwwwwwww', 'wwaaaawwaaaaww', 'wwwwwwwwwwwwww', 'wwaaawwwaaawww', 'rwwwwwwwwwwwwr', '.rrrrrrrrrrrr.');
+export const VIOLIN = sprite('.......dd', '......dd.', '.....ed..', '....ed...', '.ooeo....', 'oooeooo..', 'oyoeooo..', '.ooewo...', 'oooeooo..', 'oooooooo.', '.oooooo..');
+export const NOTE = Object.freeze(['...kkkkkk', '...kkkkkk', '...k....k', '...k....k', '...k....k', '.kkk..kkk', 'kkkk.kkkk', '.kk...kk.']);
+export const BED_AND_QUILT = sprite('d..................d', 'dwwwww............d.', 'dwwwwwrrrrrrrrrrrrrd', 'drrrrrriririririrird', 'dririrrrrrrrrrrrrrrd', 'dddddddddddddddddddd', 'd..................d');

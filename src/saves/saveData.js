@@ -53,6 +53,7 @@ const PLAIN_FIELDS = Object.freeze([
   'story',
   'bonds',
   'land',
+  'library',
   'wilds',
   'homestead',
 ]);

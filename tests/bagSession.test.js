@@ -131,12 +131,13 @@ test('o almanaque separa as plantas pela estação e só informa', () => {
   session.open(BagPage.ALMANAC);
   const { state } = store;
   assert.match(view().text, /^Hoje, 1 de primavera: sol durante o dia/);
-  assert.equal(view().options.length, Object.keys(CROPS).length);
+  const crops = view().options.slice(0, Object.keys(CROPS).length);
   assert.equal(view().options[0].section, 'Boa época agora');
-  assert.equal(view().options.at(-1).section, 'Crescem devagar agora');
-  view().options.forEach(({ detail }) => assert.match(detail, /Melhor época.*terra molhada.*colheita prevista/));
+  assert.equal(crops.at(-1).section, 'Crescem devagar agora');
+  crops.forEach(({ detail }) => assert.match(detail, /Melhor época.*terra molhada.*colheita prevista/));
   session.choose(2);
   assert.equal(view().selected, 2);
+  assert.equal(view().options.at(-1).section, 'Caderno de conhecimentos');
   assert.equal(store.state, state);
 });
 

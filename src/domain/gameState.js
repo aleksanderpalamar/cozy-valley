@@ -7,6 +7,7 @@ import { createExploration } from './exploration.js';
 import { createHomestead } from './homestead.js';
 import { createInventory } from './inventory.js';
 import { ItemId } from './items.js';
+import { createLibrary } from './library/reading.js';
 import { createLand } from './land.js';
 import { HOME_CHEST } from './loadConfig.js';
 import { createNeeds } from './needs.js';
@@ -60,6 +61,7 @@ export const createGameState = ({
   story: createStory(),
   bonds: createBonds(),
   land: createLand(),
+  library: createLibrary(),
   wilds: createWilds(),
   homestead: createHomestead(),
   location: null,

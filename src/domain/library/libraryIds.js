@@ -1,0 +1,56 @@
+export const BookCategory = Object.freeze({
+  FISHING: 'fishing',
+  BUILDING: 'building',
+  FARMING: 'farming',
+  NATURE: 'nature',
+  RESOURCES: 'resources',
+  MATH: 'math',
+  PHILOSOPHY: 'philosophy',
+  HISTORY: 'history',
+});
+
+export const BookId = Object.freeze({
+  FISHING: 'fishing-primer',
+  BUILDING: 'building-manual',
+  SOIL: 'soil-primer',
+  ANIMALS: 'animal-care',
+  SEASONS: 'four-seasons',
+  RESOURCES: 'light-load',
+  YARD_MATH: 'yard-math',
+  COIN_MATH: 'coin-math',
+  TIME: 'time-we-have',
+  NEIGHBORS: 'staying-near',
+  VILLAGE: 'village-history',
+  VIVALDI: 'violin-seasons',
+});
+
+export const LessonId = Object.freeze({
+  FISHING_BASICS: 'fishing-basics',
+  FISH_HABITS: 'fish-habits',
+  BUILDING_BASICS: 'building-basics',
+  SIMPLE_STRUCTURES: 'simple-structures',
+  STORAGE: 'storage',
+  RURAL_BUILDINGS: 'rural-buildings',
+  SOIL_CARE: 'soil-care',
+  HARVEST_TIMES: 'harvest-times',
+  ANIMAL_CARE: 'animal-care',
+  SEASON_SIGNS: 'season-signs',
+  SKY_SIGNS: 'sky-signs',
+  TOOL_CARE: 'tool-care',
+  SELF_CARE: 'self-care',
+  QUANTITIES: 'quantities',
+  SPACES: 'spaces',
+  BUDGETS: 'budgets',
+  PROPORTIONS: 'proportions',
+  TIME_SUMS: 'time-sums',
+  ATTENTION: 'attention',
+  WORK_AND_REST: 'work-and-rest',
+  LISTENING: 'listening',
+  MENDING: 'mending',
+  VILLAGE_ROOTS: 'village-roots',
+  LOAN_CARD: 'loan-card',
+  RED_PRIEST: 'red-priest',
+  SEASON_MUSIC: 'season-music',
+});
+
+export const Practice = Object.freeze({ FISHING: 'fishing' });

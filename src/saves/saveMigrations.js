@@ -1,6 +1,7 @@
+import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
 
-export const SAVE_VERSION = 17;
+export const SAVE_VERSION = 18;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -179,4 +180,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   14: addWilds,
   15: addDurability,
   16: fillWateringCans,
+  17: addLibrary,
 });

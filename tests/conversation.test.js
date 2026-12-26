@@ -73,13 +73,16 @@ test('só o comerciante oferece a loja', () => {
 
 test('a fala do dia a dia depende do lugar e de quem está por perto', () => {
   const met = { ...createGameState(), metNpcs: [NpcId.CORA, NpcId.CELINA] };
-  const alone = resolveConversation(met, NpcId.CORA);
-  const together = resolveConversation(met, NpcId.CORA, { companions: [NpcId.PINGO] });
-  const abroad = resolveConversation(met, NpcId.CELINA, { regionId: RegionId.VILLAGE });
+  const hear = (npcId, scene) =>
+    Array.from({ length: 12 }, (_, index) => {
+      const clock = { day: index + 1, minutes: 360 };
+      return resolveConversation({ ...met, clock }, npcId, scene).text;
+    });
+  const alone = hear(NpcId.CORA);
+  const together = hear(NpcId.CORA, { companions: [NpcId.PINGO] });
 
-  assert.match(together.text, /Pingo/);
-  assert.notEqual(alone.text, together.text);
-  assert.match(abroad.text, /fonte/);
+  assert.ok(together.some((text) => /Pingo/.test(text) && !alone.includes(text)));
+  assert.ok(hear(NpcId.CELINA, { regionId: RegionId.VILLAGE }).some((text) => /fonte/.test(text)));
 });
 
 test('uma missão de outro morador não muda a fala de quem não tem a ver com ela', () => {

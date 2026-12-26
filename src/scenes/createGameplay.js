@@ -11,6 +11,7 @@ import { createHomestead } from '../homestead/createHomestead.js';
 import { createDialogs } from '../hud/dialogs.js';
 import { createHydration } from '../hydration/createHydration.js';
 import { createWaterEffects } from '../hydration/waterEffects.js';
+import { createReading } from '../library/createReading.js';
 import { createRest } from '../rest/createRest.js';
 import { createFatigueNotices } from '../stamina/fatigueNotices.js';
 import { createVillage } from '../village/createVillage.js';
@@ -51,8 +52,17 @@ export const createGameplay = (scene, context) => {
   });
   const rest = createRest(scene, context);
   const homestead = createHomestead(scene, { ...context, bag, rest });
+  const reading = createReading(scene, context);
   const doors = createDoorsView(scene, context);
-  dialogs = createDialogs([village.session, exploration.session, bag, rest, hydration.session, fishing.session]);
+  dialogs = createDialogs([
+    village.session,
+    exploration.session,
+    bag,
+    rest,
+    hydration.session,
+    fishing.session,
+    reading.session,
+  ]);
   hud.panel.onChoose(dialogs.choose);
   const fatigue = createFatigueNotices({ ...context, isBusy });
 
@@ -65,6 +75,7 @@ export const createGameplay = (scene, context) => {
     bag,
     homestead,
     hydration,
+    reading,
     doors,
     dialogs,
     fatigue,

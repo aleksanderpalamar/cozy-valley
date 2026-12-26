@@ -1,0 +1,38 @@
+import { ItemId } from '../domain/items.js';
+import { GAME_HOUR } from '../domain/time/timeConfig.js';
+import { ITEM_CATALOG } from '../itemCatalog.js';
+
+const FORMS = Object.freeze({
+  [ItemId.PLANK]: ['tábua', 'tábuas'],
+  [ItemId.BRICK]: ['tijolo de pedra', 'tijolos de pedra'],
+  [ItemId.NAILS]: ['prego', 'pregos'],
+  [ItemId.ROPE]: ['corda', 'cordas'],
+  [ItemId.WOOD]: ['madeira', 'madeiras'],
+  [ItemId.STICK]: ['graveto', 'gravetos'],
+  [ItemId.STONE]: ['pedra', 'pedras'],
+  [ItemId.FIBER]: ['fibra', 'fibras'],
+  [ItemId.COPPER_ORE]: ['minério de cobre', 'minérios de cobre'],
+  [ItemId.RADISH]: ['rabanete', 'rabanetes'],
+  [ItemId.FEED]: ['porção de ração', 'porções de ração'],
+  [ItemId.PUMPKIN]: ['abóbora', 'abóboras'],
+});
+
+export const nameItem = (itemId) => ITEM_CATALOG[itemId].name.toLowerCase();
+
+export const countOf = (itemId, quantity) => {
+  const [one, many] = FORMS[itemId];
+  return `${quantity} ${quantity === 1 ? one : many}`;
+};
+
+export const joinWords = (words) =>
+  words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} e ${words.at(-1)}`;
+
+export const listItems = (items) =>
+  joinWords(items.map(({ itemId, quantity }) => countOf(itemId, quantity)));
+
+export const formatNumber = (value) => String(value).replace('.', ',');
+
+export const hoursOf = (gameTime) => {
+  const hours = gameTime / GAME_HOUR;
+  return `${formatNumber(hours)} ${hours < 2 ? 'hora' : 'horas'}`;
+};

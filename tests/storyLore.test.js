@@ -10,6 +10,8 @@ import { createGameState } from '../src/domain/gameState.js';
 import { HABITS } from '../src/domain/habits.js';
 import { ItemId } from '../src/domain/items.js';
 import { SpeciesId } from '../src/domain/livestock.js';
+import { BOOK_LINES } from '../src/domain/lore/bookLines.js';
+import { LessonId } from '../src/domain/library/libraryIds.js';
 import { CHAPTERS } from '../src/domain/lore/chapters.js';
 import { CHOICES } from '../src/domain/lore/choices.js';
 import { CHRONOLOGY } from '../src/domain/lore/chronology.js';
@@ -36,6 +38,7 @@ const conditions = [
   ...chapters.map(({ when }) => when),
   ...Object.values(QUESTS).flatMap(({ requires, goal }) => [requires, ...(goal ? [goal.when] : [])]),
   ...Object.values(STORY_LINES).flatMap((lines) => lines.map(({ when }) => when)),
+  ...Object.values(BOOK_LINES).flatMap((lines) => lines.map(({ when }) => when)),
   ...pages.map(({ when = {} }) => when),
   ...HABITS.map(({ when }) => when),
   TODAY_PAGE.when,
@@ -65,6 +68,8 @@ test('toda condição usa nomes e referências que existem', () => {
     decided: ChoiceId,
     moments: MomentId,
     periods: DayPeriod,
+    knows: LessonId,
+    misses: LessonId,
   };
   conditions.forEach((when) =>
     Object.entries(when).forEach(([condition, value]) => {

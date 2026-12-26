@@ -1,0 +1,40 @@
+import { STRUCTURE_CATALOG } from '../building/structureCatalog.js';
+import { LESSONS } from '../domain/library/lessons.js';
+import { LessonId } from '../domain/library/libraryIds.js';
+import { joinWords } from './wording.js';
+
+const entry = (title, learned, use) => Object.freeze({ title, learned, use });
+
+const listStructures = (lessonId) =>
+  joinWords(LESSONS[lessonId].structures.map((kind) => STRUCTURE_CATALOG[kind].name.toLowerCase()));
+
+const projects = (lessonId) => `Liberado em Mochila → Construir: ${listStructures(lessonId)}.`;
+
+export const LESSON_CATALOG = Object.freeze({
+  [LessonId.FISHING_BASICS]: entry('Fundamentos da pesca', 'Você aprendeu os fundamentos da pesca.', 'Agora dá para pescar com a vara em qualquer água com peixes.'),
+  [LessonId.FISH_HABITS]: entry('Hábitos dos peixes', 'Você aprendeu os hábitos dos peixes.', 'Ajuda a escolher o lugar, a hora e a estação.'),
+  [LessonId.BUILDING_BASICS]: entry('Fundamentos da construção', 'Você aprendeu os fundamentos da construção.', 'Abre os próximos capítulos do manual: cercas, baús e construções maiores.'),
+  [LessonId.SIMPLE_STRUCTURES]: entry('Estruturas simples', 'Você aprendeu a fazer cercas e portões.', projects(LessonId.SIMPLE_STRUCTURES)),
+  [LessonId.STORAGE]: entry('Armazenamento', 'Você aprendeu a fazer baús.', projects(LessonId.STORAGE)),
+  [LessonId.RURAL_BUILDINGS]: entry('Edificações rurais', 'Você aprendeu a erguer construções rurais.', projects(LessonId.RURAL_BUILDINGS)),
+  [LessonId.SOIL_CARE]: entry('Cuidado com o solo', 'Você aprendeu a ler a terra.', 'Ajuda a saber quando regar e quanto plantar.'),
+  [LessonId.HARVEST_TIMES]: entry('Épocas de plantio', 'Você aprendeu as épocas de plantio.', 'Ajuda a escolher sementes. O Almanaque completa com a previsão.'),
+  [LessonId.ANIMAL_CARE]: entry('Cuidado com galinhas', 'Você aprendeu a cuidar de galinhas.', 'Ajuda a planejar galinheiro, ração e ovos.'),
+  [LessonId.SEASON_SIGNS]: entry('Sinais das estações', 'Você aprendeu os sinais das estações.', 'Ajuda a perceber o que muda no vale ao longo do ano.'),
+  [LessonId.SKY_SIGNS]: entry('Leitura do céu', 'Você aprendeu a ler o céu.', 'Ajuda a planejar o dia com o Quadro do tempo.'),
+  [LessonId.TOOL_CARE]: entry('Ferramentas e carga', 'Você aprendeu a cuidar das ferramentas e do peso.', 'Ajuda a ver o desgaste cedo e a sair com a mochila leve.'),
+  [LessonId.SELF_CARE]: entry('Comer, beber e descansar', 'Você aprendeu a cuidar de quem trabalha.', 'Ajuda a fazer o descanso render mais.'),
+  [LessonId.QUANTITIES]: entry('Grupos e partilhas', 'Você praticou grupos e partilhas.', 'Ajuda a calcular materiais e dividir a colheita.'),
+  [LessonId.SPACES]: entry('Área e perímetro', 'Você praticou área e perímetro.', 'Ajuda a planejar hortas e cercas.'),
+  [LessonId.BUDGETS]: entry('Orçamento', 'Você praticou orçamento.', 'Ajuda a comparar custo, venda e ganho.'),
+  [LessonId.PROPORTIONS]: entry('Proporções', 'Você praticou proporções.', 'Ajuda a multiplicar receitas e entender as barrinhas.'),
+  [LessonId.TIME_SUMS]: entry('Contas de tempo', 'Você praticou contas de tempo.', 'Ajuda a prever regas, colheitas e estações.'),
+  [LessonId.ATTENTION]: entry('Atenção ao presente', 'Uma ideia ficou com você: atenção.', 'Novas conversas e pensamentos podem aparecer pelo vale.'),
+  [LessonId.WORK_AND_REST]: entry('Trabalho e descanso', 'Uma ideia ficou com você: equilíbrio.', 'Novas conversas e pensamentos podem aparecer pelo vale.'),
+  [LessonId.LISTENING]: entry('A cadeira ao lado', 'Uma ideia ficou com você: reparar nos outros.', 'Novas conversas podem aparecer com os moradores.'),
+  [LessonId.MENDING]: entry('O caminho de volta', 'Uma ideia ficou com você: dá para voltar.', 'Novas conversas podem aparecer com os moradores.'),
+  [LessonId.VILLAGE_ROOTS]: entry('Raízes da vila', 'Você conheceu relatos de Flora-Lume.', 'Novas conversas podem aparecer com os moradores.'),
+  [LessonId.LOAN_CARD]: entry('A ficha do avô', 'Você conheceu a ficha de empréstimos do seu avô.', 'Celina talvez tenha algo a dizer sobre isso.'),
+  [LessonId.RED_PRIEST]: entry('Antonio Vivaldi', 'Você conheceu Antonio Vivaldi.', 'Uma curiosidade para lembrar quando a música tocar.'),
+  [LessonId.SEASON_MUSIC]: entry('Música das estações', 'Você aprendeu a escutar as estações.', 'Ajuda a reconhecer a trilha de cada época.'),
+});

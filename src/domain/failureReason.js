@@ -53,6 +53,7 @@ export const FailureReason = Object.freeze({
   CAN_EMPTY: 'can-empty',
   CAN_FULL: 'can-full',
   SALTY_FOR_PLANTS: 'salty-for-plants',
+  NEEDS_LESSON: 'needs-lesson',
 });
 
 export const failure = (reason) => ({ ok: false, reason });

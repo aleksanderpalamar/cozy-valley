@@ -21,6 +21,7 @@ import { areBonds } from './bondsSchema.js';
 import { areSeasonsCoherent, isCalendar, isClimate } from './climateSchema.js';
 import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
+import { isLibrary, isLibraryCoherent } from './librarySchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
 import { isStory } from './storySchema.js';
 import { isCount, isDuration, isInside, isKnown, isRecord, isSlotList } from './schemaChecks.js';
@@ -117,6 +118,7 @@ const SECTION_CHECKS = Object.freeze({
   story: ({ story }) => isStory(story),
   bonds: ({ bonds }) => areBonds(bonds),
   land: ({ land }) => isLand(land),
+  library: ({ library }) => isLibrary(library),
   wilds: ({ wilds }) => areWilds(wilds),
   homestead: ({ homestead }) => isHomestead(homestead),
 });
@@ -126,6 +128,7 @@ const COHERENCE_CHECKS = Object.freeze({
   seasons: areSeasonsCoherent,
   terrain: areWildsCoherent,
   tools: areToolsCoherent,
+  learning: isLibraryCoherent,
   privacy: areConfidencesCoherent,
 });
 const NOT_A_SAVE = Object.freeze(['format']);

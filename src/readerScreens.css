@@ -1,0 +1,56 @@
+[data-controls='touch'] #reader {
+  top: calc(12px + env(safe-area-inset-top));
+  bottom: auto;
+  width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-width: 700px;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+}
+
+[data-controls='touch'] .reader-body {
+  touch-action: pan-y;
+}
+
+[data-controls='touch'] #reader :is(.panel-option, .reader-tool) {
+  min-width: 44px;
+  min-height: 46px;
+}
+
+@media (max-height: 520px) {
+  #reader {
+    gap: 6px;
+    padding: 8px 12px;
+  }
+
+  .reader-body {
+    display: block;
+  }
+
+  .reader-body > * + * {
+    margin-top: 8px;
+  }
+
+  .reader-scene {
+    float: right;
+    width: 192px;
+    margin: 0 0 8px 12px;
+  }
+
+  .reader-note,
+  .reader-question {
+    clear: both;
+  }
+}
+
+@media (max-width: 480px) {
+  .reader-title {
+    font-size: 15px;
+  }
+
+  .reader-moves .panel-option {
+    flex-basis: 100px;
+    justify-content: center;
+    padding-inline: 6px;
+    text-align: center;
+  }
+}

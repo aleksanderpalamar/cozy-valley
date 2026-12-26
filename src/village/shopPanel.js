@@ -6,6 +6,7 @@ import { SPECIES } from '../domain/livestock.js';
 import { pickUp } from '../domain/load.js';
 import { isAlreadyOwned } from '../domain/tools.js';
 import { describeSeed } from '../farming/describeSeed.js';
+import { describeToolLesson } from '../library/lessonGuide.js';
 import { ITEM_CATALOG, SPECIES_ICONS } from '../itemCatalog.js';
 
 export const ShopSection = Object.freeze({
@@ -55,7 +56,7 @@ export const createShopOptions = (state, keptItemId = null) => [
     createProductOption(itemId, price, ConversationAction.BUY, {
       section: ShopSection.BUY,
       isAvailable: canBuy(state, itemId, price),
-      detail: describeSeed(state, itemId),
+      detail: describeSeed(state, itemId) ?? describeToolLesson(state, itemId),
     }),
   ),
   ...listAnimals(state),

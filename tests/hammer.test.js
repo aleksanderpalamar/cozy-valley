@@ -17,6 +17,7 @@ import { createGameStore } from '../src/gameStore.js';
 import { captureSaveData } from '../src/saves/saveData.js';
 import { isValidSaveData } from '../src/saves/saveSchema.js';
 import { farmMap, shedAt, withBuildings } from './support/homesteadScenario.js';
+import { withPracticalLessons } from './support/learned.js';
 
 const { HAMMER, PLANK } = ItemId;
 const FAR_AWAY = [{ column: 40, row: 17 }];
@@ -29,7 +30,7 @@ const fenceAt = (column) => ({
 });
 const hammer = (durability = maxDurabilityOf(HAMMER)) => ({ ...createTool(HAMMER), durability });
 const withSlots = (slots, changes = {}) => {
-  const state = createGameState();
+  const state = withPracticalLessons(createGameState());
   return { ...state, ...issueTools(createInventory(24, slots), 0), ...changes };
 };
 const planks = (quantity) => ({ itemId: PLANK, quantity });

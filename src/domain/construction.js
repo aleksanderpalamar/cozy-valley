@@ -4,6 +4,7 @@ import { Direction } from './direction.js';
 import { FailureReason, failure } from './failureReason.js';
 import { createInventory, removeItems } from './inventory.js';
 import { ItemId } from './items.js';
+import { checkStructureLesson } from './library/learning.js';
 import { pickUp } from './load.js';
 import { checkPlacement } from './placement.js';
 import { selectedItemOf } from './selection.js';
@@ -51,6 +52,8 @@ export const listRequirements = (kind) => [HAMMER, ...STRUCTURES[kind].materials
 
 export const checkCosts = (state, kind) => {
   if (!Object.hasOwn(STRUCTURES, kind)) return failure(FailureReason.NOT_USABLE);
+  const lesson = checkStructureLesson(state, kind);
+  if (!lesson.ok) return lesson;
   const { materials, coins, limit } = STRUCTURES[kind];
   if (countBuildings(state.homestead, kind) >= limit) return failure(FailureReason.LIMIT_REACHED);
   if (findHammerSlot(state) < 0) return failure(FailureReason.NEEDS_HAMMER);

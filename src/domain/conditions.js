@@ -1,5 +1,6 @@
 import { weatherOf } from './climate/climate.js';
 import { countItem } from './inventory.js';
+import { hasLearned } from './library/learning.js';
 import { QuestStatus } from './questIds.js';
 import { seasonOf } from './time/calendar.js';
 import { periodOf } from './time/dayPeriod.js';
@@ -21,6 +22,8 @@ const CHECKS = Object.freeze({
   chose: ({ story }, answers) =>
     Object.entries(answers).every(([choiceId, answerId]) => story.choices[choiceId] === answerId),
   moments: ({ story }, momentIds) => hasAll(story.moments, momentIds),
+  knows: (state, lessonIds) => lessonIds.every((lessonId) => hasLearned(state, lessonId)),
+  misses: (state, lessonIds) => !lessonIds.some((lessonId) => hasLearned(state, lessonId)),
   fromDay: ({ clock }, day) => clock.day >= day,
   periods: ({ clock }, periods) => periods.includes(periodOf(clock)),
   seasons: (state, seasons) => seasons.includes(seasonOf(state)),

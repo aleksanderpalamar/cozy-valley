@@ -5,11 +5,12 @@ import { resolveLand } from '../../src/domain/land.js';
 import { RegionId, createRegionMap } from '../../src/domain/regions.js';
 import { StructureKind } from '../../src/domain/structures.js';
 import { createGameStore } from '../../src/gameStore.js';
+import { withPracticalLessons } from './learned.js';
 
 export const { map: farmMap } = createRegionMap(RegionId.FARM);
 
 export const createStockedStore = (stacks = [], changes = {}) => {
-  const state = createGameState();
+  const state = withPracticalLessons(createGameState());
   const items = stacks.map(([itemId, quantity]) => ({ itemId, quantity }));
   const { inventory } = addItems(state.inventory, items);
   return createGameStore({ ...state, ...issueTools(inventory, state.lastToolId), ...changes });

@@ -16,6 +16,7 @@ import { ItemId } from '../src/domain/items.js';
 import { resolveLand } from '../src/domain/land.js';
 import { REGIONS, RegionId, createRegionMap } from '../src/domain/regions.js';
 import { STRUCTURES, StructureKind, coveredTiles, doorstepTiles } from '../src/domain/structures.js';
+import { withPracticalLessons } from './support/learned.js';
 
 const { FENCE, GATE, SHED, COOP } = StructureKind;
 const { FARM } = RegionId;
@@ -24,7 +25,7 @@ const away = [{ column: 40, row: 17 }];
 const meadow = { column: 22, row: 26 };
 
 const richState = () => {
-  const state = createGameState();
+  const state = withPracticalLessons(createGameState());
   const inventory = addItems(state.inventory, [
     { itemId: ItemId.PLANK, quantity: 99 },
     { itemId: ItemId.BRICK, quantity: 40 },
@@ -63,7 +64,7 @@ test('construir cobra materiais e moedas uma única vez e ocupa o terreno', () =
 });
 
 test('sem materiais ou moedas nada é construído nem cobrado', () => {
-  const start = createGameState();
+  const start = withPracticalLessons(createGameState());
   const { inventory } = addItems(start.inventory, [{ itemId: ItemId.HAMMER, quantity: 1 }]);
   const poor = { ...start, inventory };
   assert.equal(place(poor, SHED, meadow).reason, FailureReason.MISSING_INGREDIENTS);

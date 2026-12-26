@@ -34,9 +34,11 @@ const setUp = ({
         confirm: record('confirm'),
         navigate: record('navigate'),
         close: record('close'),
+        turn: record('turn'),
+        nextPage: record('page'),
       },
       gate: { isLeaving: () => isLeaving },
-      bag: { toggle: record('bag'), turn: record('turn'), nextPage: record('page') },
+      bag: { toggle: record('bag') },
       building: { cancel: record('cancel'), isActive: () => isBuilding },
       tools: { use: record('tool') },
       interact: () =>

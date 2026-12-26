@@ -16,6 +16,7 @@ import { createHud } from './hud/createHud.js';
 import { createDialog } from './hud/dialog.js';
 import { addHudSounds, bindDialogSounds } from './hud/hudSounds.js';
 import { onTap } from './hud/press.js';
+import { createTextSizePreference } from './hud/textSize.js';
 import { createViewport } from './hud/viewport.js';
 import { combineInputs } from './input/combineInputs.js';
 import { createKeyboardInput } from './input/keyboardInput.js';
@@ -41,7 +42,10 @@ import { createStatusDisplay } from './statusDisplay.js';
 const controls = createControls(window);
 const status = createStatusDisplay(document.querySelector('#status'));
 const soundEvents = createSoundEvents();
-const hud = addHudSounds(createHud(document), soundEvents.announce);
+const hud = addHudSounds(
+  createHud(document, createTextSizePreference(() => window.localStorage)),
+  soundEvents.announce,
+);
 const dialogElement = document.querySelector('#save-dialog');
 const dialog = createDialog(dialogElement, {
   onOpen: hud.touchControls.release,
@@ -104,6 +108,7 @@ const timekeeper = createTimekeeper({
     isPrologueDone(store.state) &&
     !prologue.isPlaying &&
     !dialog.isOpen &&
+    !hud.reader.isOpen &&
     !document.hidden &&
     !game.scene.isActive(SceneKey.REST),
 });
@@ -111,7 +116,7 @@ const readMood = () => {
   const isListening = saves.isPlaying() && isPrologueDone(store.state) && !prologue.isPlaying;
   if (!isListening) return Mood.SILENT;
   if (game.scene.isActive(SceneKey.REST)) return Mood.RESTING;
-  return hud.panel.isOpen ? Mood.TELLING : Mood.EXPLORING;
+  return hud.panel.isOpen || hud.reader.isOpen ? Mood.TELLING : Mood.EXPLORING;
 };
 const valleySound = createValleySound({
   store,

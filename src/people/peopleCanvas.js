@@ -4,7 +4,7 @@ import { measureSheet, paintFrame, paintGrid, paintSheet } from './paintPeople.j
 import { PERSON_FRAME } from './poses.js';
 import { drawPortrait, villagerPalette } from './villagerSheets.js';
 
-const createCanvas = (className, { width, height }) => {
+export const createCanvas = (className, { width, height }) => {
   const canvas = createElement('canvas', className);
   Object.assign(canvas, { width, height });
   return { canvas, context: canvas.getContext('2d') };

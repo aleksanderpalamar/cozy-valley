@@ -16,6 +16,7 @@ import { passTime } from '../src/domain/time/passTime.js';
 import { GAME_HOUR } from '../src/domain/time/timeConfig.js';
 import { tendTiles } from '../src/domain/wilds.js';
 import { farm, landOf, passDays, startIn, strike, useItem, weedAt } from './support/wildScenario.js';
+import { withPracticalLessons } from './support/learned.js';
 
 const FIELD = { column: 16, row: 12 };
 const FAR_AWAY = [{ column: 40, row: 17 }];
@@ -146,7 +147,7 @@ test('nenhum mato fecha passagem', () => {
 });
 
 test('mato não nasce em construção, na porta dela nem nas entradas da casa', () => {
-  const rich = withItems(createGameState(), [ItemId.PLANK, 20], [ItemId.BRICK, 8], [ItemId.NAILS, 4], [ItemId.HAMMER, 1]);
+  const rich = withItems(withPracticalLessons(createGameState()), [ItemId.PLANK, 20], [ItemId.BRICK, 8], [ItemId.NAILS, 4], [ItemId.HAMMER, 1]);
   const place = { map: farm, kind: StructureKind.SHED, column: 22, row: 27, playerTiles: FAR_AWAY };
   const built = build({ ...rich, economy: { ...rich.economy, balance: 500 } }, place);
   assert.equal(built.ok, true);

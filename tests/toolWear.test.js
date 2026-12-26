@@ -13,6 +13,7 @@ import { createFishingSession } from '../src/fishing/fishingSession.js';
 import { createGameStore } from '../src/gameStore.js';
 import { createHarvestSession } from '../src/harvesting/harvestSession.js';
 import { createTestLandscape, shedAt, withBuildings } from './support/homesteadScenario.js';
+import { withPracticalLessons } from './support/learned.js';
 
 const FIELD = { column: 16, row: 12 };
 const TREE = { column: 18, row: 13 };
@@ -27,7 +28,7 @@ const setUp = (tools, changes = {}) => {
     ...(itemId === ItemId.WATERING_CAN && { water: 5 }),
   }));
   const store = createGameStore({
-    ...createGameState(),
+    ...withPracticalLessons(createGameState()),
     inventory: createInventory(24, slots),
     lastToolId: slots.length,
     selectedSlot: 0,

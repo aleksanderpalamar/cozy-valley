@@ -8,7 +8,8 @@ import { PROPERTY_ID } from '../domain/property.js';
 import { swapSlots } from '../domain/storage.js';
 import { describeMeal } from '../eating/describeMeal.js';
 import { describeSeed } from '../farming/describeSeed.js';
-import { FAILURE_MESSAGES } from '../failureMessages.js';
+import { describeFailure } from '../library/lessonGuide.js';
+import { listNotebook } from '../library/notebook.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { describeToday, listCrops } from './almanac.js';
 import { BagAction, listRecipes, listStructures } from './bagPages.js';
@@ -59,7 +60,10 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
       case BagPage.BUILD:
         return { options: listStructures(store.state, regionId) };
       case BagPage.ALMANAC:
-        return { options: listCrops(store.state), text: describeToday(store.state) };
+        return {
+          options: [...listCrops(store.state), ...listNotebook(store.state)],
+          text: describeToday(store.state),
+        };
       case BagPage.CHEST:
         return describeChest(inventory);
       default:
@@ -94,12 +98,16 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
     render(view);
   };
 
-  const fail = (reason, selected) =>
-    show(view.page, { selected, text: FAILURE_MESSAGES[reason], isError: true });
+  const fail = (problem, selected) =>
+    show(view.page, {
+      selected,
+      text: describeFailure(store.state, problem),
+      isError: true,
+    });
 
   const make = ({ recipeId }, selected) => {
     const result = craft(store.state, recipeId);
-    if (!result.ok) return fail(result.reason, selected);
+    if (!result.ok) return fail(result, selected);
     store.update(result.state);
     const { itemId, quantity } = result.product;
     return show(BagPage.CRAFT, {
@@ -115,7 +123,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
 
   const plan = (action, selected) => {
     const check = checkPlan(action);
-    if (!check.ok) return fail(check.reason, selected);
+    if (!check.ok) return fail(check, selected);
     close();
     return onBuild({ kind: action.kind, buildingId: action.buildingId });
   };
@@ -145,7 +153,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
 
   const transfer = (index) => {
     const result = transferStack(store.state, chestId, index);
-    if (!result.ok) return fail(result.reason, index);
+    if (!result.ok) return fail(result, index);
     store.update(result.state);
     return show(BagPage.CHEST, { selected: index, text: describeTransfer(result) });
   };
@@ -154,7 +162,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
     if (!view || view.meal === null) return undefined;
     const { selected } = view;
     const result = consumeAt(store.state, selected);
-    if (!result.ok) return fail(result.reason, selected);
+    if (!result.ok) return fail(result, selected);
     store.update(result.state);
     onConsume(result);
     return show(view.page, { selected, text: describeMeal(result) });

@@ -5,12 +5,13 @@ import { createHotbar } from './hotbar.js';
 import { createNeedMeters } from './needMeters.js';
 import { createPanel } from './panel.js';
 import { createPrompt } from './prompt.js';
+import { createReader } from './reader.js';
 import { createQuestTracker } from './questTracker.js';
 import { createStaminaBar } from './staminaBar.js';
 import { createTouchControls } from './touchControls.js';
 import { createWallet } from './wallet.js';
 
-export const createHud = (root) => {
+export const createHud = (root, textSize) => {
   root.body.style.setProperty('--items', `url("${ASSETS_PATH}/items.png")`);
   root.body.style.setProperty('--controls', `url("${ASSETS_PATH}/controls.png")`);
   root.body.style.setProperty('--clock', `url("${ASSETS_PATH}/clock.png")`);
@@ -28,6 +29,7 @@ export const createHud = (root) => {
     panel: createPanel(root.querySelector('#panel')),
     prompt: createPrompt(root.querySelector('#prompt')),
     questTracker: createQuestTracker(root.querySelector('#quests')),
+    reader: createReader(root.querySelector('#reader'), textSize),
     stamina: createStaminaBar(root.querySelector('#stamina')),
     touchControls: createTouchControls(root),
     wallet: createWallet(root.querySelector('#wallet')),

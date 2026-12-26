@@ -40,6 +40,9 @@ import { GAME_HOUR } from '../../src/domain/time/timeConfig.js';
 import { wearTool } from '../../src/domain/toolUse.js';
 import { refillCan } from '../../src/domain/wateringCan.js';
 import { fillContainer } from '../../src/domain/waterActions.js';
+import { BOOKS } from '../../src/domain/library/books.js';
+import { openChapter, turnPage } from '../../src/domain/library/reading.js';
+import { readChapter, withPracticalLessons } from './learned.js';
 
 const DISCLOSED_AT_ONCE = PRONOUN_KINDS.filter((kind) => kind !== PronounKind.CUSTOM);
 const FARM = RegionId.FARM;
@@ -86,6 +89,16 @@ const chop = (state, { any }) => {
   return strikeNode(state, { regionId: FARM, map, target, itemId, strikes: 9 }) ?? { ok: false };
 };
 
+const study = (state, { any, index }) => {
+  const bookId = any(Object.keys(BOOKS));
+  const { chapterId } = any(BOOKS[bookId].chapters);
+  const opened = openChapter(state, bookId, chapterId);
+  if (!opened.ok) return opened;
+  if (index(4) === 0) return readChapter(state, bookId, chapterId);
+  const turned = turnPage(opened.state, { bookId, chapterId, page: opened.page + 1 });
+  return turned.ok ? turned : opened;
+};
+
 export const OPERATIONS = Object.freeze({
   buy: (state, { any }) => buyItem(state, any(Object.values(ItemId))),
   sell: (state, { any }) => sellItem(state, any(Object.values(ItemId))),
@@ -96,6 +109,7 @@ export const OPERATIONS = Object.freeze({
   catchFish: (state, { random }) => pickUpFish(state, random),
   farm,
   store,
+  study,
   chop,
   wear: (state, { index }) => {
     let worn = state;
@@ -164,7 +178,7 @@ export const createChooser = (random) => {
 };
 
 export const createWealthyState = () => {
-  const state = createGameState();
+  const state = withPracticalLessons(createGameState());
   const supplies = [ItemId.PLANK, ItemId.BRICK, ItemId.NAILS, ItemId.ROPE, ItemId.FEED];
   const inventory = state.inventory.map((slot, index) =>
     index > 3 && supplies[index - 4] ? { itemId: supplies[index - 4], quantity: 60 } : slot,

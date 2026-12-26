@@ -4,6 +4,8 @@ import { canMake, describeIngredients } from '../domain/crafting.js';
 import { PROPERTY_ID } from '../domain/property.js';
 import { RECIPES } from '../domain/recipes.js';
 import { STRUCTURES } from '../domain/structures.js';
+import { describeToolLesson, describeMissingLesson } from '../library/lessonGuide.js';
+import { checkStructureLesson } from '../domain/library/learning.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 
 export const BagAction = Object.freeze({ CRAFT: 'craft', BUILD: 'build', MOVE: 'move' });
@@ -20,6 +22,7 @@ export const listRecipes = (state) =>
     itemId: product.itemId,
     section,
     ingredients: describeIngredients(state, ingredients),
+    detail: describeToolLesson(state, product.itemId),
     isAvailable: canMake(state, recipeId),
     action: { type: BagAction.CRAFT, recipeId },
   }));
@@ -35,6 +38,7 @@ const listPlans = (state, regionId) =>
     icon: STRUCTURE_CATALOG[kind].icon,
     section: BUILD_SECTION,
     ingredients: describeIngredients(state, listRequirements(kind)),
+    detail: describeMissingLesson(state, checkStructureLesson(state, kind).lessonId),
     ...(coins > 0 && { price: coins }),
     isAvailable: regionId === PROPERTY_ID && checkCosts(state, kind).ok,
     action: { type: BagAction.BUILD, kind, buildingId: null },

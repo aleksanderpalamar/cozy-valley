@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import { createCueFollower } from '../src/audio/createCueFollower.js';
 import { FishingPhase } from '../src/domain/fishing.js';
 import { cueOfLine } from '../src/domain/soundscape/fishingCues.js';
-import { createBagCue, cueOfPanel } from '../src/domain/soundscape/screenCues.js';
-import { SoundCue } from '../src/domain/soundscape/soundCues.js';
+import { createBagCue, cueOfPanel, cueOfReader } from '../src/domain/soundscape/screenCues.js';
+import { NatureCall, SoundCue } from '../src/domain/soundscape/soundCues.js';
 
 const listen = (nameCue, screens) => {
   const heard = [];
@@ -65,4 +65,12 @@ test('a pesca soa no lançamento, na água, na fisgada e ao recolher', () => {
     SoundCue.REEL,
     SoundCue.REEL,
   ]);
+});
+
+test('o livro abre, vira a página, escolhe e fecha com sons diferentes', () => {
+  const page = { page: 'reading', title: 'Solo', number: 1, text: 'a', selected: 0, held: null, isError: false };
+  assert.deepEqual(
+    listen(cueOfReader, [page, { ...page, selected: 1 }, { ...page, number: 2, text: 'b' }, null]),
+    [SoundCue.OPEN, SoundCue.SELECT, NatureCall.PAGE, SoundCue.CLOSE],
+  );
 });

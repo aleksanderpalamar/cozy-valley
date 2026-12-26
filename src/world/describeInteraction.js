@@ -11,6 +11,7 @@ export const describeInteraction = (interaction) => {
       return `Pegar: ${ITEM_CATALOG[interaction.itemId].name}`;
     case InteractionKind.FIXTURE:
     case InteractionKind.ANIMAL:
+    case InteractionKind.BOOKS:
       return interaction.label;
     case InteractionKind.WATER:
       return `${interaction.isRefill ? 'Encher o regador' : 'Água'}: ${interaction.label}`;

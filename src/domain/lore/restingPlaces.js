@@ -1,3 +1,4 @@
+import { LessonId } from '../library/libraryIds.js';
 import { PointId } from '../pointIds.js';
 import { Prop } from '../props.js';
 import { RegionId } from '../regionIds.js';
@@ -11,6 +12,7 @@ const { DAWN, MORNING, AFTERNOON, DUSK, NIGHT, LATE_NIGHT } = DayPeriod;
 const { SPRING, SUMMER, AUTUMN, WINTER } = Season;
 const inSeason = (season) => ({ seasons: [season] });
 const under = (...weathers) => ({ weathers });
+const reading = (...knows) => ({ knows });
 const during = (...periods) => ({ periods });
 const seen = (text, when, momentId = null) => Object.freeze({ text, when, momentId });
 
@@ -28,10 +30,12 @@ export const RESTING_PLACES = Object.freeze({
     seen('As brasas dormem. Mesmo assim, o tapete em frente é o lugar mais quente da casa.', {}),
     seen('O fogo estala baixinho. As sombras dos móveis parecem uma família grande, sentada em volta.', during(NIGHT, LATE_NIGHT), MomentId.HEARTH_NIGHT),
     seen('Neva lá fora. O pote de geleia na prateleira ainda guarda um pedaço da primavera, e o fogo faz o resto.', under(Weather.SNOW), MomentId.WINTER_HEARTH),
+    seen('Você lembra de uma frase do livro: descansar é quando o corpo entende o que fez. O tapete concorda.', { ...reading(LessonId.SELF_CARE), periods: [DUSK] }),
     seen('A chuva conversa com a chaminé. O fogo escuta e estala de vez em quando, para mostrar que está prestando atenção.', under(Weather.RAIN)),
   ], ['Uma faísca sobe e desiste no meio do caminho. Tudo bem.', 'A casa range. Está se ajeitando para ficar mais confortável, igual a você.']),
   [PointId.ROAD_BENCH]: restingPlace('Banco da estrada', at(RegionId.ROAD, Prop.BENCH, 18, 17), [
     seen('No encosto, alguém entalhou: “Metade do caminho também é um lugar.”', during(MORNING, AFTERNOON), MomentId.ROAD_BENCH),
+    seen('Uma ideia do livro voltou sozinha: o ontem está guardado, o amanhã não chegou. Sobrou esta sombra, e ela é boa.', { ...reading(LessonId.ATTENTION), periods: [AFTERNOON] }, MomentId.ROAD_BENCH),
     seen('A estrada vazia parece mais larga. Um poste pisca, como quem cumprimenta.', during(NIGHT, LATE_NIGHT)),
     seen('A luz atravessa as árvores de lado e pinta a estrada de listras.', during(DAWN, DUSK), MomentId.ROAD_BENCH),
     seen('As árvores floridas deixam cair pétalas no caminho. A mata que ninguém plantou recomeçou sozinha.', { seasons: [SPRING], periods: [AFTERNOON] }, MomentId.SPRING_PETALS),
@@ -39,6 +43,7 @@ export const RESTING_PLACES = Object.freeze({
   ], ['O rio conversa com a ponte. Só ele fala.', 'Passa uma borboleta na direção da vila. Depois volta. Esqueceu alguma coisa.']),
   [PointId.VILLAGE_BENCH]: restingPlace('Banco da praça', at(RegionId.VILLAGE, Prop.BENCH, 26, 29), [
     seen('Daqui se vê a fonte, a cantina e quem passa. Todo mundo acena. Alguns param.', {}),
+    seen('Você tenta reparar nos sapatos de quem passa, como na história da feira. Cada um conta de onde veio.', { ...reading(LessonId.LISTENING), periods: [MORNING] }),
     seen('Folhas douradas atravessam a praça em grupos, como quem volta da feira. O Nilo varre. Elas voltam. Os dois parecem contentes.', inSeason(AUTUMN), MomentId.AUTUMN_LEAVES),
     seen('Alguém tirou a neve de metade do banco e deixou a outra metade para você escolher.', inSeason(WINTER)),
     seen('O céu fica cor de pêssego, e as lâmpadas acendem uma por uma, sem combinar.', during(DUSK), MomentId.PLAZA_DUSK),

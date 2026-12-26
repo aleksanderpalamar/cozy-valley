@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { FishingPhase } from '../domain/fishing.js';
-import { FAILURE_MESSAGES } from '../failureMessages.js';
+import { LESSON_MESSAGE_MS, describeFailure } from '../library/lessonGuide.js';
 import { liftProduce } from '../farming/actionEffects.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { Gesture } from '../player/gestures.js';
@@ -27,7 +27,10 @@ export const createFishing = (scene, { regionId, landscape, store, player, annou
     landscape,
     store,
     presenter: {
-      showFailure: (reason) => announce(FAILURE_MESSAGES[reason]),
+      showFailure(reason, lessonId = null) {
+        const text = describeFailure(store.state, { reason, lessonId });
+        announcer.announce(text, lessonId === null ? MESSAGE_DURATION_MS : LESSON_MESSAGE_MS);
+      },
       showCatch(itemId) {
         const { x, y } = player.position;
         liftProduce(scene, x, y - 14, itemId);
