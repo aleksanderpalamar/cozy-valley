@@ -40,5 +40,8 @@ export const PAGES = Object.freeze({
   }),
 });
 
+export const EMPTY_COVER_TEXT =
+  'Só a capa, com um “15” a lápis. As folhas não estão aqui. Por dentro ele escreveu: “Foram passear. Cada uma ficou no lugar da sua história.” De um dia para o outro, o vento do vale costuma prender papel em cerca. A da horta fica logo ali fora.';
+
 export const LAST_PAGE_TEXT =
   'As seis folhas encaixam de volta no caderno. Na contracapa, a última anotação: “Perguntam aonde eu vou de noite. Vou ouvir. Se um dia eu demorar, não ponham a culpa no mato, que ele sempre me devolveu.” Embaixo há espaço em branco e um lápis, com ponta feita.';

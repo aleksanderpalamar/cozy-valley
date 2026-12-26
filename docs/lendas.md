@@ -6,7 +6,7 @@ O vale é um território fictício inspirado no Brasil. Não representa uma cida
 
 ## Ideia central
 
-O avô tinha um **caderno número quinze**, só de causos, sem nenhuma conta. As folhas ficaram espalhadas nos lugares em que cada história aconteceu. Procurá-las é o fio que liga as lendas ao mistério dele.
+O avô tinha um **caderno número quinze**, só de causos, sem nenhuma conta. As folhas ficaram espalhadas nos lugares em que cada história aconteceu. Procurá-las é o fio que liga as lendas ao mistério dele. A capa vazia fica na estante de casa desde o começo e dá a primeira dica. Os catorze cadernos de horas ficam na cômoda, e a última página deles aponta para o quinze.
 
 - Nenhum texto diz que uma criatura causou o sumiço do avô.
 - Cada pessoa conta de um jeito. O jogo não escolhe a versão certa.

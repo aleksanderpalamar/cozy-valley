@@ -2,7 +2,7 @@ import { LEGENDS } from '../domain/legends/catalog.js';
 import { knowsLegend, listFoundPages } from '../domain/legends/folklore.js';
 import { ACCOUNTS } from '../domain/lore/legends/accounts.js';
 import { CLUES } from '../domain/lore/legends/clues.js';
-import { LAST_PAGE_TEXT, PAGES } from '../domain/lore/legends/pages.js';
+import { EMPTY_COVER_TEXT, LAST_PAGE_TEXT, PAGES } from '../domain/lore/legends/pages.js';
 import { TRADITIONS } from '../domain/lore/legends/traditions.js';
 import { Stance } from '../domain/lore/stance.js';
 import { NPCS } from '../domain/npcs.js';
@@ -39,6 +39,7 @@ export const describeLegend = (state, legendId) => {
 export const listNotebookPages = (state) => {
   const found = listFoundPages(state);
   const total = Object.keys(PAGES).length;
+  if (found.length === 0) return [`${EMPTY_COVER_TEXT}\nFolhas achadas: 0 de ${total}.`];
   const texts = found.map((clueId) => `${CLUES[clueId].label}: ${CLUES[clueId].text}`);
   const ending = found.length === total ? LAST_PAGE_TEXT : `Folhas achadas: ${found.length} de ${total}.`;
   return [...texts, ending];

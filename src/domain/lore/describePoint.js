@@ -8,14 +8,15 @@ const describe = (label, position, pages, details) =>
     facts: [],
     gives: null,
     lingering: null,
+    leaves: null,
     isNotebook: false,
     isForecast: false,
     isBell: false,
     ...details,
   });
 
-export const point = (label, position, pages, { facts = [], gives = null, isBell = false } = {}) =>
-  describe(label, position, pages, { facts, gives, isBell });
+export const point = (label, position, pages, { facts = [], gives = null, isBell = false, leaves = null } = {}) =>
+  describe(label, position, pages, { facts, gives, isBell, leaves });
 
 export const restingPlace = (label, position, pages, lingering) =>
   describe(label, position, pages, { lingering: Object.freeze(lingering) });

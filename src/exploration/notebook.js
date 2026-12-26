@@ -7,7 +7,6 @@ import { MOMENTS } from '../domain/lore/moments.js';
 import { PROFILES } from '../domain/lore/profiles.js';
 import { TODAY_PAGE } from '../domain/lore/todayPage.js';
 import { LEGENDS } from '../domain/legends/catalog.js';
-import { listFoundPages } from '../domain/legends/folklore.js';
 import { describeLegend, listKnownLegends, listNotebookPages } from '../legends/legendNotes.js';
 import { NPCS } from '../domain/npcs.js';
 import { hasHeard, isDecided } from '../domain/story.js';
@@ -93,9 +92,7 @@ const listValleyPages = (state) =>
 
 const listLegends = (state) =>
   [
-    ...(listFoundPages(state).length > 0
-      ? [createOption('O caderno número quinze', NotebookAction.READ_LOOSE_PAGES)]
-      : []),
+    createOption('O caderno número quinze', NotebookAction.READ_LOOSE_PAGES),
     ...listKnownLegends(state).map((legendId) =>
       createOption(LEGENDS[legendId].title, NotebookAction.READ_LEGEND, { legendId }),
     ),

@@ -8,6 +8,7 @@ import { POINTS, PointId } from '../domain/points.js';
 import { isDecided, keepMoment, makeChoice } from '../domain/story.js';
 import { createPanelSession } from '../hud/panelSession.js';
 import { describeBell, describeFirstToll, describeHanging, describeToll, isLastEcho } from './bellTalk.js';
+import { offerLeaves, readLeaf } from './ledgerReading.js';
 import {
   NotebookAction,
   listNotes,
@@ -35,9 +36,10 @@ export const createExplorationSession = ({ store, presenter }) => {
   const showPage = (page) => open({ pointId: PointId.HOME_NOTEBOOK, ...page });
 
   const describePoint = (pointId, { text, choiceId }) => {
-    const { isNotebook, isForecast, isBell, lingering } = POINTS[pointId];
+    const { isNotebook, isForecast, isBell, lingering, leaves } = POINTS[pointId];
     if (isNotebook) return listNotes(text, store.state);
     if (isBell) return describeBell(text, store.state);
+    if (leaves) return offerLeaves(text, pointId);
     if (isForecast) {
       return { text: `${describeNoticeBoard(store.state)} ${text}`, options: [closeOption()] };
     }
@@ -139,6 +141,8 @@ export const createExplorationSession = ({ store, presenter }) => {
         return inspect(PointId.HOME_NOTEBOOK);
       case PointAction.STAY:
         return linger(action.pointId);
+      case PointAction.LEAF:
+        return open(readLeaf(store.state, action));
       case PointAction.HANG_CLAPPER:
         return showBell(describeHanging());
       case PointAction.RING:

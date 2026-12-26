@@ -51,7 +51,7 @@ test('examinar abre o texto e avisa só sobre o que é novo', () => {
 test('o caderno reúne as anotações já descobertas', () => {
   const { session, panel } = setUp();
   session.inspect(PointId.HOME_NOTEBOOK);
-  assert.equal(panel().options.length, 1);
+  assert.deepEqual(panel().options.map(({ label }) => label), ['O caderno número quinze', 'Fechar']);
   session.close();
 
   session.inspect(PointId.RUINS_MURAL);
@@ -61,7 +61,54 @@ test('o caderno reúne as anotações já descobertas', () => {
   session.confirm();
   assert.equal(panel().text, FACTS[FactId.LUMEIROS].summary);
   session.confirm();
-  assert.equal(panel().options.length, 2);
+  assert.equal(panel().options.length, 3);
+});
+
+test('o caderno número quinze mostra a capa vazia antes da primeira folha', () => {
+  const { store, session, panel } = setUp();
+  session.inspect(PointId.HOME_NOTEBOOK);
+  const before = store.state;
+  session.confirm();
+  assert.match(panel().text, /capa/);
+  assert.match(panel().text, /cerca/);
+  assert.match(panel().text, /0 de 6/);
+  assert.equal(store.state, before);
+});
+
+const leafThrough = ({ session, panel }) => {
+  const pick = (label) => session.choose(panel().options.findIndex((option) => option.label === label));
+  const texts = [];
+  session.inspect(PointId.HOME_DRESSER);
+  pick('Folhear os cadernos');
+  texts.push(panel().text);
+  while (panel().options.some(({ label }) => label === 'Virar a página')) {
+    pick('Virar a página');
+    texts.push(panel().text);
+  }
+  return { texts, pick };
+};
+
+test('dá para folhear os cadernos da cômoda, ir, voltar e fechar', () => {
+  const setup = setUp();
+  const { store, session, panel } = setup;
+  const { texts, pick } = leafThrough(setup);
+  const read = store.state;
+  assert.ok(texts.length >= 6);
+  assert.equal(new Set(texts).size, texts.length);
+  assert.match(texts.at(-1), /quinze/);
+  pick('Página anterior');
+  assert.equal(panel().text, texts.at(-2));
+  assert.equal(store.state, read);
+  pick('Fechar');
+  assert.equal(session.isOpen(), false);
+});
+
+test('o Ano Seco só aparece nos cadernos depois de descoberto', () => {
+  const early = setUp();
+  assert.doesNotMatch(leafThrough(early).texts.join(' '), /subi o morro|Ano Seco/);
+  const later = setUp();
+  later.store.update(learnFacts(later.store.state, [FactId.DRY_YEAR]));
+  assert.match(leafThrough(later).texts.join(' '), /subi o morro/);
 });
 
 test('coletar guarda o item e o tempo devolve o lugar', () => {

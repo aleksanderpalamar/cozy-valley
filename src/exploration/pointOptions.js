@@ -6,6 +6,7 @@ export const PointAction = Object.freeze({
   HANG_CLAPPER: 'hang-clapper',
   RING: 'ring',
   LISTEN: 'listen',
+  LEAF: 'leaf',
   CLOSE: 'close',
 });
 

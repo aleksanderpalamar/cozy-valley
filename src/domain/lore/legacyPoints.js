@@ -4,6 +4,7 @@ import { QuestId } from '../questIds.js';
 import { RegionId } from '../regionIds.js';
 import { at, point } from './describePoint.js';
 import { FactId } from './factIds.js';
+import { LEDGER_LEAVES } from './ledgerLeaves.js';
 import { ChoiceId } from './storyIds.js';
 
 export const LEGACY_POINTS = Object.freeze({
@@ -19,7 +20,7 @@ export const LEGACY_POINTS = Object.freeze({
         text: 'O último caderno para no meio do Ano Seco: “9h: nada. 10h: nada. 11h: subi o morro.” Depois disso, ele nunca mais anotou uma hora.',
       },
     ],
-    { facts: [FactId.HOUR_LEDGERS] },
+    { facts: [FactId.HOUR_LEDGERS], leaves: LEDGER_LEAVES },
   ),
   [PointId.FARM_SCARECROW]: point(
     'Espantalho de casaco',

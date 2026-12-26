@@ -169,6 +169,7 @@ test('ninguém menciona um segredo que você ainda não descobriu', () => {
     ...chapters.flatMap(({ when, facts, pages: texts }) => texts.map((text) => ({ text, known: [...requirementsOf(when), ...facts] }))),
     ...npcIds.flatMap((npcId) => STORY_LINES[npcId].map(({ text, when }) => ({ text, known: requirementsOf(when) }))),
     ...Object.values(POINTS).flatMap(({ facts, pages: texts }) => texts.map(({ text, when }) => ({ text, known: [...facts, ...requirementsOf(when)] }))),
+    ...Object.values(POINTS).flatMap(({ leaves, facts }) => (leaves ?? []).flat().map(({ text, when }) => ({ text, known: [...facts, ...requirementsOf(when)] }))),
     ...npcIds.flatMap((npcId) => Object.entries(KNOWLEDGE[npcId]).flatMap(([factId, { pages: texts }]) => texts.map(({ text, when }) => ({ text, known: [factId, ...requirementsOf(when)] })))),
     ...CHRONOLOGY.map(({ text, facts }) => ({ text, known: facts })),
   ];

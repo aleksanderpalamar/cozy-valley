@@ -389,7 +389,8 @@ O vale é inventado e inspirado no Brasil. Os moradores contam histórias de Sac
 - **Ler**: cinco livros da biblioteca explicam a origem e as variações de cada lenda.
 - **Observar**: um brilho no chão, um assobio ou um redemoinho podem ser uma pista. Chegue perto e use **E**. Uma legenda acompanha cada som.
 - **Encontrar**: cinco lugares da estrada e das ruínas guardam um encontro, conforme a hora e o tempo. Não há luta nem resposta errada, e **Agora não** deixa para depois.
-- **Juntar**: as folhas soltas do caderno de causos do seu avô ficam no **caderno do avô**, em casa.
+- **Juntar**: as folhas soltas do caderno de causos do seu avô ficam na estante de casa, em **Caderno do avô → O caderno número quinze**. Elas não ocupam a mochila.
+- **Folhear**: os outros catorze cadernos dele estão na gaveta da cômoda.
 
 Fontes, conteúdo dos encontros e como acrescentar uma lenda: [docs/lendas.md](docs/lendas.md).
 

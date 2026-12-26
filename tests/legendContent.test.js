@@ -8,7 +8,7 @@ import { ACCOUNTS } from '../src/domain/lore/legends/accounts.js';
 import { CLUES } from '../src/domain/lore/legends/clues.js';
 import { ENCOUNTERS } from '../src/domain/lore/legends/encounters.js';
 import { LEGEND_LINES } from '../src/domain/lore/legends/legendLines.js';
-import { LAST_PAGE_TEXT, PAGES } from '../src/domain/lore/legends/pages.js';
+import { EMPTY_COVER_TEXT, LAST_PAGE_TEXT, PAGES } from '../src/domain/lore/legends/pages.js';
 import { SOURCES } from '../src/domain/lore/legends/sources.js';
 import { TRADITIONS } from '../src/domain/lore/legends/traditions.js';
 import { LessonId } from '../src/domain/library/libraryIds.js';
@@ -33,6 +33,7 @@ const texts = [
   ...accountPages.map(({ text }) => text),
   ...lines.map(({ text }) => text),
   ...Object.values(TRADITIONS).flatMap(({ variants, valley, hint }) => [...variants.map(({ text }) => text), valley, hint]),
+  EMPTY_COVER_TEXT,
   LAST_PAGE_TEXT,
 ];
 const conditions = [
