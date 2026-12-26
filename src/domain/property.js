@@ -20,8 +20,8 @@ const isFarmland = (regionId, terrain, tile) =>
   terrain === Terrain.SOIL ||
   (OPEN_TERRAINS.includes(terrain) && isOnProperty(regionId, tile));
 
-export const createArableCheck = (regionId, map) => (tile) =>
+export const createArableCheck = (regionId, map, isTaken = () => false) => (tile) =>
   regionId === PROPERTY_ID &&
   isFree(map, tile) &&
   isFarmland(regionId, map.terrain[tile.row][tile.column], tile) &&
-  !map.props.some((prop) => isSameTile(prop, tile) && !isDecoration(prop));
+  !map.props.some((prop) => isSameTile(prop, tile) && !isDecoration(prop) && !isTaken(prop));

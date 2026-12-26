@@ -1,15 +1,11 @@
 import { FailureReason, failure } from './failureReason.js';
-import { isGathered } from './exploration.js';
-import { GATHERABLES, toSpotId } from './gathering.js';
+import { listEntrances } from './entrances.js';
+import { isGatheredProp } from './exploration.js';
 import { resolveLand } from './land.js';
-import { findPoints } from './points.js';
 import { PROPERTY_ID, isDecoration, isOnProperty } from './property.js';
-import { Prop } from './props.js';
 import { STRUCTURES, coveredTiles, doorstepTiles } from './structures.js';
-import { TILE_SIZE, Terrain } from './terrain.js';
+import { Terrain } from './terrain.js';
 import { isSameTile, tileKey } from './tiles.js';
-
-const HOUSE_STEPS = Object.freeze([2, 3]);
 
 const includesTile = (tiles, wanted) => tiles.some((tile) => isSameTile(tile, wanted));
 
@@ -21,24 +17,8 @@ const withoutBuilding = (state, buildingId) => ({
   },
 });
 
-const listEntrances = (map, buildings) => [
-  ...map.props
-    .filter(({ type }) => type === Prop.HOUSE)
-    .flatMap(({ column, row }) =>
-      HOUSE_STEPS.map((step) => ({ column: column + step, row: row + 1 })),
-    ),
-  ...buildings.flatMap(doorstepTiles),
-  ...findPoints(PROPERTY_ID).map(({ x, y }) => ({
-    column: Math.floor(x / TILE_SIZE),
-    row: Math.floor(y / TILE_SIZE),
-  })),
-  map.spawn,
-];
-
-const isInTheWay = (state, tile) => (prop) => {
-  if (!isSameTile(prop, tile) || isDecoration(prop)) return false;
-  return !(prop.type in GATHERABLES && isGathered(state, toSpotId(PROPERTY_ID, prop)));
-};
+const isInTheWay = (state, tile) => (prop) =>
+  isSameTile(prop, tile) && !isDecoration(prop) && !isGatheredProp(state, PROPERTY_ID, prop);
 
 const isFreeTile = (state, land, tile) =>
   !land.solid[tile.row][tile.column] &&

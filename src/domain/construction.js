@@ -5,8 +5,9 @@ import { FailureReason, failure } from './failureReason.js';
 import { createInventory, removeItems } from './inventory.js';
 import { pickUp } from './load.js';
 import { checkPlacement } from './placement.js';
-import { STRUCTURES, coveredTiles } from './structures.js';
+import { STRUCTURES, coveredTiles, doorstepTiles } from './structures.js';
 import { isSameTile } from './tiles.js';
+import { isTended, tendTiles } from './wilds.js';
 
 export { checkPlacement };
 
@@ -88,6 +89,14 @@ export const updateBuilding = (state, buildingId, changes) =>
     ),
   );
 
+const vacate = (state, building) => ({
+  ...state,
+  wilds: tendTiles(state, [
+    ...coveredTiles(building),
+    ...doorstepTiles(building).filter((tile) => isTended(state, tile)),
+  ]),
+});
+
 export const moveBuilding = (state, { map, buildingId, column, row, playerTiles }) => {
   const building = findBuilding(state.homestead, buildingId);
   if (building === null) return failure(FailureReason.NOT_USABLE);
@@ -97,7 +106,7 @@ export const moveBuilding = (state, { map, buildingId, column, row, playerTiles 
   return {
     ok: true,
     building: { ...building, column, row },
-    state: updateBuilding(state, buildingId, { column, row }),
+    state: updateBuilding(vacate(state, building), buildingId, { column, row }),
   };
 };
 
@@ -119,6 +128,6 @@ export const dismantle = (state, buildingId) => {
     ok: true,
     building,
     yields: materials,
-    state: withBuildings(state, buildings, { inventory: addition.inventory }),
+    state: withBuildings(vacate(state, building), buildings, { inventory: addition.inventory }),
   };
 };

@@ -175,7 +175,7 @@ De frente para a margem, a vara continua pescando e a comida na mão continua se
 
 ## Cultivo
 
-1. Prepare a terra do canteiro com a enxada.
+1. Prepare a terra com a enxada, na horta ou em qualquer grama livre da fazenda. As cercas são opcionais.
 2. Escolha as sementes e plante.
 3. Regue: a planta só cresce enquanto a terra está molhada. Quando ela clarear, regue de novo.
 4. Com a planta madura, use qualquer item nela para colher.
@@ -193,6 +193,23 @@ Uma rega dura 6 horas do vale: um pouco menos no sol do verão e mais nos dias f
 
 Uma planta que dorme fica azulada e volta a crescer quando a época dela chega. Mudar de estação nunca estraga plantas, colheitas nem o que está guardado, e nenhum alimento apodrece. Fora de época, a colheita guardada em baús vale um pouco mais na loja.
 
+### A natureza volta aos poucos
+
+Terra arada ou limpa que fica sem cuidado vai esverdeando de novo, sem pressa:
+
+| Etapa | Tempo de crescimento | O que limpa | O que rende |
+|---|---|---|---|
+| Brotos | 3 dias | Enxada | – |
+| Grama baixa | 5 dias | Enxada | – |
+| Mato alto | 8 dias | Enxada | 1 fibra |
+| Moita (só em alguns pontos) | 12 dias | Machado | 1 fibra e 1 graveto |
+
+- Arar, plantar, regar, colher ou limpar conta como cuidado e recomeça a contagem. Nada nasce antes de três dias, em nenhuma estação, e cada ponto espera até um dia a mais, para não brotar tudo junto.
+- A mata cresce em ritmo 1 na primavera, 1,2 no verão, 0,7 no outono e 0,35 no inverno. A chuva acelera em 25%, e a neve freia em 30%.
+- Brotos e grama não desfazem o canteiro. No mato alto ele some, e basta arar outra vez.
+- Um canteiro com planta nunca vira mato, mesmo seco ou no inverno. O mato também não nasce em construções, portas e entradas, não fecha passagem e não aparece onde ninguém mexeu.
+- Só o tempo do vale conta: com o jogo fechado, nada cresce.
+
 A loja e a mochila mostram a época, a duração e a colheita prevista de cada semente. O resumo fica em **Mochila → Almanaque**.
 
 ## Pesca
@@ -209,7 +226,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 
 - Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar o primeiro machado, a primeira picareta e a vara. O Bento também vende as três.
 - O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
-- Na fazenda, o que você limpa continua limpo e vira terra cultivável. Fora dela, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
+- Na fazenda, árvores, pedras e arbustos retirados não voltam, e o lugar deles vira terra cultivável. As cercas da horta inicial devolvem a tábua inteira, para você montar outra horta onde quiser. Fora da fazenda, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
 - Os cantinhos do bosque e da vila dão uma coisa em cada estação: flor-de-mel, mirtilo-do-vale, cogumelo-dourado e pinhão.
 - Receitas ficam em **Mochila → Fabricar**. Faltando material, espaço ou fôlego para carregar, nada é consumido.
 
@@ -226,6 +243,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 - `src/domain/structures.js`: construções, custos e tamanho.
 - `src/domain/livestock.js`: espécies, o que produzem e onde moram.
 - `src/domain/fish.js`: peixes, onde vivem, em que período, estação e tempo, e a dificuldade.
+- `src/domain/wildConfig.js`: etapas do mato, dias de folga e ritmo por estação e clima.
 - `src/domain/harvesting.js`: o que cada ferramenta derruba e onde é permitido.
 
 ## Regiões
@@ -358,6 +376,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/domain`: regras do jogo, sem dependência do Phaser.
 - `src/scenes`: cenas e montagem do mundo.
 - `src/player`: sprite, animações e movimento do personagem.
+- `src/flora`: desenho do mato por código, com uma paleta por estação.
 - `src/farming`: sessão de cultivo e sua representação visual.
 - `src/world`: passagem entre regiões e interações.
 - `src/exploration`: pontos de interesse, coletas e caderno.

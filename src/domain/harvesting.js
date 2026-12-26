@@ -8,6 +8,7 @@ import { RegionId } from './regionIds.js';
 import { regionMapOf } from './regionMaps.js';
 import { isSameTile, isWithin } from './tiles.js';
 import { GAME_HOUR } from './time/timeConfig.js';
+import { isWeed, tendTiles } from './wilds.js';
 
 const REGROWTH_MS = 6 * GAME_HOUR;
 const ANYWHERE = Object.freeze({ left: 0, top: 0, right: Infinity, bottom: Infinity });
@@ -25,13 +26,18 @@ export const HARVESTABLES = Object.freeze({
   [Prop.TREE]: node(ItemId.AXE, 4, items(ItemId.WOOD, 4), items(ItemId.STICK, 1)),
   [Prop.STUMP]: node(ItemId.AXE, 2, items(ItemId.WOOD, 2)),
   [Prop.BUSH]: node(ItemId.AXE, 2, items(ItemId.STICK, 2), items(ItemId.FIBER, 1)),
-  [Prop.FENCE]: node(ItemId.AXE, 1, items(ItemId.STICK, 1)),
+  [Prop.FENCE]: node(ItemId.AXE, 1, items(ItemId.PLANK, 1)),
+  [Prop.WEED_SPROUTS]: node(ItemId.HOE, 1),
+  [Prop.WEED_GRASS]: node(ItemId.HOE, 1),
+  [Prop.WEED_DENSE]: node(ItemId.HOE, 1, items(ItemId.FIBER, 1)),
+  [Prop.WEED_THICKET]: node(ItemId.AXE, 2, items(ItemId.FIBER, 1), items(ItemId.STICK, 1)),
   [Prop.ROCK]: node(ItemId.PICKAXE, 3, items(ItemId.STONE, 4)),
   [Prop.ORE]: node(ItemId.PICKAXE, 4, items(ItemId.COPPER_ORE, 2), items(ItemId.STONE, 1)),
 });
 
 const PROTECTED_BY_TOOL = Object.freeze({ [Prop.FOREST]: ItemId.AXE });
 const NEEDS = Object.freeze({
+  [ItemId.HOE]: FailureReason.NEEDS_HOE,
   [ItemId.AXE]: FailureReason.NEEDS_AXE,
   [ItemId.PICKAXE]: FailureReason.NEEDS_PICKAXE,
 });
@@ -58,12 +64,19 @@ export const isHarvestNode = (spotId) => {
 const findStandingProp = (map, target) =>
   map.props.find((prop) => !prop.buildingId && isSameTile(prop, target)) ?? null;
 
-const clear = (state, regionId, target, yields) => {
+const removeProp = ({ land }, regionId, prop) => {
+  if (isWeed(prop)) return land;
+  const regrowMs = isOnProperty(regionId, prop) ? null : REGROWTH_MS;
+  return { ...land, cleared: { ...land.cleared, [toSpotId(regionId, prop)]: regrowMs } };
+};
+
+const clear = (state, regionId, prop, yields) => {
   const addition = pickUp(state, yields);
   if (!addition.ok) return addition;
-  const regrowMs = isOnProperty(regionId, target) ? null : REGROWTH_MS;
-  const cleared = { ...state.land.cleared, [toSpotId(regionId, target)]: regrowMs };
-  return { ok: true, state: { ...state, inventory: addition.inventory, land: { cleared } } };
+  const { inventory } = addition;
+  const land = removeProp(state, regionId, prop);
+  const wilds = isOnProperty(regionId, prop) ? tendTiles(state, [prop]) : state.wilds;
+  return { ok: true, state: { ...state, inventory, land, wilds } };
 };
 
 export const strikeNode = (state, { regionId, map, target, itemId, strikes }) => {
@@ -77,7 +90,7 @@ export const strikeNode = (state, { regionId, map, target, itemId, strikes }) =>
   if (itemId !== tool) return failure(NEEDS[tool]);
 
   const remaining = Math.max(0, required - strikes - 1);
-  const result = clear(state, regionId, target, yields);
+  const result = clear(state, regionId, prop, yields);
   if (!result.ok) return result;
   return { ...result, state: remaining > 0 ? state : result.state, prop, tool, remaining, yields };
 };

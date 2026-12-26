@@ -11,7 +11,7 @@ import { build, dismantle } from '../../src/domain/construction.js';
 import { consumeAt } from '../../src/domain/consume.js';
 import { craft } from '../../src/domain/crafting.js';
 import { gather, inspectPoint } from '../../src/domain/exploration.js';
-import { applyItem } from '../../src/domain/farmActions.js';
+import { workLand } from '../../src/domain/farmActions.js';
 import { createGameState } from '../../src/domain/gameState.js';
 import { Habitat, chooseFish, readMoment } from '../../src/domain/fish.js';
 import { findGatherSpots } from '../../src/domain/gathering.js';
@@ -57,10 +57,7 @@ const farm = (state, { any, tile }) => {
   const itemId = any(state.inventory)?.itemId ?? null;
   const isTillable = createArableCheck(FARM, resolveLand(regionMapOf(FARM), FARM, state));
   const target = state.plots.size > 0 && any([true, false]) ? any(plotTiles(state)) : tile();
-  const result = applyItem({ ...state, itemId, target, isTillable });
-  if (!result.ok) return result;
-  const { plots, inventory } = result;
-  return done({ ...state, plots, inventory });
+  return workLand(state, { itemId, target, isTillable });
 };
 
 const plotTiles = ({ plots }) =>
@@ -80,7 +77,7 @@ const store = (state, { any, index }) => {
 const chop = (state, { any }) => {
   const map = resolveLand(regionMapOf(FARM), FARM, state);
   const { column, row } = any(map.props);
-  const itemId = any([ItemId.AXE, ItemId.PICKAXE]);
+  const itemId = any([ItemId.AXE, ItemId.PICKAXE, ItemId.HOE]);
   const target = { column, row };
   return strikeNode(state, { regionId: FARM, map, target, itemId, strikes: 9 }) ?? { ok: false };
 };

@@ -9,6 +9,7 @@ import { STRUCTURES } from '../domain/structures.js';
 import { tileKey } from '../domain/tiles.js';
 
 const TOOL_EFFORTS = Object.freeze({
+  [ItemId.HOE]: Effort.TILL,
   [ItemId.AXE]: Effort.CHOP,
   [ItemId.PICKAXE]: Effort.MINE,
 });

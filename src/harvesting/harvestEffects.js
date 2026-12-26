@@ -10,7 +10,7 @@ const SWING = Object.freeze({ from: 50, to: -45 });
 const HIT_COUNT = 7;
 const LEAF_COUNT = 12;
 const LIFT_GAP_MS = 160;
-const LEAFY = Object.freeze([Prop.TREE, Prop.BUSH]);
+const LEAFY = Object.freeze([Prop.TREE, Prop.BUSH, Prop.WEED_DENSE, Prop.WEED_THICKET]);
 const BURST = Object.freeze({
   lifespan: 480,
   speed: { min: 20, max: 62 },
@@ -28,6 +28,7 @@ const LEAF_FALL = Object.freeze({
   gravityY: 45,
 });
 const HIT_FRAMES = Object.freeze({
+  [ItemId.HOE]: EffectFrame.DIRT,
   [ItemId.AXE]: EffectFrame.CHIP,
   [ItemId.PICKAXE]: EffectFrame.SHARD,
 });

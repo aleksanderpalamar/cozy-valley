@@ -1,4 +1,4 @@
-export const SAVE_VERSION = 14;
+export const SAVE_VERSION = 15;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -127,6 +127,21 @@ const addConfidences = (data) => ({
 
 const markPrologueDone = (data) => ({ ...data, prologue: 'done' });
 
+const HOME_SPOT = 'farm:';
+
+const listWorkedTiles = ({ plots, land }) => [
+  ...plots.map(({ column, row }) => `${column},${row}`),
+  ...Object.keys(land.cleared)
+    .filter((spotId) => spotId.startsWith(HOME_SPOT))
+    .map((spotId) => spotId.slice(HOME_SPOT.length)),
+];
+
+const addWilds = (data) => {
+  const { day, minutes } = data.clock;
+  const tended = listWorkedTiles(data).map((key) => [key, { day, minutes, growthMs: 0 }]);
+  return { ...data, wilds: { growthMs: 0, tended: Object.fromEntries(tended) } };
+};
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -141,4 +156,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   11: humanizeProtagonist,
   12: addConfidences,
   13: markPrologueDone,
+  14: addWilds,
 });

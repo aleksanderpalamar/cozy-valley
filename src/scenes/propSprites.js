@@ -2,6 +2,7 @@ import { EVERYDAY_ATTIRE } from '../assets.js';
 import { Prop } from '../domain/props.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
+import { isWeed } from '../domain/wilds.js';
 import { Depth } from './depth.js';
 import { resolveLook } from './propLooks.js';
 
@@ -44,6 +45,8 @@ const createSprite = (scene, prop, textureKey, frame) => {
     .setDepth(flat ? Depth.GROUND_DECORATION : y);
 };
 
+const sheetOf = (prop, attire) => (isWeed(prop) ? attire.weeds : attire.props);
+
 const isSameProp = (first, second) =>
   first.type === second.type && first.buildingId === second.buildingId;
 
@@ -73,13 +76,17 @@ export const createPropSprites = (scene, map, attire = EVERYDAY_ATTIRE) => {
         ? fenceFrame(prop)
         : `${type}-${pickVariant(column, row, resolveLook(type).variants)}`;
       if (known) known.sprite.setFrame(frame);
-      else figures.set(key, { prop, sprite: createSprite(scene, prop, attire.props, frame) });
+      else figures.set(key, { prop, sprite: createSprite(scene, prop, sheetOf(prop, attire), frame) });
     });
   };
 
   sync(map);
   return {
     sync,
+    findOf(type, { column, row }) {
+      const figure = figures.get(positionKey(column, row));
+      return figure?.prop.type === type ? figure.sprite : null;
+    },
     find: ({ column, row }) => figures.get(positionKey(column, row))?.sprite ?? null,
   };
 };

@@ -61,6 +61,7 @@ export const createFarming = (scene, context) => {
     },
     selectSlot: session.selectSlot,
     isFacingRipe: () => session.hasRipeCrop(player.target),
+    isFacingWeed: () => session.isOvergrown(player.target),
     update() {
       const { target } = player;
       player.revealBehind(player.facing === Direction.UP && session.hasCrop(target));

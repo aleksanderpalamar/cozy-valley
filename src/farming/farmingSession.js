@@ -1,5 +1,7 @@
-import { FarmAction, applyItem } from '../domain/farmActions.js';
+import { isGatheredProp } from '../domain/exploration.js';
+import { FarmAction, workLand } from '../domain/farmActions.js';
 import { HOTBAR_SIZE, createGameState } from '../domain/gameState.js';
+import { HARVESTABLES } from '../domain/harvesting.js';
 import { ItemId } from '../domain/items.js';
 import { havePlotsChanged, isMature, plotKey } from '../domain/plots.js';
 import { PROPERTY_ID, createArableCheck } from '../domain/property.js';
@@ -7,7 +9,9 @@ import { selectedItemOf } from '../domain/selection.js';
 import { withEffort } from '../domain/stamina.js';
 import { Effort } from '../domain/staminaConfig.js';
 import { Terrain } from '../domain/terrain.js';
+import { isSameTile } from '../domain/tiles.js';
 import { seasonOf } from '../domain/time/calendar.js';
+import { isWeed } from '../domain/wilds.js';
 import { createGameStore } from '../gameStore.js';
 
 const ACTION_EFFORTS = Object.freeze({
@@ -22,7 +26,8 @@ export const createFarmingSession = ({
   presenter,
   store = createGameStore(createGameState()),
 }) => {
-  const isTillable = (tile) => createArableCheck(regionId, landscape.current)(tile);
+  const isTaken = (prop) => isGatheredProp(store.state, regionId, prop);
+  const isTillable = (tile) => createArableCheck(regionId, landscape.current, isTaken)(tile);
 
   const renderInventory = ({ inventory, selectedSlot }) =>
     presenter.renderInventory(inventory, selectedSlot);
@@ -34,12 +39,24 @@ export const createFarmingSession = ({
 
   const attempt = (target) => {
     const { state } = store;
-    const result = applyItem({ ...state, itemId: selectedItemOf(state), target, isTillable });
-    if (!result.ok) return result;
-    const { plots, inventory, ...outcome } = result;
-    const changes = { ...outcome, state: { plots, inventory } };
-    return withEffort(state, changes, ACTION_EFFORTS[result.action] ?? null);
+    const result = workLand(state, { itemId: selectedItemOf(state), target, isTillable });
+    return withEffort(state, result, ACTION_EFFORTS[result.action] ?? null);
   };
+
+  const findWeed = (target) =>
+    landscape.current.props.find((prop) => isWeed(prop) && isSameTile(prop, target)) ?? null;
+
+  const canUse = (target) => {
+    const weed = findWeed(target);
+    if (weed === null) return attempt(target).ok;
+    return HARVESTABLES[weed.type].tool === selectedItemOf(store.state);
+  };
+
+  const isFarmland = (target) =>
+    isTillable(target) &&
+    (landscape.current.terrain[target.row][target.column] === Terrain.SOIL ||
+      store.state.plots.has(plotKey(target)) ||
+      selectedItemOf(store.state) === ItemId.HOE);
 
   const unsubscribe = store.subscribe((state, previous) => {
     const isSame =
@@ -52,17 +69,14 @@ export const createFarmingSession = ({
   if (store.state.plots.size > 0) renderPlots(store.state.plots);
 
   return {
-    isWorkable: (target) =>
-      isTillable(target) &&
-      (landscape.current.terrain[target.row][target.column] === Terrain.SOIL ||
-        store.state.plots.has(plotKey(target)) ||
-        selectedItemOf(store.state) === ItemId.HOE),
+    isWorkable: (target) => findWeed(target) !== null || isFarmland(target),
     hasCrop: (target) => isHome && Boolean(store.state.plots.get(plotKey(target))?.crop),
     hasRipeCrop(target) {
       const plot = isHome ? store.state.plots.get(plotKey(target)) : null;
       return Boolean(plot) && isMature(plot);
     },
-    canUse: (target) => attempt(target).ok,
+    canUse,
+    isOvergrown: (target) => findWeed(target) !== null,
     selectSlot(slot) {
       if (slot >= 0 && slot < HOTBAR_SIZE) store.update({ selectedSlot: slot });
     },

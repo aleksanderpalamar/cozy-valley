@@ -100,4 +100,8 @@ export const Prop = Object.freeze({
   HAY: 'hay',
   TROUGH: 'trough',
   NEST: 'nest',
+  WEED_SPROUTS: 'weed-sprouts',
+  WEED_GRASS: 'weed-grass',
+  WEED_DENSE: 'weed-dense',
+  WEED_THICKET: 'weed-thicket',
 });

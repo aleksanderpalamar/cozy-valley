@@ -4,7 +4,7 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.INVENTORY_FULL]: 'O inventário está cheio.',
   [FailureReason.NOT_ENOUGH_ITEMS]: 'Você não tem mais desse item.',
   [FailureReason.INVALID_QUANTITY]: 'Essa quantidade não é válida.',
-  [FailureReason.NOT_FARMLAND]: 'Só dá para cultivar na terra do canteiro.',
+  [FailureReason.NOT_FARMLAND]: 'Aqui não dá para abrir um canteiro. A grama livre da fazenda serve.',
   [FailureReason.NOT_TILLED]: 'Prepare a terra com a enxada primeiro.',
   [FailureReason.ALREADY_TILLED]: 'Esta terra já está preparada.',
   [FailureReason.ALREADY_WET]: 'A terra já está molhada.',
@@ -19,6 +19,8 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.ALREADY_GATHERED]: 'Já colhi aqui. Daqui a pouco nasce mais.',
   [FailureReason.NO_WATER]: 'Fique de frente para a água para pescar.',
   [FailureReason.AWAY_FROM_HOME]: 'Só dá para construir no terreno da sua fazenda.',
+  [FailureReason.NEEDS_HOE]:
+    'O mato voltou devagarinho. A enxada abre espaço de novo, quando você quiser.',
   [FailureReason.NEEDS_AXE]: 'Preciso de um machado para isso.',
   [FailureReason.NEEDS_PICKAXE]: 'Preciso de uma picareta para isso.',
   [FailureReason.PROTECTED]: 'Esta parte do vale é de todos. Melhor deixar como está.',

@@ -123,14 +123,15 @@ for (const [version, createData] of [
 
     assert.equal(opened.ok, true);
     assert.equal(opened.save.revision, 9);
-    const { clock, plots, routines, calendar, climate, ...progress } = restoreGameState(opened.save.data);
-    const { clock: _, plots: __, routines: ___, calendar: ____, climate: _____, ...expected } =
+    const { clock, plots, routines, calendar, climate, wilds, ...progress } = restoreGameState(opened.save.data);
+    const { clock: _, plots: __, routines: ___, calendar: ____, climate: _____, wilds: ______, ...expected } =
       withMigratedDefaults(createAdvancedState());
     assert.deepEqual(progress, expected);
     assert.deepEqual(describeClock(clock), { day: 1, time: '09:00' });
     assert.deepEqual(routines, {});
     assert.deepEqual(dateOf(calendar, clock.day), { season: 'spring', seasonDay: 1, year: 1 });
     assert.equal(climate.today.day, clock.day);
+    assert.deepEqual(Object.keys(wilds.tended).sort(), [...plots.keys()].sort());
   });
 }
 

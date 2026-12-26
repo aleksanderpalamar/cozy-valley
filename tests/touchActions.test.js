@@ -36,6 +36,8 @@ test('sem nada por perto, o botão principal usa o item da mão', () => {
     assert.equal(secondary, null);
   });
   assert.equal(describe({ itemId: ItemId.HOE, isRipe: true }).primary.label, 'Colher');
+  assert.equal(describe({ itemId: ItemId.HOE, isOvergrown: true }).primary.label, 'Limpar');
+  assert.equal(describe({ itemId: ItemId.AXE, isOvergrown: true }).primary.label, 'Cortar');
 });
 
 test('perto de algo, a interação é a principal e a ferramenta continua à mão', () => {

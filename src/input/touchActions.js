@@ -47,13 +47,14 @@ const describeBuilding = (preview) => ({
   secondary: button(TouchAction.CANCEL, 'Desistir'),
 });
 
-const nameUse = (itemId, isRipe) => {
+const nameUse = ({ itemId, isRipe, isOvergrown }) => {
   if (isRipe) return 'Colher';
+  if (isOvergrown && itemId === ItemId.HOE) return 'Limpar';
   return USE_VERBS[useKindOf(itemId)] ?? ITEM_VERBS[itemId] ?? DEFAULT_VERB;
 };
 
-const describeTool = (action, itemId, isRipe) =>
-  button(action, nameUse(itemId, isRipe), { itemId });
+const describeTool = (action, context) =>
+  button(action, nameUse(context), { itemId: context.itemId });
 
 const labelInteraction = ({ kind, label, isRestful }) => {
   switch (kind) {
@@ -73,16 +74,16 @@ const labelInteraction = ({ kind, label, isRestful }) => {
 };
 
 export const describeTouchActions = (context) => {
-  const { fishingPhase, isBuilding, preview, interaction, itemId, isRipe } = context;
+  const { fishingPhase, isBuilding, preview, interaction, itemId } = context;
   if (fishingPhase !== null) return describeFishing(fishingPhase);
   if (isBuilding) return describeBuilding(preview);
   if (interaction === null) {
-    return { primary: describeTool(TouchAction.USE, itemId, isRipe), secondary: null };
+    return { primary: describeTool(TouchAction.USE, context), secondary: null };
   }
   return {
     primary: button(TouchAction.USE, labelInteraction(interaction), {
       itemId: interaction.itemId ?? null,
     }),
-    secondary: itemId === null ? null : describeTool(TouchAction.TOOL, itemId, isRipe),
+    secondary: itemId === null ? null : describeTool(TouchAction.TOOL, context),
   };
 };

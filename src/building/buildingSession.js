@@ -32,8 +32,8 @@ export const createBuildingSession = ({ map, store, player, presenter }) => {
   };
 
   const isUnchanged = (key) => {
-    const { homestead, land, plots } = store.state;
-    const next = { key, homestead, land, plotCount: plots.size };
+    const { homestead, land, plots, wilds } = store.state;
+    const next = { key, homestead, land, plotCount: plots.size, tended: wilds.tended };
     const isSame = Object.keys(next).every((field) => checked?.[field] === next[field]);
     checked = next;
     return isSame;

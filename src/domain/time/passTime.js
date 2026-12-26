@@ -8,9 +8,13 @@ import { advanceLand } from '../land.js';
 import { tilesUnderFeet } from '../location.js';
 import { drainNeeds } from '../needs.js';
 import { advancePlots } from '../plots.js';
+import { PROPERTY_ID } from '../property.js';
+import { regionMapOf } from '../regionMaps.js';
+import { settleGround } from '../ground.js';
 import { drainStamina } from '../stamina.js';
+import { advanceWilds } from '../wilds.js';
 import { advanceClock, timeUntil } from './clock.js';
-import { WAKE_UP_AT } from './timeConfig.js';
+import { HOUR_MINUTES, WAKE_UP_AT } from './timeConfig.js';
 
 const findOccupiedSpots = (location) =>
   location === null
@@ -22,6 +26,13 @@ const settleClimate = (state) => ({
   climate: advanceClimate(state.climate, state.calendar, state.clock.day),
 });
 
+const hourOf = ({ day, minutes }) => `${day}:${Math.floor(minutes / HOUR_MINUTES)}`;
+
+const settleEachHour = (state, previous) =>
+  hourOf(state.clock) === hourOf(previous.clock)
+    ? state
+    : settleGround(state, regionMapOf(PROPERTY_ID));
+
 const passStretch = (state, gameTime) =>
   settleClimate({
     ...state,
@@ -29,6 +40,7 @@ const passStretch = (state, gameTime) =>
     plots: advancePlots(state.plots, gameTime, fieldOf(state)),
     exploration: advanceGathered(state.exploration, gameTime),
     land: advanceLand(state.land, gameTime, findOccupiedSpots(state.location)),
+    wilds: advanceWilds(state.wilds, gameTime, fieldOf(state)),
     homestead: advanceAnimals(state.homestead, gameTime),
     stamina: drainStamina(state.stamina, gameTime),
     needs: drainNeeds(state.needs, gameTime, tollOf(state)),
@@ -39,7 +51,7 @@ export const passTime = (state, gameTime) => {
   let remaining = gameTime;
   while (remaining > 0) {
     const stretch = Math.min(remaining, timeUntilChange(current.clock));
-    current = passStretch(current, stretch);
+    current = settleEachHour(passStretch(current, stretch), current);
     remaining -= stretch;
   }
   return current;

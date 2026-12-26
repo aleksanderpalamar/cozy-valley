@@ -30,6 +30,7 @@ export const createRegionHud = (scene, { hud, store, gameplay, interactions }) =
         interaction,
         itemId: selectedItemOf(store.state),
         isRipe: farming.isFacingRipe(),
+        isOvergrown: farming.isFacingWeed(),
       }),
     );
   };

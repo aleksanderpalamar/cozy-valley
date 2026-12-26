@@ -1,7 +1,9 @@
-import { toSpotId } from './gathering.js';
+import { GATHERABLES, toSpotId } from './gathering.js';
+import { listWeeds } from './ground.js';
 import { PROPERTY_ID, isDecoration } from './property.js';
 import { STRUCTURES, coveredTiles } from './structures.js';
 import { tileKey } from './tiles.js';
+import { isTended } from './wilds.js';
 
 export const createLand = () => ({ cleared: {} });
 
@@ -14,10 +16,22 @@ const describeBuilding = ({ buildingId, kind, column, row }) => ({
   buildingId,
 });
 
+const describeWeed = ({ stage, column, row }) => ({ type: stage.prop, column, row });
+
+const createYielding = (state, weeds) => {
+  const overgrown = new Set(weeds.map(tileKey));
+  return (prop) => {
+    const isWorked = state.plots.has(tileKey(prop)) || overgrown.has(tileKey(prop));
+    if (isDecoration(prop)) return isWorked || isTended(state, prop);
+    return prop.type in GATHERABLES && isWorked;
+  };
+};
+
 export const resolveLand = (map, regionId, state) => {
   const isHome = regionId === PROPERTY_ID;
   const buildings = isHome ? state.homestead.buildings : [];
-  const plots = isHome ? state.plots : new Map();
+  const weeds = isHome ? listWeeds(state, map) : [];
+  const hasGivenWay = isHome ? createYielding(state, weeds) : () => false;
   const solidity = new Map();
   const isGone = (prop) => isCleared(state, toSpotId(regionId, prop));
 
@@ -29,14 +43,18 @@ export const resolveLand = (map, regionId, state) => {
   );
   const covered = new Set(buildings.flatMap(coveredTiles).map(tileKey));
   const isHidden = (prop) =>
-    isGone(prop) || covered.has(tileKey(prop)) || (isDecoration(prop) && plots.has(tileKey(prop)));
+    isGone(prop) || covered.has(tileKey(prop)) || hasGivenWay(prop);
 
   return {
     ...map,
     solid: map.solid.map((cells, row) =>
       cells.map((isSolid, column) => solidity.get(tileKey({ column, row })) ?? isSolid),
     ),
-    props: [...map.props.filter((prop) => !isHidden(prop)), ...buildings.map(describeBuilding)],
+    props: [
+      ...map.props.filter((prop) => !isHidden(prop)),
+      ...buildings.map(describeBuilding),
+      ...weeds.map(describeWeed),
+    ],
   };
 };
 

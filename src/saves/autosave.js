@@ -45,6 +45,7 @@ const isMilestone = (state, previous) =>
   state.stamina > previous.stamina ||
   hasRecovered(previous.needs, state.needs) ||
   haveDiscoveriesChanged(previous.exploration, state.exploration) ||
+  previous.wilds.tended !== state.wilds.tended ||
   hasLandChanged(previous.land, state.land) ||
   hasHomesteadChanged(previous.homestead, state.homestead) ||
   havePlotsChanged(previous.plots, state.plots);

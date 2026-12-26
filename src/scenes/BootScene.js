@@ -7,6 +7,7 @@ import {
   SEASON_ATTIRE,
   TextureKey,
 } from '../assets.js';
+import { paintWeeds } from '../flora/weedTextures.js';
 import { paintGrandfather } from '../people/grandfatherTexture.js';
 import { dressHeroine } from '../people/heroineTextures.js';
 import { paintVillagers } from '../people/villagerTextures.js';
@@ -44,6 +45,7 @@ export class BootScene extends Phaser.Scene {
     dressHeroine(this.textures, this.store);
     paintVillagers(this.textures, TextureKey.VILLAGERS);
     paintGrandfather(this.textures, TextureKey.GRANDFATHER);
+    paintWeeds(this.textures);
     const missing = Object.values(TextureKey).filter((key) => !this.textures.exists(key));
     if (missing.length > 0) {
       this.status.show(`Falha ao carregar: ${missing.join(', ')}. Recarregue a página.`);

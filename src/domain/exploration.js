@@ -1,6 +1,6 @@
 import { FailureReason, failure } from './failureReason.js';
 import { findGatherSpot } from './gatherSpots.js';
-import { yieldOf } from './gathering.js';
+import { GATHERABLES, toSpotId, yieldOf } from './gathering.js';
 import { pickUp } from './load.js';
 import { POINTS, resolvePage } from './points.js';
 import { seasonOf } from './time/calendar.js';
@@ -60,6 +60,9 @@ export const inspectPoint = (state, pointId) => {
 };
 
 export const isGathered = ({ exploration }, spotId) => spotId in exploration.gathered;
+
+export const isGatheredProp = (state, regionId, prop) =>
+  prop.type in GATHERABLES && isGathered(state, toSpotId(regionId, prop));
 
 export const gather = (state, { spotId }) => {
   const spot = findGatherSpot(spotId);

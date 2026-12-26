@@ -26,6 +26,7 @@ const createSavedRoutine = (npcId, clock) => {
 export const createAdvancedState = () => {
   const fresh = createGameState();
   const clock = { day: 3, minutes: 612.25 };
+  const tended = { ...clock, growthMs: 0 };
   const climate = advanceClimate(fresh.climate, fresh.calendar, clock.day);
   return {
     ...fresh,
@@ -36,6 +37,7 @@ export const createAdvancedState = () => {
       ['28,10', { moistureMs: 5272.19, crop: { cropId: CropId.TURNIP, growthMs: 6727.8 } }],
       ['29,10', { moistureMs: 0, crop: null }],
     ]),
+    wilds: { growthMs: 0, tended: { '28,10': tended, '29,10': tended } },
     inventory: addItem(fresh.inventory, ItemId.RADISH, 4).inventory,
     selectedSlot: 3,
     economy: { ...fresh.economy, balance: 145 },

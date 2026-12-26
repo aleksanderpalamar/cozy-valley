@@ -5,7 +5,7 @@ import {
   seasonPaceOf,
 } from '../domain/crops.js';
 import { describeForecast } from '../domain/climate/forecast.js';
-import { describeDate, seasonOf } from '../domain/time/calendar.js';
+import { Season, describeDate, seasonOf } from '../domain/time/calendar.js';
 import { describeCropPlan } from '../farming/describeSeed.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 
@@ -13,6 +13,12 @@ const AlmanacSection = Object.freeze({
   THRIVING: 'Boa época agora',
   SLOW: 'Crescem devagar agora',
   DORMANT: 'Dormem nesta estação',
+});
+const WILD_NOTES = Object.freeze({
+  [Season.SPRING]: 'O mato acorda junto com as flores.',
+  [Season.SUMMER]: 'O mato cresce depressa no calor.',
+  [Season.AUTUMN]: 'O mato vai ficando preguiçoso.',
+  [Season.WINTER]: 'O mato quase não cresce no frio.',
 });
 const SECTION_ORDER = Object.freeze(Object.values(AlmanacSection));
 
@@ -34,4 +40,4 @@ export const listCrops = (state) => {
 };
 
 export const describeToday = ({ calendar, clock, climate }) =>
-  `Hoje, ${describeDate(calendar, clock.day)}: ${describeForecast(climate.today)}. O que a terra gosta de plantar em cada época:`;
+  `Hoje, ${describeDate(calendar, clock.day)}: ${describeForecast(climate.today)}. ${WILD_NOTES[seasonOf({ calendar, clock })]} O que a terra gosta de plantar em cada época:`;

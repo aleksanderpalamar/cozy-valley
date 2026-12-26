@@ -4,6 +4,7 @@ import { removeItem } from './inventory.js';
 import { ItemId } from './items.js';
 import { pickUp } from './load.js';
 import { MOISTURE_MS, createPlot, isMature, isWet, plotKey } from './plots.js';
+import { tendTiles } from './wilds.js';
 
 export const FarmAction = Object.freeze({
   TILL: 'till',
@@ -88,4 +89,12 @@ export const applyItem = ({ plots, inventory, bagLevel, itemId, target, isTillab
   if (itemId === null) return failure(FailureReason.NOTHING_SELECTED);
   const use = ITEM_USES[itemId];
   return use ? use(context) : failure(FailureReason.NOT_USABLE);
+};
+
+export const workLand = (state, use) => {
+  const result = applyItem({ ...state, ...use });
+  if (!result.ok) return result;
+  const { plots, inventory, ...outcome } = result;
+  const wilds = tendTiles(state, [use.target]);
+  return { ...outcome, state: { ...state, plots, inventory, wilds } };
 };

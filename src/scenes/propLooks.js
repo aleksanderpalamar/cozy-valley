@@ -71,6 +71,10 @@ const LOOKS = Object.freeze({
   [Prop.WOOD_PILE]: look({ columns: 2 }),
   [Prop.TROUGH]: look({ columns: 3 }),
   [Prop.NEST]: look({ columns: 2 }),
+  [Prop.WEED_SPROUTS]: look({ variants: 2, flat: true }),
+  [Prop.WEED_GRASS]: look({ variants: 2, jitter: 1 }),
+  [Prop.WEED_DENSE]: look({ variants: 2, jitter: 1 }),
+  [Prop.WEED_THICKET]: look({ variants: 2 }),
   [Prop.LILY]: look({ variants: 2, flat: true }),
 });
 

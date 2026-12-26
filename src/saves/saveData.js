@@ -1,5 +1,6 @@
 import { createGameState } from '../domain/gameState.js';
 import { isGatherSpot } from '../domain/gatherSpots.js';
+import { isOnProperty, PROPERTY_ID } from '../domain/property.js';
 import { isHarvestNode } from '../domain/harvesting.js';
 import { regionMapOf } from '../domain/regionMaps.js';
 import { STRUCTURES } from '../domain/structures.js';
@@ -51,6 +52,7 @@ const PLAIN_FIELDS = Object.freeze([
   'story',
   'bonds',
   'land',
+  'wilds',
   'homestead',
 ]);
 
@@ -77,6 +79,11 @@ const keepKeys = (record, isKnown) =>
 const restoreExploration = ({ gathered, ...exploration }) => ({
   ...exploration,
   gathered: keepKeys(gathered, isGatherSpot),
+});
+
+const restoreWilds = ({ growthMs, tended }) => ({
+  growthMs,
+  tended: keepKeys(tended, (key) => isOnProperty(PROPERTY_ID, parsePlotKey(key))),
 });
 
 const isOnMap = ({ regionId, column, row }) => {
@@ -106,6 +113,7 @@ export const restoreGameState = ({ balance, plots, ...saved }) => {
     plots: restorePlots(plots),
     exploration: restoreExploration(data.exploration),
     land: { cleared: keepKeys(data.land.cleared, isHarvestNode) },
+    wilds: restoreWilds(data.wilds),
     location: restoreLocation(data.location, data.homestead),
   };
 };

@@ -15,6 +15,7 @@ import { MAX_STAMINA } from './staminaConfig.js';
 import { createStory } from './story.js';
 import { createCalendar } from './time/calendar.js';
 import { createClock } from './time/clock.js';
+import { createWilds } from './wilds.js';
 
 export const HOTBAR_SIZE = 12;
 export const INVENTORY_CAPACITY = 2 * HOTBAR_SIZE;
@@ -57,6 +58,7 @@ export const createGameState = ({
   story: createStory(),
   bonds: createBonds(),
   land: createLand(),
+  wilds: createWilds(),
   homestead: createHomestead(),
   location: null,
 });

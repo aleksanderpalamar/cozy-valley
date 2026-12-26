@@ -23,6 +23,7 @@ import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
 import { isStory } from './storySchema.js';
+import { areWilds, areWildsCoherent } from './wildsSchema.js';
 import { isCount, isDuration, isInside, isKnown, isRecord, isSlotList } from './schemaChecks.js';
 
 const isCrop = (crop) =>
@@ -114,12 +115,14 @@ const SECTION_CHECKS = Object.freeze({
   story: ({ story }) => isStory(story),
   bonds: ({ bonds }) => areBonds(bonds),
   land: ({ land }) => isLand(land),
+  wilds: ({ wilds }) => areWilds(wilds),
   homestead: ({ homestead }) => isHomestead(homestead),
 });
 
 const COHERENCE_CHECKS = Object.freeze({
   progress: isProgressCoherent,
   seasons: areSeasonsCoherent,
+  terrain: areWildsCoherent,
   privacy: areConfidencesCoherent,
 });
 const NOT_A_SAVE = Object.freeze(['format']);

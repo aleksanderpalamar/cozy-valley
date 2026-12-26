@@ -18,6 +18,7 @@ export const FailureReason = Object.freeze({
   ALREADY_GATHERED: 'already-gathered',
   NO_WATER: 'no-water',
   AWAY_FROM_HOME: 'away-from-home',
+  NEEDS_HOE: 'needs-hoe',
   NEEDS_AXE: 'needs-axe',
   NEEDS_PICKAXE: 'needs-pickaxe',
   PROTECTED: 'protected',

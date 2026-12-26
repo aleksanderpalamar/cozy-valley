@@ -11,8 +11,11 @@ const changeLayer = (scene, layer, from, to) => {
   if (tileset?.image?.key === from.terrain) tileset.setImage(scene.textures.get(to.terrain));
 };
 
+const SPRITE_SHEETS = Object.freeze(['props', 'weeds']);
+
 const changeSprite = (sprite, from, to) => {
-  if (sprite.texture?.key === from.props) sprite.setTexture(to.props, sprite.frame.name);
+  const sheet = SPRITE_SHEETS.find((name) => sprite.texture?.key === from[name]);
+  if (sheet !== undefined) sprite.setTexture(to[sheet], sprite.frame.name);
 };
 
 export const createAttire = (scene, { regionId, store }) => {
@@ -33,6 +36,9 @@ export const createAttire = (scene, { regionId, store }) => {
     },
     get props() {
       return worn.props;
+    },
+    get weeds() {
+      return worn.weeds;
     },
     update() {
       const next = resolveAttire(regionId, store.state);
