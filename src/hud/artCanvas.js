@@ -1,3 +1,4 @@
+import { DISH_SIZE, drawDish } from '../dining/art/dishArt.js';
 import { COVER_SIZE, drawCover } from '../library/art/covers.js';
 import { ART_PALETTE } from '../library/art/inks.js';
 import { SCENE_SIZE, drawScene } from '../library/art/scenes.js';
@@ -13,6 +14,9 @@ const createArt = (className, size, draw) => {
 
 export const createCover = (bookId) =>
   createArt('book-cover', COVER_SIZE, () => drawCover(bookId));
+
+export const createDishArt = (itemId) =>
+  createArt('dish-art', DISH_SIZE, () => drawDish(itemId));
 
 export const createScene = (sceneId) =>
   createArt('reader-scene', SCENE_SIZE, () => drawScene(sceneId));

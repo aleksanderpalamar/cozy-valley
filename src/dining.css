@@ -1,0 +1,96 @@
+.dish-art {
+  flex: none;
+  width: 64px;
+  border: 2px solid #a9744a;
+  image-rendering: pixelated;
+}
+
+.reader-introduction .dish-art {
+  width: 128px;
+}
+
+#reader .panel-option .dish-art {
+  grid-row: 1 / 4;
+  grid-column: 1;
+}
+
+#reader .panel-option:has(.dish-art) .panel-price {
+  grid-column: 2;
+}
+
+#reader .panel-option .panel-detail {
+  white-space: pre-line;
+}
+
+#reader .panel-option:not(:has(.dish-art)) .panel-price {
+  grid-row: 1 / 3;
+  grid-column: 1;
+}
+
+#reader .panel-option[data-available='false']:has(.panel-price) {
+  color: #7a4f42;
+}
+
+#reader .panel-option[data-available='false'] .dish-art {
+  filter: saturate(0.35);
+}
+
+.recovery-bars {
+  display: grid;
+  gap: 6px;
+  max-width: 460px;
+}
+
+.recovery-row {
+  display: grid;
+  grid-template-columns: 6.5em 1fr 5.5em;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.recovery-track {
+  position: relative;
+  height: 14px;
+  border: 2px solid #83543f;
+  background: #5f3b38;
+}
+
+.recovery-track > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.recovery-now {
+  background: var(--now);
+}
+
+.recovery-gain {
+  background: repeating-linear-gradient(90deg, #fff8e2 0 4px, var(--now) 4px 8px);
+}
+
+[data-kind='satiety'] {
+  --now: #cf6458;
+}
+
+[data-kind='hydration'] {
+  --now: #4b8fc4;
+}
+
+[data-kind='stamina'] {
+  --now: #5f9a4a;
+}
+
+@media (max-height: 520px) {
+  [data-dining='true'] #game ~ #status:not([hidden]) {
+    top: calc(12px + env(safe-area-inset-top));
+    bottom: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .reader-introduction .dish-art {
+    width: 96px;
+  }
+}

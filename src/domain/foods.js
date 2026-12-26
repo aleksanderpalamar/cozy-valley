@@ -32,15 +32,43 @@ export const FOODS = Object.freeze({
   [ItemId.WINTER_BROTH]: food(46, 22, 24),
   [ItemId.FROST_FISH]: food(24, 0, 11),
   [ItemId.DRIZZLE_FISH]: food(18, 2, 8),
+  [ItemId.SOUP]: food(28, 14, 10),
+  [ItemId.FISH_STEW]: food(46, 14, 24),
+  [ItemId.STUFFED_PUMPKIN]: food(52, 12, 28),
+  [ItemId.MUSHROOM_PIE]: food(42, 6, 22),
+  [ItemId.STRAWBERRY_SALAD]: food(22, 22, 12),
+  [ItemId.TOMATO_SALAD]: food(24, 26, 12),
+  [ItemId.PUMPKIN_CREAM]: food(38, 20, 20),
+  [ItemId.EGG_TOAST]: food(36, 2, 16),
+  [ItemId.MUFFIN]: food(20, 2, 12),
+  [ItemId.HERB_TEA]: food(2, 26, 4),
+  [ItemId.HONEY_TEA]: food(6, 28, 8),
+  [ItemId.BERRY_JUICE]: food(8, 30, 8),
+  [ItemId.PINE_TEA]: food(8, 26, 10),
 });
+
+const BEVERAGES = Object.freeze([
+  ItemId.HERB_TEA,
+  ItemId.HONEY_TEA,
+  ItemId.BERRY_JUICE,
+  ItemId.PINE_TEA,
+]);
 
 export const isFood = (itemId) => itemId in FOODS;
 
-export const eat = (state, itemId) => {
+export const isBeverage = (itemId) => BEVERAGES.includes(itemId);
+
+export const tasteFood = (state, itemId, { isServed = false } = {}) => {
   if (!isFood(itemId)) return failure(FailureReason.NOT_USABLE);
   const { gains, state: fed } = nourish(state, FOODS[itemId]);
-  if (!isWorthwhile(gains, FOODS[itemId])) return failure(FailureReason.NOT_HUNGRY);
+  if (!isServed && !isWorthwhile(gains, FOODS[itemId])) return failure(FailureReason.NOT_HUNGRY);
+  return { ok: true, itemId, gains, state: fed };
+};
+
+export const eat = (state, itemId) => {
+  const taste = tasteFood(state, itemId);
+  if (!taste.ok) return taste;
   const removal = removeItem(state.inventory, itemId, 1);
   if (!removal.ok) return removal;
-  return { ok: true, itemId, gains, state: { ...fed, inventory: removal.inventory } };
+  return { ...taste, state: { ...taste.state, inventory: removal.inventory } };
 };

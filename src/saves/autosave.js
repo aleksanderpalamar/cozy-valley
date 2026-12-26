@@ -37,6 +37,7 @@ const MILESTONE_FIELDS = Object.freeze([
   'story',
   'bonds',
   'library',
+  'dining',
 ]);
 
 const isMilestone = (state, previous) =>

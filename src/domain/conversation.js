@@ -12,9 +12,11 @@ import { CHAPTERS } from './lore/chapters.js';
 import { SEASON_LINES } from './lore/seasonLines.js';
 import { CIRCLE_LINES } from './lore/circleLines.js';
 import { STORY_LINES } from './lore/storyLines.js';
+import { isCantinaOpen } from './dining/mealTimes.js';
 import { findLowNeed } from './needs.js';
-import { NPCS } from './npcs.js';
+import { NPCS, NpcId } from './npcs.js';
 import { QUESTS, QuestStatus, canDeliver, resolveQuestStatus } from './quests.js';
+import { RegionId } from './regionIds.js';
 import { DAY_MINUTES } from './time/timeConfig.js';
 
 const HALF_DAY = DAY_MINUTES / 2;
@@ -88,6 +90,14 @@ const resolveQuestTopic = (state, questId) => {
   return { text: lines.ready, options: [deliver] };
 };
 
+const listMenuOptions = ({ clock }, npcId, { regionId }) => {
+  if (npcId !== NpcId.AMORA || regionId !== RegionId.CANTINA || !isCantinaOpen(clock)) return [];
+  return [
+    createOption('Fazer um pedido', ConversationAction.ORDER_MEAL),
+    createOption('Consultar o cardápio', ConversationAction.OPEN_MENU),
+  ];
+};
+
 export const resolveConversation = (state, npcId, scene = {}) => {
   if (!state.metNpcs.includes(npcId)) return resolveIntroduction(state, npcId);
 
@@ -107,6 +117,7 @@ export const resolveConversation = (state, npcId, scene = {}) => {
     options: [
       ...topic.options,
       ...shop,
+      ...listMenuOptions(state, npcId, scene),
       ...listStories(state, npcId, scene),
       ...listBondOptions(state, npcId),
       ...listAboutMe(state, npcId),

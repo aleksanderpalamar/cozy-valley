@@ -73,6 +73,17 @@ export class Player {
     this.facing = direction;
   }
 
+  moveTo(place) {
+    const { x, y } = toPixels(place);
+    this.sprite.body.reset(x, y);
+    this.face(place.facing);
+  }
+
+  setVisible(isVisible) {
+    this.sprite.setVisible(isVisible);
+    this.shadow.setVisible(isVisible);
+  }
+
   revealBehind(isRevealing) {
     this.sprite.setAlpha(isRevealing ? REVEALING_ALPHA : 1);
   }

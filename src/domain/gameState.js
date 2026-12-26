@@ -2,6 +2,7 @@ import { createConfidences } from './acquaintance.js';
 import { createBonds } from './bonds.js';
 import { createClimate } from './climate/climate.js';
 import { createEconomy } from './commerce.js';
+import { createDining } from './dining/orders.js';
 import { createTool, issueTools } from './durability.js';
 import { createExploration } from './exploration.js';
 import { createHomestead } from './homestead.js';
@@ -62,6 +63,7 @@ export const createGameState = ({
   bonds: createBonds(),
   land: createLand(),
   library: createLibrary(),
+  dining: createDining(),
   wilds: createWilds(),
   homestead: createHomestead(),
   location: null,

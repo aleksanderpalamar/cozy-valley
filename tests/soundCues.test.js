@@ -33,6 +33,15 @@ test('cada ferramenta tem o seu som, inclusive o martelo', () => {
   );
 });
 
+test('a refeição servida soa pelos talheres, e não como gole ou mordida avulsa', () => {
+  const waiting = { ...base, dining: { order: { itemId: ItemId.SOUP } } };
+  const eaten = { ...base, needs: { satiety: 100, hydration: 100 } };
+  const hungry = { ...waiting, needs: { satiety: 50, hydration: 50 } };
+  assert.deepEqual(listWorkCues(eaten, hungry), []);
+  const paid = { ...waiting, economy: { ...base.economy, balance: base.economy.balance - 22 } };
+  assert.deepEqual(listWorkCues(paid, base), [SoundCue.COIN]);
+});
+
 test('uma ação que não mudou nada não soa como sucesso', () => {
   assert.deepEqual(listWorkCues({ ...base }, base), []);
   assert.deepEqual(listWorkCues({ ...base, stamina: base.stamina - 3 }, base), []);

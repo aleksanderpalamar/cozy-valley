@@ -9,6 +9,7 @@ export const InteractionKind = Object.freeze({
   ANIMAL: 'animal',
   WATER: 'water',
   BOOKS: 'books',
+  MENU: 'menu',
 });
 
 const DOOR_REACH = 18;
@@ -18,6 +19,7 @@ const FIXTURE_REACH = 20;
 const ANIMAL_REACH = 16;
 const WATER_REACH = 20;
 const BOOKS_REACH = 22;
+const MENU_REACH = 22;
 
 const distanceBetween = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
 
@@ -55,6 +57,7 @@ export const resolveInteraction = (
     animals = [],
     waters = [],
     books = [],
+    menus = [],
   },
 ) => {
   const [nearest] = [
@@ -66,6 +69,7 @@ export const resolveInteraction = (
     ...within(position, animals, ANIMAL_REACH, InteractionKind.ANIMAL),
     ...within(position, waters, WATER_REACH, InteractionKind.WATER),
     ...within(position, books, BOOKS_REACH, InteractionKind.BOOKS),
+    ...within(position, menus, MENU_REACH, InteractionKind.MENU),
   ].sort((first, second) => first.distance - second.distance);
   return nearest?.interaction ?? null;
 };

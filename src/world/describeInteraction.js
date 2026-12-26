@@ -12,6 +12,7 @@ export const describeInteraction = (interaction) => {
     case InteractionKind.FIXTURE:
     case InteractionKind.ANIMAL:
     case InteractionKind.BOOKS:
+    case InteractionKind.MENU:
       return interaction.label;
     case InteractionKind.WATER:
       return `${interaction.isRefill ? 'Encher o regador' : 'Água'}: ${interaction.label}`;

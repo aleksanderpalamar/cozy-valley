@@ -30,7 +30,7 @@ const describePanel = (state, panel) =>
   panel && { ...panel, speaker: describeSpeaker(state, panel.npcId) };
 
 export const createVillage = (scene, context) => {
-  const { regionId, player, hud, announcer, store, isBusy } = context;
+  const { regionId, player, hud, announcer, store, isBusy, openDining } = context;
   const crowd = createVillagerCrowd({
     regionId,
     clock: store.state.clock,
@@ -45,6 +45,7 @@ export const createVillage = (scene, context) => {
       doing: crowd.doingOf(npcId),
     }),
     presenter: {
+      openDining,
       renderPanel: (panel) => hud.panel.render(describePanel(store.state, panel)),
       showFacts: (factIds) => announcer.announce(describeNotes(factIds), MESSAGE_DURATION_MS),
       showBondChange(previous, state, npcId) {

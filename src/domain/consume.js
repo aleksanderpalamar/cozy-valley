@@ -1,5 +1,5 @@
 import { FailureReason, failure } from './failureReason.js';
-import { eat, isFood } from './foods.js';
+import { eat, isBeverage, isFood } from './foods.js';
 import { sipAt } from './waterActions.js';
 import { isContainer } from './waterContainers.js';
 
@@ -7,20 +7,15 @@ export const UseKind = Object.freeze({ EAT: 'eat', DRINK: 'drink' });
 
 export const useKindOf = (itemId) => {
   if (itemId === null) return null;
-  if (isFood(itemId)) return UseKind.EAT;
+  if (isFood(itemId)) return isBeverage(itemId) ? UseKind.DRINK : UseKind.EAT;
   return isContainer(itemId) ? UseKind.DRINK : null;
 };
 
 export const consumeAt = (state, index) => {
   const itemId = state.inventory[index]?.itemId ?? null;
-  switch (useKindOf(itemId)) {
-    case UseKind.EAT:
-      return { kind: UseKind.EAT, ...eat(state, itemId) };
-    case UseKind.DRINK:
-      return { kind: UseKind.DRINK, ...sipAt(state, index) };
-    default:
-      return failure(FailureReason.NOT_USABLE);
-  }
+  const kind = useKindOf(itemId);
+  if (kind === null) return failure(FailureReason.NOT_USABLE);
+  return { kind, ...(isContainer(itemId) ? sipAt(state, index) : eat(state, itemId)) };
 };
 
 export const describeUse = (state, index) => {

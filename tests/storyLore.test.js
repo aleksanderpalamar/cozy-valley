@@ -20,6 +20,8 @@ import { KNOWLEDGE, findSubjects } from '../src/domain/lore/knowledge.js';
 import { MOMENTS } from '../src/domain/lore/moments.js';
 import { PROFILES } from '../src/domain/lore/profiles.js';
 import { STORY_LINES } from '../src/domain/lore/storyLines.js';
+import { HOST_GREETINGS, TABLE_LINES } from '../src/domain/lore/tableLines.js';
+import { MealTime } from '../src/domain/dining/mealTimes.js';
 import { ChapterId, ChoiceId, MomentId } from '../src/domain/lore/storyIds.js';
 import { TODAY_PAGE } from '../src/domain/lore/todayPage.js';
 import { NPC_AGENDAS } from '../src/domain/npcSchedules.js';
@@ -41,6 +43,7 @@ const conditions = [
   ...Object.values(BOOK_LINES).flatMap((lines) => lines.map(({ when }) => when)),
   ...pages.map(({ when = {} }) => when),
   ...HABITS.map(({ when }) => when),
+  ...[...HOST_GREETINGS, ...TABLE_LINES].map(({ when }) => when),
   TODAY_PAGE.when,
 ];
 const storyTexts = () => [
@@ -68,6 +71,8 @@ test('toda condição usa nomes e referências que existem', () => {
     decided: ChoiceId,
     moments: MomentId,
     periods: DayPeriod,
+    mealTimes: MealTime,
+    dishes: ItemId,
     knows: LessonId,
     misses: LessonId,
   };

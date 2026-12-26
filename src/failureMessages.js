@@ -57,5 +57,10 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.CAN_FULL]: 'O regador já está cheio.',
   [FailureReason.SALTY_FOR_PLANTS]: 'A água do mar é salgada. As plantas preferem água doce.',
   [FailureReason.NEEDS_LESSON]: 'Isso se aprende com calma, na biblioteca da vila.',
+  [FailureReason.CANTINA_CLOSED]: 'A cozinha da cantina está fechada agora.',
+  [FailureReason.SERVED_LATER]: 'Este sai da cozinha em outro horário.',
+  [FailureReason.SERVED_IN_SEASON]: 'Este volta ao cardápio na estação dele.',
+  [FailureReason.ORDER_WAITING]: 'Seu prato já está pago e espera na mesa.',
+  [FailureReason.NO_ORDER]: 'Não há nenhum prato esperando.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

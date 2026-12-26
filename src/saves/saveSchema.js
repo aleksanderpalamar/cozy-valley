@@ -20,6 +20,7 @@ import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { areBonds } from './bondsSchema.js';
 import { areSeasonsCoherent, isCalendar, isClimate } from './climateSchema.js';
 import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
+import { isDining } from './diningSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isLibrary, isLibraryCoherent } from './librarySchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
@@ -119,6 +120,7 @@ const SECTION_CHECKS = Object.freeze({
   bonds: ({ bonds }) => areBonds(bonds),
   land: ({ land }) => isLand(land),
   library: ({ library }) => isLibrary(library),
+  dining: ({ dining }) => isDining(dining),
   wilds: ({ wilds }) => areWilds(wilds),
   homestead: ({ homestead }) => isHomestead(homestead),
 });

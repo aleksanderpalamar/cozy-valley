@@ -5,6 +5,8 @@ export const ConversationAction = Object.freeze({
   ACCEPT_QUEST: 'accept-quest',
   DELIVER_QUEST: 'deliver-quest',
   OPEN_SHOP: 'open-shop',
+  OPEN_MENU: 'open-menu',
+  ORDER_MEAL: 'order-meal',
   BUY: 'buy',
   SELL: 'sell',
   ADOPT: 'adopt',

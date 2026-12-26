@@ -8,6 +8,8 @@ import { answerScene, mendScene } from '../../src/domain/bonds.js';
 import { HOME_CHEST_ID, findChest, updateChest } from '../../src/domain/chests.js';
 import { buyItem, sellItem } from '../../src/domain/commerce.js';
 import { build, dismantle } from '../../src/domain/construction.js';
+import { DISHES } from '../../src/domain/dining/dishes.js';
+import { enjoyOrder, orderMeal, takeMeal } from '../../src/domain/dining/orders.js';
 import { consumeAt } from '../../src/domain/consume.js';
 import { craft } from '../../src/domain/crafting.js';
 import { gather, inspectPoint } from '../../src/domain/exploration.js';
@@ -46,6 +48,7 @@ import { readChapter, withPracticalLessons } from './learned.js';
 
 const DISCLOSED_AT_ONCE = PRONOUN_KINDS.filter((kind) => kind !== PronounKind.CUSTOM);
 const FARM = RegionId.FARM;
+const ALMOST_EMPTY = 2;
 const FAR_AWAY = [{ column: 40, row: 17 }];
 const SPOTS = Object.values(RegionId).flatMap((id) => findGatherSpots(id, regionMapOf(id)));
 
@@ -162,6 +165,9 @@ export const OPERATIONS = Object.freeze({
   watchPrologue: (state) => done(completePrologue(state)),
   wait: (state, { index }) => done(passTime(state, (index(8) + 0.37) * GAME_HOUR)),
   letDaysPass: (state) => done(passTime(state, 50.21 * GAME_HOUR)),
+  orderMeal: (state, { any }) => orderMeal(state, any(Object.keys(DISHES))),
+  takeMeal: (state, { any }) => takeMeal(state, any(Object.keys(DISHES))),
+  enjoyOrder,
   sleep: (state) => done(restUntil(state, advanceClock(state.clock, 8 * GAME_HOUR))),
 });
 
@@ -187,6 +193,7 @@ export const createWealthyState = () => {
     ...state,
     ...issueTools(
       inventory
+        .with(1, { ...inventory[1], water: ALMOST_EMPTY })
         .with(9, { itemId: ItemId.CANTEEN, quantity: 1 })
         .with(10, createTool(ItemId.HAMMER)),
       state.lastToolId,

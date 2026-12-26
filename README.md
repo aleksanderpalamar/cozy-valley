@@ -324,6 +324,19 @@ Em **Conversar**, cada morador fala dos vizinhos que conhece e dos assuntos que 
 
 O balão `!` indica missão nova e o `✔`, entrega pronta.
 
+## Cantina
+
+A cantina da Dona Amora abre das 6h às 22h. Use **E** no balcão ou no cardápio da parede, ou converse com a Dona Amora lá dentro. Se ela saiu para o descanso da tarde, há um bilhete, e o atendimento continua.
+
+- **Consultar o cardápio** mostra tudo, com preço, o que recupera e quando volta o que não está servido. **Fazer um pedido** mostra só o que sai agora.
+- Cada prato abre uma página com o antes e o depois de saciedade, hidratação e energia. Nada é cobrado antes de **Comer aqui**, **Beber aqui** ou **Levar para viagem**.
+- Comer aqui leva você a uma mesa livre. Para viagem, o prato vai para a mochila, se houver espaço e peso.
+- O cardápio muda entre café da manhã (6h), almoço (11h), lanche (15h) e jantar (18h), e também com a estação. O **prato do dia** custa 20% menos e alterna entre três pratos.
+- Sopa da casa (22 moedas) e chá de lavanda (7 moedas) estão sempre servidos.
+- Se o jogo for fechado no meio da refeição, o prato pago espera na mesa.
+
+Preços, efeitos e como acrescentar um prato: [docs/cantina.md](docs/cantina.md).
+
 ## Biblioteca
 
 Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichário do acervo ou na mesa de leitura. O fichário mostra todos os livros, e a mesa, os que você já começou.

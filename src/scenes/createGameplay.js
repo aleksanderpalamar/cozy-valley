@@ -2,6 +2,7 @@ import { BagPage } from '../bag/bagSession.js';
 import { createBag } from '../bag/createBag.js';
 import { createBuilding } from '../building/createBuilding.js';
 import { createHammerUse } from '../building/hammerUse.js';
+import { createDining } from '../dining/createDining.js';
 import { createEating } from '../eating/createEating.js';
 import { createExploration } from '../exploration/createExploration.js';
 import { createFarming } from '../farming/createFarming.js';
@@ -27,7 +28,11 @@ export const createGameplay = (scene, context) => {
   const isBusy = () => gate.isLeaving() || (dialogs?.isOpen() ?? false);
 
   const farming = createFarming(scene, { ...context, hotbar: hud.hotbar });
-  const village = createVillage(scene, { ...context, isBusy });
+  const village = createVillage(scene, {
+    ...context,
+    isBusy,
+    openDining: (page) => dining.open(page),
+  });
   const exploration = createExploration(scene, context);
   const harvesting = createHarvesting(scene, context);
   const effects = createWaterEffects(scene, context.player);
@@ -53,6 +58,7 @@ export const createGameplay = (scene, context) => {
   const rest = createRest(scene, context);
   const homestead = createHomestead(scene, { ...context, bag, rest });
   const reading = createReading(scene, context);
+  const dining = createDining(scene, { ...context, village });
   const doors = createDoorsView(scene, context);
   dialogs = createDialogs([
     village.session,
@@ -62,6 +68,7 @@ export const createGameplay = (scene, context) => {
     hydration.session,
     fishing.session,
     reading.session,
+    ...dining.sessions,
   ]);
   hud.panel.onChoose(dialogs.choose);
   const fatigue = createFatigueNotices({ ...context, isBusy });
@@ -76,6 +83,7 @@ export const createGameplay = (scene, context) => {
     homestead,
     hydration,
     reading,
+    dining,
     doors,
     dialogs,
     fatigue,

@@ -73,6 +73,7 @@ export const createReader = (container, textSize) => {
       const scroll = place === placeOf(view) ? readScroll() : 0;
       const body = createScroll(view, choose);
       place = placeOf(view);
+      container.setAttribute('aria-label', view.title);
       container.replaceChildren(
         createHeading(view),
         body,

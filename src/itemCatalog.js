@@ -57,6 +57,19 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.FROST_FISH]: entry('Peixe-geada', 57),
   [ItemId.DRIZZLE_FISH]: entry('Peixe-chuvisco', 58),
   [ItemId.HAMMER]: entry('Martelo', 59),
+  [ItemId.SOUP]: entry('Sopa da casa', 60),
+  [ItemId.FISH_STEW]: entry('Peixada da vila', 61),
+  [ItemId.STUFFED_PUMPKIN]: entry('Abóbora recheada', 62),
+  [ItemId.MUSHROOM_PIE]: entry('Torta de cogumelos', 63),
+  [ItemId.STRAWBERRY_SALAD]: entry('Salada de morango', 64),
+  [ItemId.TOMATO_SALAD]: entry('Salada de tomate', 65),
+  [ItemId.PUMPKIN_CREAM]: entry('Creme de abóbora', 66),
+  [ItemId.EGG_TOAST]: entry('Pão com ovo', 67),
+  [ItemId.MUFFIN]: entry('Bolinho da Amora', 68),
+  [ItemId.HERB_TEA]: entry('Chá de lavanda', 69),
+  [ItemId.HONEY_TEA]: entry('Chá de flor-de-mel', 70),
+  [ItemId.BERRY_JUICE]: entry('Suco de mirtilo', 71),
+  [ItemId.PINE_TEA]: entry('Chá de pinhão', 72),
 });
 
 export const SPECIES_ICONS = Object.freeze({ [SpeciesId.HEN]: 41 });

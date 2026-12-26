@@ -120,6 +120,7 @@ const isThirstQuenched = ({ needs }, previous) =>
 export const listWorkCues = (state, previous) => {
   if (!isSameMoment(state, previous)) return [];
   if (state.economy.balance !== previous.economy.balance) return [SoundCue.COIN];
+  if (state.dining !== previous.dining) return [];
   if (changedStorage(state, previous)) return [SoundCue.STOW];
   const itemCue = state.inventory === previous.inventory ? null : nameItemCue(state, previous);
   if (itemCue === null && isThirstQuenched(state, previous)) return [SoundCue.DRINK];

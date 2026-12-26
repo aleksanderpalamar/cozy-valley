@@ -1,4 +1,5 @@
 import { weatherOf } from './climate/climate.js';
+import { mealTimeOf } from './dining/mealTimes.js';
 import { countItem } from './inventory.js';
 import { hasLearned } from './library/learning.js';
 import { QuestStatus } from './questIds.js';
@@ -26,9 +27,11 @@ const CHECKS = Object.freeze({
   misses: (state, lessonIds) => !lessonIds.some((lessonId) => hasLearned(state, lessonId)),
   fromDay: ({ clock }, day) => clock.day >= day,
   periods: ({ clock }, periods) => periods.includes(periodOf(clock)),
+  mealTimes: ({ clock }, mealTimes) => mealTimes.includes(mealTimeOf(clock)),
   seasons: (state, seasons) => seasons.includes(seasonOf(state)),
   weathers: (state, weathers) => weathers.includes(weatherOf(state)),
   regionId: (_state, regionId, scene) => scene.regionId === regionId,
+  dishes: (_state, itemIds, scene) => itemIds.includes(scene.itemId),
   near: (_state, npcId, scene) => Boolean(scene.companions?.includes(npcId)),
 });
 

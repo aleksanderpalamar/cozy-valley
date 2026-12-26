@@ -22,6 +22,9 @@ export const createHud = (root, textSize) => {
     showResting(isResting) {
       root.body.dataset.resting = String(isResting);
     },
+    showDining(isDining) {
+      root.body.dataset.dining = String(isDining);
+    },
     bag: createBag(root.querySelector('#bag'), root.querySelector('#bag-button')),
     clock: createClockView(root.querySelector('#clock')),
     hotbar: createHotbar(root.querySelector('#hotbar')),

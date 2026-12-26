@@ -1,4 +1,5 @@
 import { UseKind } from '../domain/consume.js';
+import { isBeverage } from '../domain/foods.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 
 const GAIN_NAMES = Object.freeze({
@@ -23,6 +24,6 @@ export const describeFill = ({ itemId, water, capacity }) =>
   `${ITEM_CATALOG[itemId].name} com ${water} de ${capacity} goles. Um pouco do vale para levar.`;
 
 export const describeMeal = ({ kind, itemId, gains }) =>
-  kind === UseKind.DRINK
+  kind === UseKind.DRINK && !isBeverage(itemId)
     ? describeDrink({ gains })
     : `${ITEM_CATALOG[itemId].name}, que delícia! ${describeGains(gains)}.`;

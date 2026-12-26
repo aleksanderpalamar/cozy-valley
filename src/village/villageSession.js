@@ -12,6 +12,7 @@ import { askAboutDay, askAboutNeighbor, askAboutSubject, resolveSmallTalk } from
 import { answerChoice, tellChapter } from '../domain/storytelling.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { adoptAnimal } from '../domain/husbandry.js';
+import { DiningPage } from '../dining/diningActions.js';
 import { createPanelSession } from '../hud/panelSession.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createShopOptions } from './shopPanel.js';
@@ -124,6 +125,11 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
       ({ animal, price }) => `${animal.name} já está a caminho do galinheiro! (−${price} moedas)`,
     );
 
+  const openDining = (page) => {
+    dialog.close();
+    presenter.openDining(page);
+  };
+
   const perform = (action) => {
     const { type, questId, factId, neighborId } = action;
     switch (type) {
@@ -164,6 +170,10 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
         );
       case ConversationAction.OPEN_SHOP:
         return openShop();
+      case ConversationAction.OPEN_MENU:
+        return openDining(DiningPage.MENU);
+      case ConversationAction.ORDER_MEAL:
+        return openDining(DiningPage.ORDER);
       case ConversationAction.BUY:
         return buy(action);
       case ConversationAction.SELL:

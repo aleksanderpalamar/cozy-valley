@@ -1,7 +1,8 @@
 import { OptionRole } from '../library/chapterPage.js';
 import { ReaderPage } from '../library/readerActions.js';
-import { createCover, createScene } from './artCanvas.js';
+import { createCover, createDishArt, createScene } from './artCanvas.js';
 import { createElement } from './elements.js';
+import { createRecoveryBars } from './recoveryBars.js';
 import { createOptionButton, createOptionList } from './optionList.js';
 
 const NOTE_TITLES = Object.freeze({ valley: 'No vale', life: 'Na vida real' });
@@ -54,6 +55,7 @@ const createPageBody = (view, choose) => [
 const createIntroduction = (view) => {
   const introduction = createElement('div', 'reader-introduction');
   if (view.bookId !== undefined) introduction.append(createCover(view.bookId));
+  if (view.dishId !== undefined) introduction.append(createDishArt(view.dishId));
   introduction.append(createText(view));
   return introduction;
 };
@@ -61,7 +63,11 @@ const createIntroduction = (view) => {
 export const createReaderBody = (view, choose) =>
   view.page === ReaderPage.READING
     ? createPageBody(view, choose)
-    : [createIntroduction(view), createOptionList(view, choose)];
+    : [
+        createIntroduction(view),
+        ...(view.recovery === undefined ? [] : [createRecoveryBars(view.recovery)]),
+        createOptionList(view, choose),
+      ];
 
 export const createReaderMoves = (view, choose) =>
   view.page === ReaderPage.READING
