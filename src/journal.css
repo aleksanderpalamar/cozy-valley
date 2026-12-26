@@ -68,7 +68,7 @@
 
 .journal-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 5px;
 }
 
@@ -320,16 +320,11 @@ textarea.journal-input {
   }
 
   .journal-tabs {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .journal-tab {
-    grid-column: span 2;
     font-size: 11px;
-  }
-
-  .journal-tab:nth-child(n + 4) {
-    grid-column: span 3;
   }
 
   .journal-field {

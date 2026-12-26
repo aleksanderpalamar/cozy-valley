@@ -8,6 +8,7 @@ import { createPanel } from './panel.js';
 import { createPrompt } from './prompt.js';
 import { createReader } from './reader.js';
 import { createQuestTracker } from './questTracker.js';
+import { createQuestToast } from './questToast.js';
 import { createStaminaBar } from './staminaBar.js';
 import { createTouchControls } from './touchControls.js';
 import { createWallet } from './wallet.js';
@@ -34,6 +35,7 @@ export const createHud = (root, textSize) => {
     panel: createPanel(root.querySelector('#panel')),
     prompt: createPrompt(root.querySelector('#prompt')),
     questTracker: createQuestTracker(root.querySelector('#quests')),
+    questToast: createQuestToast(root.querySelector('#quest-toast')),
     reader: createReader(root.querySelector('#reader'), textSize),
     stamina: createStaminaBar(root.querySelector('#stamina')),
     touchControls: createTouchControls(root),

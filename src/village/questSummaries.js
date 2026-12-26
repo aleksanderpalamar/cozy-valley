@@ -2,7 +2,7 @@ import { NPCS } from '../domain/npcs.js';
 import { QUESTS, QuestStatus, resolveQuestProgress, resolveQuestStatus } from '../domain/quests.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 
-const summarize = (state, questId) => {
+export const summarizeQuest = (state, questId) => {
   const { title, giver, delivery, goal } = QUESTS[questId];
   const { current, required } = resolveQuestProgress(state, questId);
   const isReady = current === required;
@@ -17,4 +17,4 @@ const summarize = (state, questId) => {
 export const summarizeActiveQuests = (state) =>
   Object.keys(QUESTS)
     .filter((questId) => resolveQuestStatus(state, questId) === QuestStatus.ACTIVE)
-    .map((questId) => summarize(state, questId));
+    .map((questId) => summarizeQuest(state, questId));

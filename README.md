@@ -324,7 +324,7 @@ Em **E o seu dia?**, o morador conta o que está fazendo naquela hora.
 
 Em **Conversar**, cada morador fala dos vizinhos que conhece e dos assuntos que você já descobriu, com a própria opinião.
 
-O balão `!` indica missão nova e o `✔`, entrega pronta.
+O balão `!` indica missão nova e o `✔`, entrega pronta. No diário (**J**), a aba **Missões** separa as que estão em andamento das concluídas, com o pedido, o que falta e a recompensa. Ao concluir uma, um aviso aparece por 4 segundos embaixo do relógio.
 
 ## Cantina
 
@@ -401,7 +401,7 @@ Fontes, conteúdo dos encontros e como acrescentar uma lenda: [docs/lendas.md](d
 O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte ou um sinal riscado numa pedra bastam para começar. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
 
 - **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido. O papel do avô, o cartão e o pano você pega: eles saem do chão e ficam guardados no diário.
-- **Diário (J)**: cinco partes, com busca e filtros: investigações, pistas, relatos, conhecimentos e as suas anotações. Ler e escrever nele pausa o relógio, a fome e a sede.
+- **Diário (J)**: seis partes: missões, investigações, pistas, relatos, conhecimentos e as suas anotações. As quatro últimas têm busca e filtros. Ler e escrever nele pausa o relógio, a fome e a sede.
 - **Anotações**: escreva o que quiser, marque como observação ou hipótese e junte símbolos, pistas, lugares, horas e páginas. O diário não diz se uma hipótese está certa. São até 80 anotações, de 1.200 caracteres cada, guardadas no save.
 - **Perguntas**: errar não custa nada, e dá para mudar de ideia quantas vezes quiser. Há até três dicas por pergunta, só quando você pede.
 - **Finais**: quando tudo está respondido, conte a quem se importa. O que contar, e como, muda o que as pessoas dizem depois.

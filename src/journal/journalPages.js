@@ -1,4 +1,5 @@
 export const JournalSection = Object.freeze({
+  QUESTS: 'quests',
   CASES: 'cases',
   CLUES: 'clues',
   ACCOUNTS: 'accounts',
@@ -7,6 +8,7 @@ export const JournalSection = Object.freeze({
 });
 
 export const SECTION_NAMES = Object.freeze({
+  [JournalSection.QUESTS]: 'Missões',
   [JournalSection.CASES]: 'Investigações',
   [JournalSection.CLUES]: 'Pistas descobertas',
   [JournalSection.ACCOUNTS]: 'Relatos dos moradores',
@@ -16,6 +18,7 @@ export const SECTION_NAMES = Object.freeze({
 
 export const JournalPage = Object.freeze({
   LIST: 'list',
+  QUEST: 'quest',
   CASE: 'case',
   ENTRY: 'entry',
   PUZZLE: 'puzzle',

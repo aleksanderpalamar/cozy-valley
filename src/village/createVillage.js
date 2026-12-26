@@ -8,19 +8,13 @@ import { describeConclusion, describeEvidence } from '../inquiry/describeInquiri
 import { describeAccount } from '../legends/describeLegends.js';
 import { describeBondChange, describeHearts } from './describeBond.js';
 import { createVillagerCrowd } from './villagerCrowd.js';
+import { createQuestNotice } from './questNotice.js';
 import { resolveQuestMarkFrame } from './questMarks.js';
 import { createVillageSession } from './villageSession.js';
 import { createVillagersView } from './villagersView.js';
 
 const MESSAGE_DURATION_MS = 3500;
 const TOO_FAR_MESSAGE = 'Chegue mais perto para conversar.';
-
-const describeQuestChange = (questId, status) => {
-  const { title, reward } = QUESTS[questId];
-  if (status !== QuestStatus.COMPLETED) return `Nova missão: ${title}`;
-  const coins = reward.coins > 0 ? ` +${reward.coins} moedas` : '';
-  return `Missão concluída: ${title}!${coins}`;
-};
 
 const describeSpeaker = (state, npcId) => ({
   name: NPCS[npcId].name,
@@ -39,6 +33,7 @@ export const createVillage = (scene, context) => {
     routines: store.state.routines,
     habits: () => findHabits(store.state),
   });
+  const questNotice = createQuestNotice(hud.questToast);
   const session = createVillageSession({
     store,
     resolveScene: (npcId) => ({
@@ -59,9 +54,14 @@ export const createVillage = (scene, context) => {
         if (notice !== null) announcer.announce(notice, MESSAGE_DURATION_MS);
       },
       showQuestChange(questId, status) {
-        announcer.announce(describeQuestChange(questId, status), MESSAGE_DURATION_MS);
-        const giver = crowd.find(QUESTS[questId].giver);
-        if (status === QuestStatus.COMPLETED && giver) view.celebrate(giver);
+        const { title, giver } = QUESTS[questId];
+        if (status !== QuestStatus.COMPLETED) {
+          announcer.announce(`Nova missão: ${title}`, MESSAGE_DURATION_MS);
+          return;
+        }
+        questNotice.showCompleted(questId);
+        const villager = crowd.find(giver);
+        if (villager) view.celebrate(villager);
       },
     },
   });
@@ -92,7 +92,10 @@ export const createVillage = (scene, context) => {
     return crowd.companionsOf(villager.npcId).length > 0 ? EffectFrame.MARK_CHAT : null;
   };
 
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, session.close);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+    session.close();
+    questNotice.hide();
+  });
 
   return {
     session,

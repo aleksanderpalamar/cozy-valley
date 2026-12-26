@@ -18,7 +18,7 @@ const listFrame = (section) => frameOf({ page: JournalPage.LIST, section, filter
 export const createJournalSession = ({ store, render }) => {
   let trail = [];
   let view = null;
-  let lastSection = JournalSection.CASES;
+  let lastSection = JournalSection.QUESTS;
 
   const current = () => trail.at(-1) ?? null;
 

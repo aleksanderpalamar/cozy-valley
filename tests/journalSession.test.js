@@ -27,6 +27,7 @@ const open = (state = everyone()) => {
   const views = [];
   const session = createJournalSession({ store, render: (view) => views.push(view) });
   session.open();
+  session.openSection(JournalSection.CASES);
   const view = () => views.at(-1);
   const pick = (label) => {
     const index = view().options.findIndex((option) => option.label.startsWith(label));
@@ -53,7 +54,7 @@ test('o diário vazio explica cada parte e não entrega nada', () => {
     assert.equal(view().options.length, section === JournalSection.NOTES ? 1 : 0);
   });
   session.nextPage();
-  assert.equal(view().section, JournalSection.CASES);
+  assert.equal(view().section, JournalSection.QUESTS);
 });
 
 test('só aparece o que foi descoberto, separado por tipo de fonte', () => {

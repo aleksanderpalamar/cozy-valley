@@ -4,9 +4,11 @@ import { describeEntry, describeNote, describeRemoval } from './entryPage.js';
 import { JournalPage } from './journalPages.js';
 import { describeList } from './listPage.js';
 import { describePuzzle } from './puzzlePage.js';
+import { describeQuest } from './questPage.js';
 
 const PAGES = Object.freeze({
   [JournalPage.LIST]: describeList,
+  [JournalPage.QUEST]: describeQuest,
   [JournalPage.CASE]: describeCase,
   [JournalPage.ENTRY]: describeEntry,
   [JournalPage.PUZZLE]: describePuzzle,

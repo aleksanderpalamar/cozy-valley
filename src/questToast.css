@@ -1,0 +1,57 @@
+#quest-toast {
+  display: grid;
+  gap: 2px;
+  box-sizing: border-box;
+  max-width: 240px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 3px solid #83543f;
+  box-shadow:
+    0 0 0 3px #3a2a3d,
+    inset 0 0 0 2px #fff8e2,
+    0 6px 0 3px rgb(30 48 62 / 35%);
+  background: #f3bb5d;
+  color: #3a2a3d;
+  font: 700 13px/1.35 ui-monospace, monospace;
+  animation: quest-toast-in 0.3s ease-out;
+}
+
+#quest-toast[hidden] {
+  display: none;
+}
+
+.quest-toast-heading::before {
+  content: '✔ ';
+}
+
+.quest-toast-reward {
+  font-size: 12px;
+}
+
+[data-controls='touch'] #quest-toast {
+  max-width: min(240px, calc(100vw - 170px));
+  padding: 6px 10px;
+}
+
+@media (max-height: 520px) {
+  #left-corner:has(#quest-toast:not([hidden])) {
+    z-index: 1;
+  }
+
+  #quest-toast:not([hidden]) ~ #quests {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quest-toast {
+    animation: none;
+  }
+}
+
+@keyframes quest-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
