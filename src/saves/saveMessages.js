@@ -35,15 +35,21 @@ export const Notice = Object.freeze({
 
 export const formatDate = (time) => new Date(time).toLocaleString('pt-BR');
 
-export const STATUS_LABELS = Object.freeze({
+const MENU_LABEL = 'Menu';
+
+const PROBLEM_LABELS = Object.freeze({
   [SaveStatus.OFF]: 'Sem salvar',
-  [SaveStatus.READY]: 'Salvar',
-  [SaveStatus.SAVING]: 'Salvando',
-  [SaveStatus.SAVED]: 'Salvar',
   [SaveStatus.FAILED]: 'Não salvo',
   [SaveStatus.CONFLICT]: 'Outra aba',
   [SaveStatus.INVALID]: 'Não salvo',
 });
+
+export const labelMenu = (status) => {
+  const problem = PROBLEM_LABELS[status];
+  return problem === undefined
+    ? { text: MENU_LABEL, hasProblem: false }
+    : { text: `${MENU_LABEL} · ${problem}`, hasProblem: true };
+};
 
 const STATUS_TEXTS = Object.freeze({
   [SaveStatus.OFF]: 'Esta partida não está em nenhum slot. Use Salvar agora para guardá-la.',

@@ -85,6 +85,7 @@ const gameMenu = createGameMenu({
   controls,
   effects,
   sound,
+  openSaves: saves.openMenu,
   replayPrologue,
   leaveGame: saves.leaveGame,
 });

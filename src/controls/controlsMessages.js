@@ -3,6 +3,7 @@ import { ControlsMode } from './controlsPreference.js';
 
 export const MenuChoice = Object.freeze({
   CLOSE: 'close',
+  SAVE: 'save',
   CONTROLS: 'controls',
   EFFECTS: 'effects',
   SOUND: 'sound',
@@ -27,6 +28,7 @@ export const GAME_MENU = Object.freeze({
   text: 'O vale espera por você.',
   options: [
     { choice: MenuChoice.CLOSE, label: 'Voltar ao jogo' },
+    { choice: MenuChoice.SAVE, label: 'Salvar' },
     { choice: MenuChoice.CONTROLS, label: 'Controles' },
     { choice: MenuChoice.EFFECTS, label: 'Efeitos visuais' },
     { choice: MenuChoice.SOUND, label: 'Som' },

@@ -16,7 +16,7 @@ const createScene = (answers, { leaves = true } = {}) => {
     },
   };
   const effects = createVisualEffects(() => ({ getItem: () => null, setItem: () => {} }));
-  const scene = { asked, controls, effects, departures: 0 };
+  const scene = { asked, controls, effects, departures: 0, saveVisits: 0 };
   const dialog = {
     async ask({ title }) {
       asked.push(title);
@@ -28,7 +28,10 @@ const createScene = (answers, { leaves = true } = {}) => {
     scene.departures += 1;
     return !leaves;
   };
-  scene.menu = createGameMenu({ dialog, controls, effects, sound: {}, leaveGame });
+  const openSaves = async () => {
+    scene.saveVisits += 1;
+  };
+  scene.menu = createGameMenu({ dialog, controls, effects, sound: {}, openSaves, leaveGame });
   return scene;
 };
 
@@ -58,6 +61,13 @@ test('os volumes ficam no menu da partida, com os créditos da trilha', async ()
   await scene.menu.open();
   assert.deepEqual(scene.asked, ['Menu', 'Som', 'Menu']);
   assert.match(describeSound({}, MenuChoice.CLOSE).credits, /Vivaldi.*1725/);
+});
+
+test('Salvar fica no menu e, ao terminar, volta direto ao jogo', async () => {
+  const scene = createScene([MenuChoice.SAVE]);
+  await scene.menu.open();
+  assert.equal(scene.saveVisits, 1);
+  assert.deepEqual(scene.asked, ['Menu']);
 });
 
 test('ir para o menu inicial encerra o menu da partida', async () => {

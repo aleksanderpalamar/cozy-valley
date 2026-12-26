@@ -21,6 +21,11 @@
   cursor: pointer;
 }
 
+#menu-button[data-problem='true'] {
+  background: #f6cfae;
+  color: #a93b45;
+}
+
 .key-hint {
   white-space: pre;
 }

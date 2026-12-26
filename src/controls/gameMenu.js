@@ -3,7 +3,15 @@ import { describeEffects } from '../effects/visualEffects.js';
 import { ControlsMode } from './controlsPreference.js';
 import { GAME_MENU, MenuChoice, describeControls } from './controlsMessages.js';
 
-export const createGameMenu = ({ dialog, controls, effects, sound, replayPrologue, leaveGame }) => {
+export const createGameMenu = ({
+  dialog,
+  controls,
+  effects,
+  sound,
+  openSaves,
+  replayPrologue,
+  leaveGame,
+}) => {
   let isOpen = false;
 
   const chooseControls = async () => {
@@ -17,6 +25,9 @@ export const createGameMenu = ({ dialog, controls, effects, sound, replayPrologu
 
   const perform = async (choice) => {
     switch (choice) {
+      case MenuChoice.SAVE:
+        await openSaves();
+        return false;
       case MenuChoice.CONTROLS:
         await chooseControls();
         return true;

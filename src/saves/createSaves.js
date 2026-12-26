@@ -1,5 +1,5 @@
 import { createBrowserFiles } from '../hud/browserFiles.js';
-import { createSaveButton } from '../hud/saveButton.js';
+import { createMenuButton } from '../hud/menuButton.js';
 import { createTitleView } from '../hud/titleView.js';
 import { createAutosave } from './autosave.js';
 import { createBackup } from './backup.js';
@@ -10,7 +10,7 @@ import { createGameSession } from './gameSession.js';
 import { createIndexedDbStorage } from './indexedDbStorage.js';
 import { createSaveCodec } from './saveCodec.js';
 import { createSaveMenu } from './saveMenu.js';
-import { STATUS_LABELS } from './saveMessages.js';
+import { labelMenu } from './saveMessages.js';
 import { createSlotPicker } from './slotPicker.js';
 import { createSlotShelf } from './slotShelf.js';
 import { createTitleMenu } from './titleMenu.js';
@@ -49,10 +49,7 @@ export const createSaves = ({ store, page, dialog, onRestart, onLeave }) => {
     onRestart,
     onLeave,
   });
-  const button = createSaveButton(page.document.querySelector('#save'), {
-    labels: STATUS_LABELS,
-    onPress: menu.open,
-  });
+  const button = createMenuButton(page.document.querySelector('#menu-button'), labelMenu);
   const stopWatching = saveWhenLeaving(page, autosave.leave);
 
   autosave.onStatus(button.render);
@@ -60,6 +57,7 @@ export const createSaves = ({ store, page, dialog, onRestart, onLeave }) => {
 
   return {
     chooseTrip: title.chooseTrip,
+    openMenu: menu.open,
     leaveGame: menu.leaveGame,
     isPlaying: () => session.isPlaying,
     stop() {

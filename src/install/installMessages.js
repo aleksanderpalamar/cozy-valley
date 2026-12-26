@@ -3,7 +3,7 @@ import { InstallGuide } from './installGuide.js';
 const TITLE = 'Instalar Cozy Valley';
 const OPTIONS = Object.freeze([{ choice: 'close', label: 'Entendi' }]);
 const SEPARATE_SAVES =
-  'O aplicativo guarda as partidas separado do navegador. Para levar uma, exporte um backup em Salvar, dentro do jogo, e importe no aplicativo.';
+  'O aplicativo guarda as partidas separado do navegador. Para levar uma, exporte um backup em Menu → Salvar, dentro do jogo, e importe no aplicativo.';
 
 const describeGuide = (...paragraphs) =>
   Object.freeze({ title: TITLE, text: paragraphs.join('\n\n'), options: OPTIONS });

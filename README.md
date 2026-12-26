@@ -40,7 +40,7 @@ Tudo pode ser jogado só com toque, em pé ou deitado.
 | Botão pequeno | Usa a ferramenta quando há algo para interagir por perto, ou desiste da construção e da pesca |
 | Toque no mapa | Age no que está ao alcance, como uma porta, um morador, um animal ou o tile ao lado |
 | Barra rápida | Escolhe o item |
-| Mochila, Salvar e Menu | Abrem cada tela; listas longas rolam com o dedo |
+| Mochila e Menu | Abrem cada tela; listas longas rolam com o dedo |
 
 Durante uma construção, ande ou toque nos lados da personagem para mudar o lugar da prévia.
 
@@ -52,7 +52,7 @@ Em **Novo jogo**, depois de escolher o slot, você dá um nome a quem herda a fa
 
 O tipo muda só o corpo desenhado em todas as poses. Os pronomes (ele/dele, ela/dela, elu/delu, personalizados ou não informados) definem a concordância das falas; na opção personalizada você escreve o pronome e a posse e escolhe o tratamento. Com elu/delu, ou sem pronomes informados, as falas usam construções neutras, e sem pronomes os moradores usam o nome. Uma escolha nunca altera nem sugere a outra, e nenhuma muda habilidades, reputação, preços ou missões.
 
-Cada morador só sabe o que você contou a ele. Na apresentação você diz o nome e, se quiser, os pronomes; depois, **Falar sobre mim** permite contar os pronomes ou a identidade a quem você escolher. A página **Quem me conhece**, no caderno da casa, mostra o que cada um sabe. Em **Salvar → Sua personagem** dá para rever nome, aparência, identidade e pronomes sem mexer no progresso: quem já sabia passa a usar a mudança, e o que deixa de ser informado é esquecido por todos.
+Cada morador só sabe o que você contou a ele. Na apresentação você diz o nome e, se quiser, os pronomes; depois, **Falar sobre mim** permite contar os pronomes ou a identidade a quem você escolher. A página **Quem me conhece**, no caderno da casa, mostra o que cada um sabe. Em **Menu → Salvar → Sua personagem** dá para rever nome, aparência, identidade e pronomes sem mexer no progresso: quem já sabia passa a usar a mudança, e o que deixa de ser informado é esquecido por todos.
 
 Todo cabelo, cor e acessório serve para os dois tipos; o Tipo B só começa com outro penteado, até você escolher o seu. As outras escolhas são visuais, e todas ficam guardadas em cada partida. Os moradores usam o nome nas conversas. Partidas antigas continuam de onde pararam, com o mesmo nome, a mesma roupinha, o mesmo cachecol e a mesma folhinha; a cor da antiga pelagem vira a cor de cabelo mais parecida. Elas ficam no Tipo A, que mantém o desenho, e com a identidade e os pronomes não informados. Quem já tinha escolhido uma identidade continua com ela; os pronomes começam não informados, porque o jogo não os deduz.
 
@@ -371,7 +371,7 @@ O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes.
 
 Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil e regador ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
-O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
+Em **Menu → Salvar** dá para ver o último save, salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Se algo impedir o salvamento, o botão **Menu** avisa. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
 - **Cópia anterior**: se o save atual estiver danificado, o jogo oferece continuar do anterior e guarda o original para você baixar.
 - **Partida inconsistente**: se algo der errado durante o jogo, ele avisa e não grava por cima do último save bom.
