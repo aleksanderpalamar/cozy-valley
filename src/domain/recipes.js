@@ -1,6 +1,8 @@
 import { ItemId } from './items.js';
 
 export const RecipeId = Object.freeze({
+  HOE: 'hoe',
+  WATERING_CAN: 'watering-can',
   AXE: 'axe',
   PICKAXE: 'pickaxe',
   FISHING_ROD: 'fishing-rod',
@@ -29,6 +31,20 @@ const recipe = (section, product, ...ingredients) =>
 const { TOOLS, MATERIALS, ANIMALS, KITCHEN } = RecipeSection;
 
 export const RECIPES = Object.freeze({
+  [RecipeId.HOE]: recipe(
+    TOOLS,
+    items(ItemId.HOE, 1),
+    items(ItemId.STICK, 3),
+    items(ItemId.STONE, 2),
+    items(ItemId.FIBER, 2),
+  ),
+  [RecipeId.WATERING_CAN]: recipe(
+    TOOLS,
+    items(ItemId.WATERING_CAN, 1),
+    items(ItemId.STICK, 4),
+    items(ItemId.STONE, 2),
+    items(ItemId.ROPE, 1),
+  ),
   [RecipeId.AXE]: recipe(
     TOOLS,
     items(ItemId.AXE, 1),

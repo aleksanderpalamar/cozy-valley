@@ -23,8 +23,9 @@ import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
 import { isStory } from './storySchema.js';
-import { areWilds, areWildsCoherent } from './wildsSchema.js';
 import { isCount, isDuration, isInside, isKnown, isRecord, isSlotList } from './schemaChecks.js';
+import { areToolsCoherent } from './toolsSchema.js';
+import { areWilds, areWildsCoherent } from './wildsSchema.js';
 
 const isCrop = (crop) =>
   crop === null || (isRecord(crop) && isKnown(CropId, crop.cropId) && isDuration(crop.growthMs));
@@ -100,6 +101,7 @@ const SECTION_CHECKS = Object.freeze({
   climate: ({ climate }) => isClimate(climate),
   location: ({ location }) => isLocation(location),
   inventory: ({ inventory }) => isSlotList(inventory, INVENTORY_CAPACITY),
+  lastToolId: ({ lastToolId }) => isCount(lastToolId),
   selectedSlot: ({ selectedSlot }) => isBelow(selectedSlot, HOTBAR_SIZE),
   bagLevel: ({ bagLevel }) => isBelow(bagLevel, BAG_CAPACITIES.length),
   homeChest: ({ homeChest }) => isSlotList(homeChest, HOME_CHEST.slots),
@@ -123,6 +125,7 @@ const COHERENCE_CHECKS = Object.freeze({
   progress: isProgressCoherent,
   seasons: areSeasonsCoherent,
   terrain: areWildsCoherent,
+  tools: areToolsCoherent,
   privacy: areConfidencesCoherent,
 });
 const NOT_A_SAVE = Object.freeze(['format']);

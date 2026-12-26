@@ -4,6 +4,7 @@ import { seasonOf } from '../domain/time/calendar.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { Gesture } from '../player/gestures.js';
+import { notifyWear } from '../tools/notifyWear.js';
 import { createActionEffects } from './actionEffects.js';
 import { describePlanting } from './describeSeed.js';
 import { createFarmingSession } from './farmingSession.js';
@@ -34,6 +35,7 @@ const createPresenter = (scene, { map, attire, player, hotbar, announcer, store 
       }
       if (!result.harvested) {
         announcer.clear();
+        notifyWear(announcer, result.wear);
         return;
       }
       announcer.announce(`+1 ${ITEM_CATALOG[result.harvested].name}`, MESSAGE_DURATION_MS);

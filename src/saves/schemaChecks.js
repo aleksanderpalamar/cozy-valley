@@ -1,6 +1,7 @@
 import { stackLimitOf } from '../domain/inventory.js';
 import { ItemId } from '../domain/items.js';
 import { CONTAINERS, isContainer } from '../domain/waterContainers.js';
+import { isToolRecord } from './toolsSchema.js';
 
 export const isRecord = (value) =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -22,7 +23,8 @@ const isSlot = (slot) =>
     isCount(slot.quantity) &&
     slot.quantity > 0 &&
     slot.quantity <= stackLimitOf(slot.itemId) &&
-    isWater(slot));
+    isWater(slot) &&
+    isToolRecord(slot));
 
 export const isSlotList = (slots, capacity) =>
   Array.isArray(slots) && slots.length === capacity && slots.every(isSlot);

@@ -224,11 +224,26 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 
 ## Coleta e fabricação
 
-- Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar o primeiro machado, a primeira picareta e a vara. O Bento também vende as três.
+- Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar a enxada, o regador, o machado, a picareta e a vara. O Bento também vende as cinco.
 - O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
 - Na fazenda, árvores, pedras e arbustos retirados não voltam, e o lugar deles vira terra cultivável. As cercas da horta inicial devolvem a tábua inteira, para você montar outra horta onde quiser. Fora da fazenda, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
 - Os cantinhos do bosque e da vila dão uma coisa em cada estação: flor-de-mel, mirtilo-do-vale, cogumelo-dourado e pinhão.
 - Receitas ficam em **Mochila → Fabricar**. Faltando material, espaço ou fôlego para carregar, nada é consumido.
+
+### Durabilidade das ferramentas
+
+| Ferramenta | Usos | O que gasta um uso | Na loja |
+| --- | --- | --- | --- |
+| Enxada | 200 | Arar um canteiro ou tirar mato | 50 |
+| Regador | 300 | Regar um canteiro seco | 60 |
+| Machado | 150 | Cada golpe em árvore, moita, cerca ou construção | 90 |
+| Picareta | 150 | Cada golpe em pedra ou minério, ou desfazer um canteiro | 110 |
+| Vara de pesca | 80 | Cada peixe fisgado e disputado até o fim, venha ele ou não | 70 |
+
+- Só uma ação que deu certo gasta. Prévia, alvo errado, cansaço, mochila cheia, colheita à mão, linha recolhida, tempo e baú não gastam nada.
+- A barrinha do ícone mostra a conservação: lisa (bem conservada), listrada (abaixo de 50%) e com `!` (15% ou menos). A mochila mostra os números. O aviso de desgaste aparece uma vez, ao chegar a 15%.
+- No último uso, a ação termina, o que ela rendeu vai para a mochila e a ferramenta deixa de existir. Não há conserto: fabrique ou compre outra. Dá para carregar mais de uma igual, e cada uma tem o seu desgaste.
+- Cada ferramenta ocupa um espaço e nunca se empilha. Ao abrir uma partida antiga, todas começam inteiras e as pilhas do baú se separam. Se não houver nenhum espaço livre, as que sobrarem voltam em moedas, pelo preço da loja.
 
 ## Construção e animais
 
@@ -240,6 +255,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 ### Ampliar o catálogo
 
 - `src/domain/recipes.js`: receitas.
+- `src/domain/durabilityConfig.js`: usos e desgaste de cada ferramenta e os limites dos avisos.
 - `src/domain/structures.js`: construções, custos e tamanho.
 - `src/domain/livestock.js`: espécies, o que produzem e onde moram.
 - `src/domain/fish.js`: peixes, onde vivem, em que período, estação e tempo, e a dificuldade.
@@ -382,6 +398,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/exploration`: pontos de interesse, coletas e caderno.
 - `src/bag`: mochila, baú, fabricação e escolha da construção.
 - `src/fishing`, `src/harvesting`, `src/building`, `src/homestead`: pesca, coleta com ferramentas, posicionamento de construções e animais.
+- `src/tools`: textos de conservação, desgaste e quebra das ferramentas.
 - `src/domain/climate`: sorteio do tempo por estação, previsão, abrigo e efeito na terra e no corpo.
 - `src/domain/time`: relógio, calendário, períodos, luz do dia e passagem do tempo por todos os sistemas.
 - `src/time`: cronômetro real que move o relógio e respeita as pausas.

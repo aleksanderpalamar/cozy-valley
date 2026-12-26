@@ -1,3 +1,4 @@
+import { issueTools } from '../../src/domain/durability.js';
 import { createGameState } from '../../src/domain/gameState.js';
 import { addItems } from '../../src/domain/inventory.js';
 import { resolveLand } from '../../src/domain/land.js';
@@ -11,7 +12,7 @@ export const createStockedStore = (stacks = [], changes = {}) => {
   const state = createGameState();
   const items = stacks.map(([itemId, quantity]) => ({ itemId, quantity }));
   const { inventory } = addItems(state.inventory, items);
-  return createGameStore({ ...state, inventory, ...changes });
+  return createGameStore({ ...state, ...issueTools(inventory, state.lastToolId), ...changes });
 };
 
 export const holdItem = (store, itemId) =>

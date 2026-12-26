@@ -1,4 +1,6 @@
-export const SAVE_VERSION = 15;
+import { addDurability } from './toolMigration.js';
+
+export const SAVE_VERSION = 16;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -157,4 +159,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   12: addConfidences,
   13: markPrologueDone,
   14: addWilds,
+  15: addDurability,
 });

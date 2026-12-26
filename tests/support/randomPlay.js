@@ -36,6 +36,7 @@ import { StructureKind } from '../../src/domain/structures.js';
 import { advanceClock } from '../../src/domain/time/clock.js';
 import { passTime } from '../../src/domain/time/passTime.js';
 import { GAME_HOUR } from '../../src/domain/time/timeConfig.js';
+import { wearTool } from '../../src/domain/toolUse.js';
 import { fillContainer } from '../../src/domain/waterActions.js';
 
 const DISCLOSED_AT_ONCE = PRONOUN_KINDS.filter((kind) => kind !== PronounKind.CUSTOM);
@@ -93,6 +94,12 @@ export const OPERATIONS = Object.freeze({
   farm,
   store,
   chop,
+  wear: (state, { index }) => {
+    let worn = state;
+    const slot = index(24);
+    for (let use = index(120); use >= 0; use -= 1) worn = wearTool(worn, slot).state;
+    return worn === state ? { ok: false } : done(worn);
+  },
   consume: (state, { index }) => consumeAt(state, index(24)),
   fillContainer,
   build: (state, { any, tile }) =>

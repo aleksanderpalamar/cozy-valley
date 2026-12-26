@@ -78,13 +78,17 @@ test('o Bento só entrega a galinha quando há vaga no galinheiro', () => {
   assert.match(shop.text(), /galinheiro/);
 });
 
-test('a mesma ferramenta não é vendida duas vezes', () => {
+test('dá para comprar uma ferramenta reserva, e o cantil só uma vez', () => {
   const store = createStockedStore([], { clock: { day: 1, minutes: atTime(10) } });
   const shop = openShop(store);
-  shop.pick(/^Machado/);
-  shop.pick(/^Machado/);
-  assert.equal(countItem(store.state.inventory, ItemId.AXE), 1);
-  assert.equal(store.state.economy.balance, 110);
+  shop.pick(/^Enxada/);
+  shop.pick(/^Enxada/);
+  assert.equal(countItem(store.state.inventory, ItemId.HOE), 3);
+  assert.equal(store.state.economy.balance, 100);
+  shop.pick(/^Cantil/);
+  shop.pick(/^Cantil/);
+  assert.equal(countItem(store.state.inventory, ItemId.CANTEEN), 1);
+  assert.equal(store.state.economy.balance, 55);
 });
 
 test('o bolo da Amora depende da sopa e de ter uma galinha', () => {

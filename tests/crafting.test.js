@@ -61,9 +61,9 @@ test('o espaço liberado pelos ingredientes conta para o produto', () => {
   assert.equal(result.state.inventory[0].itemId, ItemId.PLANK);
 });
 
-test('uma ferramenta que já está na mochila não é fabricada de novo', () => {
-  const state = bag(8, [ItemId.AXE, 1], ...ingredientsOf(RecipeId.AXE));
-  assert.equal(craft(state, RecipeId.AXE).reason, FailureReason.ALREADY_OWNED);
+test('o cantil que já está na mochila não é fabricado de novo', () => {
+  const state = bag(8, [ItemId.CANTEEN, 1], ...ingredientsOf(RecipeId.CANTEEN));
+  assert.equal(craft(state, RecipeId.CANTEEN).reason, FailureReason.ALREADY_OWNED);
 });
 
 test('receita desconhecida é recusada', () => {

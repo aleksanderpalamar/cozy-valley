@@ -7,6 +7,7 @@ import { withEffort } from '../domain/stamina.js';
 import { Effort } from '../domain/staminaConfig.js';
 import { STRUCTURES } from '../domain/structures.js';
 import { tileKey } from '../domain/tiles.js';
+import { withWear } from '../domain/toolUse.js';
 
 const TOOL_EFFORTS = Object.freeze({
   [ItemId.HOE]: Effort.TILL,
@@ -48,7 +49,8 @@ export const createHarvestSession = ({ regionId, landscape, store, showResult })
         damage = UNTOUCHED;
         return false;
       }
-      const result = withEffort(store.state, blow, TOOL_EFFORTS[blow.tool] ?? null);
+      const effort = withEffort(store.state, blow, TOOL_EFFORTS[blow.tool] ?? null);
+      const result = withWear(effort, store.state.selectedSlot);
       if (result.ok) {
         damage = result.remaining > 0 ? { key, strikes: strikes + 1 } : UNTOUCHED;
         store.update(result.state);

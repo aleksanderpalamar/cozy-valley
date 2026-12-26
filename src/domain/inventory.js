@@ -1,13 +1,19 @@
+import { createTool, isTool } from './durability.js';
 import { FailureReason, failure } from './failureReason.js';
 import { isContainer } from './waterContainers.js';
 
 export const MAX_STACK = 99;
 
-export const stackLimitOf = (itemId) => (isContainer(itemId) ? 1 : MAX_STACK);
+export const isStackable = (itemId) => !isContainer(itemId) && !isTool(itemId);
+
+export const stackLimitOf = (itemId) => (isStackable(itemId) ? MAX_STACK : 1);
 
 const isValidQuantity = (quantity) => Number.isInteger(quantity) && quantity > 0;
 
-const toSlot = (itemId, quantity) => (quantity > 0 ? { itemId, quantity } : null);
+const toSlot = (itemId, quantity) => {
+  if (quantity <= 0) return null;
+  return isTool(itemId) ? createTool(itemId) : { itemId, quantity };
+};
 
 const roomFor = (slot, itemId) => {
   const limit = stackLimitOf(itemId);

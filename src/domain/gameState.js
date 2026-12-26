@@ -2,6 +2,7 @@ import { createConfidences } from './acquaintance.js';
 import { createBonds } from './bonds.js';
 import { createClimate } from './climate/climate.js';
 import { createEconomy } from './commerce.js';
+import { createTool, issueTools } from './durability.js';
 import { createExploration } from './exploration.js';
 import { createHomestead } from './homestead.js';
 import { createInventory } from './inventory.js';
@@ -21,8 +22,8 @@ export const HOTBAR_SIZE = 12;
 export const INVENTORY_CAPACITY = 2 * HOTBAR_SIZE;
 
 const STARTING_ITEMS = Object.freeze([
-  Object.freeze({ itemId: ItemId.HOE, quantity: 1 }),
-  Object.freeze({ itemId: ItemId.WATERING_CAN, quantity: 1 }),
+  Object.freeze(createTool(ItemId.HOE)),
+  Object.freeze(createTool(ItemId.WATERING_CAN)),
   Object.freeze({ itemId: ItemId.TURNIP_SEEDS, quantity: 15 }),
   Object.freeze({ itemId: ItemId.PUMPKIN_SEEDS, quantity: 10 }),
 ]);
@@ -43,7 +44,7 @@ export const createGameState = ({
   clock: createClock(),
   ...createSeasons(createClock(), seed),
   plots: new Map(),
-  inventory: createInventory(INVENTORY_CAPACITY, STARTING_ITEMS),
+  ...issueTools(createInventory(INVENTORY_CAPACITY, STARTING_ITEMS), 0),
   selectedSlot: 0,
   bagLevel: 0,
   homeChest: createInventory(HOME_CHEST.slots),

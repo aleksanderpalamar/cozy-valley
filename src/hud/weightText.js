@@ -1,5 +1,6 @@
 import { weighStack } from '../domain/load.js';
 import { ITEM_WEIGHTS } from '../domain/itemWeights.js';
+import { describeCondition } from '../tools/toolMessages.js';
 import { CONTAINERS, isContainer, waterIn } from '../domain/waterContainers.js';
 
 const GRAMS_PER_KILO = 1_000;
@@ -17,5 +18,8 @@ const describeContent = (slot) =>
     ? `${waterIn(slot)} de ${CONTAINERS[slot.itemId].capacity} goles`
     : `${formatWeight(ITEM_WEIGHTS[slot.itemId])} cada`;
 
-export const describeWeight = (slot) =>
-  `${describeContent(slot)} · ${formatWeight(weighStack(slot))} no total`;
+export const describeWeight = (slot) => {
+  const condition = describeCondition(slot);
+  if (condition !== null) return `${formatWeight(weighStack(slot))} · Durabilidade ${condition}`;
+  return `${describeContent(slot)} · ${formatWeight(weighStack(slot))} no total`;
+};

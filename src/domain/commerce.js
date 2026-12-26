@@ -1,4 +1,5 @@
 import { FULL_PACE, findCropOf } from './crops.js';
+import { issueTools } from './durability.js';
 import { FailureReason, failure } from './failureReason.js';
 import { removeItem } from './inventory.js';
 import { ItemId } from './items.js';
@@ -15,6 +16,8 @@ export const createEconomy = () => ({
     [ItemId.RADISH_SEEDS]: 6,
     [ItemId.TURNIP_SEEDS]: 10,
     [ItemId.PUMPKIN_SEEDS]: 25,
+    [ItemId.HOE]: 50,
+    [ItemId.WATERING_CAN]: 60,
     [ItemId.FISHING_ROD]: 70,
     [ItemId.AXE]: 90,
     [ItemId.PICKAXE]: 110,
@@ -74,7 +77,11 @@ export const earnCoins = (economy, coins) => ({
 const settle = (state, inventory, price, coins) => ({
   ok: true,
   price,
-  state: { ...state, inventory, economy: earnCoins(state.economy, coins) },
+  state: {
+    ...state,
+    ...issueTools(inventory, state.lastToolId),
+    economy: earnCoins(state.economy, coins),
+  },
 });
 
 export const isOffered = (state, itemId) => {

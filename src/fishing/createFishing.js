@@ -4,6 +4,7 @@ import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { liftProduce } from '../farming/actionEffects.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { Gesture } from '../player/gestures.js';
+import { notifyWear } from '../tools/notifyWear.js';
 import { createFishingSession } from './fishingSession.js';
 import { createFishingView } from './fishingView.js';
 
@@ -32,10 +33,11 @@ export const createFishing = (scene, { regionId, landscape, store, player, annou
         liftProduce(scene, x, y - 14, itemId);
         announce(`Você pescou: ${ITEM_CATALOG[itemId].name}!`);
       },
-      showEnd(phase) {
+      showEnd(phase, wear) {
         view.hide();
         player.relax();
         if (END_MESSAGES[phase]) announce(END_MESSAGES[phase]);
+        notifyWear(announcer, wear);
       },
     },
   });

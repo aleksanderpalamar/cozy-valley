@@ -8,7 +8,8 @@ import { SLOT_LABELS } from './hotbar.js';
 import { createLoadMeter } from './loadMeter.js';
 import { createOptionList } from './optionList.js';
 import { onTap } from './press.js';
-import { createSlotContent, describeSlot } from './slotContent.js';
+import { createSlotContent } from './slotContent.js';
+import { describeSlot } from './slotText.js';
 import { describeWeight, formatWeight } from './weightText.js';
 
 const TABS = Object.freeze([

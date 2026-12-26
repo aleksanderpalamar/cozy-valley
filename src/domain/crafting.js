@@ -1,3 +1,4 @@
+import { issueTools } from './durability.js';
 import { FailureReason, failure } from './failureReason.js';
 import { countItem, removeItems } from './inventory.js';
 import { pickUp } from './load.js';
@@ -25,7 +26,7 @@ export const craft = (state, recipeId) => {
   if (!removal.ok) return removal;
   const addition = pickUp(state, [product], removal.inventory);
   if (!addition.ok) return addition;
-  return { ok: true, product, state: { ...state, inventory: addition.inventory } };
+  return { ok: true, product, state: { ...state, ...issueTools(addition.inventory, state.lastToolId) } };
 };
 
 export const canMake = (state, recipeId) => craft(state, recipeId).ok;

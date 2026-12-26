@@ -1,7 +1,8 @@
 import { HOTBAR_SIZE } from '../domain/gameState.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createInstantButton, createElement } from './elements.js';
-import { createSlotContent, describeSlot } from './slotContent.js';
+import { createSlotContent } from './slotContent.js';
+import { describeSlot } from './slotText.js';
 
 export const SLOT_LABELS = Object.freeze(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=']);
 

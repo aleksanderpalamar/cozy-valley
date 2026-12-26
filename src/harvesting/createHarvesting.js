@@ -2,6 +2,7 @@ import { isWeed } from '../domain/wilds.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { Gesture } from '../player/gestures.js';
+import { notifyWear } from '../tools/notifyWear.js';
 import { createHarvestEffects } from './harvestEffects.js';
 import { createHarvestSession } from './harvestSession.js';
 import { noteAboutWeeds } from './weedNotes.js';
@@ -43,6 +44,7 @@ export const createHarvesting = (scene, { regionId, landscape, store, player, an
         effects.play(result, target);
       }
       announcer.announce(describeResult(result, store.state.clock.day), durationOf(result));
+      notifyWear(announcer, result.wear);
     },
   });
   return { use: () => session.use(player.target) };

@@ -11,6 +11,7 @@ import { Effort } from '../domain/staminaConfig.js';
 import { Terrain } from '../domain/terrain.js';
 import { isSameTile } from '../domain/tiles.js';
 import { seasonOf } from '../domain/time/calendar.js';
+import { withWear } from '../domain/toolUse.js';
 import { isWeed } from '../domain/wilds.js';
 import { createGameStore } from '../gameStore.js';
 
@@ -19,6 +20,8 @@ const ACTION_EFFORTS = Object.freeze({
   [FarmAction.LEVEL]: Effort.TILL,
   [FarmAction.WATER]: Effort.WATER,
 });
+
+const WEARING_ACTIONS = Object.freeze([FarmAction.TILL, FarmAction.LEVEL, FarmAction.WATER]);
 
 export const createFarmingSession = ({
   regionId = PROPERTY_ID,
@@ -41,6 +44,12 @@ export const createFarmingSession = ({
     const { state } = store;
     const result = workLand(state, { itemId: selectedItemOf(state), target, isTillable });
     return withEffort(state, result, ACTION_EFFORTS[result.action] ?? null);
+  };
+
+  const work = (target) => {
+    const result = attempt(target);
+    if (!WEARING_ACTIONS.includes(result.action)) return result;
+    return withWear(result, store.state.selectedSlot);
   };
 
   const findWeed = (target) =>
@@ -81,7 +90,7 @@ export const createFarmingSession = ({
       if (slot >= 0 && slot < HOTBAR_SIZE) store.update({ selectedSlot: slot });
     },
     use(target) {
-      const result = attempt(target);
+      const result = work(target);
       if (result.ok) store.update(result.state);
       presenter.showResult(result, target);
     },

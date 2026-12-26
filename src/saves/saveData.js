@@ -39,6 +39,7 @@ const PLAIN_FIELDS = Object.freeze([
   'climate',
   'location',
   'inventory',
+  'lastToolId',
   'selectedSlot',
   'bagLevel',
   'homeChest',

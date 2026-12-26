@@ -1,9 +1,11 @@
+import { findToolSlot } from '../domain/durability.js';
 import { FailureReason } from '../domain/failureReason.js';
 import { findHabitat, readMoment } from '../domain/fish.js';
 import {
   FishingPhase,
   advanceFishing,
   castLine,
+  hasFought,
   isFishingOver,
   pullLine,
 } from '../domain/fishing.js';
@@ -12,6 +14,7 @@ import { pickUp } from '../domain/load.js';
 import { selectedItemOf } from '../domain/selection.js';
 import { exert } from '../domain/stamina.js';
 import { Effort } from '../domain/staminaConfig.js';
+import { wearTool } from '../domain/toolUse.js';
 
 const ignore = () => {};
 
@@ -24,20 +27,37 @@ export const createFishingSession = ({
 }) => {
   let line = null;
   let target = null;
+  let rodId = null;
 
   const reel = (itemId) => pickUp(store.state, [{ itemId, quantity: 1 }]);
 
-  const finish = ({ phase, fishId }) => {
-    line = null;
-    presenter.showEnd(phase);
-    if (phase !== FishingPhase.CAUGHT) return;
+  const wearRod = (state) => wearTool(state, findToolSlot(state.inventory, rodId));
+
+  const land = (fishId) => {
     const addition = reel(fishId);
-    if (!addition.ok) {
-      presenter.showFailure(addition.reason);
+    const { state, wear } = wearRod({
+      ...store.state,
+      ...(addition.ok && { inventory: addition.inventory }),
+    });
+    store.update(state);
+    presenter.showEnd(FishingPhase.CAUGHT, wear);
+    if (addition.ok) presenter.showCatch(fishId);
+    else presenter.showFailure(addition.reason);
+  };
+
+  const finish = (ended) => {
+    line = null;
+    if (ended.phase === FishingPhase.CAUGHT) {
+      land(ended.fishId);
       return;
     }
-    store.update({ inventory: addition.inventory });
-    presenter.showCatch(fishId);
+    if (!hasFought(ended)) {
+      presenter.showEnd(ended.phase, null);
+      return;
+    }
+    const { state, wear } = wearRod(store.state);
+    store.update(state);
+    presenter.showEnd(ended.phase, wear);
   };
 
   const follow = (next) => {
@@ -69,6 +89,7 @@ export const createFishingSession = ({
       }
       store.update({ stamina: effort.state.stamina, needs: effort.state.needs });
       target = tile;
+      rodId = store.state.inventory[store.state.selectedSlot].toolId;
       line = cast;
       return true;
     },

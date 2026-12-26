@@ -21,6 +21,8 @@ const FINAL_PHASES = Object.freeze([CAUGHT, ESCAPED, RETRIEVED]);
 
 export const isFishingOver = ({ phase }) => FINAL_PHASES.includes(phase);
 
+export const hasFought = ({ phase, hits }) => hits !== undefined && phase !== RETRIEVED;
+
 export const castLine = (habitat, moment, random) => ({
   phase: CASTING,
   fishId: chooseFish(habitat, moment, random),
