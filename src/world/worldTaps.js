@@ -1,43 +1,21 @@
 import Phaser from 'phaser';
-import { TapKind, resolveTap } from '../domain/tapTarget.js';
+import { createMapPress, isMapPress } from './mapPress.js';
 
 const MESSAGE_DURATION_MS = 2200;
 const TOO_FAR_MESSAGE = 'Chegue mais perto para alcançar.';
 
 export const bindWorldTaps = (scene, { player, landscape, gameplay, interactions, announcer }) => {
-  const { building, tools, isBusy } = gameplay;
-
-  const useTile = (direction) => {
-    if (direction !== null) player.face(direction);
-    if (building.isActive()) return undefined;
-    const water = interactions.findWater();
-    return water ? interactions.perform(water) : tools.use();
-  };
-
-  const perform = (tap) => {
-    switch (tap?.kind) {
-      case TapKind.INTERACT:
-        return interactions.perform(tap.interaction);
-      case TapKind.TILE:
-        return useTile(tap.direction);
-      case TapKind.TOO_FAR:
-        return announcer.announce(TOO_FAR_MESSAGE, MESSAGE_DURATION_MS);
-      default:
-        return undefined;
-    }
-  };
+  const press = createMapPress({
+    player,
+    gameplay,
+    interactions,
+    listProps: () => landscape.current.props,
+    showTooFar: () => announcer.announce(TOO_FAR_MESSAGE, MESSAGE_DURATION_MS),
+  });
 
   scene.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer, touchedObjects) => {
-    if (!pointer.wasTouch || touchedObjects.length > 0 || isBusy()) return;
+    if (!isMapPress(pointer) || touchedObjects.length > 0) return;
     const { x, y } = scene.cameras.main.getWorldPoint(pointer.x, pointer.y);
-    perform(
-      resolveTap({
-        point: { x, y },
-        position: player.position,
-        tile: player.tile,
-        places: building.isActive() ? {} : interactions.listPlaces(),
-        props: landscape.current.props,
-      }),
-    );
+    press({ point: { x, y }, isTouch: pointer.wasTouch });
   });
 };

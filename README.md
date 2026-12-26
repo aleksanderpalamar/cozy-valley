@@ -27,6 +27,7 @@ Node.js 22.12 ou superior.
 | Q | Troca de página na mochila |
 | J (ou o botão Diário) | Abre e fecha o diário de descobertas |
 | C | Come ou bebe o item escolhido na mochila |
+| Clique no mapa | Usa a ferramenta ou o item da mão no tile ao lado, ou age na porta, no animal ou no objeto que estiver ao alcance. Na pesca, puxa a linha. Na construção, muda o lugar da prévia; clicar nela constrói |
 | Clique em um morador | Conversa, se você estiver perto |
 | W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos, na loja e na mochila |
 

@@ -58,7 +58,7 @@ const findTrunk = (tile, playerTile, props) =>
       tile.row >= row - CROWN.height,
   ) ?? null;
 
-const toTile = ({ x, y }) => ({
+export const toTile = ({ x, y }) => ({
   column: Math.floor(x / TILE_SIZE),
   row: Math.floor(y / TILE_SIZE),
 });
