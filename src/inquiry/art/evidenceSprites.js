@@ -48,7 +48,10 @@ const REEDS = [[SketchId.LONG_REED, 2], [SketchId.MIDDLE_REED, 9], [SketchId.SHO
 );
 const PAPER_BOX = sprite('..wwwwww...', '.wpppppnn..', 'dddddddddd.', 'dbbbbbbbbd.', 'dboooooobd.', 'dbbbbbbbbd.', 'dddddddddd.');
 const FOLDER = sprite('..wwwwwwww..', '.wwewwwewww.', 'rwewewwwewwr', 'rwwwwwewwwwr', 'rrrrrrrrrrrr', '.dd......dd.', '.dd......dd.');
-const TILE_AND_NOTE = sprite('....wwww...', '..rrrwpwr..', '.roooooooor', 'rooooooooor', '.gg.ggg.gg.');
+const FOLDED_PAPER = sprite(
+  'wwwwwwwp...', 'wwwwwwwpy..', 'waaaawwpyy.', 'wwwwwwwpppp', 'waaaaaaaaww', 'wwwwwwwwwww',
+  'yyyyyyyyyyy', 'ppppppppppp', 'paaaaaaaapp', 'ppppppppppp', 'paaaaaapppp', 'ppppppppppp',
+);
 const CRATE = sprite('.....ww.....', '.....ww..y..', 'dddddddddddd', 'dbbbbbbbbbbd', 'dddddddddddd', 'dbbbbbbbbbbd', 'dddddddddddd', 'd..........d');
 
 export const EVIDENCE_SPRITES = Object.freeze({
@@ -63,7 +66,7 @@ export const EVIDENCE_SPRITES = Object.freeze({
   [EvidenceId.DOOR_STONE]: DOOR_SLAB,
   [EvidenceId.SEAT_STONE]: SEAT,
   [EvidenceId.TRACING_SHEET]: FOLDER,
-  [EvidenceId.FOLDED_NOTE]: TILE_AND_NOTE,
+  [EvidenceId.FOLDED_NOTE]: FOLDED_PAPER,
   [EvidenceId.HOME_STONE]: ROW_STONE,
   [`${CaseId.WIND}-trace`]: CRATE,
   [`${CaseId.RIVER}-trace`]: REEDS,

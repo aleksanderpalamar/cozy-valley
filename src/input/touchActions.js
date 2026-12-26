@@ -57,7 +57,7 @@ const nameUse = ({ itemId, isRipe, isOvergrown }) => {
 const describeTool = (action, context) =>
   button(action, nameUse(context), { itemId: context.itemId });
 
-const labelInteraction = ({ kind, label, isRestful, isRefill }) => {
+const labelInteraction = ({ kind, label, isRestful, isRefill, isTakeable }) => {
   switch (kind) {
     case InteractionKind.TALK:
       return 'Conversar';
@@ -72,7 +72,7 @@ const labelInteraction = ({ kind, label, isRestful, isRefill }) => {
     case InteractionKind.MENU:
       return 'Cardápio';
     case InteractionKind.SIGN:
-      return 'Observar';
+      return isTakeable ? 'Pegar' : 'Observar';
     case InteractionKind.WATER:
       return isRefill ? 'Encher' : 'Água';
     default:

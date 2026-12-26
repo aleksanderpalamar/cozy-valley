@@ -399,7 +399,7 @@ Fontes, conteúdo dos encontros e como acrescentar uma lenda: [docs/lendas.md](d
 
 O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte ou um sinal riscado numa pedra bastam para começar. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
 
-- **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido.
+- **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido. O papel do avô você pega: ele sai do chão e fica guardado no diário.
 - **Diário (J)**: cinco partes, com busca e filtros: investigações, pistas, relatos, conhecimentos e as suas anotações. Ler e escrever nele pausa o relógio, a fome e a sede.
 - **Anotações**: escreva o que quiser, marque como observação ou hipótese e junte símbolos, pistas, lugares, horas e páginas. O diário não diz se uma hipótese está certa. São até 80 anotações, de 1.200 caracteres cada, guardadas no save.
 - **Perguntas**: errar não custa nada, e dá para mudar de ideia quantas vezes quiser. Há até três dicas por pergunta, só quando você pede.

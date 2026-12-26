@@ -75,9 +75,10 @@ export const STONE_EVIDENCE = Object.freeze({
   }),
   [EvidenceId.FOLDED_NOTE]: seen(STONES, RegionId.FARM, [25, 10], {
     title: 'Papel dobrado',
-    caption: 'Um papel dobrado aparece embaixo de uma telha.',
+    isTakeable: true,
+    caption: 'Um papel dobrado aparece no meio da terra.',
     text: 'A letra é do seu avô: “A beira do lago tem 24 passos, em linha reta. Havia uma lanterna a cada 6 passos, e uma em cada ponta. Deixei meu recado na pedra desse número, na fila do pasto de cima. Conte a partir do lado da casa.”',
-    context: 'Fazenda, embaixo de uma telha',
+    context: 'Fazenda, na terra da horta',
     relatedIds: [EvidenceId.LAKE_STONE, EvidenceId.HOME_STONE],
   }),
   [EvidenceId.HOME_STONE]: seen(STONES, RegionId.FARM, HOME_STONE_TILE, {

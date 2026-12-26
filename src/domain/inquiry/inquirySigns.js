@@ -9,13 +9,14 @@ import { endingOf, isFinished, isNoted } from './inquiry.js';
 
 const MIDDLE = 0.5;
 
-const toSign = (signKind, signId, { label, text, place, caption = null, isQuiet = true }) => ({
+const toSign = (signKind, signId, { label, text, place, caption = null, isQuiet = true, isTakeable = false }) => ({
   signKind,
   signId,
   label,
   text,
   caption,
   isQuiet,
+  isTakeable,
   manifestation: Manifestation.KEEPSAKE,
   answerId: null,
   column: place.column,
@@ -31,10 +32,14 @@ const isIn =
   ([, { place }]) =>
     place.regionId === regionId;
 
+const isInPlace = (state, [evidenceId, { caseId, when, isTakeable }]) => {
+  if (isFinished(state, caseId)) return false;
+  return isNoted(state, evidenceId) ? !isTakeable : isMet(state, when);
+};
+
 const listEvidenceSigns = (state, regionId) =>
   PLACED_EVIDENCE.filter(isIn(regionId))
-    .filter(([evidenceId, { caseId, when }]) =>
-      !isFinished(state, caseId) && (isNoted(state, evidenceId) || isMet(state, when)))
+    .filter((placed) => isInPlace(state, placed))
     .map(([evidenceId, evidence]) => {
       const isKnown = isNoted(state, evidenceId);
       return toSign(SignKind.EVIDENCE, evidenceId, {

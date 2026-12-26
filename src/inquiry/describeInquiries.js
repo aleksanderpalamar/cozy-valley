@@ -2,7 +2,11 @@ import { CASES } from '../domain/lore/inquiries/cases.js';
 import { EVIDENCE } from '../domain/lore/inquiries/evidence.js';
 
 export const describeEvidence = (evidenceId, { isFirst }) => {
-  const { title, caseId } = EVIDENCE[evidenceId];
+  const { title, caseId, isTakeable } = EVIDENCE[evidenceId];
+  if (isTakeable) {
+    const kept = `${title} guardado no diário`;
+    return isFirst ? `${kept}. Nova investigação: ${CASES[caseId].title}` : kept;
+  }
   return isFirst
     ? `Nova investigação no diário: ${CASES[caseId].title}`
     : `Pista anotada no diário: ${title}`;

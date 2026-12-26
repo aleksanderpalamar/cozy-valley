@@ -81,6 +81,15 @@ test('uma pista perdida continua lá no dia seguinte, e as vistas podem ser revi
   assert.deepEqual([ribbon.caption, ribbon.isQuiet], [null, true]);
 });
 
+test('o papel do avô sai do chão quando é pego e continua valendo como pista', () => {
+  const before = findInquirySigns(everyone(), RegionId.FARM).find(({ signId }) => signId === EvidenceId.FOLDED_NOTE);
+  assert.equal(before.isTakeable, true);
+  const taken = noteEvidence(everyone(), EvidenceId.FOLDED_NOTE);
+  assert.ok(!signIds(taken, RegionId.FARM).includes(EvidenceId.FOLDED_NOTE));
+  assert.ok(hasEvidence(taken, EvidenceId.FOLDED_NOTE));
+  assert.ok(signIds(taken, RegionId.FARM).includes(EvidenceId.HOME_STONE));
+});
+
 test('a pedra do recado não se destaca das outras da fila', () => {
   const row = findInquirySigns(everyone(), RegionId.FARM).filter(({ label }) => label === 'Pedra da fila');
   assert.equal(row.length, 7);

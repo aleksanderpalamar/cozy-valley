@@ -3,7 +3,9 @@ import { SignKind } from '../domain/legends/signKinds.js';
 import { EVIDENCE } from '../domain/lore/inquiries/evidence.js';
 import { createPanelSession } from '../hud/panelSession.js';
 
-const CLOSE = Object.freeze({ label: 'Seguir caminho', action: Object.freeze({ type: 'close' }) });
+const closing = (label) => Object.freeze({ label, action: Object.freeze({ type: 'close' }) });
+const CLOSE = closing('Seguir caminho');
+const KEEP = closing('Guardar no diário');
 
 export const createInquirySession = ({ store, presenter }) => {
   const dialog = createPanelSession({
@@ -25,8 +27,8 @@ export const createInquirySession = ({ store, presenter }) => {
     choose,
     confirm,
     navigate,
-    observe({ signKind, signId, label, text }) {
-      dialog.open({ label, text, options: [CLOSE] });
+    observe({ signKind, signId, label, text, isTakeable }) {
+      dialog.open({ label, text, options: [isTakeable ? KEEP : CLOSE] });
       if (signKind === SignKind.EVIDENCE) note(signId);
     },
   };

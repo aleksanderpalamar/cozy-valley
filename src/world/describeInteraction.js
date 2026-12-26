@@ -15,7 +15,7 @@ export const describeInteraction = (interaction) => {
     case InteractionKind.MENU:
       return interaction.label;
     case InteractionKind.SIGN:
-      return `Observar: ${interaction.label}`;
+      return `${interaction.isTakeable ? 'Pegar' : 'Observar'}: ${interaction.label}`;
     case InteractionKind.WATER:
       return `${interaction.isRefill ? 'Encher o regador' : 'Água'}: ${interaction.label}`;
     default:

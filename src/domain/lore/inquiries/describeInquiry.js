@@ -2,7 +2,7 @@ import { EvidenceOrigin, SourceKind } from '../../inquiry/inquiryIds.js';
 
 const NONE = Object.freeze([]);
 
-const evidence = ({ when = {}, sketches = NONE, relatedIds = NONE, isStack = false, isQuiet = false, ...details }) =>
+const evidence = ({ when = {}, sketches = NONE, relatedIds = NONE, isStack = false, isQuiet = false, isTakeable = false, ...details }) =>
   Object.freeze({
     ...details,
     when: Object.freeze(when),
@@ -10,6 +10,7 @@ const evidence = ({ when = {}, sketches = NONE, relatedIds = NONE, isStack = fal
     relatedIds: Object.freeze(relatedIds),
     isStack,
     isQuiet,
+    isTakeable,
   });
 
 const found = (origin) => (caseId, regionId, [column, row], details) =>
