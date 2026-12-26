@@ -1,33 +1,28 @@
 import { createPreference } from '../controls/preference.js';
+import { MAX_VOLUME, createVolumeSetting } from './volumeSetting.js';
 
-export const MAX_VOLUME = 10;
+export { MAX_VOLUME };
 
-const DEFAULT_VOLUME = 6;
 const Sound = Object.freeze({ ON: 'on', MUTED: 'muted' });
 
-const isVolume = (volume) => Number.isInteger(volume) && volume >= 0 && volume <= MAX_VOLUME;
-
 export const createMusicSettings = (openStorage) => {
-  const volumePreference = createPreference(openStorage, {
-    key: 'cozy-valley/music-volume',
-    values: Array.from({ length: MAX_VOLUME + 1 }, (_, volume) => String(volume)),
-    fallback: String(DEFAULT_VOLUME),
-  });
+  const setting = createVolumeSetting(openStorage, 'cozy-valley/music-volume');
   const soundPreference = createPreference(openStorage, {
     key: 'cozy-valley/music',
     values: Object.values(Sound),
     fallback: Sound.ON,
   });
   const listeners = new Set();
-  let volume = Number(volumePreference.read());
   let isMuted = soundPreference.read() === Sound.MUTED;
 
-  const readLevel = () => (isMuted ? 0 : (volume / MAX_VOLUME) ** 2);
+  const readLevel = () => (isMuted ? 0 : setting.level);
   const notify = () => listeners.forEach((listener) => listener(readLevel()));
+
+  setting.onChange(notify);
 
   return {
     get volume() {
-      return volume;
+      return setting.volume;
     },
     get isMuted() {
       return isMuted;
@@ -35,12 +30,7 @@ export const createMusicSettings = (openStorage) => {
     get level() {
       return readLevel();
     },
-    setVolume(next) {
-      if (!isVolume(next)) return;
-      volume = next;
-      volumePreference.write(String(next));
-      notify();
-    },
+    setVolume: setting.setVolume,
     toggleMuted() {
       isMuted = !isMuted;
       soundPreference.write(isMuted ? Sound.MUTED : Sound.ON);

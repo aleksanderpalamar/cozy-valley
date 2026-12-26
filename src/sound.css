@@ -1,0 +1,30 @@
+.sound-fields {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sound-field {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.sound-slider {
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  accent-color: #5c9a4c;
+}
+
+.sound-slider:focus-visible {
+  outline: 2px solid #3a2a3d;
+}
+
+.sound-credits {
+  display: block;
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 400;
+}

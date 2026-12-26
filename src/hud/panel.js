@@ -20,6 +20,9 @@ export const createPanel = (container) => {
   let choose = () => {};
 
   return {
+    get isOpen() {
+      return container?.hidden === false;
+    },
     onChoose(listener) {
       choose = listener;
     },

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { describeSound } from '../src/audio/soundMessages.js';
 import { ControlsMode } from '../src/controls/controlsPreference.js';
 import { MenuChoice, adaptNotice, describeControls } from '../src/controls/controlsMessages.js';
 import { EffectsMode, createVisualEffects } from '../src/effects/visualEffects.js';
@@ -22,11 +23,12 @@ const createScene = (answers, { leaves = true } = {}) => {
       return answers.shift() ?? null;
     },
   };
+  dialog.askSound = dialog.ask;
   const leaveGame = async () => {
     scene.departures += 1;
     return !leaves;
   };
-  scene.menu = createGameMenu({ dialog, controls, effects, leaveGame });
+  scene.menu = createGameMenu({ dialog, controls, effects, sound: {}, leaveGame });
   return scene;
 };
 
@@ -49,6 +51,13 @@ test('os efeitos visuais podem ser reduzidos pelo menu da partida', async () => 
   await scene.menu.open();
   assert.equal(scene.effects.isReduced, true);
   assert.deepEqual(scene.asked, ['Menu', 'Efeitos visuais', 'Menu', 'Efeitos visuais', 'Menu']);
+});
+
+test('os volumes ficam no menu da partida, com os créditos da trilha', async () => {
+  const scene = createScene([MenuChoice.SOUND, MenuChoice.CLOSE, MenuChoice.CLOSE]);
+  await scene.menu.open();
+  assert.deepEqual(scene.asked, ['Menu', 'Som', 'Menu']);
+  assert.match(describeSound({}, MenuChoice.CLOSE).credits, /Vivaldi.*1725/);
 });
 
 test('ir para o menu inicial encerra o menu da partida', async () => {

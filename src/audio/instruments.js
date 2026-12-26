@@ -13,17 +13,17 @@ const TIMBRES = Object.freeze({
   [Voice.BASS]: Object.freeze({ wave: 'triangle', cutoff: 420, gain: 0.26, attack: 0.03, release: 0.4 }),
 });
 
-const toHertz = (midi) => CONCERT_PITCH.hertz * 2 ** ((midi - CONCERT_PITCH.midi) / 12);
+export const toHertz = (midi) => CONCERT_PITCH.hertz * 2 ** ((midi - CONCERT_PITCH.midi) / 12);
 
-const createNoise = (context) => {
-  const length = NOISE_SECONDS * context.sampleRate;
+export const createNoise = (context, seconds = NOISE_SECONDS) => {
+  const length = seconds * context.sampleRate;
   const buffer = context.createBuffer(1, length, context.sampleRate);
   const samples = buffer.getChannelData(0);
   for (let index = 0; index < length; index += 1) samples[index] = Math.random() * 2 - 1;
   return buffer;
 };
 
-const createFilter = (context, type, cutoff) => {
+export const createFilter = (context, type, cutoff) => {
   const filter = context.createBiquadFilter();
   filter.type = type;
   filter.frequency.value = cutoff;

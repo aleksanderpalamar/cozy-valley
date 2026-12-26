@@ -136,6 +136,25 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 - `src/domain/seasonalGoods.js`: sementes à venda em cada estação e preço fora de época.
 - `src/domain/weatherHabits.js` e `src/domain/lore/seasonLines.js`: rotinas e falas dos moradores.
 
+## Som
+
+Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você muda de lugar ou abre um menu. Nas conversas e no descanso, fica mais baixa.
+
+- **Tempo**: chuva e vento se ouvem lá fora e chegam abafados dentro de casa. A chuva acalma a percussão, e a tempestade de verão a anima.
+- **Efeitos**: passos, ferramentas, água, achados e moedas.
+- **Volumes**: em **Menu → Som**, há um para a música, um para os efeitos e um para o ambiente, além de ligar e desligar a música. A escolha fica neste aparelho e não muda o save.
+- **Quando toca**: o navegador só libera o som depois do primeiro toque ou tecla. Com a aba escondida, tudo pausa e depois continua de onde parou. Sem áudio, o jogo funciona igual.
+
+A fonte histórica, os créditos e as escolhas dos arranjos estão em [docs/trilha.md](docs/trilha.md).
+
+### Ajustar o som
+
+- `src/music/scores`: as oito peças, uma por arquivo.
+- `src/music/songbook.js`: quantas vezes cada peça toca e o nível da noite.
+- `src/domain/soundscape`: qual faixa toca, o que o tempo muda e que mudança do jogo vira som.
+- `src/audio/valley/deck.js`: equilíbrio dos canais e percussão.
+- `src/audio/valley/soundEffects.js` e `weatherSound.js`: efeitos, chuva e vento.
+
 ## Energia e carga
 
 A barra com o rosto da personagem, acima dos itens, mostra a **energia**, de 0 a 100. A carinha, as listras e o número mudam junto com a cor.
@@ -420,7 +439,10 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/creation`: tela de criação da personagem.
 - `src/domain/prologue`: roteiro, ritmo e estado da abertura.
 - `src/prologue`: direção, cenário, elenco e controles da abertura.
-- `src/audio`: partitura, instrumentos sintetizados e volume.
+- `src/audio`: partitura da abertura, instrumentos sintetizados e volumes.
+- `src/audio/valley`: som da partida, com a trilha das estações, os efeitos e o tempo.
+- `src/music`: notação, arranjo em quatro canais e partituras das estações.
+- `src/domain/soundscape`: escolha da faixa, sons do tempo e dos acontecimentos.
 - `src/domain/protagonist`: nome, aparência, pronomes e composição das falas.
 - `src/domain/acquaintance.js`: o que cada morador sabe sobre a personagem.
 - `src/saves`: formato, validação, migração e gravação da partida.

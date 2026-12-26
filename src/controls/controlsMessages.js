@@ -5,6 +5,7 @@ export const MenuChoice = Object.freeze({
   CLOSE: 'close',
   CONTROLS: 'controls',
   EFFECTS: 'effects',
+  SOUND: 'sound',
   PROLOGUE: 'prologue',
   TITLE: 'title',
 });
@@ -28,6 +29,7 @@ export const GAME_MENU = Object.freeze({
     { choice: MenuChoice.CLOSE, label: 'Voltar ao jogo' },
     { choice: MenuChoice.CONTROLS, label: 'Controles' },
     { choice: MenuChoice.EFFECTS, label: 'Efeitos visuais' },
+    { choice: MenuChoice.SOUND, label: 'Som' },
     { choice: MenuChoice.PROLOGUE, label: 'Rever a abertura' },
     { choice: MenuChoice.TITLE, label: 'Menu inicial' },
   ],

@@ -1,4 +1,7 @@
 import Phaser from 'phaser';
+import { createAudioSettings } from './audio/audioSettings.js';
+import { createValleySound } from './audio/valley/createValleySound.js';
+import { Mood } from './audio/valley/mood.js';
 import { createControls } from './controls/createControls.js';
 import { createGameMenu } from './controls/gameMenu.js';
 import { watchInterruptions } from './controls/watchInterruptions.js';
@@ -41,7 +44,8 @@ const dialog = createDialog(document.querySelector('#save-dialog'), {
 });
 const viewport = createViewport({ page: window, controls });
 const store = createGameStore(createGameState());
-const prologue = createPrologue({ store, page: window });
+const sound = createAudioSettings(() => window.localStorage);
+const prologue = createPrologue({ store, page: window, settings: sound.music });
 const openTrip = (trip) => {
   const { sceneKey, data } = chooseOpening(trip, store.state);
   switchScene(game, sceneKey, data);
@@ -80,6 +84,7 @@ const gameMenu = createGameMenu({
   dialog,
   controls,
   effects,
+  sound,
   replayPrologue,
   leaveGame: saves.leaveGame,
 });
@@ -97,6 +102,13 @@ const timekeeper = createTimekeeper({
     !document.hidden &&
     !game.scene.isActive(SceneKey.REST),
 });
+const readMood = () => {
+  const isListening = saves.isPlaying() && isPrologueDone(store.state) && !prologue.isPlaying;
+  if (!isListening) return Mood.SILENT;
+  if (game.scene.isActive(SceneKey.REST)) return Mood.RESTING;
+  return hud.panel.isOpen ? Mood.TELLING : Mood.EXPLORING;
+};
+const valleySound = createValleySound({ store, page: window, settings: sound, readMood });
 const services = { status, hud, store, controls, effects, viewport, timekeeper, createInput };
 
 bindStatus(store, hud);
@@ -130,6 +142,7 @@ const game = new Phaser.Game({
 });
 
 game.events.on(Phaser.Core.Events.STEP, timekeeper.tick);
+game.events.on(Phaser.Core.Events.STEP, valleySound.tick);
 
 const stopFitting = watchCanvasSize(game, document.querySelector('#game'));
 

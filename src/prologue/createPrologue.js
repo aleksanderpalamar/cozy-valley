@@ -1,4 +1,3 @@
-import { createMusicSettings } from '../audio/musicSettings.js';
 import { createPageTimer, onGesture, openBrowserContext } from '../audio/browserAudio.js';
 import { createSoundtrack } from '../audio/soundtrack.js';
 import { createDirector } from './director.js';
@@ -6,8 +5,7 @@ import { bindPrologueControls } from './prologueControls.js';
 import { createPrologueView } from './prologueView.js';
 import { bindSoundControls } from './soundControls.js';
 
-export const createPrologue = ({ store, page }) => {
-  const settings = createMusicSettings(() => page.localStorage);
+export const createPrologue = ({ store, page, settings }) => {
   const soundtrack = createSoundtrack({
     settings,
     openContext: openBrowserContext(page),

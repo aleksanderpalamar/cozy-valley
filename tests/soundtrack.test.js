@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { createMusicSettings } from '../src/audio/musicSettings.js';
 import { Cue, GRANDFATHER_MOTIF, SCORE, STEPS_PER_BAR, Voice, notesAt } from '../src/audio/score.js';
 import { createSoundtrack } from '../src/audio/soundtrack.js';
+import { createFakeContext, createFakeStorage } from './support/fakeAudio.js';
 
 const notesOf = (cue, bars = SCORE[cue].bars.length) =>
   Array.from({ length: bars * STEPS_PER_BAR }, (_, step) => notesAt(cue, step)).flat();
@@ -14,48 +15,10 @@ const sings = (cue, shape) => {
   return found.some((_, start) => shape.every((step, index) => found[start + index] === step));
 };
 
-const createParam = (value = 0) => {
-  const param = { value };
-  ['setValueAtTime', 'linearRampToValueAtTime', 'setTargetAtTime', 'exponentialRampToValueAtTime'].forEach(
-    (method) => (param[method] = (next) => ((param.value = next), param)),
-  );
-  param.cancelScheduledValues = () => param;
-  return param;
-};
-const createContext = () => {
-  const context = { currentTime: 0, sampleRate: 8000, state: 'running', destination: {}, started: 0, calls: [] };
-  const createNode = () => ({
-    gain: createParam(1),
-    frequency: createParam(),
-    detune: createParam(),
-    delayTime: createParam(),
-    Q: createParam(),
-    connect: (target) => target,
-    disconnect() {},
-    setPeriodicWave() {},
-    start: () => (context.started += 1),
-    stop() {},
-  });
-  ['Gain', 'Oscillator', 'BiquadFilter', 'Delay', 'BufferSource'].forEach(
-    (name) => (context[`create${name}`] = createNode),
-  );
-  context.createPeriodicWave = () => ({});
-  context.createBuffer = (_channels, length) => ({ getChannelData: () => new Float32Array(length) });
-  ['suspend', 'resume'].forEach(
-    (name) => (context[name] = async () => void context.calls.push(name)),
-  );
-  return context;
-};
-
-const createStorage = () => {
-  const values = new Map();
-  return { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
-};
-
-const setUp = ({ open = createContext } = {}) => {
+const setUp = ({ open = createFakeContext } = {}) => {
   const contexts = [];
   const timers = [];
-  const settings = createMusicSettings(createStorage);
+  const settings = createMusicSettings(createFakeStorage);
   const soundtrack = createSoundtrack({
     settings,
     openContext() {
@@ -138,7 +101,7 @@ test('navegador sem áudio não atrapalha a história', () => {
 });
 
 test('volume e silêncio são guardados separados, e valores estranhos são ignorados', () => {
-  const storage = createStorage();
+  const storage = createFakeStorage();
   const settings = createMusicSettings(() => storage);
   const heard = [];
   settings.onChange((level) => heard.push(level));

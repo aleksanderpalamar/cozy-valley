@@ -1,8 +1,9 @@
+import { describeSound } from '../audio/soundMessages.js';
 import { describeEffects } from '../effects/visualEffects.js';
 import { ControlsMode } from './controlsPreference.js';
 import { GAME_MENU, MenuChoice, describeControls } from './controlsMessages.js';
 
-export const createGameMenu = ({ dialog, controls, effects, replayPrologue, leaveGame }) => {
+export const createGameMenu = ({ dialog, controls, effects, sound, replayPrologue, leaveGame }) => {
   let isOpen = false;
 
   const chooseControls = async () => {
@@ -21,6 +22,9 @@ export const createGameMenu = ({ dialog, controls, effects, replayPrologue, leav
         return true;
       case MenuChoice.EFFECTS:
         await chooseEffects();
+        return true;
+      case MenuChoice.SOUND:
+        await dialog.askSound(describeSound(sound, MenuChoice.CLOSE));
         return true;
       case MenuChoice.PROLOGUE:
         replayPrologue();
