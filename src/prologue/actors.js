@@ -53,9 +53,9 @@ export const createActor = (scene, { role, npcId, path, facing, turn, restMs }, 
     sprite.anims.timeScale = isWalking ? STROLL_PACE : 1;
   };
 
-  const rest = () => {
+  const rest = (spot) => {
     pose(Activity.IDLE, facing);
-    onRest();
+    onRest(spot);
   };
 
   const arrive = (next) => {
@@ -63,13 +63,13 @@ export const createActor = (scene, { role, npcId, path, facing, turn, restMs }, 
       walkTo(next);
       return;
     }
-    rest();
+    rest(path[next - 1]);
     if (next < points.length) scene.time.delayedCall(restMs, walkTo, [next]);
   };
 
   const walkTo = (next) => {
     if (next === points.length) {
-      rest();
+      rest(path.at(-1));
       return;
     }
     const [from, to] = [points[next - 1], points[next]];

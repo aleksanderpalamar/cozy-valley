@@ -4,11 +4,12 @@ import { ItemId } from '../domain/items.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { Depth } from '../scenes/depth.js';
+import { createWateringCan } from './wateringCan.js';
+import { poseWateringCan } from './wateringPose.js';
 
 const BURSTS = Object.freeze({
   [FarmAction.TILL]: Object.freeze({ frame: EffectFrame.DIRT, count: 9 }),
   [FarmAction.PLANT]: Object.freeze({ frame: EffectFrame.DIRT, count: 4 }),
-  [FarmAction.WATER]: Object.freeze({ frame: EffectFrame.DROP, count: 14 }),
   [FarmAction.LEVEL]: Object.freeze({ frame: EffectFrame.DIRT, count: 9 }),
   [FarmAction.HARVEST]: Object.freeze({ frame: EffectFrame.GLINT, count: 10 }),
 });
@@ -16,8 +17,9 @@ const BURSTS = Object.freeze({
 const TOOLS = Object.freeze({
   [FarmAction.TILL]: Object.freeze({ itemId: ItemId.HOE, from: 50, to: -45 }),
   [FarmAction.LEVEL]: Object.freeze({ itemId: ItemId.PICKAXE, from: 50, to: -45 }),
-  [FarmAction.WATER]: Object.freeze({ itemId: ItemId.WATERING_CAN, from: 0, to: -35 }),
 });
+
+const WATERING = Object.freeze({ tiltMs: 120, pourMs: 320, fallMs: 260 });
 
 const BURST_MOTION = Object.freeze({
   lifespan: 420,
@@ -67,13 +69,15 @@ export const liftProduce = (scene, x, y, itemId) => {
 
 export const createActionEffects = (scene) => {
   const bursts = createBursts(scene);
+  const wateringCan = createWateringCan(scene, WATERING);
 
   return {
-    play({ action, harvested }, { column, row }) {
+    play({ action, harvested }, { column, row }, facing) {
       const x = (column + 0.5) * TILE_SIZE;
       const y = (row + 0.5) * TILE_SIZE;
       const tool = TOOLS[action];
 
+      if (action === FarmAction.WATER) wateringCan.water(poseWateringCan({ x, y }, facing));
       bursts[action]?.(x, y);
       if (tool) swingTool(scene, x, y, tool);
       if (harvested) liftProduce(scene, x, y, harvested);

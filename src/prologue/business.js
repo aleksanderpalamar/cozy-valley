@@ -1,57 +1,22 @@
 import Phaser from 'phaser';
 import { EffectFrame, TextureKey } from '../assets.js';
-import { ItemId } from '../domain/items.js';
-import { Business } from '../domain/prologue/script.js';
+import { Direction } from '../domain/direction.js';
+import { toPixels } from '../domain/location.js';
+import { Business, wateredTile } from '../domain/prologue/script.js';
 import { LightColor } from '../domain/regionLights.js';
-import { ITEM_CATALOG } from '../itemCatalog.js';
+import { createWateringCan } from '../farming/wateringCan.js';
+import { poseWateringCan } from '../farming/wateringPose.js';
 import { Depth } from '../scenes/depth.js';
 
-const CAN = Object.freeze({ offsetX: 12, offsetY: 6, tilt: 38, tiltMs: 260, pourMs: 1_100 });
-const SPOUT = Object.freeze({ offsetX: 18, offsetY: 13 });
-const STREAM = Object.freeze({
-  frame: EffectFrame.DROP,
-  frequency: 45,
-  lifespan: 430,
-  speedX: { min: 2, max: 16 },
-  speedY: { min: 10, max: 24 },
-  gravityY: 110,
-  alpha: { start: 1, end: 0.4 },
-  emitting: false,
-});
+const WATERING = Object.freeze({ tiltMs: 260, pourMs: 1_100, fallMs: 430 });
+const WATER_FALL = 19;
 const LANTERN = Object.freeze({ offsetX: 9, offsetY: 6, halo: 0.6, flame: 0.14, alpha: 0.55 });
 
 const water = (scene, actor) => {
-  const { sprite } = actor;
-  const stream = scene.add.particles(0, 0, TextureKey.PROPS, STREAM).setDepth(Depth.AIR);
-  const can = scene.add
-    .image(0, 0, TextureKey.ITEMS, ITEM_CATALOG[ItemId.WATERING_CAN].icon)
-    .setFlipX(true)
-    .setDepth(Depth.AIR)
-    .setVisible(false);
-
-  const tilt = (angle, onComplete) =>
-    scene.tweens.add({
-      targets: can,
-      angle,
-      duration: CAN.tiltMs,
-      ease: 'Sine.easeInOut',
-      onComplete,
-    });
-
-  const finish = () => {
-    stream.stop();
-    tilt(0, () => can.setVisible(false));
-  };
-
-  const pour = () => {
-    stream.start();
-    scene.time.delayedCall(CAN.pourMs, finish);
-  };
-
-  actor.onRest(() => {
-    can.setPosition(sprite.x + CAN.offsetX, sprite.y + CAN.offsetY).setVisible(true);
-    stream.setPosition(sprite.x + SPOUT.offsetX, sprite.y + SPOUT.offsetY);
-    tilt(CAN.tilt, pour);
+  const wateringCan = createWateringCan(scene, WATERING);
+  actor.onRest((spot) => {
+    const plant = toPixels(wateredTile(spot));
+    wateringCan.water(poseWateringCan(plant, Direction.RIGHT, WATER_FALL));
   });
 };
 

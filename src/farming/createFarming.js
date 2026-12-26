@@ -26,7 +26,7 @@ const createPresenter = (scene, { map, attire, player, hotbar, announcer, store 
         return;
       }
       player.perform(Gesture.WORK);
-      effects.play(result, target);
+      effects.play(result, target, player.facing);
       const notice = result.planted ? describePlanting(store.state, result.planted) : null;
       if (notice !== null) {
         announcer.announce(notice, PLANTING_DURATION_MS);
