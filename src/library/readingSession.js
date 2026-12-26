@@ -1,7 +1,7 @@
 import { finishChapter, openChapter, turnPage } from '../domain/library/reading.js';
 import { describeBook, describeLearned } from './bookView.js';
 import { describeFailure } from './lessonGuide.js';
-import { answerQuestion, describePage } from './pageView.js';
+import { answerQuestion, describePage } from './chapterPage.js';
 import { ReaderAction, ReaderPage } from './readerActions.js';
 import { CATALOG, describeNotebook, describeShelf } from './shelfView.js';
 

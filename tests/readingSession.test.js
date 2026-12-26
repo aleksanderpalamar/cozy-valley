@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { BagPage, createBagSession } from '../src/bag/bagSession.js';
 import { createReadingSession } from '../src/library/readingSession.js';
 import { NotebookSection } from '../src/library/notebook.js';
-import { OptionRole } from '../src/library/pageView.js';
+import { OptionRole } from '../src/library/chapterPage.js';
 import { ReaderPage } from '../src/library/readerActions.js';
 import { describeFailure, describeToolLesson } from '../src/library/lessonGuide.js';
 import { BookId, LessonId } from '../src/domain/library/libraryIds.js';

@@ -1,4 +1,4 @@
-import { OptionRole } from '../library/pageView.js';
+import { OptionRole } from '../library/chapterPage.js';
 import { ReaderPage } from '../library/readerActions.js';
 import { createCover, createScene } from './artCanvas.js';
 import { createElement } from './elements.js';
