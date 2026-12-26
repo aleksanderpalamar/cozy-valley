@@ -9,6 +9,8 @@ const CUES = [...Object.values(SoundCue), ...Object.values(NatureCall)];
 const LOUDEST = 0.56;
 const HIGHEST_TONE = 4500;
 const LONGEST_EFFECT = 1.2;
+const LONGEST_TOLL = 5;
+const limitOf = (cue) => (cue === SoundCue.BELL ? LONGEST_TOLL : LONGEST_EFFECT);
 
 test('todo som tem receita, com limites confortáveis de volume, altura e duração', () => {
   CUES.forEach((cue) => {
@@ -26,7 +28,7 @@ test('todo som tem receita, com limites confortáveis de volume, altura e duraç
         if (layer.kind === LayerKind.TONE) assert.ok(Math.max(layer.from, layer.to) <= HIGHEST_TONE, cue);
       });
       if (Object.values(SoundCue).includes(cue)) {
-        assert.ok(Math.max(...layers.map(endOf)) <= LONGEST_EFFECT, cue);
+        assert.ok(Math.max(...layers.map(endOf)) <= limitOf(cue), cue);
       }
     });
   });

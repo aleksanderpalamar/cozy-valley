@@ -1,10 +1,13 @@
+import { ringBell } from '../domain/bell.js';
 import { gather, inspectPoint, visitRegion } from '../domain/exploration.js';
 import { CHOICES } from '../domain/lore/choices.js';
+import { MomentId } from '../domain/lore/storyIds.js';
 import { composeLine } from '../domain/protagonist/composeLine.js';
 import { narratorVoice } from '../domain/protagonist/voice.js';
 import { POINTS, PointId } from '../domain/points.js';
 import { isDecided, keepMoment, makeChoice } from '../domain/story.js';
 import { createPanelSession } from '../hud/panelSession.js';
+import { describeBell, describeFirstToll, describeHanging, describeToll, isLastEcho } from './bellTalk.js';
 import {
   NotebookAction,
   listNotes,
@@ -30,8 +33,9 @@ export const createExplorationSession = ({ store, presenter }) => {
   const showPage = (page) => open({ pointId: PointId.HOME_NOTEBOOK, ...page });
 
   const describePoint = (pointId, { text, choiceId }) => {
-    const { isNotebook, isForecast, lingering } = POINTS[pointId];
+    const { isNotebook, isForecast, isBell, lingering } = POINTS[pointId];
     if (isNotebook) return listNotes(text, store.state);
+    if (isBell) return describeBell(text, store.state);
     if (isForecast) {
       return { text: `${describeNoticeBoard(store.state)} ${text}`, options: [closeOption()] };
     }
@@ -88,6 +92,27 @@ export const createExplorationSession = ({ store, presenter }) => {
     });
   };
 
+  const showBell = (page) => open({ pointId: PointId.RUINS_BELL, ...page });
+
+  const ring = () => {
+    const result = ringBell(store.state);
+    if (!result.ok) {
+      presenter.showFailure(result.reason);
+      return;
+    }
+    const { isFirst, state } = result;
+    const isNewMoment = state.story.moments !== store.state.story.moments;
+    store.update(state);
+    showBell(isFirst ? describeFirstToll() : describeToll(state));
+    presenter.ringBell({ isFirst });
+    if (isNewMoment && !isFirst) presenter.showMoment(MomentId.FIRST_TOLL);
+  };
+
+  const listen = (page) => {
+    showBell(describeFirstToll(page));
+    if (isLastEcho(page)) presenter.showMoment(MomentId.FIRST_TOLL);
+  };
+
   const perform = (action) => {
     switch (action.type) {
       case NotebookAction.READ_FACT:
@@ -108,6 +133,12 @@ export const createExplorationSession = ({ store, presenter }) => {
         return inspect(PointId.HOME_NOTEBOOK);
       case PointAction.STAY:
         return linger(action.pointId);
+      case PointAction.HANG_CLAPPER:
+        return showBell(describeHanging());
+      case PointAction.RING:
+        return ring();
+      case PointAction.LISTEN:
+        return listen(action.page);
       case PointAction.ANSWER:
         return answer(action);
       default:

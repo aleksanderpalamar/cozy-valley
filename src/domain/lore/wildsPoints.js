@@ -2,11 +2,10 @@ import { ItemId } from '../items.js';
 import { FactId } from './factIds.js';
 import { PointId } from '../pointIds.js';
 import { Prop } from '../props.js';
-import { QuestId } from '../questIds.js';
 import { RegionId } from '../regionIds.js';
 import { at, point } from './describePoint.js';
 
-const afterBell = Object.freeze({ completed: [QuestId.BELL] });
+const afterBell = Object.freeze({ facts: [FactId.BELL_VOICE] });
 
 export const WILDS_POINTS = Object.freeze({
   [PointId.RUINS_MURAL]: point(
@@ -51,11 +50,19 @@ export const WILDS_POINTS = Object.freeze({
         text: 'O sino é enorme e não tem uma rachadura. Mas, por dentro, falta o badalo. O gancho está inteiro: alguém o soltou com cuidado.',
       },
       {
+        when: { facts: [FactId.GRANDFATHER_LETTER] },
+        text: 'O gancho continua aberto, esperando. O badalo do vovô serve aqui, mas não está na sua mochila. Será que ficou guardado em algum baú?',
+      },
+      {
+        when: { carries: ItemId.BELL_TONGUE },
+        text: 'O badalo do vovô pesa na sua mochila. Lá em cima, o gancho continua aberto, do jeitinho que alguém deixou. Os dois têm o mesmo tamanho.',
+      },
+      {
         when: afterBell,
         text: 'O bronze ainda treme de leve. De tempos em tempos o vento o faz tocar, e o vale inteiro escuta.',
       },
     ],
-    { facts: [FactId.SILENT_BELL] },
+    { facts: [FactId.SILENT_BELL], isBell: true },
   ),
   [PointId.RUINS_STATUE]: point(
     'Estátua gasta',
@@ -87,6 +94,10 @@ export const WILDS_POINTS = Object.freeze({
       {
         when: { facts: [FactId.GRANDFATHER_LETTER] },
         text: 'O baú está vazio, mas você relê a carta: “Não foi medo. Foi cuidado. Toque o sino por nós dois.”',
+      },
+      {
+        when: afterBell,
+        text: 'Você relê a carta: “Toque o sino por nós dois.” Dobra o papel com cuidado e deixa no baú. Pronto, vovô. Tocamos.',
       },
     ],
     { facts: [FactId.GRANDFATHER_LETTER], gives: ItemId.BELL_TONGUE },

@@ -55,4 +55,8 @@ export const MOMENTS = Object.freeze({
     'Inverno em volta do fogo',
     'O estoque estava cheio, a janela, branca, e o tempo, finalmente, todo seu.',
   ),
+  [MomentId.FIRST_TOLL]: moment(
+    'O sino, por nós dois',
+    'A corda era áspera, e o bronze, morno. Quando o eco voltou, parecia que vinha com mais alguém.',
+  ),
 });

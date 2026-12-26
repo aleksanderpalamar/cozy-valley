@@ -32,6 +32,7 @@ export const SoundCue = Object.freeze({
   PLATE: 'plate',
   CUTLERY: 'cutlery',
   CUP: 'cup',
+  BELL: 'bell',
   COIN: 'coin',
   DOOR: 'door',
   GATE: 'gate',

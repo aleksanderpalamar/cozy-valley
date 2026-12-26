@@ -41,7 +41,7 @@ export const CORA_STORY = Object.freeze([
     id: ChapterId.CORA_OARS,
     title: 'Um remo pequeno',
     summary: 'Com a resposta do mar, o barco voltou a olhar torto para a Cora.',
-    when: { completed: [QuestId.BELL] },
+    when: { facts: [FactId.BELL_VOICE] },
     choiceId: ChoiceId.THIRD_SEAT,
     pages: [
       'Desde que o sino tocou e responderam lá do fundo, o barco anda me olhando torto. O Pingo já perguntou se fabricam remo de tamanho pequeno.',

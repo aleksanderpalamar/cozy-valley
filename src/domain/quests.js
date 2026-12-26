@@ -67,9 +67,8 @@ export const QUESTS = Object.freeze({
     title: 'A voz de Alto-Lume',
     giver: NpcId.NILO,
     requires: { facts: [FactId.SILENT_BELL] },
-    delivery: items(ItemId.BELL_TONGUE, 1),
+    goal: goal('Prenda o badalo no sino das ruínas e toque', { facts: [FactId.BELL_VOICE] }),
     coins: 100,
-    facts: [FactId.BELL_VOICE],
   }),
   [QuestId.CAKE]: quest({
     title: 'Bolo de domingo',
@@ -109,7 +108,7 @@ export const QUESTS = Object.freeze({
   [QuestId.REPLY]: quest({
     title: 'Resposta para o mar',
     giver: NpcId.PINGO,
-    requires: { completed: [QuestId.BELL], facts: [FactId.BOTTLE_LETTER] },
+    requires: { facts: [FactId.BELL_VOICE, FactId.BOTTLE_LETTER] },
     goal: goal('Escreva a resposta na garrafa da praia', { decided: [ChoiceId.BOTTLE_REPLY] }),
     facts: [FactId.FAR_SHORE],
   }),

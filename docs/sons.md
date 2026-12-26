@@ -21,6 +21,7 @@ Todos os sons são originais e criados na hora por síntese (Web Audio): não h�
 - Os chamados variam de intervalo, altura, volume e lado, para não formar um ciclo.
 - No máximo 7 sons de fundo, 11 de apoio e 15 de ação ao mesmo tempo; quando há muitos, os passos e a natureza cedem lugar às ações.
 - O trovão chega aos poucos e só na tempestade de verão.
+- O sino de Alto-Lume é o único efeito longo (até 5 s) e toca sempre na mesma nota, porque é sempre o mesmo sino.
 - Um limitador na saída segura os picos.
 
 ## Acrescentar um som

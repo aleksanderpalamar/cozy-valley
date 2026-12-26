@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { ringBell } from '../src/domain/bell.js';
 import { Doing } from '../src/domain/agendaBlocks.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { addItem, countItem } from '../src/domain/inventory.js';
@@ -188,7 +189,12 @@ test('missões das regiões novas: colar, lâmpadas e o sino', () => {
 
   assert.equal(resolveQuestStatus(store.state, QuestId.BELL), QuestStatus.LOCKED);
   store.update(learnFacts(store.state, [FactId.SILENT_BELL]));
-  finish(NpcId.NILO, ItemId.BELL_TONGUE, 1);
+  session.talk(NpcId.NILO);
+  pick(/Aceitar/);
+  give(ItemId.BELL_TONGUE, 1);
+  store.update(ringBell(store.state).state);
+  session.talk(NpcId.NILO);
+  pick(/Contar do sino/);
   assert.equal(resolveQuestStatus(store.state, QuestId.BELL), QuestStatus.COMPLETED);
   assert.ok(store.state.exploration.facts.includes(FactId.BELL_VOICE));
 });

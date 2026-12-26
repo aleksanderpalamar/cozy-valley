@@ -46,7 +46,7 @@ export const createLightsView = (scene, { regionId, map, world, props, player, s
   return {
     update() {
       const { quests, exploration } = store.state;
-      const key = JSON.stringify([quests, Object.keys(exploration.gathered)]);
+      const key = JSON.stringify([quests, exploration.facts.length, Object.keys(exploration.gathered)]);
       if (key !== shownKey) {
         shownKey = key;
         rebuild();

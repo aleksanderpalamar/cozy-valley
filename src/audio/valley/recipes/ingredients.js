@@ -29,6 +29,9 @@ export const repeat = (count, everySeconds, layer) =>
 export const fixed = (priority, layers) =>
   Object.freeze({ priority, compose: () => layers });
 
+export const tuned = (priority, layers) =>
+  Object.freeze({ ...fixed(priority, layers), isTuned: true });
+
 export const composed = (priority, compose) => Object.freeze({ priority, compose });
 
 export const between = (random, lowest, highest) => lowest + random() * (highest - lowest);

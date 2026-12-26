@@ -3,10 +3,12 @@ import { isGathered } from '../domain/exploration.js';
 import { GATHERABLES, findGatherSpots, yieldOf } from '../domain/gathering.js';
 import { POINTS, findPoints } from '../domain/points.js';
 import { isSameTile } from '../domain/tiles.js';
+import { RegionId } from '../domain/regionIds.js';
 import { REGIONS } from '../domain/regions.js';
 import { seasonOf } from '../domain/time/calendar.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { describeFind, describeItem, describeMoment } from './describeFind.js';
+import { createBellView } from './bellView.js';
 import { createDiscoveriesView } from './discoveriesView.js';
 import { createExplorationSession } from './explorationSession.js';
 
@@ -18,10 +20,12 @@ const describePanel = (panel) => {
   return { ...panel, speaker: { name: label, role: REGIONS[regionId].name } };
 };
 
-export const createExploration = (scene, { regionId, map, landscape, hud, announcer, store, props }) => {
+export const createExploration = (scene, context) => {
+  const { regionId, map, landscape, hud, announcer, store, props } = context;
   const points = findPoints(regionId);
   const spots = findGatherSpots(regionId, map);
   const view = createDiscoveriesView(scene, { points, spots, props, store });
+  const bell = regionId === RegionId.RUINS ? createBellView(scene, context) : null;
   const announce = (text) => announcer.announce(text, MESSAGE_DURATION_MS);
   const session = createExplorationSession({
     store,
@@ -29,6 +33,7 @@ export const createExploration = (scene, { regionId, map, landscape, hud, announ
       renderPanel: (panel) => hud.panel.render(describePanel(panel)),
       showFind: (find) => announce(describeFind(find)),
       showMoment: (momentId) => announce(describeMoment(momentId)),
+      ringBell: (toll) => bell?.ring(toll),
       showFailure: (reason) => announce(FAILURE_MESSAGES[reason]),
       showGathered(itemId, spot) {
         view.celebrate(spot);
@@ -55,6 +60,9 @@ export const createExploration = (scene, { regionId, map, landscape, hud, announ
         )
         .map((spot) => ({ ...spot, itemId: yieldOf(spot, season) }));
     },
-    update: view.render,
+    update(interaction) {
+      view.render(interaction);
+      bell?.render();
+    },
   };
 };

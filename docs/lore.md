@@ -310,7 +310,7 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **A lanterna do Tico** (Tico)
 - **Um colar para a vovó** (Pingo)
 - **Luz para o túnel** (Breu)
-- **A voz de Alto-Lume** (Nilo)
+- **A voz de Alto-Lume** (Nilo): prenda o badalo no sino das ruínas e toque. Dá para tocar antes de o Nilo pedir; ele reconhece e agradece depois.
 - **Bolo de domingo** (Dona Amora)
 - **O peixe que brilha** (Pingo)
 - **Uma mesa para três** (Dona Amora): leve o convite à Cora, na praia. Sem pagamento.
@@ -334,6 +334,16 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Neve em Alto-Lume**: A neve cobriu as ruínas e as casas novas do mesmo jeito, como quem não vê diferença.
 - **Chuva na varanda**: A terra bebeu, o telhado cantou, e não havia nada para regar.
 - **Inverno em volta do fogo**: O estoque estava cheio, a janela, branca, e o tempo, finalmente, todo seu.
+- **O sino, por nós dois**: A corda era áspera, e o bronze, morno. Quando o eco voltou, parecia que vinha com mais alguém.
+
+## O sino de Alto-Lume
+
+O avô pediu na carta: “Toque o sino por nós dois.” Quem encontra o badalo é quem toca, sozinho ou com o Nilo por perto, a qualquer hora.
+
+1. Com o badalo na mochila, o sino oferece **Prender o badalo** e depois **Tocar o sino**. Desistir antes do toque devolve o badalo à mochila.
+2. No primeiro toque os seis braseiros acendem, uma luz responde no mar e nasce a anotação **A voz do sino**.
+3. A partir daí mudam o farol, a luneta, a carta no baú da gruta e as falas dos moradores, e abrem o capítulo do remo da Cora e, com a carta da garrafa, a **Resposta para o mar**.
+4. O sino pode tocar de novo quando quiser. No entardecer ele volta ao sentido antigo: avisar que o trabalho acabou.
 
 ## As estações
 

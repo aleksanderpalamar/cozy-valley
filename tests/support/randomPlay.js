@@ -6,6 +6,7 @@ import { completePrologue } from '../../src/domain/prologue/prologueStatus.js';
 import { createArableCheck } from '../../src/domain/property.js';
 import { answerScene, mendScene } from '../../src/domain/bonds.js';
 import { HOME_CHEST_ID, findChest, updateChest } from '../../src/domain/chests.js';
+import { ringBell } from '../../src/domain/bell.js';
 import { buyItem, sellItem } from '../../src/domain/commerce.js';
 import { build, dismantle } from '../../src/domain/construction.js';
 import { DISHES } from '../../src/domain/dining/dishes.js';
@@ -168,6 +169,7 @@ export const OPERATIONS = Object.freeze({
   orderMeal: (state, { any }) => orderMeal(state, any(Object.keys(DISHES))),
   takeMeal: (state, { any }) => takeMeal(state, any(Object.keys(DISHES))),
   enjoyOrder,
+  ringBell,
   sleep: (state) => done(restUntil(state, advanceClock(state.clock, 8 * GAME_HOUR))),
 });
 

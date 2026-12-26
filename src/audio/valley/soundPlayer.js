@@ -27,7 +27,7 @@ export const createSoundPlayer = ({ context, voices, random = Math.random }) => 
 
   return {
     play({ cue, level = 1, pan = 0 }, output) {
-      const { priority, compose } = recipeOf(cue);
+      const { priority, compose, isTuned = false } = recipeOf(cue);
       const sounds = compose(random);
       const now = context.currentTime;
       const seconds = Math.max(...sounds.map(endOf));
@@ -35,7 +35,7 @@ export const createSoundPlayer = ({ context, voices, random = Math.random }) => 
       const moment = {
         startsAt: now,
         level: level * vary(VARIATION.level, random),
-        pitch: vary(VARIATION.pitch, random),
+        pitch: isTuned ? 1 : vary(VARIATION.pitch, random),
         output: openPlace(pan, seconds, output),
       };
       sounds.forEach((layer) => layers.play(layer, moment));

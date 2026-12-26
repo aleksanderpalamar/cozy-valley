@@ -94,7 +94,7 @@ export class RegionScene extends Phaser.Scene {
   }
 
   setUpGameplay({ map, announcer, props }, trip) {
-    const { regionId, buildingId, landscape, store, hud, controls, attire, soundEvents } = this;
+    const { regionId, buildingId, landscape, store, hud, controls, attire, soundEvents, effects: visualEffects } = this;
     const input = this.createInput(this);
     const readIntent = () => (this.gameplay.isBusy() ? NO_INTENT : input.readIntent());
     const arrival = resolveTripArrival(regionId, landscape.current, trip);
@@ -107,7 +107,7 @@ export class RegionScene extends Phaser.Scene {
     const { player, gate } = this;
     const onRest = (rest) => gate.leaveTo({ regionId, rest });
     const world = { regionId, buildingId, map, landscape, attire };
-    const context = { ...world, player, gate, announcer, store, hud, controls, props, soundEvents, onRest };
+    const context = { ...world, player, gate, announcer, store, hud, controls, props, soundEvents, visualEffects, onRest };
     this.gameplay = createGameplay(this, context);
     this.followFishing = createCueFollower(cueOfLine, this.soundEvents.announce);
     this.interactions = createInteractions({ player, gameplay: this.gameplay });

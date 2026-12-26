@@ -4,9 +4,11 @@ import { NpcId } from '../npcs.js';
 import { QuestId } from '../questIds.js';
 import { RegionId } from '../regionIds.js';
 import { DayPeriod } from '../time/dayPeriod.js';
+import { FactId } from './factIds.js';
 
 const said = (text, when = {}) => Object.freeze({ text, when });
 const after = (...completed) => ({ completed });
+const afterBell = Object.freeze({ facts: [FactId.BELL_VOICE] });
 const during = (...periods) => ({ periods });
 const afterDark = during(DayPeriod.NIGHT, DayPeriod.LATE_NIGHT);
 
@@ -26,7 +28,7 @@ export const VILLAGER_LINES = Object.freeze({
       ),
       said(
         'Desde que o sino voltou, aparece gente na praça no fim da tarde. Movimento! Se achar coisa da praia ou da gruta, eu compro.',
-        after(QuestId.BELL),
+        afterBell,
       ),
       said('De noite o vale vende silêncio, e esse eu não consigo pôr na prateleira.', afterDark),
       said(
@@ -110,7 +112,7 @@ export const VILLAGER_LINES = Object.freeze({
       said('Cada pedra caída tem um lugar de onde sente falta. Eu só ajudo a voltar.'),
       said(
         'Sabe os braseiros? Acenderam sozinhos com o toque! Fiquei parado no meio da praça feito uma coluna. Uma coluna que chora.',
-        after(QuestId.BELL),
+        afterBell,
       ),
       said('De noite as colunas parecem de pé outra vez. Eu venho só para acreditar um pouco.', afterDark),
       said('Vim pôr os pontos nos is com a Celina. Trouxe provas! Bom, trouxe uma. É pesada.', {
@@ -124,7 +126,7 @@ export const VILLAGER_LINES = Object.freeze({
       'Pode chegar, a areia não morde. Sou a Cora, cuido deste farol, ou ele cuida de mim. Você anda do mesmo jeito que o seu avô: olhando para tudo, menos para o chão. Que nome eu digo ao mar?',
     idle: Object.freeze([
       said('Maré vazante, bom dia para conchas. Maré cheia, bom dia para histórias. Pode escolher.'),
-      said('O farol e o sino conversam a noite toda. Parecem dois velhos amigos que se encontraram. Nem consigo reclamar do barulho.', after(QuestId.BELL)),
+      said('O farol e o sino conversam a noite toda. Parecem dois velhos amigos que se encontraram. Nem consigo reclamar do barulho.', afterBell),
       said('Noite boa é a que não pede nada. Sente aí, o mar faz a conversa.', afterDark),
       said('Este menino traz metade da praia para dentro de casa, um bolso por vez. Não é, Pingo?', {
         near: NpcId.PINGO,

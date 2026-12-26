@@ -15,7 +15,6 @@ import { addItem, countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { FactId } from '../src/domain/lore/facts.js';
 import { POINTS, PointId, findPoints, resolvePage } from '../src/domain/points.js';
-import { QuestId, QuestStatus } from '../src/domain/quests.js';
 import { RegionId, createRegionMap } from '../src/domain/regions.js';
 import { TILE_SIZE } from '../src/domain/terrain.js';
 import { reachableTiles, tileKey } from './support/reachableTiles.js';
@@ -81,7 +80,7 @@ test('com a mochila cheia, o badalo continua no baú', () => {
 
 test('o texto de um lugar muda com o que o jogador descobriu', () => {
   const before = createGameState();
-  const after = { ...before, quests: { [QuestId.BELL]: QuestStatus.COMPLETED } };
+  const after = learnFacts(before, [FactId.BELL_VOICE]);
   const { pages } = POINTS[PointId.BEACH_SPYGLASS];
   assert.notEqual(resolvePage(before, pages).text, resolvePage(after, pages).text);
 });

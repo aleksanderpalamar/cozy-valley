@@ -1,4 +1,5 @@
 import { isMet } from './conditions.js';
+import { FactId } from './lore/factIds.js';
 import { Prop } from './props.js';
 import { QuestId } from './questIds.js';
 import { TILE_SIZE } from './terrain.js';
@@ -11,7 +12,7 @@ export const LightColor = Object.freeze({
 
 const always = Object.freeze({});
 const afterTunnel = Object.freeze({ completed: [QuestId.TUNNEL] });
-const afterBell = Object.freeze({ completed: [QuestId.BELL] });
+const afterBell = Object.freeze({ facts: [FactId.BELL_VOICE] });
 
 const light = (radius, color, { width = 1, lift = 8, when = always } = {}) =>
   Object.freeze({ radius, color, width, lift, when });

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Doing } from '../src/domain/agendaBlocks.js';
+import { ringBell } from '../src/domain/bell.js';
 import { findNextChapter, listChapters } from '../src/domain/chapters.js';
 import { CONDITIONS, isMet, resolvePage } from '../src/domain/conditions.js';
 import { QUEST_LINES } from '../src/domain/dialogueLines.js';
@@ -20,6 +21,7 @@ import { KNOWLEDGE, findSubjects } from '../src/domain/lore/knowledge.js';
 import { MOMENTS } from '../src/domain/lore/moments.js';
 import { PROFILES } from '../src/domain/lore/profiles.js';
 import { STORY_LINES } from '../src/domain/lore/storyLines.js';
+import { FIRST_TOLL_PAGES, HANGING_TEXT, TOLL_PAGES } from '../src/domain/lore/bellPages.js';
 import { HOST_GREETINGS, TABLE_LINES } from '../src/domain/lore/tableLines.js';
 import { MealTime } from '../src/domain/dining/mealTimes.js';
 import { ChapterId, ChoiceId, MomentId } from '../src/domain/lore/storyIds.js';
@@ -44,6 +46,7 @@ const conditions = [
   ...pages.map(({ when = {} }) => when),
   ...HABITS.map(({ when }) => when),
   ...[...HOST_GREETINGS, ...TABLE_LINES].map(({ when }) => when),
+  ...TOLL_PAGES.map(({ when = {} }) => when),
   TODAY_PAGE.when,
 ];
 const storyTexts = () => [
@@ -51,6 +54,9 @@ const storyTexts = () => [
   ...Object.values(CHOICES).flatMap(({ answers }) => Object.values(answers).map(({ reply }) => reply)),
   ...Object.values(STORY_LINES).flatMap((lines) => lines.map(({ text }) => text)),
   ...pages.map(({ text }) => text),
+  HANGING_TEXT,
+  ...FIRST_TOLL_PAGES,
+  ...TOLL_PAGES.map(({ text }) => text),
 ];
 
 test('cada identificador tem conteúdo, e cada conteúdo tem identificador', () => {
@@ -216,10 +222,16 @@ test('dá para viver toda a história no próprio ritmo, sem missão impossível
       state = learnFacts(state, QUESTS[questId].reward.facts);
     });
 
+  const ringWithClapper = () => {
+    const inventory = [{ itemId: ItemId.BELL_TONGUE, quantity: 1 }, ...state.inventory.slice(1)];
+    state = { ...ringBell({ ...state, inventory }).state, inventory: state.inventory };
+  };
+
   for (let halfDay = 0; halfDay < 60; halfDay += 1) {
     const hour = [6, 18, 21][halfDay % 3];
     state = { ...state, clock: { day: 1 + Math.floor(halfDay / 3), minutes: hour * 60 } };
     exploreEverything();
+    if (halfDay === 0) ringWithClapper();
     npcIds.forEach((npcId) => {
       askEverything(npcId);
       listenTo(npcId);
@@ -253,7 +265,7 @@ test('nenhum capítulo exige horário, e quem trabalha também descansa', () => 
 
 test('missões de vínculo não pagam: valem pelo que acontece', () => {
   Object.values(QUESTS)
-    .filter(({ goal }) => goal !== null)
+    .filter(({ goal }) => goal !== null && goal.when.facts === undefined)
     .forEach(({ reward }) => {
       assert.equal(reward.coins, 0);
       assert.deepEqual(reward.items, []);

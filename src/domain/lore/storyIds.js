@@ -71,4 +71,5 @@ export const MomentId = Object.freeze({
   FIRST_SNOW: 'first-snow',
   RAIN_PORCH: 'rain-porch',
   WINTER_HEARTH: 'winter-hearth',
+  FIRST_TOLL: 'first-toll',
 });

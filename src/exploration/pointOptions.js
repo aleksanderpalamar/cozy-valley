@@ -3,6 +3,9 @@ import { CHOICES } from '../domain/lore/choices.js';
 export const PointAction = Object.freeze({
   ANSWER: 'answer',
   STAY: 'stay',
+  HANG_CLAPPER: 'hang-clapper',
+  RING: 'ring',
+  LISTEN: 'listen',
   CLOSE: 'close',
 });
 

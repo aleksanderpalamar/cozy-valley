@@ -42,12 +42,13 @@ export const QUEST_LINES = Object.freeze({
   }),
   [QuestId.BELL]: Object.freeze({
     offer:
-      'Você também viu, não viu? Um sino perfeito, sem badalo! Se um dia você topar com ele por aí, na gruta, na praia, no fundo de um baú… traz para mim?',
-    accepted: 'Combinado! É de bronze, do tamanho de um nabo gordo. Não tem como confundir.',
-    waiting: 'Nada do badalo? Tudo bem. Ele já esperou tanto que aprendeu a ter paciência. Eu é que não.',
-    ready: 'Isso no seu bolso… esse brilho… não me diga que é…',
+      'Você também viu, não viu? Um sino perfeito, sem badalo! Se um dia você topar com ele por aí, na gruta, na praia, no fundo de um baú… prende no gancho e toca? Há sete anos eu imagino esse som.',
+    accepted: 'Combinado! É de bronze, do tamanho de um nabo gordo. Não tem como confundir. O gancho está lá, de braços abertos.',
+    waiting: 'Se achar o badalo, não traga para mim, não! Leve direto ao sino. Quem encontra é quem toca, e eu fico embaixo, fingindo que não estou nervoso.',
+    ready: 'Eu ouvi com os pés! A pedra tremeu inteirinha! Foi você, {nome}? Diga que foi você!',
+    deliver: 'Contar do sino',
     delivered:
-      'É ELE! Seu avô achou? E guardou para você? Me dê um minuto, entrou pó no meu olho. Escute só, {nome}: hoje Alto-Lume volta a ter voz.',
+      'O seu avô achou? E guardou para você? Me dê um minuto, entrou pó no meu olho. Tome, eu juntava isto para encomendar um badalo novo. Um novo! Ainda bem que eu demoro.',
   }),
   [QuestId.CAKE]: Object.freeze({
     offer:

@@ -1,11 +1,10 @@
 import { NpcId } from '../npcs.js';
-import { QuestId } from '../questIds.js';
 import { FactId } from './factIds.js';
 import { Stance, knows, volunteers } from './stance.js';
 
 const { WITNESS, BELIEVES, DOUBTS } = Stance;
 const afterLetter = Object.freeze({ facts: [FactId.GRANDFATHER_LETTER] });
-const afterBell = Object.freeze({ completed: [QuestId.BELL] });
+const afterBell = Object.freeze({ facts: [FactId.BELL_VOICE] });
 
 export const VILLAGE_KNOWLEDGE = Object.freeze({
   [NpcId.BENTO]: Object.freeze({

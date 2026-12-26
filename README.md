@@ -300,7 +300,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 1. **Fazenda do Orvalho**: casa, canteiro e lago.
 2. **Estrada para Flora-Lume**: bosque, riacho e ponte.
 3. **Vila de Flora-Lume**: praça, casas e moradores.
-4. **Ruínas de Alto-Lume**: ao norte da estrada, com a praça antiga, o mural e o sino.
+4. **Ruínas de Alto-Lume**: ao norte da estrada, com a praça antiga, o mural e o sino. Quem encontrar o badalo pode prendê-lo e tocar o sino a qualquer hora.
 5. **Gruta dos Ecos**: ao norte das ruínas, escura, com cristais, cogumelos-lume e a nascente.
 6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda.
 
