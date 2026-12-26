@@ -13,6 +13,7 @@ const DURING = Object.freeze({ investigating: [WIND] });
 export const WIND_EVIDENCE = Object.freeze({
   [EvidenceId.CANTINA_CLOTH]: seen(WIND, RegionId.ROAD, [8, 12], {
     title: 'Pano no capim',
+    isTakeable: true,
     when: SECOND_DAY,
     caption: 'Um pano branco balança no capim da estrada.',
     text: 'Um pano de prato enganchado no capim, com uma amora bordada no canto: é da cantina. Está leve e seco. As pontas balançam todas para o lado da fazenda.',
@@ -22,6 +23,7 @@ export const WIND_EVIDENCE = Object.freeze({
   }),
   [EvidenceId.LOST_CARD]: seen(WIND, RegionId.FARM, [41, 19], {
     title: 'Cartão fora do caminho',
+    isTakeable: true,
     when: SECOND_DAY,
     caption: 'Um papel colorido parou no capim da entrada.',
     text: 'Um cartão-postal parado no capim, fino como uma folha. O endereço é da vila, então ele passou do ponto. Um cantinho está amassado: chegou rolando, de cambalhota em cambalhota.',

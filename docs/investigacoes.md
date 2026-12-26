@@ -51,7 +51,7 @@ Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diá
 ## Regras de escrita
 
 1. **Toda resposta sai do jogo.** Cada pergunta só abre quando as pistas que a justificam já estão no diário.
-2. **Nada se perde.** Observações continuam no lugar até a investigação terminar. O que a pessoa pega (`isTakeable`, como o papel do avô) sai do mapa e fica inteiro no diário. As que dependem da hora voltam todos os dias ou têm outra fonte.
+2. **Nada se perde.** Observações continuam no lugar até a investigação terminar. O que a pessoa pega (`isTakeable`, como o papel do avô, o cartão e o pano) sai do mapa e fica inteiro no diário. As que dependem da hora voltam todos os dias ou têm outra fonte.
 3. **Erro não é falta.** Não gasta item, laço nem tempo. O texto do erro fala da incoerência, não de quem errou.
 4. **Dica em três passos.** Primeiro o jeito de olhar, depois o que comparar, por fim o detalhe que decide.
 5. **Ninguém mente.** Um relato pode ser incompleto, exagerado ou cheio de medo.
