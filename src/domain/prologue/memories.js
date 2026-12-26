@@ -23,7 +23,12 @@ export const MEMORY_SHOTS = Object.freeze([
       { cropId: CropId.TOMATO, row: 8, columns: [24, 33] },
       { cropId: CropId.PUMPKIN, row: 11, columns: [24, 33] },
     ],
-    cast: [grandfather([at(23, 9), at(29, 9)], Direction.RIGHT, { business: Business.WATERING })],
+    cast: [
+      grandfather([at(23, 9), at(25, 9), at(27, 9), at(29, 9), at(31, 9)], Direction.DOWN, {
+        business: Business.WATERING,
+        restMs: 2_000,
+      }),
+    ],
     lines: [
       'Antes de ser sua, esta terra acordava com outra pessoa.',
       'Seu avô dava bom dia às sementes. Uma por uma, sem pular nenhuma.',

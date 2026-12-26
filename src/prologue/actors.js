@@ -29,7 +29,7 @@ const headingOf = (from, to) => {
   return to.y > from.y ? Direction.DOWN : Direction.UP;
 };
 
-export const createActor = (scene, { role, npcId, path, facing, turn }, { isStill }) => {
+export const createActor = (scene, { role, npcId, path, facing, turn, restMs }, { isStill }) => {
   registerPlayerAnimations(scene.anims);
   const points = path.map(toPixels);
   const start = isStill ? points.at(-1) : points[0];
@@ -39,6 +39,7 @@ export const createActor = (scene, { role, npcId, path, facing, turn }, { isStil
     .setDepth(Depth.GROUND_DECORATION);
   const sprite = scene.add.sprite(start.x, start.y, TEXTURES[role]);
   let isWalking = false;
+  let onRest = () => {};
 
   const settle = () => {
     const feet = sprite.y + sprite.height / 2;
@@ -52,9 +53,23 @@ export const createActor = (scene, { role, npcId, path, facing, turn }, { isStil
     sprite.anims.timeScale = isWalking ? STROLL_PACE : 1;
   };
 
+  const rest = () => {
+    pose(Activity.IDLE, facing);
+    onRest();
+  };
+
+  const arrive = (next) => {
+    if (restMs === 0) {
+      walkTo(next);
+      return;
+    }
+    rest();
+    if (next < points.length) scene.time.delayedCall(restMs, walkTo, [next]);
+  };
+
   const walkTo = (next) => {
     if (next === points.length) {
-      pose(Activity.IDLE, facing);
+      rest();
       return;
     }
     const [from, to] = [points[next - 1], points[next]];
@@ -64,17 +79,19 @@ export const createActor = (scene, { role, npcId, path, facing, turn }, { isStil
       ...to,
       duration: (Math.hypot(to.x - from.x, to.y - from.y) / STROLL_SPEED) * 1000,
       onUpdate: settle,
-      onComplete: () => walkTo(next + 1),
+      onComplete: () => arrive(next + 1),
     });
   };
 
-  settle();
-  walkTo(isStill ? points.length : 1);
 
   return {
     sprite,
-    get isWalking() {
-      return isWalking;
+    begin() {
+      settle();
+      arrive(isStill ? points.length : 1);
+    },
+    onRest(listener) {
+      onRest = listener;
     },
     hearLine(line) {
       if (turn !== null && line === turn.line && !isWalking) pose(Activity.IDLE, turn.facing);

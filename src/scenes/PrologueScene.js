@@ -36,6 +36,7 @@ export class PrologueScene extends Phaser.Scene {
     this.actors = SHOTS[shot].cast.map((member) => {
       const actor = createActor(this, member, { isStill: isReduced });
       startBusiness(this, actor, member.business);
+      actor.begin();
       return actor;
     });
     this.setUpCamera(SHOTS[shot].camera, world, isReduced);

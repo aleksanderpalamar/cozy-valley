@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { Direction } from '../src/domain/direction.js';
 import { resolveTripArrival } from '../src/domain/doors.js';
 import { isStandable } from '../src/domain/location.js';
 import { FACTS } from '../src/domain/lore/facts.js';
@@ -15,7 +16,7 @@ import {
   createTimeline,
   measureTimeline,
 } from '../src/domain/prologue/pacing.js';
-import { Role, SHOTS, Tone } from '../src/domain/prologue/script.js';
+import { Business, Role, SHOTS, Tone, wateredTile } from '../src/domain/prologue/script.js';
 import { regionMapOf } from '../src/domain/regionMaps.js';
 import { Season } from '../src/domain/time/calendar.js';
 import { createClock } from '../src/domain/time/clock.js';
@@ -70,6 +71,24 @@ test('a última cena termina onde a pessoa começa a jogar, no mesmo lugar e olh
   assert.equal(turn.facing, facing);
   assert.equal(SHOTS.at(-1).minutes, createClock().minutes);
   assert.equal(turn.line, SHOTS.at(-1).lines.length - 1);
+});
+
+test('quem rega para diante de uma planta e vira para ela, longe dos próprios pés', () => {
+  const watering = SHOTS.flatMap(({ cast, crops }) =>
+    cast.filter(({ business }) => business === Business.WATERING).map((actor) => ({ actor, crops })),
+  );
+  assert.equal(watering.length, 1);
+  const [{ actor, crops }] = watering;
+  assert.equal(actor.facing, Direction.DOWN);
+  assert.ok(actor.restMs > 0);
+  actor.path.forEach((spot) => {
+    const { column, row } = wateredTile(spot);
+    assert.ok(column > spot.column && row > spot.row + 1);
+    assert.ok(
+      crops.some((crop) => crop.row === row && column >= crop.columns[0] && column <= crop.columns[1]),
+      `${column},${row}`,
+    );
+  });
 });
 
 test('os moradores em cena existem no vale', () => {

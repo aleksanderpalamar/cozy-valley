@@ -10,10 +10,16 @@ export const Business = Object.freeze({ WATERING: 'watering', LANTERN: 'lantern'
 
 export const at = (column, row) => Object.freeze({ column, row });
 
+export const wateredTile = ({ column, row }) => at(column + 1, row + 2);
+
 export const pan = (from, to) => Object.freeze({ from, to });
 
-const createActor = (role, path, facing, { turn = null, business = null, npcId = null } = {}) =>
-  Object.freeze({ role, npcId, path: Object.freeze(path), facing, turn, business });
+const createActor = (
+  role,
+  path,
+  facing,
+  { turn = null, business = null, npcId = null, restMs = 0 } = {},
+) => Object.freeze({ role, npcId, path: Object.freeze(path), facing, turn, business, restMs });
 
 export const grandfather = (path, facing, details) =>
   createActor(Role.GRANDFATHER, path, facing, details);
