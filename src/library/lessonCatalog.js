@@ -51,5 +51,8 @@ export const LESSON_CATALOG = Object.freeze({
   [LessonId.CORPO_SECO_TALES]: entry('O Corpo-Seco', 'Você conheceu histórias sobre o Corpo-Seco.', LEGEND_USE),
   [LessonId.NEGRINHO_TALES]: entry('O Negrinho do Pastoreio', 'Você conheceu histórias sobre o Negrinho do Pastoreio.', LEGEND_USE),
   [LessonId.VALLEY_VOICES]: entry('Três vezes o mesmo vento', 'Você conheceu um causo de Flora-Lume.', 'Um bom assunto para quando ventar.'),
+  [LessonId.WIND_SIGNS]: entry('Sinais do vento', 'Você aprendeu o que o vento consegue carregar.', 'Ajuda a ler coisas fora do lugar.'),
+  [LessonId.WATER_SOUNDS]: entry('Sons da água', 'Você aprendeu como o som anda perto da água.', 'Ajuda a escutar com mais atenção.'),
+  [LessonId.DRAWN_WORDS]: entry('Desenho que é palavra', 'Você aprendeu a comparar sinais.', 'Ajuda a ler desenhos antigos sem adivinhar.'),
   [LessonId.STORY_CIRCLE]: entry('Regras da roda', 'Você conheceu as regras da roda de causos.', 'Quem conta não precisa provar. Quem escuta não precisa acreditar.'),
 });

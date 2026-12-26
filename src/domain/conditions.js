@@ -2,6 +2,7 @@ import { weatherOf } from './climate/climate.js';
 import { mealTimeOf } from './dining/mealTimes.js';
 import { countItem } from './inventory.js';
 import { hasLearned } from './library/learning.js';
+import { endingOf, isFinished, isReconciled, isStarted } from './inquiry/inquiry.js';
 import { hasClue, isResolved, knowsLegend, listFoundPages } from './legends/folklore.js';
 import { QuestStatus } from './questIds.js';
 import { seasonOf } from './time/calendar.js';
@@ -34,6 +35,11 @@ const CHECKS = Object.freeze({
       ([encounterId, answerId]) => folklore.encounters[encounterId]?.answerId === answerId,
     ),
   pages: (state, count) => listFoundPages(state).length >= count,
+  investigating: (state, caseIds) => caseIds.every((caseId) => isStarted(state, caseId)),
+  finished: (state, caseIds) => caseIds.every((caseId) => isFinished(state, caseId)),
+  ended: (state, endings) =>
+    Object.entries(endings).every(([caseId, endingId]) => endingOf(state, caseId) === endingId),
+  reconciled: (state, caseIds) => caseIds.every((caseId) => isReconciled(state, caseId)),
   fromDay: ({ clock }, day) => clock.day >= day,
   periods: ({ clock }, periods) => periods.includes(periodOf(clock)),
   mealTimes: ({ clock }, mealTimes) => mealTimes.includes(mealTimeOf(clock)),

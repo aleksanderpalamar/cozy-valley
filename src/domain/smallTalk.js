@@ -1,5 +1,6 @@
 import { isMet, resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversationOptions.js';
+import { listTestimonies } from './inquiry/inquiryTalk.js';
 import { LEGENDS } from './legends/catalog.js';
 import { listAccounts, tellAccount } from './legends/legendTalk.js';
 import { learnFacts } from './exploration.js';
@@ -47,7 +48,7 @@ export const resolveSmallTalk = (state, npcId) => {
   );
   return {
     text: `Sobre o que você quer falar com ${NPCS[npcId].name}?`,
-    options: [...subjects, ...legends, ...neighbors, ...farewells()],
+    options: [...listTestimonies(state, npcId), ...subjects, ...legends, ...neighbors, ...farewells()],
   };
 };
 

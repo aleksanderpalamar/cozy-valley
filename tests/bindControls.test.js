@@ -24,6 +24,7 @@ const setUp = ({
       onNavigate: listenTo('navigate'),
       onTurn: listenTo('turn'),
       onBag: listenTo('bag'),
+      onJournal: listenTo('journal'),
       onNextPage: listenTo('page'),
       onEat: listenTo('eat'),
     },
@@ -39,6 +40,7 @@ const setUp = ({
       },
       gate: { isLeaving: () => isLeaving },
       bag: { toggle: record('bag') },
+      journal: { toggle: record('journal') },
       building: { cancel: record('cancel'), isActive: () => isBuilding },
       tools: { use: record('tool') },
       interact: () =>

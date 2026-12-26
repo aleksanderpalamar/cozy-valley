@@ -4,6 +4,7 @@ import { findNextChapter, findPendingChapter } from './chapters.js';
 import { isMet, resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversationOptions.js';
 import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
+import { listInquiryOptions } from './inquiry/inquiryTalk.js';
 import { listAboutMe, resolveIntroduction } from './introductions.js';
 import { BOOK_LINES } from './lore/bookLines.js';
 import { BOND_TALK } from './lore/bondTalk.js';
@@ -11,6 +12,7 @@ import { CARE_LINES } from './lore/careLines.js';
 import { CHAPTERS } from './lore/chapters.js';
 import { SEASON_LINES } from './lore/seasonLines.js';
 import { CIRCLE_LINES } from './lore/circleLines.js';
+import { INQUIRY_LINES } from './lore/inquiries/inquiryLines.js';
 import { LEGEND_LINES } from './lore/legends/legendLines.js';
 import { STORY_LINES } from './lore/storyLines.js';
 import { isCantinaOpen } from './dining/mealTimes.js';
@@ -62,6 +64,7 @@ const resolveIdleText = (state, npcId, scene) => {
     ...CIRCLE_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...BOOK_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...LEGEND_LINES[npcId].filter(({ when }) => isMet(state, when)),
+    ...INQUIRY_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...listBondLines(state, npcId, karma),
   ];
   const halfDays = 2 * state.clock.day + Math.floor(state.clock.minutes / HALF_DAY);
@@ -120,6 +123,7 @@ export const resolveConversation = (state, npcId, scene = {}) => {
       ...topic.options,
       ...shop,
       ...listMenuOptions(state, npcId, scene),
+      ...listInquiryOptions(state, npcId),
       ...listStories(state, npcId, scene),
       ...listBondOptions(state, npcId),
       ...listAboutMe(state, npcId),

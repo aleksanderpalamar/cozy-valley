@@ -6,8 +6,10 @@ import { createDining } from './dining/orders.js';
 import { createTool, issueTools } from './durability.js';
 import { createExploration } from './exploration.js';
 import { createHomestead } from './homestead.js';
+import { createInquiry } from './inquiry/inquiry.js';
 import { createInventory } from './inventory.js';
 import { ItemId } from './items.js';
+import { createJournal } from './journal/journal.js';
 import { createFolklore } from './legends/folklore.js';
 import { createLibrary } from './library/reading.js';
 import { createLand } from './land.js';
@@ -65,6 +67,8 @@ export const createGameState = ({
   land: createLand(),
   library: createLibrary(),
   folklore: createFolklore(),
+  inquiry: createInquiry(),
+  journal: createJournal(),
   dining: createDining(),
   wilds: createWilds(),
   homestead: createHomestead(),

@@ -109,6 +109,7 @@ const timekeeper = createTimekeeper({
     !prologue.isPlaying &&
     !dialog.isOpen &&
     !hud.reader.isOpen &&
+    !hud.journal.isOpen &&
     !document.hidden &&
     !game.scene.isActive(SceneKey.REST),
 });
@@ -116,7 +117,7 @@ const readMood = () => {
   const isListening = saves.isPlaying() && isPrologueDone(store.state) && !prologue.isPlaying;
   if (!isListening) return Mood.SILENT;
   if (game.scene.isActive(SceneKey.REST)) return Mood.RESTING;
-  return hud.panel.isOpen || hud.reader.isOpen ? Mood.TELLING : Mood.EXPLORING;
+  return hud.panel.isOpen || hud.reader.isOpen || hud.journal.isOpen ? Mood.TELLING : Mood.EXPLORING;
 };
 const valleySound = createValleySound({
   store,

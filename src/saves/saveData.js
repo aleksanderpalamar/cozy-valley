@@ -55,6 +55,8 @@ const PLAIN_FIELDS = Object.freeze([
   'land',
   'library',
   'folklore',
+  'inquiry',
+  'journal',
   'dining',
   'wilds',
   'homestead',

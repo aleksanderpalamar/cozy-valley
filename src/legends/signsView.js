@@ -13,7 +13,7 @@ const MARK_BOB_PIXELS = 2;
 const MARK_BOB_MS = 300;
 const CALM_MOMENT = 0;
 
-const keyOf = ({ signKind, signId }) => `${signKind}:${signId}`;
+const keyOf = ({ signKind, signId, isQuiet }) => `${signKind}:${signId}:${isQuiet}`;
 
 const createArt = (scene, sign) => {
   const isTrace = sign.signKind === SignKind.TRACE;
@@ -27,8 +27,8 @@ const createArt = (scene, sign) => {
   ];
 };
 
-const createHint = (scene, { signKind, x, y }) => {
-  if (signKind === SignKind.TRACE) return [];
+const createHint = (scene, { isQuiet, x, y }) => {
+  if (isQuiet) return [];
   return [
     scene.add
       .sprite(x, y - 6, TextureKey.PROPS, EffectFrame.SPARKLES.at(-1))

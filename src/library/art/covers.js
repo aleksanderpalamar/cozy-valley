@@ -4,6 +4,7 @@ import { compose } from '../../people/pixelGrid.js';
 import { block, put } from './brushes.js';
 import { CHEST, LANTERN } from './farmSprites.js';
 import { BIRD, CANDLE, CAP, FIRE, PINK_DOLPHIN } from './legendSprites.js';
+import { FOOTPRINTS } from './signSketches.js';
 import { FISH, HEN, LEAF, RADISH_PLANT } from './natureSprites.js';
 import { COIN, CUP, HAMMER, HOURGLASS, NOTE } from './thingSprites.js';
 
@@ -45,6 +46,7 @@ const EMBLEMS = Object.freeze({
   [BookId.WHISTLES]: BIRD,
   [BookId.ROAD_LEGENDS]: CANDLE,
   [BookId.VALLEY_TALES]: FIRE,
+  [BookId.PATH_SIGNS]: FOOTPRINTS,
 });
 
 const SPINE_WIDTH = 4;

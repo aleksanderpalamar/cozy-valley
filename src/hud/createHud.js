@@ -2,6 +2,7 @@ import { ASSETS_PATH } from '../assets.js';
 import { createBag } from './bag.js';
 import { createClockView } from './clock.js';
 import { createHotbar } from './hotbar.js';
+import { createJournal } from './journal.js';
 import { createNeedMeters } from './needMeters.js';
 import { createPanel } from './panel.js';
 import { createPrompt } from './prompt.js';
@@ -28,6 +29,7 @@ export const createHud = (root, textSize) => {
     bag: createBag(root.querySelector('#bag'), root.querySelector('#bag-button')),
     clock: createClockView(root.querySelector('#clock')),
     hotbar: createHotbar(root.querySelector('#hotbar')),
+    journal: createJournal(root.querySelector('#journal'), root.querySelector('#journal-button')),
     needs: createNeedMeters(root),
     panel: createPanel(root.querySelector('#panel')),
     prompt: createPrompt(root.querySelector('#prompt')),

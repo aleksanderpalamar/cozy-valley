@@ -37,6 +37,8 @@ const MILESTONE_FIELDS = Object.freeze([
   'story',
   'bonds',
   'library',
+  'inquiry',
+  'journal',
   'dining',
 ]);
 

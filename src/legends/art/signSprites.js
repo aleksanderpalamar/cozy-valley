@@ -1,5 +1,6 @@
 import { sprite } from '../../library/art/brushes.js';
 import { ClueId, EncounterId } from '../../domain/legends/legendIds.js';
+import { EVIDENCE_SPRITES } from '../../inquiry/art/evidenceSprites.js';
 
 const PAPER = sprite('.wwwwww', '.waaaww', 'wwwwwww', 'waaaaww', 'wwwwww.', 'waaaww.', 'wwwwwp.', 'ppppp..');
 
@@ -75,6 +76,7 @@ export const SIGN_SPRITES = Object.freeze({
   [EncounterId.RIVER_SONG]: COMB,
   [EncounterId.FAR_HOOVES]: EMPTY_BOWL,
   [EncounterId.BARE_GROUND]: BARE_CIRCLE,
+  ...EVIDENCE_SPRITES,
 });
 
 export const TRACE_SPRITES = Object.freeze({

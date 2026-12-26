@@ -15,6 +15,10 @@ import { consumeAt } from '../../src/domain/consume.js';
 import { craft } from '../../src/domain/crafting.js';
 import { gather, inspectPoint } from '../../src/domain/exploration.js';
 import { workLand } from '../../src/domain/farmActions.js';
+import { askHint, attemptPuzzle } from '../../src/domain/inquiry/casework.js';
+import { concludeCase, reconcile } from '../../src/domain/inquiry/inquiry.js';
+import { createDraft, removeNote, saveNote } from '../../src/domain/journal/journal.js';
+import { CASES, PUZZLES } from '../../src/domain/lore/inquiries/cases.js';
 import { hearAccount, resolveEncounter, seeClue } from '../../src/domain/legends/folklore.js';
 import { ACCOUNTS } from '../../src/domain/lore/legends/accounts.js';
 import { CLUES } from '../../src/domain/lore/legends/clues.js';
@@ -49,6 +53,7 @@ import { refillCan } from '../../src/domain/wateringCan.js';
 import { fillContainer } from '../../src/domain/waterActions.js';
 import { BOOKS } from '../../src/domain/library/books.js';
 import { openChapter, turnPage } from '../../src/domain/library/reading.js';
+import { gatherEvidence, solutionOf } from './inquiryScenario.js';
 import { readChapter, withPracticalLessons } from './learned.js';
 
 const DISCLOSED_AT_ONCE = PRONOUN_KINDS.filter((kind) => kind !== PronounKind.CUSTOM);
@@ -107,6 +112,24 @@ const study = (state, { any, index }) => {
   return turned.ok ? turned : opened;
 };
 
+const INQUIRY_OPERATIONS = Object.freeze({
+  gatherEvidence: (state, { any }) => done(gatherEvidence(state, any(Object.keys(CASES)))),
+  attempt: (state, { any }) => {
+    const puzzleId = any(Object.keys(PUZZLES));
+    return attemptPuzzle(state, puzzleId, solutionOf(any([puzzleId, puzzleId, ...Object.keys(PUZZLES)])));
+  },
+  askHint: (state, { any }) => done(askHint(state, any(Object.keys(PUZZLES)))),
+  conclude: (state, { any }) => {
+    const caseId = any(Object.keys(CASES));
+    const { confidantId, endings } = CASES[caseId];
+    if (!state.metNpcs.includes(confidantId)) return { ok: false };
+    return done(concludeCase(state, caseId, any(Object.keys(endings))));
+  },
+  reconcile: (state, { any }) => done(reconcile(state, any(Object.keys(CASES)))),
+  writeNote: (state, { any }) => saveNote(state, createDraft({ text: any(['', 'oi', '<b>🌽</b>']), title: any(['', 'Título']) })),
+  removeNote: (state, { index }) => done(removeNote(state, index(20))),
+});
+
 export const OPERATIONS = Object.freeze({
   buy: (state, { any }) => buyItem(state, any(Object.values(ItemId))),
   sell: (state, { any }) => sellItem(state, any(Object.values(ItemId))),
@@ -151,6 +174,7 @@ export const OPERATIONS = Object.freeze({
   },
   hearAccount: (state, { any }) => done(hearAccount(state, any(Object.keys(ACCOUNTS)))),
   seeClue: (state, { any }) => done(seeClue(state, any(Object.keys(CLUES)))),
+  investigate: (state, chooser) => chooser.any(Object.values(INQUIRY_OPERATIONS))(state, chooser),
   meetLegend: (state, { any }) => {
     const encounterId = any(Object.keys(ENCOUNTERS));
     const answerId = any(Object.keys(ENCOUNTERS[encounterId].answers));

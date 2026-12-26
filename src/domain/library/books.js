@@ -96,6 +96,12 @@ export const BOOKS = Object.freeze({
     chapter('same-tale', 3, LessonId.VALLEY_VOICES),
     chapter('story-circle', 3, LessonId.STORY_CIRCLE),
   ),
+  [BookId.PATH_SIGNS]: book(
+    NATURE,
+    chapter('wind', 3, LessonId.WIND_SIGNS),
+    chapter('sound', 3, LessonId.WATER_SOUNDS),
+    chapter('drawings', 3, LessonId.DRAWN_WORDS),
+  ),
 });
 
 export const findChapter = (bookId, chapterId) =>

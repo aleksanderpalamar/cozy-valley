@@ -1,4 +1,5 @@
 import { listChapters } from './chapters.js';
+import { countSharedCases, findStrain } from './inquiry/inquiry.js';
 import { Virtue, listScenes } from './lore/scenes.js';
 import { QuestStatus } from './questIds.js';
 import { QUESTS } from './quests.js';
@@ -27,7 +28,7 @@ export const Karma = Object.freeze({
   BLOOM: 'Tudo floresceu',
 });
 
-const POINTS = Object.freeze({ CHAPTER: 1, QUEST: 2, SCENE: 2 });
+const POINTS = Object.freeze({ CHAPTER: 1, QUEST: 2, SCENE: 2, INQUIRY: 2 });
 
 const findLevel = (levels, points) => Object.values(levels).findLast(({ from }) => points >= from);
 
@@ -45,18 +46,20 @@ const countCompleted = ({ quests }, npcId) =>
 export const measureReputation = (state, npcId) =>
   POINTS.CHAPTER * listChapters(npcId).filter(({ id }) => hasHeard(state, id)).length +
   POINTS.QUEST * countCompleted(state, npcId) +
-  POINTS.SCENE * countCared(state, npcId);
+  POINTS.SCENE * countCared(state, npcId) +
+  POINTS.INQUIRY * countSharedCases(state, npcId);
 
 export const resolveReputation = (state, npcId) =>
   findLevel(Reputation, measureReputation(state, npcId));
 
 export const resolveKarma = (state, npcId) => {
+  if (findStrain(state, npcId) !== null) return Karma.KNOT;
   const { answers } = state.bonds;
   const scenes = listScenes(npcId);
   const answered = scenes.filter(({ id }) => id in answers).length;
   const cared = countCared(state, npcId);
   if (cared < answered) return Karma.KNOT;
-  if (cared === 0) return Karma.BLANK;
+  if (cared === 0) return countSharedCases(state, npcId) > 0 ? Karma.SEEDS : Karma.BLANK;
   return cared === scenes.length ? Karma.BLOOM : Karma.SEEDS;
 };
 

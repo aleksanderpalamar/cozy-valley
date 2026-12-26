@@ -3,12 +3,9 @@ import { CLUES } from '../lore/legends/clues.js';
 import { ENCOUNTERS } from '../lore/legends/encounters.js';
 import { TILE_SIZE } from '../terrain.js';
 import { hasClue, isResolved } from './folklore.js';
+import { SignKind } from './signKinds.js';
 
-export const SignKind = Object.freeze({
-  CLUE: 'clue',
-  ENCOUNTER: 'encounter',
-  TRACE: 'trace',
-});
+export { SignKind };
 
 const MIDDLE = 0.5;
 
@@ -20,6 +17,7 @@ const toSign = (signKind, signId, { place, ...details }) => ({
   caption: details.caption,
   manifestation: details.manifestation,
   answerId: details.answerId ?? null,
+  isQuiet: signKind === SignKind.TRACE,
   column: place.column,
   row: place.row,
   x: (place.column + MIDDLE) * TILE_SIZE,

@@ -25,6 +25,7 @@ Node.js 22.12 ou superior.
 | Espaço ou E | Usa, come ou bebe o item da mão, conversa com quem está perto, bebe ou coleta água, examina, coleta ou usa a porta |
 | I ou B (ou o botão Mochila) | Abre a mochila, a fabricação e a construção; durante a construção, desiste |
 | Q | Troca de página na mochila |
+| J (ou o botão Diário) | Abre e fecha o diário de descobertas |
 | C | Come ou bebe o item escolhido na mochila |
 | Clique em um morador | Conversa, se você estiver perto |
 | W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos, na loja e na mochila |
@@ -40,7 +41,7 @@ Tudo pode ser jogado só com toque, em pé ou deitado.
 | Botão pequeno | Usa a ferramenta quando há algo para interagir por perto, ou desiste da construção e da pesca |
 | Toque no mapa | Age no que está ao alcance, como uma porta, um morador, um animal ou o tile ao lado |
 | Barra rápida | Escolhe o item |
-| Mochila e Menu | Abrem cada tela; listas longas rolam com o dedo |
+| Mochila, Diário e Menu | Abrem cada tela; listas longas rolam com o dedo |
 
 Durante uma construção, ande ou toque nos lados da personagem para mudar o lugar da prévia.
 
@@ -89,7 +90,7 @@ O volume fica guardado neste aparelho. O relógio, a fome e a sede não andam du
 
 O relógio no canto superior esquerdo mostra a estação, o dia dela, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
 
-- **Pausa**: o tempo para no menu inicial, com o menu ou uma janela de confirmação abertos e quando o jogo fica em segundo plano. Com o jogo fechado, nada avança. Conversas, loja e mochila não pausam.
+- **Pausa**: o tempo para no menu inicial, com o menu o diário, um livro ou uma janela de confirmação abertos e quando o jogo fica em segundo plano. Com o jogo fechado, nada avança. Conversas, loja e mochila não pausam.
 - **Descansar**: perto da cama, em casa, use **E** ou toque nela. Dá para cochilar 5, 10 ou 30 minutos, descansar 1 hora ou dormir até as 06:00, sempre no tempo do vale. Cada opção mostra quando ela acorda e quanta energia recupera; plantas, animais e vegetação seguem o ritmo deles enquanto isso.
 - **Sem pressa**: ninguém desmaia nem perde nada por ficar acordado. A noite também é boa para passear.
 - **Peixes**: cada espécie tem seu período, e toda água tem peixe a qualquer hora, estação e tempo.
@@ -393,6 +394,18 @@ O vale é inventado e inspirado no Brasil. Os moradores contam histórias de Sac
 - **Folhear**: os outros catorze cadernos dele estão na gaveta da cômoda.
 
 Fontes, conteúdo dos encontros e como acrescentar uma lenda: [docs/lendas.md](docs/lendas.md).
+
+## Investigações e diário
+
+O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte ou um sinal riscado numa pedra bastam para começar. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
+
+- **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido.
+- **Diário (J)**: cinco partes, com busca e filtros: investigações, pistas, relatos, conhecimentos e as suas anotações. Ler e escrever nele pausa o relógio, a fome e a sede.
+- **Anotações**: escreva o que quiser, marque como observação ou hipótese e junte símbolos, pistas, lugares, horas e páginas. O diário não diz se uma hipótese está certa. São até 80 anotações, de 1.200 caracteres cada, guardadas no save.
+- **Perguntas**: errar não custa nada, e dá para mudar de ideia quantas vezes quiser. Há até três dicas por pergunta, só quando você pede.
+- **Finais**: quando tudo está respondido, conte a quem se importa. O que contar, e como, muda o que as pessoas dizem depois.
+
+Soluções, regras e como acrescentar uma investigação: [docs/investigacoes.md](docs/investigacoes.md).
 
 ## Laços
 

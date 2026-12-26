@@ -418,5 +418,6 @@ O prólogo (`src/domain/prologue`) mostra só o que qualquer pessoa da vila cont
 8. **Cena tem duas respostas cuidadosas e uma apressada**, com um perdão escrito para aquele tropeço. Ninguém é humilhado, nem quem joga.
 
 9. **Lenda não é resposta nem inimiga.** Quem mora no vale discorda sobre ela, e nenhum texto a culpa pelo que aconteceu com o avô.
+10. **Investigação não fecha mistério.** Ela explica o que as pistas explicam e deixa escrito o que ficou em aberto. O que o avô deixou nelas é lembrança, não paradeiro ([investigacoes.md](investigacoes.md)).
 
 Os testes `tests/lore.test.js`, `tests/storyLore.test.js` e `tests/bonds.test.js` cobram essas regras e percorrem a história inteira para garantir que nada fica preso.

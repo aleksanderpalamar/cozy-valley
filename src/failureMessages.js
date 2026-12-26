@@ -62,5 +62,9 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.SERVED_IN_SEASON]: 'Este volta ao cardápio na estação dele.',
   [FailureReason.ORDER_WAITING]: 'Seu prato já está pago e espera na mesa.',
   [FailureReason.NO_ORDER]: 'Não há nenhum prato esperando.',
+  [FailureReason.PUZZLE_CLOSED]: 'Ainda faltam pistas para responder a isso.',
+  [FailureReason.ANSWER_INCOMPLETE]: 'Ainda há um espaço vazio. Complete e confira de novo.',
+  [FailureReason.NOTE_EMPTY]: 'A anotação está em branco. Escreva alguma coisa ou junte uma referência.',
+  [FailureReason.JOURNAL_FULL]: 'O diário está cheio. Apague uma anotação antiga para abrir espaço.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

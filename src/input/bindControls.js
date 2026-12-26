@@ -1,5 +1,5 @@
 export const bindControls = (input, context) => {
-  const { farming, dialogs, gate, bag, building, tools, interact } = context;
+  const { farming, dialogs, gate, bag, journal, building, tools, interact } = context;
   input.onUse(() => {
     if (gate.isLeaving()) return;
     if (dialogs.isOpen()) dialogs.confirm();
@@ -17,6 +17,9 @@ export const bindControls = (input, context) => {
   input.onTurn(dialogs.turn);
   input.onNextPage(dialogs.nextPage);
   input.onEat(bag.eat);
+  input.onJournal(() => {
+    if (!gate.isLeaving()) journal.toggle();
+  });
   input.onBag(() => {
     if (!gate.isLeaving()) bag.toggle();
   });

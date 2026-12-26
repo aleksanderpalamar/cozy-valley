@@ -43,4 +43,5 @@ export const Manifestation = Object.freeze({
   RIPPLES: 'ripples',
   DUST: 'dust',
   BARE_EARTH: 'bare-earth',
+  KEEPSAKE: 'keepsake',
 });

@@ -15,6 +15,7 @@ import { adoptAnimal } from '../domain/husbandry.js';
 import { DiningPage } from '../dining/diningActions.js';
 import { createPanelSession } from '../hud/panelSession.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
+import { createInquiryConversation } from './inquiryConversation.js';
 import { createShopOptions } from './shopPanel.js';
 
 const SHOP_GREETING = 'Fique à vontade! Tudo fresquinho, menos eu.';
@@ -33,6 +34,12 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
       options,
       ...details,
     });
+
+  const inquiry = createInquiryConversation({
+    store,
+    presenter,
+    showNode: (node, details) => showNode(node, speaker(), details),
+  });
 
   const showReply = (text, details) =>
     showNode(
@@ -159,6 +166,11 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
         return showNode(askAboutNeighbor(store.state, speaker(), neighborId), speaker());
       case ConversationAction.ASK_LEGEND:
         return askLegend(action.accountId);
+      case ConversationAction.ASK_WITNESS:
+      case ConversationAction.REPORT_CASE:
+      case ConversationAction.CONCLUDE_CASE:
+      case ConversationAction.RECONCILE:
+        return inquiry.perform(action);
       case ConversationAction.HEAR:
         return tell(tellChapter(store.state, action.chapterId, action.page));
       case ConversationAction.ANSWER:

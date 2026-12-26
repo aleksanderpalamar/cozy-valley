@@ -12,6 +12,8 @@ import { createHomestead } from '../homestead/createHomestead.js';
 import { createDialogs } from '../hud/dialogs.js';
 import { createHydration } from '../hydration/createHydration.js';
 import { createWaterEffects } from '../hydration/waterEffects.js';
+import { createInquiries } from '../inquiry/createInquiries.js';
+import { createJournalBook } from '../journal/createJournalBook.js';
 import { createLegends } from '../legends/createLegends.js';
 import { createReading } from '../library/createReading.js';
 import { createRest } from '../rest/createRest.js';
@@ -60,7 +62,9 @@ export const createGameplay = (scene, context) => {
   const homestead = createHomestead(scene, { ...context, bag, rest });
   const reading = createReading(scene, context);
   const dining = createDining(scene, { ...context, village });
-  const legends = createLegends(scene, { ...context, isBusy });
+  const inquiries = createInquiries(scene, context);
+  const legends = createLegends(scene, { ...context, isBusy, inquiries });
+  const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy(), building });
   const doors = createDoorsView(scene, context);
   dialogs = createDialogs([
     village.session,
@@ -71,6 +75,8 @@ export const createGameplay = (scene, context) => {
     fishing.session,
     reading.session,
     legends.session,
+    inquiries.session,
+    journal,
     ...dining.sessions,
   ]);
   hud.panel.onChoose(dialogs.choose);
@@ -88,6 +94,7 @@ export const createGameplay = (scene, context) => {
     reading,
     dining,
     legends,
+    journal,
     doors,
     dialogs,
     fatigue,

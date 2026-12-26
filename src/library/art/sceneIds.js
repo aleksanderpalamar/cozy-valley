@@ -52,4 +52,7 @@ export const SceneId = Object.freeze({
   CORPO_SECO: 'corpo-seco',
   NEGRINHO: 'negrinho',
   STORY_CIRCLE: 'story-circle',
+  WIND_SIGNS: 'wind-signs',
+  WATER_SOUND: 'water-sound',
+  DRAWN_SIGNS: 'drawn-signs',
 });

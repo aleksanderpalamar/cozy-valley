@@ -4,6 +4,7 @@ import { block, lineUp, put } from './brushes.js';
 import * as farm from './farmSprites.js';
 import * as nature from './natureSprites.js';
 import { LEGEND_SCENES } from './legendScenes.js';
+import { PATH_SCENES } from './pathScenes.js';
 import { SceneId } from './sceneIds.js';
 import * as thing from './thingSprites.js';
 
@@ -66,6 +67,7 @@ const SCENES = Object.freeze({
   [SceneId.VIOLIN]: () => [...TABLE_TOP, put(thing.VIOLIN, 42, 24), put(thing.NOTE, 20, 9), put(thing.NOTE, 66, 6), put(thing.NOTE, 78, 14)],
   [SceneId.FOUR_NOTES]: () => [...PAGE, ...lineUp(['a'.repeat(W - 16)], { x: 8, y: 12, columns: 1, lines: 5, stepX: 0, stepY: 5 }), put(thing.NOTE, 16, 14), put(thing.NOTE, 36, 9), put(thing.NOTE, 56, 19), put(thing.NOTE, 74, 12)],
   ...LEGEND_SCENES,
+  ...PATH_SCENES,
 });
 
 export const drawScene = (sceneId) => compose(SCENE_SIZE, SCENES[sceneId]());

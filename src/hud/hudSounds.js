@@ -17,6 +17,7 @@ export const addHudSounds = (hud, announce) => ({
   panel: withSound(hud.panel, cueOfPanel, announce),
   bag: withSound(hud.bag, createBagCue(BagPage.CHEST), announce),
   reader: withSound(hud.reader, cueOfReader, announce),
+  journal: withSound(hud.journal, cueOfReader, announce),
 });
 
 export const bindDialogSounds = (dialog, announce) => {

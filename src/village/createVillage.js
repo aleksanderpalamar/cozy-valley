@@ -4,6 +4,7 @@ import { findHabits } from '../domain/habits.js';
 import { NPCS, isWithinReach } from '../domain/npcs.js';
 import { QUESTS, QuestStatus } from '../domain/quests.js';
 import { describeNotes } from '../exploration/describeFind.js';
+import { describeConclusion, describeEvidence } from '../inquiry/describeInquiries.js';
 import { describeAccount } from '../legends/describeLegends.js';
 import { describeBondChange, describeHearts } from './describeBond.js';
 import { createVillagerCrowd } from './villagerCrowd.js';
@@ -50,6 +51,9 @@ export const createVillage = (scene, context) => {
       renderPanel: (panel) => hud.panel.render(describePanel(store.state, panel)),
       showFacts: (factIds) => announcer.announce(describeNotes(factIds), MESSAGE_DURATION_MS),
       showAccount: (accountId) => announcer.announce(describeAccount(accountId), MESSAGE_DURATION_MS),
+      showEvidence: (evidenceId, details) =>
+        announcer.announce(describeEvidence(evidenceId, details), MESSAGE_DURATION_MS),
+      showConclusion: (caseId) => announcer.announce(describeConclusion(caseId), MESSAGE_DURATION_MS),
       showBondChange(previous, state, npcId) {
         const notice = describeBondChange(previous, state, npcId);
         if (notice !== null) announcer.announce(notice, MESSAGE_DURATION_MS);

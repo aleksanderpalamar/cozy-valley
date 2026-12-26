@@ -23,6 +23,8 @@ import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
 import { isDining } from './diningSchema.js';
 import { isFolklore, isFolkloreCoherent } from './folkloreSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
+import { isInquiry, isInquiryCoherent } from './inquirySchema.js';
+import { isJournal, isJournalCoherent } from './journalSchema.js';
 import { isLibrary, isLibraryCoherent } from './librarySchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
 import { isStory } from './storySchema.js';
@@ -122,6 +124,8 @@ const SECTION_CHECKS = Object.freeze({
   land: ({ land }) => isLand(land),
   library: ({ library }) => isLibrary(library),
   folklore: ({ folklore }) => isFolklore(folklore),
+  inquiry: ({ inquiry }) => isInquiry(inquiry),
+  journal: ({ journal }) => isJournal(journal),
   dining: ({ dining }) => isDining(dining),
   wilds: ({ wilds }) => areWilds(wilds),
   homestead: ({ homestead }) => isHomestead(homestead),
@@ -134,6 +138,8 @@ const COHERENCE_CHECKS = Object.freeze({
   tools: areToolsCoherent,
   learning: isLibraryCoherent,
   legends: isFolkloreCoherent,
+  investigation: isInquiryCoherent,
+  notes: isJournalCoherent,
   privacy: areConfidencesCoherent,
 });
 const NOT_A_SAVE = Object.freeze(['format']);

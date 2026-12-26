@@ -1,0 +1,87 @@
+# Investigações e diário
+
+Guia das investigações, dos puzzles e do diário de descobertas. **Contém todas as soluções.**
+
+## Ideia central
+
+Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diário mostra a pergunta geral, nunca a resposta nem o lugar exato do que falta. A ordem das descobertas é livre.
+
+| Investigação | Nível | Pode começar por | Quem ouve a conclusão |
+|---|---|---|---|
+| O que o vento emprestou | Para começar | Pano, cartão, tampa, fita ou a queixa do Bento | Bento |
+| A voz da ponte | Com várias fontes | Três notas, taquaras, livro da balsa ou a tela da Jasmim | Cora |
+| A escrita das pedras | Para ir aos poucos | Qualquer pedra riscada, os decalques ou o papel do avô | Celina |
+
+## Origem das informações
+
+| Origem | No diário | O que garante |
+|---|---|---|
+| `observed` | Vi de perto | Estava lá |
+| `account` | Contaram para mim | Alguém disse, com sinceridade, mas talvez só uma parte |
+| `record` | Registro antigo | Foi escrito, e pode estar incompleto |
+| `book` | Li num livro | Contexto, nunca a resposta |
+| Anotação | O que observei / O que eu acho | Só a pessoa que joga decide; o jogo não confere |
+
+## Soluções
+
+### O que o vento emprestou
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| O que veio sozinho? | Observação | Pano e cartão: vento. Tampa: alguém | Os dois são leves e chegaram enganchado e amassado; a tampa é de ferro e estava em pé |
+| Por onde passa o vento? | Ambiente | Vila, ponte, fazenda | Fita, pano e o relato do Nilo |
+| Quais sinais mostram companhia? | Interpretação | Em pé e pegadas pequenas | São os únicos que estavam ao lado da tampa |
+
+### A voz da ponte
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| Ordem das taquaras | Contas do vale | Comprida, curta, média | A canção é grossa, fina, média, e tubo comprido tem voz grossa |
+| Os três sinais | Lógica | Fina-média-fina: espere. Grossa-fina-média: encoste. Fina-grossa-média: saia | Margem começa grosso; esperar termina como começou |
+| De onde vem o que você sabe? | Interpretação | Taquaras: vi. Sinais: registro. Iara e noite sem vento: relato **ou** em aberto | As duas leituras são aceitas |
+
+### A escrita das pedras
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| Os cinco sinais | Lógica | Telhadinho luz, gomos caminho, anéis água, arco casa, galho espera | Só essa leitura respeita as três pedras lidas de baixo para cima |
+| As lanternas | Contas do vale | 5 | 24 ÷ 6 dá quatro espaços, e há uma lanterna em cada ponta |
+| O recado do avô | Exploração | Caminho, casa, espera, luz | A lasca fica na quinta pedra da fila, lida de baixo para cima |
+
+## Regras de escrita
+
+1. **Toda resposta sai do jogo.** Cada pergunta só abre quando as pistas que a justificam já estão no diário.
+2. **Nada se perde.** Observações continuam no lugar até a investigação terminar. As que dependem da hora voltam todos os dias ou têm outra fonte.
+3. **Erro não é falta.** Não gasta item, laço nem tempo. O texto do erro fala da incoerência, não de quem errou.
+4. **Dica em três passos.** Primeiro o jeito de olhar, depois o que comparar, por fim o detalhe que decide.
+5. **Ninguém mente.** Um relato pode ser incompleto, exagerado ou cheio de medo.
+6. **Lenda não é resposta.** As pistas explicam o que explicam. Dezessete nós, um pente de concha e a noite sem vento continuam em aberto.
+7. **Som e cor nunca bastam.** Toda nota tem um tamanho desenhado e um nome, e todo símbolo tem forma e nome próprios.
+8. **Final é escolha humana.** Cada um muda um objeto do cenário e as falas. O apressado (contar no quadro quem pegou a tampa) magoa o Pingo e pode ser reparado, sem prazo.
+9. **O avô deixou lembranças, não o paradeiro.** Nenhum texto adianta segredos da história.
+
+O recado do avô, a escrita de Alto-Lume e os sinais dos barqueiros são invenções deste jogo. O Saci e a Iara vêm da tradição, com as fontes em [lendas.md](lendas.md).
+
+## Como funciona
+
+| Parte | Onde | Responsabilidade |
+|---|---|---|
+| Conteúdo | `src/domain/lore/inquiries` | Pistas, perguntas, dicas, finais e falas |
+| Regras | `src/domain/inquiry` | Descoberta, tentativas, dicas, solução e conclusão |
+| Mecânicas | `src/domain/inquiry/mechanics.js` | Pôr em ordem, relacionar, escolher e contar |
+| Anotações | `src/domain/journal` | Limites, limpeza do texto e referências |
+| No mapa | `src/inquiry` | Objetos, desenhos e avisos |
+| Diário | `src/journal`, `src/hud/journal*.js`, `src/journal.css` | Páginas, filtros, formulário e desenhos |
+
+O estado separa `evidence`, `started`, `attempts`, `hints`, `solved`, `endings` e `reconciled`. Conhecimentos de livros e pistas de lendas são lidos da biblioteca e do folclore, sem cópia. As anotações ficam em `journal`, à parte.
+
+O texto das anotações entra na tela só como texto, nunca como HTML, e não sai do aparelho, a não ser no backup que a própria pessoa exportar.
+
+## Acrescentar uma investigação
+
+1. Crie os identificadores em `inquiryIds.js`. Eles vão para os saves e não mudam mais.
+2. Escreva as pistas com `seen`, `recorded`, `heardFrom`, `readInBook` ou `alreadySeen`, só em regiões que existem.
+3. Descreva as perguntas em `needs`, com uma frase que oriente sem dizer o lugar, e ligue as que dependem de outras com `after`.
+4. Dê três dicas, um texto de erro, três finais e uma fala para cada final em `inquiryLines.js`.
+5. Desenhe os objetos em `src/inquiry/art/evidenceSprites.js` e os símbolos em `src/library/art/signSketches.js`.
+6. Rode `npm test`. Os testes `inquiry*.test.js` e `journal*.test.js` conferem referências, lugares alcançáveis, ciclos, soluções únicas, saves e limites.
