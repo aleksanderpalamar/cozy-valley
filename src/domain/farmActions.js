@@ -4,6 +4,7 @@ import { removeItem } from './inventory.js';
 import { ItemId } from './items.js';
 import { pickUp } from './load.js';
 import { MOISTURE_MS, createPlot, isMature, isWet, plotKey } from './plots.js';
+import { pourFromCan } from './wateringCan.js';
 import { tendTiles } from './wilds.js';
 
 export const FarmAction = Object.freeze({
@@ -41,10 +42,14 @@ const level = ({ plot, plots, target, inventory }) => {
 };
 
 const water = (context) => {
-  const { plot } = context;
+  const { plot, inventory, selectedSlot } = context;
   if (!plot) return failure(FailureReason.NOT_TILLED);
   if (isWet(plot)) return failure(FailureReason.ALREADY_WET);
-  return success(context, FarmAction.WATER, { ...plot, moistureMs: MOISTURE_MS });
+  const pouring = pourFromCan(inventory, selectedSlot);
+  if (!pouring.ok) return pouring;
+  return success(context, FarmAction.WATER, { ...plot, moistureMs: MOISTURE_MS }, {
+    inventory: pouring.inventory,
+  });
 };
 
 const plant = (cropId) => (context) => {
@@ -81,9 +86,10 @@ const ITEM_USES = Object.freeze({
   ),
 });
 
-export const applyItem = ({ plots, inventory, bagLevel, itemId, target, isTillable }) => {
+export const applyItem = (request) => {
+  const { plots, itemId, target, isTillable } = request;
   const plot = isTillable(target) ? (plots.get(plotKey(target)) ?? null) : null;
-  const context = { plots, inventory, bagLevel, itemId, target, isTillable, plot };
+  const context = { ...request, plot };
 
   if (plot && isMature(plot)) return harvest(context);
   if (itemId === null) return failure(FailureReason.NOTHING_SELECTED);

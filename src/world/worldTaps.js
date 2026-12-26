@@ -10,8 +10,8 @@ export const bindWorldTaps = (scene, { player, landscape, gameplay, interactions
   const useTile = (direction) => {
     if (direction !== null) player.face(direction);
     if (building.isActive()) return undefined;
-    const shore = interactions.findShore();
-    return shore ? interactions.perform(shore) : tools.use();
+    const water = interactions.findWater();
+    return water ? interactions.perform(water) : tools.use();
   };
 
   const perform = (tap) => {

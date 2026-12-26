@@ -24,6 +24,7 @@ const setUp = (tools, changes = {}) => {
     ...createTool(itemId),
     toolId: `t${index + 1}`,
     durability: durability ?? maxDurabilityOf(itemId),
+    ...(itemId === ItemId.WATERING_CAN && { water: 5 }),
   }));
   const store = createGameStore({
     ...createGameState(),

@@ -37,6 +37,7 @@ import { advanceClock } from '../../src/domain/time/clock.js';
 import { passTime } from '../../src/domain/time/passTime.js';
 import { GAME_HOUR } from '../../src/domain/time/timeConfig.js';
 import { wearTool } from '../../src/domain/toolUse.js';
+import { refillCan } from '../../src/domain/wateringCan.js';
 import { fillContainer } from '../../src/domain/waterActions.js';
 
 const DISCLOSED_AT_ONCE = PRONOUN_KINDS.filter((kind) => kind !== PronounKind.CUSTOM);
@@ -54,11 +55,12 @@ export const createRandom = (seed) => {
 
 const done = (state) => ({ ok: true, state });
 
-const farm = (state, { any, tile }) => {
-  const itemId = any(state.inventory)?.itemId ?? null;
+const farm = (state, { any, index, tile }) => {
+  const selectedSlot = index(24);
+  const itemId = state.inventory[selectedSlot]?.itemId ?? null;
   const isTillable = createArableCheck(FARM, resolveLand(regionMapOf(FARM), FARM, state));
   const target = state.plots.size > 0 && any([true, false]) ? any(plotTiles(state)) : tile();
-  return workLand(state, { itemId, target, isTillable });
+  return workLand(state, { itemId, selectedSlot, target, isTillable });
 };
 
 const plotTiles = ({ plots }) =>
@@ -102,6 +104,11 @@ export const OPERATIONS = Object.freeze({
   },
   consume: (state, { index }) => consumeAt(state, index(24)),
   fillContainer,
+  refillCan: (state) => {
+    const held = state.inventory.findIndex((slot) => slot?.itemId === ItemId.WATERING_CAN);
+    const result = refillCan({ ...state, selectedSlot: held });
+    return result.ok ? done({ ...result.state, selectedSlot: state.selectedSlot }) : result;
+  },
   build: (state, { any, tile }) =>
     build(state, {
       map: regionMapOf(FARM),
@@ -163,7 +170,7 @@ export const createWealthyState = () => {
   );
   const supplied = {
     ...state,
-    inventory,
+    inventory: inventory.with(9, { itemId: ItemId.CANTEEN, quantity: 1 }),
     metNpcs: Object.values(NpcId),
     economy: { ...state.economy, balance: 5_000 },
   };

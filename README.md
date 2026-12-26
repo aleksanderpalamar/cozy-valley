@@ -162,6 +162,7 @@ A maçã e a gota ao lado da energia mostram **saciedade** e **hidratação**, d
 - **Comer**: com o alimento na mão ou pela mochila. Verduras também hidratam, peixes sustentam mais, e o Bento vende pão. Se quase nada fosse aproveitado, ela guarda a comida.
 - **Beber**: no poço da vila ou de frente para a água dos lagos, do rio e da gruta, escolha **Beber água** ou **Coletar água**. A água do mar é salgada.
 - **Cantil**: feito com 1 abóbora e 4 fibras ou comprado do Bento. Leva 5 goles, de 200 g cada, para beber em qualquer lugar.
+- **Barrinha de água**: o regador e o cantil mostram no ícone quanta água resta. Ela pisca com a borda vermelha quando sobra um quarto ou menos e fica hachurada quando acaba.
 
 De frente para a margem, a vara continua pescando e a comida na mão continua sendo comida; com qualquer outro item, a ação é a da água.
 
@@ -229,6 +230,12 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 - Na fazenda, árvores, pedras e arbustos retirados não voltam, e o lugar deles vira terra cultivável. As cercas da horta inicial devolvem a tábua inteira, para você montar outra horta onde quiser. Fora da fazenda, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
 - Os cantinhos do bosque e da vila dão uma coisa em cada estação: flor-de-mel, mirtilo-do-vale, cogumelo-dourado e pinhão.
 - Receitas ficam em **Mochila → Fabricar**. Faltando material, espaço ou fôlego para carregar, nada é consumido.
+
+### Água do regador
+
+- O regador leva água para 20 regas, e cada canteiro molhado usa uma. A partida começa com ele cheio; um regador fabricado ou comprado vem vazio.
+- Para encher, fique com o regador na mão, de frente para um **poço**, a beira do **lago** ou do **rio**, a nascente da gruta ou qualquer **barril**, e use **E**, a barra de espaço ou o toque. Ele enche de uma vez, sem gastar energia nem durabilidade. Há dois barris ao lado da casa da fazenda.
+- A água do mar não serve para as plantas. Com o regador cheio, **E** na fonte volta a oferecer a água para beber.
 
 ### Durabilidade das ferramentas
 
@@ -341,7 +348,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
-Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
+Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil e regador ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
 O botão abaixo das moedas mostra o estado do salvamento e abre o menu para salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 

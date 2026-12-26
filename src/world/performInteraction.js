@@ -16,7 +16,7 @@ export const performInteraction = (interaction, context) => {
     case InteractionKind.ANIMAL:
       return homestead.pet(interaction);
     case InteractionKind.WATER:
-      return hydration.session.open(interaction);
+      return hydration.open(interaction);
     default:
       return tools.use();
   }

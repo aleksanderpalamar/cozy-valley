@@ -63,6 +63,6 @@ export const createGameplay = (scene, context) => {
     fatigue,
     gate,
     isBusy,
-    tools: createTools([fishing, harvesting, eating, farming]),
+    tools: createTools([fishing, harvesting, hydration, eating, farming]),
   };
 };

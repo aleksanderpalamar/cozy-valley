@@ -16,6 +16,7 @@ import { MAX_STAMINA } from './staminaConfig.js';
 import { createStory } from './story.js';
 import { createCalendar } from './time/calendar.js';
 import { createClock } from './time/clock.js';
+import { WATERING_CAN_CAPACITY } from './wateringCan.js';
 import { createWilds } from './wilds.js';
 
 export const HOTBAR_SIZE = 12;
@@ -23,7 +24,7 @@ export const INVENTORY_CAPACITY = 2 * HOTBAR_SIZE;
 
 const STARTING_ITEMS = Object.freeze([
   Object.freeze(createTool(ItemId.HOE)),
-  Object.freeze(createTool(ItemId.WATERING_CAN)),
+  Object.freeze({ ...createTool(ItemId.WATERING_CAN), water: WATERING_CAN_CAPACITY }),
   Object.freeze({ itemId: ItemId.TURNIP_SEEDS, quantity: 15 }),
   Object.freeze({ itemId: ItemId.PUMPKIN_SEEDS, quantity: 10 }),
 ]);

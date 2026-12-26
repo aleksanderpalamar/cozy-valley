@@ -13,7 +13,7 @@ import { shedAt } from './support/homesteadScenario.js';
 import { createAdvancedState, createMemoryDatabase } from './support/saveFixtures.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
-const strip = (slot) => slot && Object.fromEntries(Object.entries(slot).filter(([key]) => !['toolId', 'durability'].includes(key)));
+const strip = (slot) => slot && Object.fromEntries(Object.entries(slot).filter(([key]) => !['toolId', 'durability', 'water'].includes(key)));
 
 const openOld = ({ inventory, homeChest, storage = null }) => {
   const { lastToolId, ...data } = captureSaveData(createAdvancedState());

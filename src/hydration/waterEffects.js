@@ -1,5 +1,4 @@
 import { EffectFrame, TextureKey } from '../assets.js';
-import { ItemId } from '../domain/items.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { liftProduce } from '../farming/actionEffects.js';
 import { Gesture } from '../player/gestures.js';
@@ -27,10 +26,10 @@ export const createWaterEffects = (scene, player) => {
       player.perform(Gesture.DRINK);
       splash(x, y - MOUTH_HEIGHT);
     },
-    showFill() {
+    showFill({ itemId }) {
       const { column, row } = player.target;
       splash((column + 0.5) * TILE_SIZE, (row + 0.5) * TILE_SIZE);
-      liftProduce(scene, player.position.x, player.position.y - MOUTH_HEIGHT, ItemId.CANTEEN);
+      liftProduce(scene, player.position.x, player.position.y - MOUTH_HEIGHT, itemId);
     },
   };
 };

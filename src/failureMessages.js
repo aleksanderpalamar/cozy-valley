@@ -51,5 +51,8 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.CONTAINER_FULL]: 'O cantil já está cheinho.',
   [FailureReason.SALT_WATER]: 'A água do mar é salgada: boa para olhar, não para beber.',
   [FailureReason.CONTAINER_EMPTY]: 'O cantil está vazio. O poço da vila e as margens têm água fresca.',
+  [FailureReason.CAN_EMPTY]: 'O regador está vazio. Encha no poço, no rio, no lago ou em um barril.',
+  [FailureReason.CAN_FULL]: 'O regador já está cheio.',
+  [FailureReason.SALTY_FOR_PLANTS]: 'A água do mar é salgada. As plantas preferem água doce.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

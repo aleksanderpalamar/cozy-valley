@@ -3,9 +3,12 @@ import { UseKind, useKindOf } from '../domain/consume.js';
 import { ItemId } from '../domain/items.js';
 import { selectedItemOf } from '../domain/selection.js';
 import { WATER_SOURCES, findShore, findWells } from '../domain/waterSources.js';
+import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { createHydrationSession } from './hydrationSession.js';
+import { createRefillSession } from './refillSession.js';
 
 const MESSAGE_DURATION_MS = 3000;
+const REFILL_MESSAGE = 'Regador cheio! As plantas agradecem.';
 
 const describeSpeaker = ({ sourceId }) => ({
   name: WATER_SOURCES[sourceId].label,
@@ -17,11 +20,24 @@ const isHandBusy = (itemId) =>
 
 export const createHydration = (scene, { regionId, map, store, player, hud, announcer, effects }) => {
   const wells = findWells(map);
+  const announce = (text) => announcer.announce(text, MESSAGE_DURATION_MS);
+  const refilling = createRefillSession({
+    regionId,
+    map,
+    store,
+    presenter: {
+      showFailure: (reason) => announce(FAILURE_MESSAGES[reason]),
+      showRefill(result) {
+        effects.showFill(result);
+        announce(REFILL_MESSAGE);
+      },
+    },
+  });
   const session = createHydrationSession({
     store,
     presenter: {
       ...effects,
-      announce: (text) => announcer.announce(text, MESSAGE_DURATION_MS),
+      announce,
       renderPanel: (panel) =>
         hud.panel.render(panel && { ...panel, speaker: describeSpeaker(panel) }),
     },
@@ -30,7 +46,15 @@ export const createHydration = (scene, { regionId, map, store, player, hud, anno
 
   return {
     session,
-    wells,
+    open: (source) => (refilling.isReady ? refilling.refill() : session.open(source)),
+    use: () => refilling.use(player.target),
+    get places() {
+      const { isReady: isRefill } = refilling;
+      return [...wells.map((well) => ({ ...well, isRefill })), ...refilling.barrels];
+    },
+    get refillSource() {
+      return refilling.findSource(player.target);
+    },
     get shore() {
       return isHandBusy(selectedItemOf(store.state))
         ? null

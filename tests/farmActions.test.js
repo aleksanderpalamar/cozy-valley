@@ -13,10 +13,13 @@ const planted = (growthMs = 0) => ({ moistureMs: 0, crop: { cropId: CropId.TURNI
 const mature = planted(CROPS[CropId.TURNIP].stageMs * LAST_STAGE);
 const seeds = createInventory(3, [{ itemId: ItemId.TURNIP_SEEDS, quantity: 2 }]);
 
+const can = createInventory(3, [{ itemId: ItemId.WATERING_CAN, quantity: 1, water: 5 }]);
+
 const apply = ({ plot, itemId = null, inventory = seeds, isTillable = () => true }) =>
   applyItem({
     plots: new Map(plot ? [['1,1', plot]] : []),
     inventory,
+    selectedSlot: 0,
     itemId,
     target,
     isTillable,
@@ -39,7 +42,7 @@ test('o plantio consome uma semente', () => {
 
 test('o regador molha a terra preparada, com ou sem planta', () => {
   for (const plot of [tilled, planted()]) {
-    const result = apply({ plot, itemId: ItemId.WATERING_CAN });
+    const result = apply({ plot, itemId: ItemId.WATERING_CAN, inventory: can });
 
     assert.equal(result.action, FarmAction.WATER);
     assert.deepEqual(result.plots.get('1,1'), { ...plot, moistureMs: MOISTURE_MS });

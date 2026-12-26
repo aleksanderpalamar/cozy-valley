@@ -13,7 +13,7 @@ export const describeInteraction = (interaction) => {
     case InteractionKind.ANIMAL:
       return interaction.label;
     case InteractionKind.WATER:
-      return `Água: ${interaction.label}`;
+      return `${interaction.isRefill ? 'Encher o regador' : 'Água'}: ${interaction.label}`;
     default:
       return null;
   }

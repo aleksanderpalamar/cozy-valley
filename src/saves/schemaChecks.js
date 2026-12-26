@@ -1,6 +1,6 @@
 import { stackLimitOf } from '../domain/inventory.js';
 import { ItemId } from '../domain/items.js';
-import { CONTAINERS, isContainer } from '../domain/waterContainers.js';
+import { waterCapacityOf } from '../domain/waterLevel.js';
 import { isToolRecord } from './toolsSchema.js';
 
 export const isRecord = (value) =>
@@ -12,9 +12,11 @@ export const isInside = ({ columns, rows }, { column, row }) =>
   isCount(column) && column < columns && isCount(row) && row < rows;
 export const isDuration = (value) => Number.isFinite(value) && value >= 0;
 
-const isWater = ({ itemId, water }) =>
-  water === undefined ||
-  (isContainer(itemId) && isCount(water) && water <= CONTAINERS[itemId].capacity);
+const isWater = ({ itemId, water }) => {
+  if (water === undefined) return true;
+  const capacity = waterCapacityOf(itemId);
+  return capacity !== null && isCount(water) && water <= capacity;
+};
 
 const isSlot = (slot) =>
   slot === null ||

@@ -11,6 +11,7 @@ import { arriveAt, passTime } from '../../src/domain/time/passTime.js';
 import { GAME_HOUR } from '../../src/domain/time/timeConfig.js';
 
 const FARM = RegionId.FARM;
+export const FIELD = Object.freeze({ column: 16, row: 12 });
 const SEASONS = Object.values(Season);
 
 export const farm = regionMapOf(FARM);
@@ -19,7 +20,8 @@ export const passDays = (state, days) => passTime(state, days * 24 * GAME_HOUR);
 
 export const useItem = (state, itemId, target) => {
   const isTillable = createArableCheck(FARM, landOf(state));
-  return workLand(state, { itemId, target, isTillable });
+  const selectedSlot = state.inventory.findIndex((slot) => slot?.itemId === itemId);
+  return workLand(state, { itemId, selectedSlot, target, isTillable });
 };
 
 export const strike = (state, itemId, target, strikes = 0) =>

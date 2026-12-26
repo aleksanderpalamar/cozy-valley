@@ -56,7 +56,7 @@ const nameUse = ({ itemId, isRipe, isOvergrown }) => {
 const describeTool = (action, context) =>
   button(action, nameUse(context), { itemId: context.itemId });
 
-const labelInteraction = ({ kind, label, isRestful }) => {
+const labelInteraction = ({ kind, label, isRestful, isRefill }) => {
   switch (kind) {
     case InteractionKind.TALK:
       return 'Conversar';
@@ -67,7 +67,7 @@ const labelInteraction = ({ kind, label, isRestful }) => {
     case InteractionKind.ANIMAL:
       return 'Carinho';
     case InteractionKind.WATER:
-      return 'Água';
+      return isRefill ? 'Encher' : 'Água';
     default:
       return label.match(/^[\p{L}]+/u)?.[0] ?? DEFAULT_VERB;
   }

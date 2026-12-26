@@ -10,24 +10,26 @@ export const createInteractions = ({ player, gameplay }) => {
     spots: exploration.spots,
     fixtures: homestead.fixtures,
     animals: homestead.animals,
-    waters: hydration.wells,
+    waters: hydration.places,
   });
 
-  const findShore = () => {
-    const { shore } = hydration;
-    return shore && { kind: InteractionKind.WATER, ...shore };
-  };
+  const asWater = (source) => source && { kind: InteractionKind.WATER, ...source };
+  const findWater = () => asWater(hydration.refillSource ?? hydration.shore);
 
   const find = () => {
     if (isBusy() || building.isActive()) return null;
     const places = { villagers: village.villagers, ...listPlaces() };
-    return resolveInteraction(player.position, places) ?? findShore();
+    return (
+      asWater(hydration.refillSource) ??
+      resolveInteraction(player.position, places) ??
+      findWater()
+    );
   };
 
   return {
     listPlaces,
     find,
-    findShore,
+    findWater,
     perform: (interaction) => performInteraction(interaction, gameplay),
     interact() {
       if (isBusy()) return;

@@ -1,0 +1,63 @@
+.water-bar {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  left: 4px;
+  height: 6px;
+  border: 1px solid #3a2a3d;
+  background: #fff8e2;
+  pointer-events: none;
+}
+
+.water-bar-fill {
+  display: block;
+  height: 100%;
+  background: #3d7fb0;
+}
+
+.water-bar[data-level='low'] {
+  border-color: #a93b45;
+  outline: 1px solid #a93b45;
+  animation: water-low 1.2s steps(2, jump-none) infinite;
+}
+
+.water-bar[data-level='empty'] {
+  border-color: #a93b45;
+  background: repeating-linear-gradient(135deg, #fff8e2 0 2px, #d9a3a0 2px 4px);
+}
+
+.water-bar ~ .hotbar-quantity {
+  bottom: 10px;
+}
+
+.water-bar:has(+ .durability) {
+  bottom: 9px;
+}
+
+.water-bar + .durability[data-condition='low']::after {
+  bottom: 13px;
+}
+
+.bag-slot .water-bar {
+  bottom: 15px;
+}
+
+.bag-slot .water-bar:has(+ .durability) {
+  bottom: 21px;
+}
+
+.bag-slot .water-bar ~ .hotbar-quantity {
+  bottom: 22px;
+}
+
+@keyframes water-low {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-bar[data-level='low'] {
+    animation: none;
+  }
+}

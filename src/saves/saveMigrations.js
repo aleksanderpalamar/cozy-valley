@@ -1,6 +1,6 @@
 import { addDurability } from './toolMigration.js';
 
-export const SAVE_VERSION = 16;
+export const SAVE_VERSION = 17;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -144,6 +144,24 @@ const addWilds = (data) => {
   return { ...data, wilds: { growthMs: 0, tended: Object.fromEntries(tended) } };
 };
 
+const FULL_CAN = 20;
+
+const fillCans = (slots) =>
+  slots.map((slot) => (slot?.itemId === 'watering-can' ? { ...slot, water: FULL_CAN } : slot));
+
+const fillWateringCans = (data) => ({
+  ...data,
+  inventory: fillCans(data.inventory),
+  homeChest: fillCans(data.homeChest),
+  homestead: {
+    ...data.homestead,
+    buildings: data.homestead.buildings.map((building) => ({
+      ...building,
+      storage: fillCans(building.storage),
+    })),
+  },
+});
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -160,4 +178,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   13: markPrologueDone,
   14: addWilds,
   15: addDurability,
+  16: fillWateringCans,
 });

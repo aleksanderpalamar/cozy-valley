@@ -30,5 +30,7 @@ test('a descrição traz os números e o estado em palavras', () => {
   assert.equal(describeCondition({ itemId: ItemId.WOOD, quantity: 2 }), null);
   assert.equal(describeSlot(axe(9)), 'Machado: 9/150 · perto de quebrar');
   assert.equal(describeSlot({ itemId: ItemId.WOOD, quantity: 2 }), 'Madeira: 2');
+  const can = { ...createTool(ItemId.WATERING_CAN), toolId: 't2', water: 12 };
+  assert.equal(describeSlot(can), 'Regador: água 12/20 · 300/300 · bem conservado');
   assert.equal(describeSlot(null), 'Espaço vazio');
 });

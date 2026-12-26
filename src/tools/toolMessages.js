@@ -2,6 +2,8 @@ import { Condition, conditionOf, isTool, maxDurabilityOf } from '../domain/durab
 import { TOOL_DURABILITY } from '../domain/durabilityConfig.js';
 import { ItemId } from '../domain/items.js';
 import { WearEvent } from '../domain/toolUse.js';
+import { WATERING_CAN_CAPACITY, isWateringCan } from '../domain/wateringCan.js';
+import { waterIn } from '../domain/waterContainers.js';
 
 const words = (title, ending, another) => Object.freeze({ title, ending, another });
 
@@ -40,6 +42,9 @@ export const describeWear = (wear) => {
       return null;
   }
 };
+
+export const describeCanWater = (slot) =>
+  isWateringCan(slot.itemId) ? `água ${waterIn(slot)}/${WATERING_CAN_CAPACITY}` : null;
 
 export const describeCondition = (slot) => {
   if (!isTool(slot.itemId)) return null;
