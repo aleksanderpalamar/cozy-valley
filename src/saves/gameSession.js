@@ -1,5 +1,6 @@
 import { createSeed } from '../domain/climate/randomDraw.js';
 import { createGameState } from '../domain/gameState.js';
+import { isPrologueDone } from '../domain/prologue/prologueStatus.js';
 import { composeLine } from '../domain/protagonist/composeLine.js';
 import { narratorVoice } from '../domain/protagonist/voice.js';
 import { RegionId } from '../domain/regions.js';
@@ -19,6 +20,11 @@ const RESUME_NOTICES = Object.freeze({
   [LoadStatus.LOADED]: Notice.WELCOME_BACK,
   [LoadStatus.RECOVERED]: Notice.RECOVERED,
 });
+
+const noticeFor = (state, status) => {
+  const isStarting = status === LoadStatus.LOADED && !isPrologueDone(state);
+  return isStarting ? Notice.CONTROLS : RESUME_NOTICES[status];
+};
 
 export const createGameSession = ({ store, shelf, autosave, drawSeed = createSeed }) => {
   let activeSlotId = null;
@@ -64,11 +70,10 @@ export const createGameSession = ({ store, shelf, autosave, drawSeed = createSee
     },
     async resume(slotId) {
       const result = await shelf.vaultOf(slotId).load();
-      const notice = RESUME_NOTICES[result.status];
-      if (!notice) return { ...result, trip: null };
+      if (!(result.status in RESUME_NOTICES)) return { ...result, trip: null };
       store.update(restoreGameState(result.save.data));
       activate(slotId, result.save.savedAt);
-      return { ...result, trip: createTrip(store.state, notice) };
+      return { ...result, trip: createTrip(store.state, noticeFor(store.state, result.status)) };
     },
     playUnsaved(protagonist) {
       store.update(createGameState({ seed: drawSeed(), protagonist }));

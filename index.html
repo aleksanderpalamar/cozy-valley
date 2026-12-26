@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/src/slots.css" />
     <link rel="stylesheet" href="/src/title.css" />
     <link rel="stylesheet" href="/src/creation.css" />
+    <link rel="stylesheet" href="/src/prologue.css" />
     <link rel="stylesheet" href="/src/offline.css" />
     <link rel="stylesheet" href="/src/controls.css" />
     <link rel="stylesheet" href="/src/touch.css" />
@@ -67,6 +68,19 @@
         <button id="install" type="button" hidden>Instalar Cozy Valley</button>
       </div>
     </nav>
+    <section id="prologue" aria-label="Abertura" tabindex="-1" hidden>
+      <div class="prologue-frame" aria-hidden="true"></div>
+      <div class="prologue-bar">
+        <button id="prologue-sound" type="button" aria-pressed="true">Música: sim</button>
+        <input id="prologue-volume" type="range" min="0" max="10" step="1" aria-label="Volume da música" />
+        <button id="prologue-pause" type="button">Pausar</button>
+        <button id="prologue-skip" type="button" aria-label="Pular a abertura">Pular</button>
+      </div>
+      <div class="prologue-telling">
+        <div id="prologue-caption" aria-live="polite"></div>
+        <button id="prologue-next" type="button" aria-label="Avançar o texto">Avançar</button>
+      </div>
+    </section>
     <aside id="offline" role="status" hidden></aside>
     <dialog id="save-dialog"></dialog>
     <script type="module" src="/src/main.js"></script>

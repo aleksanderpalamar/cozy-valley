@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { createControls } from './controls/createControls.js';
 import { createGameMenu } from './controls/gameMenu.js';
 import { watchInterruptions } from './controls/watchInterruptions.js';
+import { isPrologueDone } from './domain/prologue/prologueStatus.js';
 import { createGameState } from './domain/gameState.js';
 import { RegionId } from './domain/regions.js';
 import { createVisualEffects } from './effects/visualEffects.js';
@@ -16,9 +17,12 @@ import { createKeyboardInput } from './input/keyboardInput.js';
 import { createTouchInput } from './input/touchInput.js';
 import { createInstall } from './install/createInstall.js';
 import { createOffline } from './offline/createOffline.js';
+import { createPrologue } from './prologue/createPrologue.js';
 import { createSaves } from './saves/createSaves.js';
 import { BootScene } from './scenes/BootScene.js';
+import { chooseOpening } from './scenes/chooseOpening.js';
 import { watchCanvasSize } from './scenes/fitCanvas.js';
+import { PrologueScene } from './scenes/PrologueScene.js';
 import { RegionScene } from './scenes/RegionScene.js';
 import { RestScene } from './scenes/RestScene.js';
 import { SceneKey } from './scenes/sceneKeys.js';
@@ -37,11 +41,16 @@ const dialog = createDialog(document.querySelector('#save-dialog'), {
 });
 const viewport = createViewport({ page: window, controls });
 const store = createGameStore(createGameState());
+const prologue = createPrologue({ store, page: window });
+const openTrip = (trip) => {
+  const { sceneKey, data } = chooseOpening(trip, store.state);
+  switchScene(game, sceneKey, data);
+};
 const saves = createSaves({
   store,
   dialog,
   page: window,
-  onRestart: (trip) => switchScene(game, trip.regionId, trip),
+  onRestart: openTrip,
   onLeave() {
     switchScene(game, SceneKey.TITLE);
     offline.connect();
@@ -62,7 +71,18 @@ createInstall({
 const effects = createVisualEffects(() => window.localStorage, {
   prefersCalm: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 });
-const gameMenu = createGameMenu({ dialog, controls, effects, leaveGame: saves.leaveGame });
+const replayPrologue = () => {
+  const { location } = store.state;
+  const trip = { regionId: location?.regionId ?? RegionId.FARM, resumeAt: location, notice: '' };
+  switchScene(game, SceneKey.PROLOGUE, { trip });
+};
+const gameMenu = createGameMenu({
+  dialog,
+  controls,
+  effects,
+  replayPrologue,
+  leaveGame: saves.leaveGame,
+});
 const createInput = (scene) =>
   combineInputs([createKeyboardInput(scene), createTouchInput(hud.touchControls)]);
 const stopwatch = createStopwatch({ now: () => performance.now() });
@@ -70,7 +90,12 @@ const timekeeper = createTimekeeper({
   store,
   stopwatch,
   isRunning: () =>
-    saves.isPlaying() && !dialog.isOpen && !document.hidden && !game.scene.isActive(SceneKey.REST),
+    saves.isPlaying() &&
+    isPrologueDone(store.state) &&
+    !prologue.isPlaying &&
+    !dialog.isOpen &&
+    !document.hidden &&
+    !game.scene.isActive(SceneKey.REST),
 });
 const services = { status, hud, store, controls, effects, viewport, timekeeper, createInput };
 
@@ -96,7 +121,8 @@ const game = new Phaser.Game({
   physics: { default: 'arcade' },
   scene: [
     new BootScene({ status, store }),
-    new TitleScene({ status, viewport, chooseTrip: saves.chooseTrip }),
+    new TitleScene({ status, viewport, store, chooseTrip: saves.chooseTrip }),
+    new PrologueScene({ director: prologue, effects, viewport, status }),
     new TravelScene(),
     new RestScene({ store, hud }),
     ...Object.values(RegionId).map((regionId) => new RegionScene(regionId, services)),

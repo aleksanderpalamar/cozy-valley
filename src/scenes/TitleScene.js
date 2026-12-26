@@ -8,6 +8,7 @@ import { REGIONS, RegionId, createRegionMap } from '../domain/regions.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { animationKey, registerPlayerAnimations } from '../player/playerAnimations.js';
 import { createAmbience } from './ambience.js';
+import { chooseOpening } from './chooseOpening.js';
 import { Depth } from './depth.js';
 import { createPropSprites } from './propSprites.js';
 import { createRegionGround } from './regionGround.js';
@@ -20,10 +21,11 @@ const VIEW = Object.freeze({ column: 21, row: 13.5 });
 const DRIFT = Object.freeze({ pixels: 24, durationMs: 14_000 });
 
 export class TitleScene extends Phaser.Scene {
-  constructor({ status, viewport, chooseTrip }) {
+  constructor({ status, viewport, store, chooseTrip }) {
     super(SceneKey.TITLE);
     this.status = status;
     this.viewport = viewport;
+    this.store = store;
     this.chooseTrip = chooseTrip;
   }
 
@@ -85,7 +87,8 @@ export class TitleScene extends Phaser.Scene {
   async waitForTrip() {
     try {
       const trip = await this.chooseTrip();
-      this.scene.start(trip.regionId, trip);
+      const { sceneKey, data } = chooseOpening(trip, this.store.state);
+      this.scene.start(sceneKey, data);
     } catch (error) {
       console.error(error);
       this.status.show('Falha ao abrir a partida. Recarregue a página.');

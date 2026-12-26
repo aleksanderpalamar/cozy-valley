@@ -383,6 +383,16 @@ Comer e beber são pausas pequenas, do tipo que Alto-Lume esqueceu de fazer. O j
 
 A água doce liga o vale inteiro. A mesma nascente da gruta desce até o lago, o rio e o poço. O mar é o único que não mata a sede, e Cora gosta dele assim mesmo.
 
+## A abertura
+
+O prólogo (`src/domain/prologue`) mostra só o que qualquer pessoa da vila contaria: o avô cuidava da terra, parava para conversar, devolvia os livros em dia e falava muito da personagem na cantina da Dona Amora.
+
+- A lanterna na madrugada é uma pergunta, não uma resposta. O lugar e o motivo são descobertas do jogo.
+- A ausência aparece numa janela que não acende. O jogo conta o resto quando for a hora.
+- Os moradores em cena não falam com a personagem nem sabem o nome dela: a primeira conversa continua sendo a primeira.
+- A personagem não deve nada a ninguém e não chegou tarde.
+- **Tema do avô:** cinco notas. Abre as lembranças, fica pela metade na ausência e volta inteiro diante da casa.
+
 ## Regras para continuar a história
 
 1. **Um capítulo por dia, por morador.** Não há prazo: o próximo espera quanto for preciso.

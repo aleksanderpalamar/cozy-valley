@@ -32,6 +32,7 @@ const mapValues = (record, project) =>
 
 const PLAIN_FIELDS = Object.freeze([
   'protagonist',
+  'prologue',
   'clock',
   'calendar',
   'climate',

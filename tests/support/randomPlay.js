@@ -2,6 +2,7 @@ import { Topic, confide, meet, reviseProtagonist } from '../../src/domain/acquai
 import { GENDERS } from '../../src/domain/protagonist/gender.js';
 import { PRONOUN_KINDS, PronounKind, createPronouns } from '../../src/domain/protagonist/pronouns.js';
 import { createProtagonist } from '../../src/domain/protagonist/protagonist.js';
+import { completePrologue } from '../../src/domain/prologue/prologueStatus.js';
 import { createArableCheck } from '../../src/domain/property.js';
 import { answerScene, mendScene } from '../../src/domain/bonds.js';
 import { HOME_CHEST_ID, findChest, updateChest } from '../../src/domain/chests.js';
@@ -132,6 +133,7 @@ export const OPERATIONS = Object.freeze({
         }),
       ),
     ),
+  watchPrologue: (state) => done(completePrologue(state)),
   wait: (state, { index }) => done(passTime(state, (index(8) + 0.37) * GAME_HOUR)),
   letDaysPass: (state) => done(passTime(state, 50.21 * GAME_HOUR)),
   sleep: (state) => done(restUntil(state, advanceClock(state.clock, 8 * GAME_HOUR))),

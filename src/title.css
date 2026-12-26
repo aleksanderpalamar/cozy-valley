@@ -1,4 +1,5 @@
-[data-screen='title'] :is(#left-corner, #panel, #bag, #corner, #prompt, #hotbar, #touch-controls) {
+body:is([data-screen='title'], [data-screen='prologue'])
+  :is(#left-corner, #panel, #bag, #corner, #prompt, #hotbar, #touch-controls) {
   display: none;
 }
 

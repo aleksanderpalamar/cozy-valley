@@ -2,7 +2,7 @@ import { describeEffects } from '../effects/visualEffects.js';
 import { ControlsMode } from './controlsPreference.js';
 import { GAME_MENU, MenuChoice, describeControls } from './controlsMessages.js';
 
-export const createGameMenu = ({ dialog, controls, effects, leaveGame }) => {
+export const createGameMenu = ({ dialog, controls, effects, replayPrologue, leaveGame }) => {
   let isOpen = false;
 
   const chooseControls = async () => {
@@ -22,6 +22,9 @@ export const createGameMenu = ({ dialog, controls, effects, leaveGame }) => {
       case MenuChoice.EFFECTS:
         await chooseEffects();
         return true;
+      case MenuChoice.PROLOGUE:
+        replayPrologue();
+        return false;
       case MenuChoice.TITLE:
         return leaveGame();
       default:

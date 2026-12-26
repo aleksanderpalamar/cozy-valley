@@ -66,6 +66,25 @@ Todo cabelo, cor e acessório serve para os dois tipos; o Tipo B só começa com
 
 Nas falas, `{nome}` vira o nome escolhido e `{folhinha?com|sem}` escolhe o texto conforme o enfeite. `{querida|querido|meu bem}` traz as formas feminina, masculina e neutra, nesta ordem. As marcas valem nas conversas e nos pontos de exploração.
 
+## Abertura
+
+Toda partida nova começa com uma abertura de cerca de 100 segundos: as lembranças do avô, em sépia, e a chegada da sua personagem, já em cores. Ela termina no ponto da fazenda em que o jogo começa.
+
+| Ação | Teclado | Mouse ou toque |
+| --- | --- | --- |
+| Avançar o texto | Espaço, Enter ou seta para a direita | **Avançar** ou a própria cena |
+| Pausar e continuar | P | **Pausar** |
+| Ligar e desligar a música | M | **Música** |
+| Pular | Esc | **Pular** |
+
+O volume fica guardado neste aparelho. O relógio, a fome e a sede não andam durante a abertura, e trocar de aba a pausa. Cada slot lembra se ela já foi vista: se você sair no meio, ela recomeça do início, com a mesma partida. Para assistir de novo, use **Menu → Rever a abertura**; nada muda no seu progresso. Com **Efeitos visuais → Reduzidos**, a câmera fica parada e as personagens não caminham.
+
+### Ajustar a abertura
+
+- Cenas, textos, câmera e elenco: `src/domain/prologue/memories.js` e `arrival.js`. O tempo de cada texto acompanha o tamanho dele.
+- Duração: `DEFAULT_DURATION_MS`, em `src/domain/prologue/pacing.js`, sempre entre 60 e 120 segundos.
+- Música: `src/audio/score.js`. A composição é original deste projeto e tocada pelo próprio navegador, sem gravações nem amostras de terceiros.
+
 ## Dia e noite
 
 O relógio no canto superior esquerdo mostra a estação, o dia dela, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
@@ -354,6 +373,9 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
 - `src/people`: desenho da protagonista e dos moradores em camadas de pele, cabelo, roupa e acessórios, com paletas, poses e texturas geradas por código. Cada morador tem o seu arquivo em `src/people/villagers`.
 - `src/creation`: tela de criação da personagem.
+- `src/domain/prologue`: roteiro, ritmo e estado da abertura.
+- `src/prologue`: direção, cenário, elenco e controles da abertura.
+- `src/audio`: partitura, instrumentos sintetizados e volume.
 - `src/domain/protagonist`: nome, aparência, pronomes e composição das falas.
 - `src/domain/acquaintance.js`: o que cada morador sabe sobre a personagem.
 - `src/saves`: formato, validação, migração e gravação da partida.

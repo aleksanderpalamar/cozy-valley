@@ -6,6 +6,7 @@ import { addItem } from '../../src/domain/inventory.js';
 import { ItemId } from '../../src/domain/items.js';
 import { placeNpc } from '../../src/domain/npcDay.js';
 import { NpcId } from '../../src/domain/npcs.js';
+import { PrologueStatus } from '../../src/domain/prologue/prologueStatus.js';
 import { createProtagonist } from '../../src/domain/protagonist/protagonist.js';
 import { QuestId, QuestStatus } from '../../src/domain/quests.js';
 import { RegionId } from '../../src/domain/regions.js';
@@ -28,6 +29,7 @@ export const createAdvancedState = () => {
   const climate = advanceClimate(fresh.climate, fresh.calendar, clock.day);
   return {
     ...fresh,
+    prologue: PrologueStatus.DONE,
     clock,
     climate,
     plots: new Map([

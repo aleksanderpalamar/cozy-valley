@@ -9,6 +9,7 @@ import { ItemId } from './items.js';
 import { createLand } from './land.js';
 import { HOME_CHEST } from './loadConfig.js';
 import { createNeeds } from './needs.js';
+import { PrologueStatus } from './prologue/prologueStatus.js';
 import { createProtagonist } from './protagonist/protagonist.js';
 import { MAX_STAMINA } from './staminaConfig.js';
 import { createStory } from './story.js';
@@ -37,6 +38,7 @@ export const createGameState = ({
   protagonist = createProtagonist(),
 } = {}) => ({
   protagonist,
+  prologue: PrologueStatus.PENDING,
   clock: createClock(),
   ...createSeasons(createClock(), seed),
   plots: new Map(),

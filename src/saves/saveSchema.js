@@ -12,6 +12,7 @@ import { PointId } from '../domain/points.js';
 import { PROPERTY_ID } from '../domain/property.js';
 import { regionMapOf } from '../domain/regionMaps.js';
 import { RegionId } from '../domain/regions.js';
+import { isPrologueStatus } from '../domain/prologue/prologueStatus.js';
 import { isProtagonist } from '../domain/protagonist/protagonist.js';
 import { BAG_CAPACITIES, HOME_CHEST } from '../domain/loadConfig.js';
 import { MAX_STAMINA } from '../domain/staminaConfig.js';
@@ -92,6 +93,7 @@ const isBelow = (value, limit) => isCount(value) && value < limit;
 
 const SECTION_CHECKS = Object.freeze({
   protagonist: ({ protagonist }) => isProtagonist(protagonist),
+  prologue: ({ prologue }) => isPrologueStatus(prologue),
   clock: ({ clock }) => isClock(clock),
   calendar: ({ calendar }) => isCalendar(calendar),
   climate: ({ climate }) => isClimate(climate),

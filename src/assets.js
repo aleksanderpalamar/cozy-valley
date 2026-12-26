@@ -8,6 +8,7 @@ export const TextureKey = Object.freeze({
   CROPS: 'crops',
   ITEMS: 'items',
   VILLAGERS: 'villagers',
+  GRANDFATHER: 'grandfather',
   INTERIORS: 'interiors',
   ANIMALS: 'animals',
   REST: HeroineSheet.REST,
