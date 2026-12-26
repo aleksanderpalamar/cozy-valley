@@ -12,6 +12,7 @@ import { consumeAt } from '../../src/domain/consume.js';
 import { craft } from '../../src/domain/crafting.js';
 import { gather, inspectPoint } from '../../src/domain/exploration.js';
 import { workLand } from '../../src/domain/farmActions.js';
+import { createTool, issueTools } from '../../src/domain/durability.js';
 import { createGameState } from '../../src/domain/gameState.js';
 import { Habitat, chooseFish, readMoment } from '../../src/domain/fish.js';
 import { findGatherSpots } from '../../src/domain/gathering.js';
@@ -170,7 +171,12 @@ export const createWealthyState = () => {
   );
   const supplied = {
     ...state,
-    inventory: inventory.with(9, { itemId: ItemId.CANTEEN, quantity: 1 }),
+    ...issueTools(
+      inventory
+        .with(9, { itemId: ItemId.CANTEEN, quantity: 1 })
+        .with(10, createTool(ItemId.HAMMER)),
+      state.lastToolId,
+    ),
     metNpcs: Object.values(NpcId),
     economy: { ...state.economy, balance: 5_000 },
   };

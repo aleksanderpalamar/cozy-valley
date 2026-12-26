@@ -3,6 +3,7 @@ import { STRUCTURES } from '../domain/structures.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { Depth } from '../scenes/depth.js';
+import { notifyWear } from '../tools/notifyWear.js';
 import { createBuildingPreview } from './buildingPreview.js';
 import { createBuildingSession } from './buildingSession.js';
 import { STRUCTURE_CATALOG } from './structureCatalog.js';
@@ -37,9 +38,10 @@ export const createBuilding = (scene, { map, store, player, announcer }) => {
     presenter: {
       renderPreview: view.render,
       showFailure: (reason) => announce(FAILURE_MESSAGES[reason]),
-      showBuilt(building) {
+      showBuilt(building, wear) {
         raiseDust(building);
         announce(`${STRUCTURE_CATALOG[building.kind].name} no lugar!`);
+        notifyWear(announcer, wear);
       },
     },
   });

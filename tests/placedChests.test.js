@@ -23,7 +23,7 @@ const costs = (times) =>
   STRUCTURES[CHEST].materials.map(({ itemId, quantity }) => [itemId, quantity * times]);
 
 const setUp = (stacks = costs(2)) => {
-  const store = createStockedStore(stacks);
+  const store = createStockedStore([...stacks, [ItemId.HAMMER, 1]]);
   const player = { target: { column: 24, row: 25 }, facing: Direction.UP, tiles: [{ column: 24, row: 26 }] };
   const presenter = { renderPreview: () => {}, showBuilt: () => {}, showFailure: () => {} };
   const building = createBuildingSession({ store, map: farmMap, player, presenter });

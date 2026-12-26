@@ -21,6 +21,7 @@ export const FailureReason = Object.freeze({
   NEEDS_HOE: 'needs-hoe',
   NEEDS_AXE: 'needs-axe',
   NEEDS_PICKAXE: 'needs-pickaxe',
+  NEEDS_HAMMER: 'needs-hammer',
   PROTECTED: 'protected',
   ALREADY_OWNED: 'already-owned',
   MISSING_INGREDIENTS: 'missing-ingredients',

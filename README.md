@@ -225,7 +225,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 
 ## Coleta e fabricação
 
-- Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar a enxada, o regador, o machado, a picareta e a vara. O Bento também vende as cinco.
+- Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar a enxada, o regador, o machado, a picareta, o martelo e a vara. O Bento também vende as seis.
 - O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
 - Na fazenda, árvores, pedras e arbustos retirados não voltam, e o lugar deles vira terra cultivável. As cercas da horta inicial devolvem a tábua inteira, para você montar outra horta onde quiser. Fora da fazenda, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
 - Os cantinhos do bosque e da vila dão uma coisa em cada estação: flor-de-mel, mirtilo-do-vale, cogumelo-dourado e pinhão.
@@ -245,6 +245,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 | Regador | 300 | Regar um canteiro seco | 60 |
 | Machado | 150 | Cada golpe em árvore, moita, cerca ou construção | 90 |
 | Picareta | 150 | Cada golpe em pedra ou minério, ou desfazer um canteiro | 110 |
+| Martelo | 100 | Cada construção erguida | 45 |
 | Vara de pesca | 80 | Cada peixe fisgado e disputado até o fim, venha ele ou não | 70 |
 
 - Só uma ação que deu certo gasta. Prévia, alvo errado, cansaço, mochila cheia, colheita à mão, linha recolhida, tempo e baú não gastam nada.
@@ -255,6 +256,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 ## Construção e animais
 
 - **Mochila → Construir** mostra cerca, portão, baú, galpão e galinheiro. A prévia fica verde onde dá para construir e vermelha onde não dá, com o motivo.
+- Construir pede um **martelo** na mochila, feito com 2 gravetos, 3 pedras e 1 fibra ou comprado do Bento. Ele aparece antes dos materiais em cada construção e não é consumido: só gasta um uso. Com ele na mão, usar abre direto a página **Construir**. Mudar uma construção de lugar não pede martelo.
 - O machado desmonta uma construção vazia e devolve o material.
 - O **galpão** tem baú e bancada, e a casa tem um baú desde o começo. Faltou espaço? Fabrique outros **baús** (8 tábuas e 2 pregos) e coloque onde quiser na fazenda. O machado desmonta um baú vazio, e **Mudar de lugar** leva o baú com tudo dentro. O **galinheiro** abriga até quatro galinhas, vendidas pelo Bento.
 - Galinha alimentada bota um ovo no ninho. Sem ração, ela só espera: nenhum animal adoece ou vai embora.

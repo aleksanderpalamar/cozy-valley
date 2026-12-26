@@ -77,7 +77,7 @@ export const createBuildingSession = ({ map, store, player, presenter }) => {
       }
       store.update(result.state);
       if (!canRepeat(plan)) stop();
-      presenter.showBuilt(result.building);
+      presenter.showBuilt(result.building, result.wear ?? null);
     },
   };
 };

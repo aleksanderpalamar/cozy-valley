@@ -7,6 +7,7 @@ export const TOOL_DURABILITY = Object.freeze({
   [ItemId.WATERING_CAN]: tool(300, 1),
   [ItemId.AXE]: tool(150, 1),
   [ItemId.PICKAXE]: tool(150, 1),
+  [ItemId.HAMMER]: tool(100, 1),
   [ItemId.FISHING_ROD]: tool(80, 1),
 });
 

@@ -23,6 +23,8 @@ export const FAILURE_MESSAGES = Object.freeze({
     'O mato voltou devagarinho. A enxada abre espaço de novo, quando você quiser.',
   [FailureReason.NEEDS_AXE]: 'Preciso de um machado para isso.',
   [FailureReason.NEEDS_PICKAXE]: 'Preciso de uma picareta para isso.',
+  [FailureReason.NEEDS_HAMMER]:
+    'Falta um martelo para construir. Dá para fabricar um, e o Bento também vende.',
   [FailureReason.PROTECTED]: 'Esta parte do vale é de todos. Melhor deixar como está.',
   [FailureReason.ALREADY_OWNED]: 'Isso você já leva na mochila.',
   [FailureReason.MISSING_INGREDIENTS]: 'Faltam materiais para isso.',

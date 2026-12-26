@@ -12,6 +12,7 @@ const TOOL_WORDS = Object.freeze({
   [ItemId.WATERING_CAN]: words('O regador', 'o', 'outro'),
   [ItemId.AXE]: words('O machado', 'o', 'outro'),
   [ItemId.PICKAXE]: words('A picareta', 'a', 'outra'),
+  [ItemId.HAMMER]: words('O martelo', 'o', 'outro'),
   [ItemId.FISHING_ROD]: words('A vara de pesca', 'a', 'outra'),
 });
 

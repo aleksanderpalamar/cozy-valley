@@ -3,10 +3,13 @@ import { hasIngredients } from './crafting.js';
 import { Direction } from './direction.js';
 import { FailureReason, failure } from './failureReason.js';
 import { createInventory, removeItems } from './inventory.js';
+import { ItemId } from './items.js';
 import { pickUp } from './load.js';
 import { checkPlacement } from './placement.js';
+import { selectedItemOf } from './selection.js';
 import { STRUCTURES, coveredTiles, doorstepTiles } from './structures.js';
 import { isSameTile } from './tiles.js';
+import { withWear } from './toolUse.js';
 import { isTended, tendTiles } from './wilds.js';
 
 export { checkPlacement };
@@ -37,10 +40,20 @@ export const findBuildingAt = ({ buildings }, target) =>
 export const countBuildings = ({ buildings }, kind) =>
   buildings.filter((building) => building.kind === kind).length;
 
+const HAMMER = Object.freeze({ itemId: ItemId.HAMMER, quantity: 1 });
+
+const findHammerSlot = (state) =>
+  selectedItemOf(state) === HAMMER.itemId
+    ? state.selectedSlot
+    : state.inventory.findIndex((slot) => slot?.itemId === HAMMER.itemId);
+
+export const listRequirements = (kind) => [HAMMER, ...STRUCTURES[kind].materials];
+
 export const checkCosts = (state, kind) => {
   if (!Object.hasOwn(STRUCTURES, kind)) return failure(FailureReason.NOT_USABLE);
   const { materials, coins, limit } = STRUCTURES[kind];
   if (countBuildings(state.homestead, kind) >= limit) return failure(FailureReason.LIMIT_REACHED);
+  if (findHammerSlot(state) < 0) return failure(FailureReason.NEEDS_HAMMER);
   if (!hasIngredients(state, materials)) return failure(FailureReason.MISSING_INGREDIENTS);
   if (state.economy.balance < coins) return failure(FailureReason.NOT_ENOUGH_COINS);
   return { ok: true };
@@ -70,15 +83,12 @@ export const build = (state, { map, kind, column, row, playerTiles }) => {
     storage: createInventory(storageSlots),
     feed: 0,
   };
-  return {
-    ok: true,
-    building,
-    state: withBuildings(state, [...state.homestead.buildings, building], {
-      inventory: removal.inventory,
-      economy: earnCoins(state.economy, -coins),
-      homestead: { lastId },
-    }),
-  };
+  const built = withBuildings(state, [...state.homestead.buildings, building], {
+    inventory: removal.inventory,
+    economy: earnCoins(state.economy, -coins),
+    homestead: { lastId },
+  });
+  return withWear({ ok: true, building, state: built }, findHammerSlot(state));
 };
 
 export const updateBuilding = (state, buildingId, changes) =>

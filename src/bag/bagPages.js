@@ -1,5 +1,5 @@
 import { STRUCTURE_CATALOG } from '../building/structureCatalog.js';
-import { checkCosts, countBuildings } from '../domain/construction.js';
+import { checkCosts, countBuildings, listRequirements } from '../domain/construction.js';
 import { canMake, describeIngredients } from '../domain/crafting.js';
 import { PROPERTY_ID } from '../domain/property.js';
 import { RECIPES } from '../domain/recipes.js';
@@ -30,11 +30,11 @@ const describeCount = ({ homestead }, kind) => {
 };
 
 const listPlans = (state, regionId) =>
-  Object.entries(STRUCTURES).map(([kind, { materials, coins }]) => ({
+  Object.entries(STRUCTURES).map(([kind, { coins }]) => ({
     label: `${STRUCTURE_CATALOG[kind].name}${describeCount(state, kind)}`,
     icon: STRUCTURE_CATALOG[kind].icon,
     section: BUILD_SECTION,
-    ingredients: describeIngredients(state, materials),
+    ingredients: describeIngredients(state, listRequirements(kind)),
     ...(coins > 0 && { price: coins }),
     isAvailable: regionId === PROPERTY_ID && checkCosts(state, kind).ok,
     action: { type: BagAction.BUILD, kind, buildingId: null },

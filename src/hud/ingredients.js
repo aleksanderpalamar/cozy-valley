@@ -1,7 +1,14 @@
+import { isTool } from '../domain/durability.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createElement, createItemIcon } from './elements.js';
 
-const createIngredient = ({ itemId, owned, required }) => {
+const describeCount = ({ itemId, owned, required }) => {
+  if (!isTool(itemId)) return `${owned}/${required}`;
+  return owned >= required ? '✓' : 'falta';
+};
+
+const createIngredient = (ingredient) => {
+  const { itemId, owned, required } = ingredient;
   const { name, icon } = ITEM_CATALOG[itemId];
   const chip = createElement('span', 'ingredient');
   chip.dataset.enough = String(owned >= required);
@@ -9,7 +16,7 @@ const createIngredient = ({ itemId, owned, required }) => {
   chip.append(
     createItemIcon(icon),
     createElement('span', 'ingredient-name', name),
-    createElement('span', 'ingredient-count', `${owned}/${required}`),
+    createElement('span', 'ingredient-count', describeCount(ingredient)),
   );
   return chip;
 };

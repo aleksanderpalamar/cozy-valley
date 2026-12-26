@@ -27,7 +27,11 @@ const takeDown = ({ state, planks }, fence) => {
   const { inventory } = removeItem(result.state.inventory, ItemId.PLANK, 1);
   return { state: { ...result.state, inventory }, planks: planks + 1 };
 };
-const takeDownGarden = () => gardenFences.reduce(takeDown, { state: createGameState(), planks: 0 });
+const startWithHammer = () => {
+  const state = createGameState();
+  return { ...state, inventory: addItem(state.inventory, ItemId.HAMMER, 1).inventory };
+};
+const takeDownGarden = () => gardenFences.reduce(takeDown, { state: startWithHammer(), planks: 0 });
 
 test('uma horta nova, longe da antiga: arar, plantar, regar, crescer e colher', () => {
   let { state } = useItem(createGameState(), ItemId.HOE, NEW_FIELD);
@@ -66,7 +70,7 @@ test('a horta inicial inteira muda de lugar com as mesmas tábuas', () => {
 
 test('uma cerca desmontada pode voltar para o mesmo lugar, e o portão devolve tudo', () => {
   const [fence] = gardenFences;
-  const { state } = strike(createGameState(), ItemId.AXE, fence);
+  const { state } = strike(startWithHammer(), ItemId.AXE, fence);
   assert.equal(build(state, place(StructureKind.FENCE, fence)).ok, true);
   const supplied = { ...state, inventory: addItem(state.inventory, ItemId.PLANK, 1).inventory };
   const gate = build(supplied, place(StructureKind.GATE, fence));

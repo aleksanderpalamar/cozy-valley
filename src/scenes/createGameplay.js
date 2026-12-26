@@ -1,5 +1,7 @@
+import { BagPage } from '../bag/bagSession.js';
 import { createBag } from '../bag/createBag.js';
 import { createBuilding } from '../building/createBuilding.js';
+import { createHammerUse } from '../building/hammerUse.js';
 import { createEating } from '../eating/createEating.js';
 import { createExploration } from '../exploration/createExploration.js';
 import { createFarming } from '../farming/createFarming.js';
@@ -42,6 +44,11 @@ export const createGameplay = (scene, context) => {
       building.start(kind);
     },
   });
+  const hammer = createHammerUse({
+    store: context.store,
+    farming,
+    openPlans: () => bag.open(BagPage.BUILD),
+  });
   const rest = createRest(scene, context);
   const homestead = createHomestead(scene, { ...context, bag, rest });
   const doors = createDoorsView(scene, context);
@@ -63,6 +70,6 @@ export const createGameplay = (scene, context) => {
     fatigue,
     gate,
     isBusy,
-    tools: createTools([fishing, harvesting, hydration, eating, farming]),
+    tools: createTools([fishing, harvesting, hydration, hammer, eating, farming]),
   };
 };

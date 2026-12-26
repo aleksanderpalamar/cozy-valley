@@ -30,6 +30,7 @@ const richState = () => {
     { itemId: ItemId.BRICK, quantity: 40 },
     { itemId: ItemId.NAILS, quantity: 20 },
     { itemId: ItemId.ROPE, quantity: 9 },
+    { itemId: ItemId.HAMMER, quantity: 1 },
   ]).inventory;
   return { ...state, inventory, economy: { ...state.economy, balance: 900 } };
 };
@@ -62,7 +63,9 @@ test('construir cobra materiais e moedas uma única vez e ocupa o terreno', () =
 });
 
 test('sem materiais ou moedas nada é construído nem cobrado', () => {
-  const poor = createGameState();
+  const start = createGameState();
+  const { inventory } = addItems(start.inventory, [{ itemId: ItemId.HAMMER, quantity: 1 }]);
+  const poor = { ...start, inventory };
   assert.equal(place(poor, SHED, meadow).reason, FailureReason.MISSING_INGREDIENTS);
   const broke = { ...richState(), economy: { ...poor.economy, balance: 0 } };
   assert.equal(place(broke, SHED, meadow).reason, FailureReason.NOT_ENOUGH_COINS);

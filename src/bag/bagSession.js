@@ -28,7 +28,8 @@ const CYCLE = Object.freeze([BagPage.ITEMS, BagPage.CRAFT, BagPage.BUILD, BagPag
 const PAGE_TEXTS = Object.freeze({
   [BagPage.ITEMS]: 'Escolha um item e depois o lugar dele. A primeira parte é a barra rápida.',
   [BagPage.CRAFT]: 'O que vamos fazer com as mãos hoje?',
-  [BagPage.BUILD]: 'Escolha uma construção e veja a prévia no terreno. O machado desmonta e devolve o material.',
+  [BagPage.BUILD]:
+    'Com um martelo na mochila, escolha uma construção e veja a prévia no terreno. O machado desmonta e devolve o material.',
   [BagPage.CHEST]: 'Escolha uma pilha para guardar no baú ou trazer para a mochila.',
 });
 const CLOSED = null;

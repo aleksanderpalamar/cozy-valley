@@ -51,4 +51,5 @@ export const ItemId = Object.freeze({
   WINTER_BROTH: 'winter-broth',
   FROST_FISH: 'frost-fish',
   DRIZZLE_FISH: 'drizzle-fish',
+  HAMMER: 'hammer',
 });

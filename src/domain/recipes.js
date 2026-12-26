@@ -5,6 +5,7 @@ export const RecipeId = Object.freeze({
   WATERING_CAN: 'watering-can',
   AXE: 'axe',
   PICKAXE: 'pickaxe',
+  HAMMER: 'hammer',
   FISHING_ROD: 'fishing-rod',
   PLANK: 'plank',
   BRICK: 'brick',
@@ -58,6 +59,13 @@ export const RECIPES = Object.freeze({
     items(ItemId.STICK, 3),
     items(ItemId.STONE, 4),
     items(ItemId.FIBER, 2),
+  ),
+  [RecipeId.HAMMER]: recipe(
+    TOOLS,
+    items(ItemId.HAMMER, 1),
+    items(ItemId.STICK, 2),
+    items(ItemId.STONE, 3),
+    items(ItemId.FIBER, 1),
   ),
   [RecipeId.FISHING_ROD]: recipe(
     TOOLS,

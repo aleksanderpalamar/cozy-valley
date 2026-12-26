@@ -145,7 +145,7 @@ const setUpBuilding = (stacks, changes) => {
 };
 
 test('a prévia acompanha a personagem e a cerca continua até acabar o material', () => {
-  const { store, session, seen, player } = setUpBuilding([[ItemId.PLANK, 2]]);
+  const { store, session, seen, player } = setUpBuilding([[ItemId.PLANK, 2], [ItemId.HAMMER, 1]]);
   session.start({ kind: StructureKind.FENCE, buildingId: null });
   session.update();
   assert.equal(seen.previews.at(-1).ok, true);
@@ -164,7 +164,7 @@ test('a prévia acompanha a personagem e a cerca continua até acabar o material
 });
 
 test('desistir da construção não gasta nada', () => {
-  const { store, session } = setUpBuilding([[ItemId.PLANK, 2]]);
+  const { store, session } = setUpBuilding([[ItemId.PLANK, 2], [ItemId.HAMMER, 1]]);
   const before = store.state;
   session.start({ kind: StructureKind.FENCE, buildingId: null });
   session.update();

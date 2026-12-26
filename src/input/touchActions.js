@@ -19,6 +19,7 @@ const ITEM_VERBS = Object.freeze({
   [ItemId.PUMPKIN_SEEDS]: 'Plantar',
   [ItemId.AXE]: 'Cortar',
   [ItemId.PICKAXE]: 'Quebrar',
+  [ItemId.HAMMER]: 'Construir',
   [ItemId.FISHING_ROD]: 'Pescar',
 });
 const PULLING_PHASES = Object.freeze([FishingPhase.BITE, FishingPhase.REELING]);

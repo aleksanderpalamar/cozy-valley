@@ -5,6 +5,7 @@ export const ITEM_WEIGHTS = Object.freeze({
   [ItemId.WATERING_CAN]: 2_500,
   [ItemId.AXE]: 2_500,
   [ItemId.PICKAXE]: 3_000,
+  [ItemId.HAMMER]: 1_500,
   [ItemId.FISHING_ROD]: 900,
   [ItemId.RADISH_SEEDS]: 20,
   [ItemId.TURNIP_SEEDS]: 20,

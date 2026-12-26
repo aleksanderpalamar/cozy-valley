@@ -56,6 +56,7 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.WINTER_BROTH]: entry('Caldo de inverno', 56),
   [ItemId.FROST_FISH]: entry('Peixe-geada', 57),
   [ItemId.DRIZZLE_FISH]: entry('Peixe-chuvisco', 58),
+  [ItemId.HAMMER]: entry('Martelo', 59),
 });
 
 export const SPECIES_ICONS = Object.freeze({ [SpeciesId.HEN]: 41 });

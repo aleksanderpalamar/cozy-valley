@@ -38,7 +38,7 @@ const withTool = (itemId, durability) => ({
 test('só as ferramentas têm durabilidade, inteira e positiva', () => {
   assert.deepEqual(
     [...TOOLS].sort(),
-    [ItemId.HOE, ItemId.WATERING_CAN, ItemId.AXE, ItemId.PICKAXE, ItemId.FISHING_ROD].sort(),
+    [ItemId.HOE, ItemId.WATERING_CAN, ItemId.AXE, ItemId.PICKAXE, ItemId.HAMMER, ItemId.FISHING_ROD].sort(),
   );
   Object.values(TOOL_DURABILITY).forEach(({ max, wear }) => {
     assert.ok(Number.isInteger(max) && max > 0);

@@ -16,6 +16,7 @@ export const createEconomy = () => ({
     [ItemId.RADISH_SEEDS]: 6,
     [ItemId.TURNIP_SEEDS]: 10,
     [ItemId.PUMPKIN_SEEDS]: 25,
+    [ItemId.HAMMER]: 45,
     [ItemId.HOE]: 50,
     [ItemId.WATERING_CAN]: 60,
     [ItemId.FISHING_ROD]: 70,

@@ -72,7 +72,7 @@ test('fabricar mostra o que falta, consome e mantém a receita escolhida', () =>
 });
 
 test('escolher uma construção possível fecha a mochila e começa a prévia', () => {
-  const { session, seen, pick } = setUp([[ItemId.PLANK, 3]]);
+  const { session, seen, pick } = setUp([[ItemId.PLANK, 3], [ItemId.HAMMER, 1]]);
   session.open(BagPage.BUILD);
   pick(/Cerca/);
   assert.deepEqual(seen.builds, [{ kind: StructureKind.FENCE, buildingId: null }]);
@@ -80,10 +80,10 @@ test('escolher uma construção possível fecha a mochila e começa a prévia', 
 });
 
 test('sem materiais ou longe da fazenda a construção não começa', () => {
-  const poor = setUp();
+  const poor = setUp([[ItemId.HAMMER, 1]]);
   poor.session.open(BagPage.BUILD);
   poor.pick(/Cerca/);
-  const away = setUp([[ItemId.PLANK, 3]], { regionId: RegionId.VILLAGE });
+  const away = setUp([[ItemId.PLANK, 3], [ItemId.HAMMER, 1]], { regionId: RegionId.VILLAGE });
   away.session.open(BagPage.BUILD);
   away.pick(/Cerca/);
   [poor, away].forEach(({ seen, view }) => {
