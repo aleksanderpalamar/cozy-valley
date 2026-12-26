@@ -6,6 +6,9 @@ import { FACTS } from '../domain/lore/facts.js';
 import { MOMENTS } from '../domain/lore/moments.js';
 import { PROFILES } from '../domain/lore/profiles.js';
 import { TODAY_PAGE } from '../domain/lore/todayPage.js';
+import { LEGENDS } from '../domain/legends/catalog.js';
+import { listFoundPages } from '../domain/legends/folklore.js';
+import { describeLegend, listKnownLegends, listNotebookPages } from '../legends/legendNotes.js';
 import { NPCS } from '../domain/npcs.js';
 import { hasHeard, isDecided } from '../domain/story.js';
 import { describeBond, describeCharisma } from '../village/describeBond.js';
@@ -20,10 +23,12 @@ export const NotebookAction = Object.freeze({
   READ_TODAY: 'read-today',
   READ_BONDS: 'read-bonds',
   READ_ACQUAINTANCES: 'read-acquaintances',
+  READ_LEGEND: 'read-legend',
+  READ_LOOSE_PAGES: 'read-loose-pages',
   BROWSE: 'browse',
 });
 
-const Section = Object.freeze({ NEIGHBORS: 'Moradores', VALLEY: 'O vale e você' });
+const Section = Object.freeze({ NEIGHBORS: 'Moradores', VALLEY: 'O vale e você', LEGENDS: 'Causos e lendas' });
 const EVENTS_FOR_TIMELINE = 2;
 const ENTRIES_PER_PAGE = 3;
 const BONDS_PER_PAGE = 5;
@@ -86,11 +91,21 @@ const listValleyPages = (state) =>
     .filter(({ isOpen }) => isOpen)
     .map(({ option }) => inSection(Section.VALLEY, option));
 
+const listLegends = (state) =>
+  [
+    ...(listFoundPages(state).length > 0
+      ? [createOption('O caderno número quinze', NotebookAction.READ_LOOSE_PAGES)]
+      : []),
+    ...listKnownLegends(state).map((legendId) =>
+      createOption(LEGENDS[legendId].title, NotebookAction.READ_LEGEND, { legendId }),
+    ),
+  ].map((option) => inSection(Section.LEGENDS, option));
+
 export const listNotes = (text, state) => {
   const facts = listFacts(state);
   return {
     text: `${text}${countNotes(facts.length)}`,
-    options: [...facts, ...listValleyPages(state), ...listNeighbors(state), closeOption()],
+    options: [...facts, ...listLegends(state), ...listValleyPages(state), ...listNeighbors(state), closeOption()],
   };
 };
 
@@ -151,6 +166,12 @@ export const readTimeline = (state, { page = 0 }) => {
   );
   return readPage(entries, page, NotebookAction.READ_TIMELINE);
 };
+
+export const readLegend = (state, { legendId, page = 0 }) =>
+  readPage(describeLegend(state, legendId), page, NotebookAction.READ_LEGEND, { legendId });
+
+export const readLoosePages = (state, { page = 0 }) =>
+  readPage(listNotebookPages(state), page, NotebookAction.READ_LOOSE_PAGES, { size: 1 });
 
 export const readToday = (state) => {
   const { choiceId, text } = TODAY_PAGE;

@@ -1,5 +1,7 @@
 import { isMet, resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversationOptions.js';
+import { LEGENDS } from './legends/catalog.js';
+import { listAccounts, tellAccount } from './legends/legendTalk.js';
 import { learnFacts } from './exploration.js';
 import { DAY_LINES } from './lore/dayLines.js';
 import { FACTS } from './lore/facts.js';
@@ -8,6 +10,7 @@ import { findRelations } from './lore/relations.js';
 import { NPCS } from './npcs.js';
 
 const NEIGHBORS_SECTION = 'Moradores';
+export const LEGENDS_SECTION = 'Causos e lendas';
 
 const farewells = () => [
   createOption('Voltar', ConversationAction.TALK),
@@ -36,9 +39,15 @@ export const resolveSmallTalk = (state, npcId) => {
       }),
     ),
   );
+  const legends = listAccounts(state, npcId).map(({ id, legendId }) =>
+    inSection(
+      LEGENDS_SECTION,
+      createOption(LEGENDS[legendId].title, ConversationAction.ASK_LEGEND, { accountId: id }),
+    ),
+  );
   return {
     text: `Sobre o que você quer falar com ${NPCS[npcId].name}?`,
-    options: [...subjects, ...neighbors, ...farewells()],
+    options: [...subjects, ...legends, ...neighbors, ...farewells()],
   };
 };
 
@@ -51,6 +60,11 @@ export const askAboutSubject = (state, npcId, factId) => {
     options: followUps(),
   };
 };
+
+export const askAboutLegend = (state, accountId) => ({
+  ...tellAccount(state, accountId),
+  options: followUps(),
+});
 
 export const askAboutDay = (npcId, doing) => ({
   text: DAY_LINES[npcId][doing],

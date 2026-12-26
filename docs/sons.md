@@ -8,6 +8,7 @@ Todos os sons são originais e criados na hora por síntese (Web Audio): não h�
 | --- | --- | --- |
 | Mudança na partida | Ferramentas, colheita, compras, comida, portas, passos | `src/domain/soundscape/workCues.js`, `passages.js`, `footsteps.js` |
 | Aviso de tela | Pesca, baú, conversas e menus | `src/audio/soundEvents.js`, `src/hud/hudSounds.js` |
+| Sinais de lendas | O sinal mais próximo, de perto e com pausa entre repetições | `src/domain/soundscape/signCues.js` |
 | Lugar, hora, clima e estação | Fundo contínuo e chamados da natureza | `src/domain/soundscape/soundscape.js` |
 
 `src/audio/valley/soundDirector.js` reúne os três e entrega os sons ao motor. As ferramentas não sabem que existe som: o efeito sai da mudança que a ação causou, então uma ação recusada, que não muda nada, não toca nada.

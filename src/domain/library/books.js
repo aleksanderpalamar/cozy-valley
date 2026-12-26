@@ -5,7 +5,8 @@ const chapter = (chapterId, pages, lessonId) => Object.freeze({ chapterId, pages
 const book = (category, ...chapters) =>
   Object.freeze({ category, chapters: Object.freeze(chapters) });
 
-const { FISHING, BUILDING, FARMING, NATURE, RESOURCES, MATH, PHILOSOPHY, HISTORY } = BookCategory;
+const { FISHING, BUILDING, FARMING, NATURE, RESOURCES, MATH, PHILOSOPHY, HISTORY, FOLKLORE, ORAL_TRADITION, VALLEY_TALES } =
+  BookCategory;
 
 export const BOOKS = Object.freeze({
   [BookId.FISHING]: book(
@@ -66,6 +67,34 @@ export const BOOKS = Object.freeze({
     HISTORY,
     chapter('red-priest', 3, LessonId.RED_PRIEST),
     chapter('listening', 4, LessonId.SEASON_MUSIC),
+  ),
+  [BookId.FOREST_LEGENDS]: book(
+    FOLKLORE,
+    chapter('saci', 3, LessonId.SACI_TALES),
+    chapter('curupira', 3, LessonId.CURUPIRA_TALES),
+    chapter('boitata', 3, LessonId.BOITATA_TALES),
+  ),
+  [BookId.WATER_LEGENDS]: book(
+    FOLKLORE,
+    chapter('iara', 3, LessonId.IARA_TALES),
+    chapter('boto', 3, LessonId.BOTO_TALES),
+  ),
+  [BookId.WHISTLES]: book(
+    ORAL_TRADITION,
+    chapter('who-tells', 3, LessonId.STORY_KEEPING),
+    chapter('matinta', 3, LessonId.MATINTA_TALES),
+    chapter('cuca', 3, LessonId.CUCA_TALES),
+  ),
+  [BookId.ROAD_LEGENDS]: book(
+    ORAL_TRADITION,
+    chapter('mula', 3, LessonId.MULA_TALES),
+    chapter('corpo-seco', 3, LessonId.CORPO_SECO_TALES),
+    chapter('negrinho', 3, LessonId.NEGRINHO_TALES),
+  ),
+  [BookId.VALLEY_TALES]: book(
+    VALLEY_TALES,
+    chapter('same-tale', 3, LessonId.VALLEY_VOICES),
+    chapter('story-circle', 3, LessonId.STORY_CIRCLE),
   ),
 });
 

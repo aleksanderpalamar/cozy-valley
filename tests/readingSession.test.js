@@ -123,8 +123,8 @@ test('as perguntas são opcionais, aceitam nova tentativa e nunca prendem', () =
 test('o fichário mostra o acervo inteiro, por assunto, e o caderno', () => {
   const { view, pick } = setUp(INDEX);
   const books = view().options.filter(({ bookId }) => bookId);
-  assert.equal(books.length, 12);
-  assert.equal(new Set(books.map(({ section }) => section)).size, 8);
+  assert.equal(books.length, Object.values(BookId).length);
+  assert.equal(new Set(books.map(({ section }) => section)).size, 11);
   pick(/Caderno/);
   assert.equal(view().page, ReaderPage.NOTEBOOK);
   pick(/Voltar/);

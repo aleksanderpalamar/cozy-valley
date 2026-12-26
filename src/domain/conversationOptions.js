@@ -14,6 +14,7 @@ export const ConversationAction = Object.freeze({
   ASK_DAY: 'ask-day',
   ASK_SUBJECT: 'ask-subject',
   ASK_NEIGHBOR: 'ask-neighbor',
+  ASK_LEGEND: 'ask-legend',
   TALK: 'talk',
   HEAR: 'hear',
   ANSWER: 'answer',

@@ -13,6 +13,8 @@ import {
   listNotes,
   readAcquaintances,
   readBonds,
+  readLegend,
+  readLoosePages,
   readMoments,
   readNeighbor,
   readNote,
@@ -123,6 +125,10 @@ export const createExplorationSession = ({ store, presenter }) => {
         return showPage(readBonds(store.state, action));
       case NotebookAction.READ_ACQUAINTANCES:
         return showPage(readAcquaintances(store.state, action));
+      case NotebookAction.READ_LEGEND:
+        return showPage(readLegend(store.state, action));
+      case NotebookAction.READ_LOOSE_PAGES:
+        return showPage(readLoosePages(store.state, action));
       case NotebookAction.READ_MOMENTS:
         return showPage(readMoments(store.state, action));
       case NotebookAction.READ_TIMELINE:

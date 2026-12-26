@@ -8,7 +8,7 @@ import { describeClosure, isOpenAt } from '../domain/openingHours.js';
 import { composeLine } from '../domain/protagonist/composeLine.js';
 import { QuestStatus, acceptQuest, completeQuest } from '../domain/quests.js';
 import { RegionId } from '../domain/regionIds.js';
-import { askAboutDay, askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
+import { askAboutDay, askAboutLegend, askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
 import { answerChoice, tellChapter } from '../domain/storytelling.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { adoptAnimal } from '../domain/husbandry.js';
@@ -74,6 +74,14 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
     if (!isNew) return;
     store.update(state);
     presenter.showFacts([factId]);
+  };
+
+  const askLegend = (accountId) => {
+    const { state, isNew, ...reply } = askAboutLegend(store.state, accountId);
+    showNode(reply, speaker());
+    if (!isNew) return;
+    store.update(state);
+    presenter.showAccount(accountId);
   };
 
   const tell = ({ state, newFacts, selected, ...node }) => {
@@ -149,6 +157,8 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
         return askSubject(factId);
       case ConversationAction.ASK_NEIGHBOR:
         return showNode(askAboutNeighbor(store.state, speaker(), neighborId), speaker());
+      case ConversationAction.ASK_LEGEND:
+        return askLegend(action.accountId);
       case ConversationAction.HEAR:
         return tell(tellChapter(store.state, action.chapterId, action.page));
       case ConversationAction.ANSWER:

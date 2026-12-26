@@ -7,6 +7,9 @@ export const BookCategory = Object.freeze({
   MATH: 'math',
   PHILOSOPHY: 'philosophy',
   HISTORY: 'history',
+  FOLKLORE: 'folklore',
+  ORAL_TRADITION: 'oral-tradition',
+  VALLEY_TALES: 'valley-tales',
 });
 
 export const BookId = Object.freeze({
@@ -22,6 +25,11 @@ export const BookId = Object.freeze({
   NEIGHBORS: 'staying-near',
   VILLAGE: 'village-history',
   VIVALDI: 'violin-seasons',
+  FOREST_LEGENDS: 'forest-legends',
+  WATER_LEGENDS: 'water-legends',
+  WHISTLES: 'whistles-and-lullabies',
+  ROAD_LEGENDS: 'road-legends',
+  VALLEY_TALES: 'valley-tales',
 });
 
 export const LessonId = Object.freeze({
@@ -51,6 +59,19 @@ export const LessonId = Object.freeze({
   LOAN_CARD: 'loan-card',
   RED_PRIEST: 'red-priest',
   SEASON_MUSIC: 'season-music',
+  SACI_TALES: 'saci-tales',
+  CURUPIRA_TALES: 'curupira-tales',
+  BOITATA_TALES: 'boitata-tales',
+  IARA_TALES: 'iara-tales',
+  BOTO_TALES: 'boto-tales',
+  STORY_KEEPING: 'story-keeping',
+  MATINTA_TALES: 'matinta-tales',
+  CUCA_TALES: 'cuca-tales',
+  MULA_TALES: 'mula-tales',
+  CORPO_SECO_TALES: 'corpo-seco-tales',
+  NEGRINHO_TALES: 'negrinho-tales',
+  VALLEY_VOICES: 'valley-voices',
+  STORY_CIRCLE: 'story-circle',
 });
 
 export const Practice = Object.freeze({ FISHING: 'fishing' });

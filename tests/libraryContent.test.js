@@ -66,7 +66,7 @@ test('capas e ilustrações são desenhadas só com cores da paleta', () => {
   };
   Object.values(SceneId).forEach((sceneId) => inspect(drawScene(sceneId), SCENE_SIZE, sceneId));
   Object.values(BookId).forEach((bookId) => inspect(drawCover(bookId), COVER_SIZE, bookId));
-  assert.equal(new Set(Object.values(BookId).map((id) => drawCover(id).cells.join())).size, 12);
+  assert.equal(new Set(Object.values(BookId).map((id) => drawCover(id).cells.join())).size, Object.values(BookId).length);
 });
 
 test('as perguntas têm uma resposta certa, alternativas diferentes e explicação', () => {

@@ -1,7 +1,7 @@
 import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
 
-export const SAVE_VERSION = 19;
+export const SAVE_VERSION = 20;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -165,6 +165,8 @@ const fillWateringCans = (data) => ({
 
 const addDining = (data) => ({ ...data, dining: { order: null } });
 
+const addFolklore = (data) => ({ ...data, folklore: { accounts: [], clues: [], encounters: {} } });
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -184,4 +186,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   16: fillWateringCans,
   17: addLibrary,
   18: addDining,
+  19: addFolklore,
 });

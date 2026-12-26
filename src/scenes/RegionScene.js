@@ -157,7 +157,7 @@ export class RegionScene extends Phaser.Scene {
 
   update(_time, frameMs) {
     if (!this.player) return;
-    const { farming, village, exploration, fishing, building, homestead, doors, fatigue } =
+    const { farming, village, exploration, fishing, building, homestead, doors, legends, fatigue } =
       this.gameplay;
     const { elapsedMs } = this.timekeeper;
     this.player.update();
@@ -173,6 +173,7 @@ export class RegionScene extends Phaser.Scene {
     village.update(elapsedMs, village.talkingTo ?? interaction?.npcId ?? null);
     doors.update(interaction);
     exploration.update(interaction);
+    legends.update(interaction);
     fatigue.update();
     this.attire.update();
     this.weather.update();

@@ -92,7 +92,7 @@ test('prato, talher e copo têm receitas sonoras discretas', () => {
 
 test('uma partida antiga ganha a mesa vazia, e um pedido em andamento sobrevive ao save', () => {
   const { dining, ...old } = captureSaveData(createGameState());
-  assert.equal(SAVE_VERSION, 19);
+  assert.ok(SAVE_VERSION >= 19);
   const migrated = SAVE_MIGRATIONS[18](old);
   assert.deepEqual(migrated.dining, { order: null });
   assert.deepEqual(findSaveIssues(migrated), []);

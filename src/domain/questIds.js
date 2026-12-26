@@ -11,6 +11,7 @@ export const QuestId = Object.freeze({
   BOX: 'box',
   REPLY: 'reply',
   LAST_LANTERN: 'last-lantern',
+  LOOSE_PAGES: 'loose-pages',
 });
 
 export const QuestStatus = Object.freeze({

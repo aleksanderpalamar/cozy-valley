@@ -10,6 +10,8 @@ const listStructures = (lessonId) =>
 
 const projects = (lessonId) => `Liberado em Mochila → Construir: ${listStructures(lessonId)}.`;
 
+const LEGEND_USE = 'Abre a página da lenda no caderno do seu avô e pode render novas conversas.';
+
 export const LESSON_CATALOG = Object.freeze({
   [LessonId.FISHING_BASICS]: entry('Fundamentos da pesca', 'Você aprendeu os fundamentos da pesca.', 'Agora dá para pescar com a vara em qualquer água com peixes.'),
   [LessonId.FISH_HABITS]: entry('Hábitos dos peixes', 'Você aprendeu os hábitos dos peixes.', 'Ajuda a escolher o lugar, a hora e a estação.'),
@@ -37,4 +39,17 @@ export const LESSON_CATALOG = Object.freeze({
   [LessonId.LOAN_CARD]: entry('A ficha do avô', 'Você conheceu a ficha de empréstimos do seu avô.', 'Celina talvez tenha algo a dizer sobre isso.'),
   [LessonId.RED_PRIEST]: entry('Antonio Vivaldi', 'Você conheceu Antonio Vivaldi.', 'Uma curiosidade para lembrar quando a música tocar.'),
   [LessonId.SEASON_MUSIC]: entry('Música das estações', 'Você aprendeu a escutar as estações.', 'Ajuda a reconhecer a trilha de cada época.'),
+  [LessonId.SACI_TALES]: entry('O Saci', 'Você conheceu histórias sobre o Saci.', LEGEND_USE),
+  [LessonId.CURUPIRA_TALES]: entry('O Curupira', 'Você conheceu histórias sobre o Curupira.', LEGEND_USE),
+  [LessonId.BOITATA_TALES]: entry('O Boitatá', 'Você conheceu histórias sobre o Boitatá.', LEGEND_USE),
+  [LessonId.IARA_TALES]: entry('A Iara', 'Você conheceu histórias sobre a Iara.', LEGEND_USE),
+  [LessonId.BOTO_TALES]: entry('O Boto', 'Você conheceu histórias sobre o Boto.', LEGEND_USE),
+  [LessonId.STORY_KEEPING]: entry('Quem conta um causo', 'Você aprendeu como as histórias viajam.', 'Ajuda a ouvir versões diferentes sem precisar escolher uma.'),
+  [LessonId.MATINTA_TALES]: entry('A Matinta Pereira', 'Você conheceu histórias sobre a Matinta Pereira.', LEGEND_USE),
+  [LessonId.CUCA_TALES]: entry('A Cuca', 'Você conheceu histórias sobre a Cuca.', LEGEND_USE),
+  [LessonId.MULA_TALES]: entry('A Mula sem Cabeça', 'Você conheceu histórias sobre a Mula sem Cabeça.', LEGEND_USE),
+  [LessonId.CORPO_SECO_TALES]: entry('O Corpo-Seco', 'Você conheceu histórias sobre o Corpo-Seco.', LEGEND_USE),
+  [LessonId.NEGRINHO_TALES]: entry('O Negrinho do Pastoreio', 'Você conheceu histórias sobre o Negrinho do Pastoreio.', LEGEND_USE),
+  [LessonId.VALLEY_VOICES]: entry('Três vezes o mesmo vento', 'Você conheceu um causo de Flora-Lume.', 'Um bom assunto para quando ventar.'),
+  [LessonId.STORY_CIRCLE]: entry('Regras da roda', 'Você conheceu as regras da roda de causos.', 'Quem conta não precisa provar. Quem escuta não precisa acreditar.'),
 });

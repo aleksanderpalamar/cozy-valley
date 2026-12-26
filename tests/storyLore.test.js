@@ -29,6 +29,10 @@ import { TODAY_PAGE } from '../src/domain/lore/todayPage.js';
 import { NPC_AGENDAS } from '../src/domain/npcSchedules.js';
 import { NPCS, NpcId } from '../src/domain/npcs.js';
 import { advanceClimate } from '../src/domain/climate/climate.js';
+import { resolveEncounter, seeClue } from '../src/domain/legends/folklore.js';
+import { SignKind, findSigns } from '../src/domain/legends/signs.js';
+import { ENCOUNTERS } from '../src/domain/lore/legends/encounters.js';
+import { RegionId } from '../src/domain/regionIds.js';
 import { YEAR_DAYS } from '../src/domain/time/calendar.js';
 import { POINTS, PointId } from '../src/domain/points.js';
 import { QUESTS, QuestId, QuestStatus, canDeliver, resolveQuestStatus } from '../src/domain/quests.js';
@@ -202,6 +206,14 @@ test('dá para viver toda a história no próprio ritmo, sem missão impossível
       if (choiceId !== null) answerFirst(choiceId);
       if (momentId !== null) state = keepMoment(state, momentId);
     });
+  const followSigns = () =>
+    Object.values(RegionId).forEach((regionId) =>
+      findSigns(state, regionId).forEach(({ signKind, signId }) => {
+        if (signKind === SignKind.CLUE) state = seeClue(state, signId);
+        if (signKind !== SignKind.ENCOUNTER) return;
+        state = resolveEncounter(state, signId, Object.keys(ENCOUNTERS[signId].answers)[0]);
+      }),
+    );
   const askEverything = (npcId) => {
     state = learnFacts(state, findSubjects(state, npcId));
   };
@@ -231,6 +243,7 @@ test('dá para viver toda a história no próprio ritmo, sem missão impossível
     const hour = [6, 18, 21][halfDay % 3];
     state = { ...state, clock: { day: 1 + Math.floor(halfDay / 3), minutes: hour * 60 } };
     exploreEverything();
+    followSigns();
     if (halfDay === 0) ringWithClapper();
     npcIds.forEach((npcId) => {
       askEverything(npcId);

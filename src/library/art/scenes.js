@@ -1,43 +1,16 @@
 import { compose } from '../../people/pixelGrid.js';
+import { FIELD, GREY_LAKE, LAKE, MEADOW, NIGHT, NIGHT_LAKE, PAGE, SCENE_SIZE, SNOW, TABLE_TOP, land, water } from './backdrops.js';
 import { block, lineUp, put } from './brushes.js';
 import * as farm from './farmSprites.js';
 import * as nature from './natureSprites.js';
+import { LEGEND_SCENES } from './legendScenes.js';
 import { SceneId } from './sceneIds.js';
 import * as thing from './thingSprites.js';
 
-export const SCENE_SIZE = Object.freeze({ width: 96, height: 48 });
+export { SCENE_SIZE };
 
 const { width: W, height: H } = SCENE_SIZE;
-const HORIZON = 30;
-
-const TABLE_EDGE = 23;
 const GARDEN_CELL = Object.freeze({ width: 12, height: 9 });
-
-const land = (sky, ground, shade, horizon = HORIZON) => [
-  block(0, 0, W, horizon, sky),
-  block(0, horizon, W, H - horizon, ground),
-  block(0, horizon, W, 1, shade),
-];
-const ripples = (ink) =>
-  [[8, 28], [40, 32], [70, 27], [20, 40], [56, 43], [82, 38]].map(([x, y]) => block(x, y, 8, 1, ink));
-const water = (sky, body, ripple) => [
-  block(0, 0, W, 20, sky),
-  block(0, 20, W, H - 20, body),
-  ...ripples(ripple),
-];
-const drops = (ink) =>
-  Array.from({ length: 22 }, (_, index) => block((index * 17) % W, (index * 11) % 40, 1, 3, ink));
-const stars = Array.from({ length: 9 }, (_, index) => block((index * 23 + 5) % W, (index * 7) % 17, 1, 1, 'w'));
-
-const MEADOW = land('s', 'l', 'g');
-const FIELD = land('s', 'g', 't');
-const TABLE_TOP = land('p', 'b', 'd', TABLE_EDGE);
-const SNOW = land('h', 'w', 'a');
-const NIGHT = [...land('m', 't', 'n'), ...stars];
-const LAKE = water('s', 'u', 's');
-const NIGHT_LAKE = [...water('m', 'n', 'u'), ...stars];
-const GREY_LAKE = [...water('h', 'u', 's'), ...drops('n')];
-const PAGE = [block(0, 0, W, H, 'p')];
 
 const fencedCell = (index) => {
   const [column, row] = [index % 6, Math.floor(index / 6)];
@@ -92,6 +65,7 @@ const SCENES = Object.freeze({
   [SceneId.LOANS]: () => [...TABLE_TOP, put(thing.BOOK, 14, 27), put(thing.BOOK, 28, 27), block(48, 14, 30, 26, 'k'), block(49, 15, 28, 24, 'w'), ...lineUp(['aaaaaaaaaaaaaaaaaaaa'], { x: 53, y: 20, columns: 1, lines: 5, stepX: 0, stepY: 4 })],
   [SceneId.VIOLIN]: () => [...TABLE_TOP, put(thing.VIOLIN, 42, 24), put(thing.NOTE, 20, 9), put(thing.NOTE, 66, 6), put(thing.NOTE, 78, 14)],
   [SceneId.FOUR_NOTES]: () => [...PAGE, ...lineUp(['a'.repeat(W - 16)], { x: 8, y: 12, columns: 1, lines: 5, stepX: 0, stepY: 5 }), put(thing.NOTE, 16, 14), put(thing.NOTE, 36, 9), put(thing.NOTE, 56, 19), put(thing.NOTE, 74, 12)],
+  ...LEGEND_SCENES,
 });
 
 export const drawScene = (sceneId) => compose(SCENE_SIZE, SCENES[sceneId]());

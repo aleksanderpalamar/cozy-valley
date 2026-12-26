@@ -27,7 +27,7 @@ Os números das páginas (receitas, preços, horas, estações, usos) vêm das r
 2. Declare categoria, capítulos e número de páginas em `books.js`. Se um conhecimento liberar algo, declare em `lessons.js`.
 3. Ponha o livro em uma estante, em `readingPlaces.js`.
 4. Escreva as páginas em `src/library/books` e registre em `bookCatalog.js`. O nome e a utilidade do conhecimento ficam em `lessonCatalog.js`.
-5. Desenhe a capa em `art/covers.js` e, se precisar, cenas novas em `art/scenes.js`.
+5. Desenhe a capa em `art/covers.js` e, se precisar, cenas novas em `art/scenes.js` ou `art/legendScenes.js`.
 
 Diminuir as páginas de um capítulo publicado ou exigir leitura para algo que já era livre pede uma migração de save.
 
@@ -49,6 +49,8 @@ Todos os textos são originais deste projeto. Nenhuma tradução foi copiada.
 - **O tempo que a gente tem**: inspirado nas ideias de *De Brevitate Vitae* (*Sobre a Brevidade da Vida*), de Sêneca, escrito por volta do ano 49 e em domínio público no original em latim.
 - **O ano em quatro violinos**: fatos gerais da vida de Antonio Vivaldi (1678–1741) e de *As Quatro Estações*, publicadas em 1725. As fontes musicais estão em [trilha.md](trilha.md).
 - **Perto dos outros**: apresenta o karma como um conceito com sentidos próprios no hinduísmo, no budismo e no jainismo, sem resumir essas tradições.
+- **Quem mora no mato**, **Vozes de água doce**, **Assobios e cantigas** e **Causos de beira de estrada**: folclore brasileiro. As fontes e a separação entre tradição e ficção estão em [lendas.md](lendas.md).
+- **Causos de Flora-Lume**: ficção do vale, e o próprio livro avisa.
 
 ## Save
 

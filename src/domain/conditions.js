@@ -2,6 +2,7 @@ import { weatherOf } from './climate/climate.js';
 import { mealTimeOf } from './dining/mealTimes.js';
 import { countItem } from './inventory.js';
 import { hasLearned } from './library/learning.js';
+import { hasClue, isResolved, knowsLegend, listFoundPages } from './legends/folklore.js';
 import { QuestStatus } from './questIds.js';
 import { seasonOf } from './time/calendar.js';
 import { periodOf } from './time/dayPeriod.js';
@@ -25,6 +26,14 @@ const CHECKS = Object.freeze({
   moments: ({ story }, momentIds) => hasAll(story.moments, momentIds),
   knows: (state, lessonIds) => lessonIds.every((lessonId) => hasLearned(state, lessonId)),
   misses: (state, lessonIds) => !lessonIds.some((lessonId) => hasLearned(state, lessonId)),
+  legends: (state, legendIds) => legendIds.every((legendId) => knowsLegend(state, legendId)),
+  clues: (state, clueIds) => clueIds.every((clueId) => hasClue(state, clueId)),
+  met: (state, encounterIds) => encounterIds.every((encounterId) => isResolved(state, encounterId)),
+  answered: ({ folklore }, answers) =>
+    Object.entries(answers).every(
+      ([encounterId, answerId]) => folklore.encounters[encounterId]?.answerId === answerId,
+    ),
+  pages: (state, count) => listFoundPages(state).length >= count,
   fromDay: ({ clock }, day) => clock.day >= day,
   periods: ({ clock }, periods) => periods.includes(periodOf(clock)),
   mealTimes: ({ clock }, mealTimes) => mealTimes.includes(mealTimeOf(clock)),

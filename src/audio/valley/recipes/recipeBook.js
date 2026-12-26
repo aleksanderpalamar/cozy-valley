@@ -2,6 +2,7 @@ import { BELL_RECIPES } from './bellRecipes.js';
 import { BIRD_RECIPES } from './birdRecipes.js';
 import { INTERFACE_RECIPES } from './interfaceRecipes.js';
 import { ITEM_RECIPES } from './itemRecipes.js';
+import { LEGEND_RECIPES } from './legendRecipes.js';
 import { MEAL_RECIPES } from './mealRecipes.js';
 import { NATURE_RECIPES } from './natureRecipes.js';
 import { STEP_RECIPES } from './stepRecipes.js';
@@ -14,6 +15,7 @@ const RECIPES = Object.freeze({
   ...MEAL_RECIPES,
   ...INTERFACE_RECIPES,
   ...BELL_RECIPES,
+  ...LEGEND_RECIPES,
   ...BIRD_RECIPES,
   ...NATURE_RECIPES,
 });

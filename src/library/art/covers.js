@@ -3,6 +3,7 @@ import { BookCategory, BookId } from '../../domain/library/libraryIds.js';
 import { compose } from '../../people/pixelGrid.js';
 import { block, put } from './brushes.js';
 import { CHEST, LANTERN } from './farmSprites.js';
+import { BIRD, CANDLE, CAP, FIRE, PINK_DOLPHIN } from './legendSprites.js';
 import { FISH, HEN, LEAF, RADISH_PLANT } from './natureSprites.js';
 import { COIN, CUP, HAMMER, HOURGLASS, NOTE } from './thingSprites.js';
 
@@ -19,6 +20,9 @@ const CLOTHS = Object.freeze({
   [BookCategory.MATH]: cloth('h', 'v'),
   [BookCategory.PHILOSOPHY]: cloth('v', 'm'),
   [BookCategory.HISTORY]: cloth('r', 'e'),
+  [BookCategory.FOLKLORE]: cloth('t', 'm'),
+  [BookCategory.ORAL_TRADITION]: cloth('i', 'r'),
+  [BookCategory.VALLEY_TALES]: cloth('u', 'n'),
 });
 
 const PLOTS = Object.freeze(['eee.eee.eee', 'eee.eee.eee', '...........', 'eee.eee.eee', 'eee.eee.eee', '...........', 'eee.eee.eee', 'eee.eee.eee']);
@@ -36,6 +40,11 @@ const EMBLEMS = Object.freeze({
   [BookId.NEIGHBORS]: CUP,
   [BookId.VILLAGE]: LANTERN,
   [BookId.VIVALDI]: NOTE,
+  [BookId.FOREST_LEGENDS]: CAP,
+  [BookId.WATER_LEGENDS]: PINK_DOLPHIN,
+  [BookId.WHISTLES]: BIRD,
+  [BookId.ROAD_LEGENDS]: CANDLE,
+  [BookId.VALLEY_TALES]: FIRE,
 });
 
 const SPINE_WIDTH = 4;

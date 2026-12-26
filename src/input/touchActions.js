@@ -71,6 +71,8 @@ const labelInteraction = ({ kind, label, isRestful, isRefill }) => {
       return 'Ler';
     case InteractionKind.MENU:
       return 'Cardápio';
+    case InteractionKind.SIGN:
+      return 'Observar';
     case InteractionKind.WATER:
       return isRefill ? 'Encher' : 'Água';
     default:

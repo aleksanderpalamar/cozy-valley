@@ -3,6 +3,17 @@ import { QuestId } from '../questIds.js';
 const lines = (texts) => Object.freeze(texts);
 
 export const BOND_LINES = Object.freeze({
+  [QuestId.LOOSE_PAGES]: lines({
+    offer:
+      'Uma folha do seu avô presa na CERCA? E ela diz que tem mais, espalhadas pelo vale?! Isso é um mapa! Um mapa de histórias! Você acha três? Não precisa ser todas. A graça é procurar.',
+    accepted:
+      'Eu começaria perguntando. Ou lendo. Ou andando com o olho aberto, que é o meu jeito. Cada pessoa conta diferente, hein? Não vai corrigir ninguém!',
+    waiting: 'Achou mais uma? Se não achou, me conta o que ouviu procurando. Isso também vale.',
+    ready: 'Três folhas! Posso ver? Eu limpo a mão na calça. Pronto. Limpei.',
+    deliver: 'Mostrar as folhas do caderno',
+    delivered:
+      'Ele escrevia o que NÃO entendia! Eu só anoto o que já sei, por isso o meu mapa é tão pequeno… Guarda elas, {nome}, são suas. Vou marcar no meu mapa: “aqui, perguntar”.',
+  }),
   [QuestId.TABLE]: lines({
     offer:
       '{Querida|Querido|Meu bem}, você passa pela praia de vez em quando, não passa? Leve um recado à Cora por mim: tem almoço ao meio-dia, com cadeira. Para ela. Quando ela quiser.',

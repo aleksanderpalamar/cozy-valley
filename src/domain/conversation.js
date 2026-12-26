@@ -11,6 +11,7 @@ import { CARE_LINES } from './lore/careLines.js';
 import { CHAPTERS } from './lore/chapters.js';
 import { SEASON_LINES } from './lore/seasonLines.js';
 import { CIRCLE_LINES } from './lore/circleLines.js';
+import { LEGEND_LINES } from './lore/legends/legendLines.js';
 import { STORY_LINES } from './lore/storyLines.js';
 import { isCantinaOpen } from './dining/mealTimes.js';
 import { findLowNeed } from './needs.js';
@@ -60,6 +61,7 @@ const resolveIdleText = (state, npcId, scene) => {
     ...SEASON_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...CIRCLE_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...BOOK_LINES[npcId].filter(({ when }) => isMet(state, when)),
+    ...LEGEND_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...listBondLines(state, npcId, karma),
   ];
   const halfDays = 2 * state.clock.day + Math.floor(state.clock.minutes / HALF_DAY);

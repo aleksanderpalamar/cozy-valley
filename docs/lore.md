@@ -15,6 +15,8 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 - Emoção não é fraqueza: Amora pode continuar zangada e com saudade.
 - Contemplar não rende item, energia nem moeda. O momento já é o que ele vale.
 
+- O vale é um lugar inventado, inspirado no Brasil. As lendas brasileiras entram como histórias que as pessoas contam, cada uma do seu jeito. Nenhuma versão é imposta e nenhuma criatura explica o que houve com o avô. As fontes e os encontros estão em [lendas.md](lendas.md).
+
 ## História do vale
 
 **Alto-Lume.** Os lumeiros guardavam luz em cristais de orvalho. No começo, o sino tocava uma vez por dia, para avisar que o trabalho acabou. Com o tempo passaram a guardar luz para “um dia” e a tocar o sino a cada hora. As paredes se encheram de luz, e as mesas se esvaziaram.
@@ -317,6 +319,7 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Duas versões da mesma noite** (Nilo): leve o prato à Celina, na biblioteca. Sem pagamento.
 - **A caixinha vazia** (Bento): leve a caixinha ao Breu, na gruta. Sem pagamento.
 - **Resposta para o mar** (Pingo): escreva a resposta na garrafa da praia. Sem pagamento.
+- **O caderno número quinze** (Tico): encontre três folhas do caderno de causos do avô. Começa depois da folha presa na cerca da fazenda. Sem pagamento.
 - **A lanterna que falta** (Breu): visite a parede dos nomes, na gruta. Sem pagamento.
 
 ## Momentos
@@ -413,5 +416,7 @@ O prólogo (`src/domain/prologue`) mostra só o que qualquer pessoa da vila cont
 6. **Vínculo muda o mundo.** Falas, objetos e rotinas (`habits.js`) refletem o que aconteceu.
 7. **Identificador não se renomeia.** Ele está nos saves. Para retirar um conteúdo, faça uma migração.
 8. **Cena tem duas respostas cuidadosas e uma apressada**, com um perdão escrito para aquele tropeço. Ninguém é humilhado, nem quem joga.
+
+9. **Lenda não é resposta nem inimiga.** Quem mora no vale discorda sobre ela, e nenhum texto a culpa pelo que aconteceu com o avô.
 
 Os testes `tests/lore.test.js`, `tests/storyLore.test.js` e `tests/bonds.test.js` cobram essas regras e percorrem a história inteira para garantir que nada fica preso.

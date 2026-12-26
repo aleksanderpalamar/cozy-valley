@@ -6,7 +6,8 @@ import { BookCategory } from './libraryIds.js';
 
 export const PlaceKind = Object.freeze({ SHELF: 'shelf', INDEX: 'index', TABLE: 'table' });
 
-const { FISHING, BUILDING, FARMING, NATURE, RESOURCES, MATH, PHILOSOPHY, HISTORY } = BookCategory;
+const { FISHING, BUILDING, FARMING, NATURE, RESOURCES, MATH, PHILOSOPHY, HISTORY, FOLKLORE, ORAL_TRADITION, VALLEY_TALES } =
+  BookCategory;
 const FRONT_ROW = 1.5;
 const SHELF_WIDTH = 2;
 const TABLE = Object.freeze({ width: 2, height: 1 });
@@ -47,7 +48,7 @@ export const READING_PLACES = Object.freeze([
   shelf('Estante de recursos', 19, 11, RESOURCES),
   shelf('Estante da natureza', 22, 11, NATURE),
   shelf('Estante de matemática', 24, 11, MATH),
-  shelf('Estante de filosofia e história', 10, 16, PHILOSOPHY, HISTORY),
+  shelf('Estante de histórias e ideias', 10, 16, FOLKLORE, ORAL_TRADITION, VALLEY_TALES, HISTORY, PHILOSOPHY),
   table(PlaceKind.INDEX, 'Fichário do acervo', 13, 14),
   table(PlaceKind.TABLE, 'Mesa de leitura', 21, 14),
 ]);

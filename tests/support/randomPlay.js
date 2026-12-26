@@ -15,6 +15,10 @@ import { consumeAt } from '../../src/domain/consume.js';
 import { craft } from '../../src/domain/crafting.js';
 import { gather, inspectPoint } from '../../src/domain/exploration.js';
 import { workLand } from '../../src/domain/farmActions.js';
+import { hearAccount, resolveEncounter, seeClue } from '../../src/domain/legends/folklore.js';
+import { ACCOUNTS } from '../../src/domain/lore/legends/accounts.js';
+import { CLUES } from '../../src/domain/lore/legends/clues.js';
+import { ENCOUNTERS } from '../../src/domain/lore/legends/encounters.js';
 import { createTool, issueTools } from '../../src/domain/durability.js';
 import { createGameState } from '../../src/domain/gameState.js';
 import { Habitat, chooseFish, readMoment } from '../../src/domain/fish.js';
@@ -144,6 +148,13 @@ export const OPERATIONS = Object.freeze({
   choose: (state, { any }) => {
     const choiceId = any(Object.keys(CHOICES));
     return done(makeChoice(state, choiceId, any(Object.keys(CHOICES[choiceId].answers))));
+  },
+  hearAccount: (state, { any }) => done(hearAccount(state, any(Object.keys(ACCOUNTS)))),
+  seeClue: (state, { any }) => done(seeClue(state, any(Object.keys(CLUES)))),
+  meetLegend: (state, { any }) => {
+    const encounterId = any(Object.keys(ENCOUNTERS));
+    const answerId = any(Object.keys(ENCOUNTERS[encounterId].answers));
+    return done(resolveEncounter(state, encounterId, answerId));
   },
   answer: (state, { any }) => {
     const sceneId = any(Object.keys(SCENES));

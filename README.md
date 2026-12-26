@@ -341,7 +341,7 @@ Preços, efeitos e como acrescentar um prato: [docs/cantina.md](docs/cantina.md)
 
 Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichário do acervo ou na mesa de leitura. O fichário mostra todos os livros, e a mesa, os que você já começou.
 
-- São doze livros curtos e ilustrados: pesca, construção, agricultura, animais, natureza, recursos, matemática, filosofia, convivência, história do vale e Vivaldi.
+- São dezessete livros curtos e ilustrados: pesca, construção, agricultura, animais, natureza, recursos, matemática, filosofia, convivência, história do vale, Vivaldi, folclore brasileiro, tradições orais e causos do vale.
 - Ler não gasta nada, e o relógio do vale espera. Dá para fechar quando quiser e voltar à mesma página.
 - **Concluir o capítulo**, na última página, registra o conhecimento, que não se perde. Reler é livre.
 - Só pesca e construção pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
@@ -380,6 +380,18 @@ O vale tem uma história maior, contada aos pedaços por lugares, objetos e mora
 - **Caderno do avô**: além das anotações, reúne moradores, momentos guardados e a linha do tempo do vale.
 
 A referência completa, com todas as revelações, está em [docs/lore.md](docs/lore.md).
+
+## Causos e lendas
+
+O vale é inventado e inspirado no Brasil. Os moradores contam histórias de Saci, Iara, Boitatá e outras lendas, e nem sempre concordam.
+
+- **Perguntar**: em **Conversar**, escolha um nome em “Causos e lendas”.
+- **Ler**: cinco livros da biblioteca explicam a origem e as variações de cada lenda.
+- **Observar**: um brilho no chão, um assobio ou um redemoinho podem ser uma pista. Chegue perto e use **E**. Uma legenda acompanha cada som.
+- **Encontrar**: cinco lugares da estrada e das ruínas guardam um encontro, conforme a hora e o tempo. Não há luta nem resposta errada, e **Agora não** deixa para depois.
+- **Juntar**: as folhas soltas do caderno de causos do seu avô ficam no **caderno do avô**, em casa.
+
+Fontes, conteúdo dos encontros e como acrescentar uma lenda: [docs/lendas.md](docs/lendas.md).
 
 ## Laços
 
@@ -479,6 +491,8 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/scenes/weather` e `src/effects`: chuva, neve, neblina, folhas e a opção de efeitos reduzidos.
 - `src/village`: moradores, conversas, loja e missões.
 - `src/domain/library`: livros, capítulos, conhecimentos, requisitos e progresso da leitura.
+- `src/domain/legends` e `src/domain/lore/legends`: catálogo das lendas, ambientes, sinais, relatos, pistas e encontros.
+- `src/legends`: tela, desenho e movimento dos sinais e páginas de lendas do caderno.
 - `src/library`: textos e ilustrações do acervo, caderno e sessão de leitura.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.
 - `src/people`: desenho da protagonista e dos moradores em camadas de pele, cabelo, roupa e acessórios, com paletas, poses e texturas geradas por código. Cada morador tem o seu arquivo em `src/people/villagers`.

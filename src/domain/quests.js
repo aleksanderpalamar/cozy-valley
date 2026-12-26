@@ -4,6 +4,7 @@ import { learnFacts } from './exploration.js';
 import { FailureReason, failure } from './failureReason.js';
 import { countItem, removeItem } from './inventory.js';
 import { ItemId } from './items.js';
+import { ClueId } from './legends/legendIds.js';
 import { SpeciesId } from './livestock.js';
 import { pickUp } from './load.js';
 import { FactId } from './lore/facts.js';
@@ -117,6 +118,12 @@ export const QUESTS = Object.freeze({
     giver: NpcId.BREU,
     requires: { facts: [FactId.LAST_NAME, FactId.FARM_ROOTS] },
     goal: goal('Visite a parede dos nomes, na gruta', { decided: [ChoiceId.LAST_LANTERN] }),
+  }),
+  [QuestId.LOOSE_PAGES]: quest({
+    title: 'O caderno número quinze',
+    giver: NpcId.TICO,
+    requires: { clues: [ClueId.FIRST_PAGE] },
+    goal: goal('Ache três folhas do caderno de causos', { pages: 3 }),
   }),
 });
 
