@@ -1,0 +1,17 @@
+import { BIRD_RECIPES } from './birdRecipes.js';
+import { INTERFACE_RECIPES } from './interfaceRecipes.js';
+import { ITEM_RECIPES } from './itemRecipes.js';
+import { NATURE_RECIPES } from './natureRecipes.js';
+import { STEP_RECIPES } from './stepRecipes.js';
+import { TOOL_RECIPES } from './toolRecipes.js';
+
+const RECIPES = Object.freeze({
+  ...STEP_RECIPES,
+  ...TOOL_RECIPES,
+  ...ITEM_RECIPES,
+  ...INTERFACE_RECIPES,
+  ...BIRD_RECIPES,
+  ...NATURE_RECIPES,
+});
+
+export const recipeOf = (cue) => RECIPES[cue];

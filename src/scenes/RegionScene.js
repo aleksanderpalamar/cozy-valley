@@ -7,6 +7,8 @@ import { restUntil } from '../domain/rest.js';
 import { strainWalk } from '../domain/stamina.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { toGameTime } from '../domain/time/clock.js';
+import { createCueFollower } from '../audio/createCueFollower.js';
+import { cueOfLine } from '../domain/soundscape/fishingCues.js';
 import { adaptNotice } from '../controls/controlsMessages.js';
 import { bindControls } from '../input/bindControls.js';
 import { Player } from '../player/Player.js';
@@ -55,6 +57,7 @@ export class RegionScene extends Phaser.Scene {
     this.attire = null;
     this.weather = null;
     this.gate = null;
+    this.followFishing = null;
   }
 
   create(plan) {
@@ -106,6 +109,7 @@ export class RegionScene extends Phaser.Scene {
     const world = { regionId, buildingId, map, landscape, attire };
     const context = { ...world, player, gate, announcer, store, hud, controls, props, onRest };
     this.gameplay = createGameplay(this, context);
+    this.followFishing = createCueFollower(cueOfLine, this.soundEvents.announce);
     this.interactions = createInteractions({ player, gameplay: this.gameplay });
     const { gameplay, interactions } = this;
     this.regionHud = createRegionHud(this, { ...context, gameplay, interactions });
@@ -162,6 +166,7 @@ export class RegionScene extends Phaser.Scene {
     this.landscape.refresh();
     farming.update();
     fishing.update(frameMs);
+    this.followFishing(fishing.session.line);
     building.update();
     homestead.update();
     const interaction = this.interactions.find();

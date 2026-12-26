@@ -19,6 +19,7 @@ const NODES = Object.freeze([
   'Delay',
   'BufferSource',
   'DynamicsCompressor',
+  'StereoPanner',
 ]);
 
 const STATES = Object.freeze({ suspend: 'suspended', resume: 'running' });
@@ -35,7 +36,7 @@ export const createFakeContext = () => {
   };
   const createNode = () => {
     const node = { connect: (target) => target, disconnect() {}, setPeriodicWave() {} };
-    ['frequency', 'detune', 'delayTime', 'Q', 'threshold', 'knee', 'ratio', 'attack', 'release'].forEach(
+    ['frequency', 'pan', 'detune', 'delayTime', 'Q', 'threshold', 'knee', 'ratio', 'attack', 'release'].forEach(
       (name) => (node[name] = createParam()),
     );
     node.gain = createParam(1);

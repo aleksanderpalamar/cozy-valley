@@ -1,0 +1,32 @@
+# Paisagem sonora
+
+Todos os sons são originais e criados na hora por síntese (Web Audio): não há gravações, arquivos de áudio nem material de terceiros. Por isso funcionam offline junto com o resto do jogo.
+
+## De onde vem cada som
+
+| Origem | O que decide | Onde |
+| --- | --- | --- |
+| Mudança na partida | Ferramentas, colheita, compras, comida, portas, passos | `src/domain/soundscape/workCues.js`, `passages.js`, `footsteps.js` |
+| Aviso de tela | Pesca, baú, conversas e menus | `src/audio/soundEvents.js`, `src/hud/hudSounds.js` |
+| Lugar, hora, clima e estação | Fundo contínuo e chamados da natureza | `src/domain/soundscape/soundscape.js` |
+
+`src/audio/valley/soundDirector.js` reúne os três e entrega os sons ao motor. As ferramentas não sabem que existe som: o efeito sai da mudança que a ação causou, então uma ação recusada, que não muda nada, não toca nada.
+
+## Grupos
+
+**Música**, **Ambiente** e **Efeitos** têm volume e botão de calar próprios, e o **Geral** vale para todos, inclusive para a música da abertura. As preferências ficam no aparelho (`localStorage`), fora do save.
+
+## Cuidados de conforto
+
+- Os chamados variam de intervalo, altura, volume e lado, para não formar um ciclo.
+- No máximo 7 sons de fundo, 11 de apoio e 15 de ação ao mesmo tempo; quando há muitos, os passos e a natureza cedem lugar às ações.
+- O trovão chega aos poucos e só na tempestade de verão.
+- Um limitador na saída segura os picos.
+
+## Acrescentar um som
+
+1. Dê um nome em `src/domain/soundscape/soundCues.js`.
+2. Diga quando ele acontece: em `workCues.js` (ação) ou `natureHabits.js` (natureza).
+3. Escreva a receita em `src/audio/valley/recipes`.
+
+`tests/soundRecipes.test.js` confere se todo nome tem receita e se volume, altura e duração ficam nos limites confortáveis. O martelo já usa esse caminho (`SoundCue.BUILD`).

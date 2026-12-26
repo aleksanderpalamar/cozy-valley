@@ -10,7 +10,7 @@ const followVisibility = (page, audio) => {
   page.addEventListener('pageshow', () => audio.setVisible(!document.hidden));
 };
 
-export const createValleySound = ({ store, page, settings, readMood }) => {
+export const createValleySound = ({ store, page, settings, events, readMood }) => {
   const audio = createValleyAudio({
     settings,
     openSong,
@@ -19,5 +19,11 @@ export const createValleySound = ({ store, page, settings, readMood }) => {
   });
   onGesture(page, audio.unlock);
   followVisibility(page, audio);
-  return createSoundDirector({ store, audio, readMood });
+  return createSoundDirector({
+    store,
+    audio,
+    events,
+    readMood,
+    now: () => page.performance.now(),
+  });
 };

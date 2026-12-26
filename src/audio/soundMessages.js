@@ -6,8 +6,9 @@ export const describeSound = (settings, closeChoice) => ({
   text: 'Cada volume fica guardado neste aparelho e vale para todas as partidas.',
   settings,
   labels: {
-    volumes: { music: 'Música', effects: 'Efeitos', ambience: 'Ambiente' },
-    music: { on: 'Música: sim', off: 'Música: não' },
+    groups: { master: 'Geral', music: 'Música', ambience: 'Ambiente', effects: 'Efeitos' },
+    on: 'Sim',
+    off: 'Não',
   },
   credits: CREDITS,
   back: { choice: closeChoice, label: 'Voltar' },

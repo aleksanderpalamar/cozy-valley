@@ -6,11 +6,11 @@ const DEFAULT_VOLUME = 6;
 
 const isVolume = (volume) => Number.isInteger(volume) && volume >= 0 && volume <= MAX_VOLUME;
 
-export const createVolumeSetting = (openStorage, key) => {
+export const createVolumeSetting = (openStorage, key, fallback = DEFAULT_VOLUME) => {
   const preference = createPreference(openStorage, {
     key,
     values: Array.from({ length: MAX_VOLUME + 1 }, (_, volume) => String(volume)),
-    fallback: String(DEFAULT_VOLUME),
+    fallback: String(fallback),
   });
   const listeners = new Set();
   let volume = Number(preference.read());

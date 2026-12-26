@@ -41,3 +41,27 @@ test('sem armazenamento, os volumes valem só nesta visita', () => {
   settings.effects.setVolume(1);
   assert.equal(settings.effects.volume, 1);
 });
+
+test('cada grupo pode ser calado sozinho, e a escolha fica guardada', () => {
+  const storage = createFakeStorage();
+  const settings = createAudioSettings(() => storage);
+  settings.effects.toggleMuted();
+  const reopened = createAudioSettings(() => storage);
+  assert.deepEqual(
+    [reopened.music, reopened.ambience, reopened.effects].map(({ level }) => level > 0),
+    [true, true, false],
+  );
+  assert.equal(reopened.effects.volume, settings.effects.volume);
+});
+
+test('o volume geral começa cheio, vale para todos e avisa quem escuta', () => {
+  const settings = createAudioSettings(createFakeStorage);
+  const before = settings.music.level;
+  const heard = [];
+  assert.equal(settings.master.level, 1);
+  settings.music.onChange((level) => heard.push(level));
+  settings.master.setVolume(5);
+  assert.deepEqual(heard, [before * settings.master.level]);
+  settings.master.toggleMuted();
+  [settings.music, settings.ambience, settings.effects].forEach(({ level }) => assert.equal(level, 0));
+});

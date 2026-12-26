@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { createAudioSettings } from './audio/audioSettings.js';
+import { createSoundEvents } from './audio/soundEvents.js';
 import { createValleySound } from './audio/valley/createValleySound.js';
 import { Mood } from './audio/valley/mood.js';
 import { createControls } from './controls/createControls.js';
@@ -13,6 +14,7 @@ import { createGameStore } from './gameStore.js';
 import { bindStatus } from './hud/bindStatus.js';
 import { createHud } from './hud/createHud.js';
 import { createDialog } from './hud/dialog.js';
+import { addHudSounds, bindDialogSounds } from './hud/hudSounds.js';
 import { onTap } from './hud/press.js';
 import { createViewport } from './hud/viewport.js';
 import { combineInputs } from './input/combineInputs.js';
@@ -38,8 +40,10 @@ import { createStatusDisplay } from './statusDisplay.js';
 
 const controls = createControls(window);
 const status = createStatusDisplay(document.querySelector('#status'));
-const hud = createHud(document);
-const dialog = createDialog(document.querySelector('#save-dialog'), {
+const soundEvents = createSoundEvents();
+const hud = addHudSounds(createHud(document), soundEvents.announce);
+const dialogElement = document.querySelector('#save-dialog');
+const dialog = createDialog(dialogElement, {
   onOpen: hud.touchControls.release,
 });
 const viewport = createViewport({ page: window, controls });
@@ -109,10 +113,27 @@ const readMood = () => {
   if (game.scene.isActive(SceneKey.REST)) return Mood.RESTING;
   return hud.panel.isOpen ? Mood.TELLING : Mood.EXPLORING;
 };
-const valleySound = createValleySound({ store, page: window, settings: sound, readMood });
-const services = { status, hud, store, controls, effects, viewport, timekeeper, createInput };
+const valleySound = createValleySound({
+  store,
+  page: window,
+  settings: sound,
+  events: soundEvents,
+  readMood,
+});
+const services = {
+  status,
+  hud,
+  store,
+  controls,
+  effects,
+  viewport,
+  timekeeper,
+  createInput,
+  soundEvents,
+};
 
 bindStatus(store, hud);
+bindDialogSounds(dialogElement, soundEvents.announce);
 offline.connect();
 onTap(document.querySelector('#menu-button'), gameMenu.open);
 document.querySelector('#title-controls').addEventListener('click', gameMenu.openControls);

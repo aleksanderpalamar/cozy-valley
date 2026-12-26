@@ -1,3 +1,4 @@
+import { SILENT_SOUNDSCAPE } from '../../domain/soundscape/soundscape.js';
 import { createAudioEngine } from './audioEngine.js';
 import { Mood } from './mood.js';
 
@@ -6,7 +7,7 @@ const Power = Object.freeze({ RUNNING: 'running', CLOSED: 'closed' });
 const NOTHING = Object.freeze({
   track: null,
   mood: Mood.SILENT,
-  surroundings: Object.freeze({ rain: 0, wind: 0, pulse: 1 }),
+  soundscape: SILENT_SOUNDSCAPE,
 });
 
 export const createValleyAudio = ({ settings, openContext, timer, openSong }) => {
@@ -67,6 +68,12 @@ export const createValleyAudio = ({ settings, openContext, timer, openSong }) =>
     engine = null;
   };
 
+  const isAudible = () =>
+    engine !== null &&
+    isVisible &&
+    scene.track !== null &&
+    engine.context.state === Power.RUNNING;
+
   const isNeeded = () => isAllowed && !isUnavailable && scene.track !== null;
 
   const render = () => {
@@ -97,8 +104,11 @@ export const createValleyAudio = ({ settings, openContext, timer, openSong }) =>
       isVisible = next;
       settle();
     },
-    play(cue) {
-      if (engine !== null && isVisible && scene.track !== null) engine.play(cue);
+    play(sound) {
+      if (isAudible()) engine.play(sound);
+    },
+    playNature(sound) {
+      if (isAudible()) engine.playNature(sound);
     },
   };
 };

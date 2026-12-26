@@ -140,12 +140,14 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 
 Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você muda de lugar ou abre um menu. Nas conversas e no descanso, fica mais baixa.
 
-- **Tempo**: chuva e vento se ouvem lá fora e chegam abafados dentro de casa. A chuva acalma a percussão, e a tempestade de verão a anima.
-- **Efeitos**: passos, ferramentas, água, achados e moedas.
-- **Volumes**: em **Menu → Som**, há um para a música, um para os efeitos e um para o ambiente, além de ligar e desligar a música. A escolha fica neste aparelho e não muda o save.
+- **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento e eco nas ruínas, gotas, nascente e cristais na gruta. Água, árvores, fogo e animais soam de onde estão.
+- **Estações e horas**: o amanhecer desperta os pássaros, a noite traz grilos, sapos e coruja, o verão tem cigarras, o outono, folhas caindo, e o inverno é quase silêncio.
+- **Tempo**: chuva leve, chuva forte e vento são diferentes, e a tempestade de verão troveja ao longe. Dentro de casa, tudo chega abafado, e a chuva bate no telhado. A chuva acalma a percussão, e a tempestade a anima.
+- **Passos e ações**: cada chão tem o seu passo, e cada ferramenta, o seu som. Uma ação que não deu certo não soa como sucesso.
+- **Volumes**: em **Menu → Som**, há um geral, um para a música, um para o ambiente e um para os efeitos, cada um com o seu botão de calar. A escolha fica neste aparelho e não muda o save.
 - **Quando toca**: o navegador só libera o som depois do primeiro toque ou tecla. Com a aba escondida, tudo pausa e depois continua de onde parou. Sem áudio, o jogo funciona igual.
 
-A fonte histórica, os créditos e as escolhas dos arranjos estão em [docs/trilha.md](docs/trilha.md).
+Como a paisagem sonora funciona está em [docs/sons.md](docs/sons.md). A fonte histórica, os créditos e as escolhas dos arranjos estão em [docs/trilha.md](docs/trilha.md).
 
 ### Ajustar o som
 
@@ -153,7 +155,9 @@ A fonte histórica, os créditos e as escolhas dos arranjos estão em [docs/tril
 - `src/music/songbook.js`: quantas vezes cada peça toca e o nível da noite.
 - `src/domain/soundscape`: qual faixa toca, o que o tempo muda e que mudança do jogo vira som.
 - `src/audio/valley/deck.js`: equilíbrio dos canais e percussão.
-- `src/audio/valley/soundEffects.js` e `weatherSound.js`: efeitos, chuva e vento.
+- `src/audio/valley/recipes`: a receita de cada som.
+- `src/audio/valley/bedRecipes.js`: vento, folhas, águas, chuva e fogo.
+- `src/domain/soundscape/natureHabits.js`: quando, onde e com que frequência cada bicho chama.
 
 ## Energia e carga
 

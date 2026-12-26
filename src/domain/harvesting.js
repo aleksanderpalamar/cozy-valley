@@ -46,7 +46,7 @@ const isInHarvestArea = (regionId, tile) =>
   isOnProperty(regionId, tile) ||
   (regionId in HARVEST_AREAS && isWithin(HARVEST_AREAS[regionId], tile));
 
-const parseSpotId = (spotId) => {
+export const parseSpotId = (spotId) => {
   const [regionId, position = ''] = spotId.split(':');
   const [column, row] = position.split(',').map(Number);
   return { regionId, tile: { column, row } };

@@ -6,9 +6,34 @@
 
 .sound-field {
   display: grid;
-  grid-template-columns: 90px 1fr;
+  grid-template-columns: 1fr 56px;
   align-items: center;
   gap: 12px;
+}
+
+.sound-label {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.sound-switch {
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 2px solid #b07a4c;
+  background: #fff8e2;
+  color: #5f3b38;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sound-switch[aria-pressed='false'] {
+  background: #e3d0ac;
+}
+
+.sound-switch:is(:hover, :focus-visible) {
+  outline: 2px solid #3a2a3d;
 }
 
 .sound-slider {

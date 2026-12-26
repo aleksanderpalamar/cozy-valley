@@ -3,36 +3,37 @@ import { isOpenAir } from '../climate/shelter.js';
 import { REGIONS } from '../regions.js';
 import { Season, seasonOf } from '../time/calendar.js';
 
-const Muffling = Object.freeze({ OUTDOORS: 1, INDOORS: 0.35, UNDERGROUND: 0.12 });
-const RAIN_WIND = 0.35;
-const SNOW_WIND = 0.45;
-const FOG_WIND = 0.12;
+export const Shelter = Object.freeze({
+  OPEN: 'open',
+  INDOORS: 'indoors',
+  UNDERGROUND: 'underground',
+});
+
+const RAIN_WIND = 0.4;
+const SNOW_WIND = 0.35;
 const CALM_PULSE = 0.4;
 const STORM = Object.freeze({ from: 0.75, boost: 0.2 });
-const SILENCE = Object.freeze({ rain: 0, wind: 0, pulse: 1 });
 
-const mufflingAt = (regionId) => {
-  if (isOpenAir(regionId)) return Muffling.OUTDOORS;
-  return REGIONS[regionId].isDark ? Muffling.UNDERGROUND : Muffling.INDOORS;
+export const shelterOf = (regionId) => {
+  if (isOpenAir(regionId)) return Shelter.OPEN;
+  return REGIONS[regionId]?.isDark ? Shelter.UNDERGROUND : Shelter.INDOORS;
 };
 
-const isStorm = ({ rain }, season) => season === Season.SUMMER && rain >= STORM.from;
+const pulseUnder = ({ rain, snow, fog }, isStorm) =>
+  isStorm ? 1 + STORM.boost * rain : 1 - CALM_PULSE * Math.max(rain, snow, fog);
 
-const pulseUnder = (air, season) => {
-  if (isStorm(air, season)) return 1 + STORM.boost * air.rain;
-  return 1 - CALM_PULSE * Math.max(air.rain, air.snow, air.fog);
-};
-
-export const hearSurroundings = (state) => {
-  if (state.location === null) return SILENCE;
+export const feelWeather = (state) => {
   const { regionId } = state.location;
-  const sky = readAir(state.climate, state.clock);
-  const { rain, snow, fog } = isOpenAir(regionId) ? airIn(regionId, state) : sky;
-  const muffling = mufflingAt(regionId);
-  const wind = Math.min(1, rain * RAIN_WIND + snow * SNOW_WIND + fog * FOG_WIND);
+  const { rain, snow, fog } = isOpenAir(regionId)
+    ? airIn(regionId, state)
+    : readAir(state.climate, state.clock);
+  const isStorm = seasonOf(state) === Season.SUMMER && rain >= STORM.from;
   return {
-    rain: rain * muffling,
-    wind: wind * muffling,
-    pulse: pulseUnder({ rain, snow, fog }, seasonOf(state)),
+    rain,
+    snow,
+    fog,
+    isStorm,
+    gale: Math.min(1, rain * RAIN_WIND + snow * SNOW_WIND),
+    pulse: pulseUnder({ rain, snow, fog }, isStorm),
   };
 };
