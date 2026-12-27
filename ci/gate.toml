@@ -1,0 +1,13 @@
+[gate]
+branch = "main"
+limite_linhas = 200
+extensoes = [".css", ".js", ".jsx", ".mjs", ".py", ".sh", ".ts", ".tsx", ".yaml", ".yml"]
+nomes = []
+terceiros = []
+checklist = ["Escopo e branch", "Código e erros", "Testes", "Versão e pacotes", "Segurança"]
+jobs_obrigatorios = ["standards", "node", "security"]
+
+[seguranca]
+auditoria = true
+revisao = ["rede", "comandos", "unsafe"]
+caminhos_sensiveis = ["build", "src/offline", "vite.config.js"]

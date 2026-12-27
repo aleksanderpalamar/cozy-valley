@@ -88,6 +88,7 @@ Before considering a change complete:
 3. Existing tests must continue to pass.
 4. New behavior should have tests when applicable.
 5. The code must remain simple, readable, and consistent with the architecture.
+6. The change must follow `ci/SECURITY-GATE.md`. Never weaken or bypass the quality gate, and never apply the `security-reviewed` label: only a human maintainer may apply it.
 
 ## Package versioning
 

@@ -1,0 +1,109 @@
+name: Quality Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: 1
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  standards:
+    name: Convenções
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validar workflows com actionlint
+        run: bash ci/actionlint.sh
+      - name: Testar as regras do gate
+        run: python3 -m unittest discover -s ci/tests -v
+      - name: Validar alterações e checklist do PR
+        run: python3 -m ci.check
+      - name: Validar sintaxe dos scripts
+        run: |
+          bash -n ci/*.sh
+
+  node:
+    name: Node
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Instalar Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22.12'
+      - name: Instalar dependências
+        run: npm ci
+      - name: Testar
+        run: npm run test
+      - name: Compilar
+        run: npm run build
+
+  security:
+    name: Segurança
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Detectar credenciais com gitleaks
+        run: bash ci/gitleaks.sh
+      - name: Analisar dependências com osv-scanner
+        if: ${{ !cancelled() }}
+        run: bash ci/osv-scanner.sh
+      - name: Analisar código com Semgrep
+        if: ${{ !cancelled() }}
+        run: |
+          bash ci/semgrep.sh "$RUNNER_TEMP/semgrep" javascript python typescript yaml/github-actions
+      - name: Reprovar falhas de segurança do Semgrep
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m ci.security sarif "$RUNNER_TEMP/semgrep"
+
+  quality-gate:
+    name: Quality Gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    if: always()
+    needs: [standards, node, security]
+    permissions: {}
+    steps:
+      - name: Exigir sucesso de todas as verificações
+        env:
+          STANDARDS_RESULT: ${{ needs.standards.result }}
+          NODE_RESULT: ${{ needs.node.result }}
+          SECURITY_RESULT: ${{ needs.security.result }}
+        run: |
+          [[ "$STANDARDS_RESULT" == success && "$NODE_RESULT" == success && "$SECURITY_RESULT" == success ]]
