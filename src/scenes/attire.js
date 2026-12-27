@@ -2,9 +2,13 @@ import Phaser from 'phaser';
 import { EVERYDAY_ATTIRE, SEASON_ATTIRE } from '../assets.js';
 import { isOpenAir } from '../domain/climate/shelter.js';
 import { seasonOf } from '../domain/time/calendar.js';
+import { createCaveAttire } from './cave/caveTerrain.js';
 
-const resolveAttire = (regionId, state) =>
-  isOpenAir(regionId) ? SEASON_ATTIRE[seasonOf(state)] : EVERYDAY_ATTIRE;
+const createWardrobe = (scene, regionId) => {
+  if (isOpenAir(regionId)) return (state) => SEASON_ATTIRE[seasonOf(state)];
+  const attire = createCaveAttire(scene, regionId) ?? EVERYDAY_ATTIRE;
+  return () => attire;
+};
 
 const changeLayer = (scene, layer, from, to) => {
   const [tileset] = layer.tileset;
@@ -19,7 +23,8 @@ const changeSprite = (sprite, from, to) => {
 };
 
 export const createAttire = (scene, { regionId, store }) => {
-  let worn = resolveAttire(regionId, store.state);
+  const resolveAttire = createWardrobe(scene, regionId);
+  let worn = resolveAttire(store.state);
 
   const change = (next) => {
     scene.children.each((child) =>
@@ -41,7 +46,7 @@ export const createAttire = (scene, { regionId, store }) => {
       return worn.weeds;
     },
     update() {
-      const next = resolveAttire(regionId, store.state);
+      const next = resolveAttire(store.state);
       if (next !== worn) change(next);
     },
   };

@@ -11,7 +11,7 @@ import { createProtagonist } from '../../src/domain/protagonist/protagonist.js';
 import { QuestId, QuestStatus } from '../../src/domain/quests.js';
 import { RegionId } from '../../src/domain/regions.js';
 import { SAVE_MIGRATIONS } from '../../src/saves/saveMigrations.js';
-import { withPracticalLessons } from './learned.js';
+import { withOldLessons } from './learned.js';
 
 export const withMigratedDefaults = (state) => {
   const { clock, stamina, economy } = state;
@@ -25,7 +25,7 @@ const createSavedRoutine = (npcId, clock) => {
 };
 
 export const createAdvancedState = () => {
-  const fresh = withPracticalLessons(createGameState());
+  const fresh = withOldLessons(createGameState());
   const clock = { day: 3, minutes: 612.25 };
   const tended = { ...clock, growthMs: 0 };
   const climate = advanceClimate(fresh.climate, fresh.calendar, clock.day);

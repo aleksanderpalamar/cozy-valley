@@ -1,3 +1,4 @@
+import { inDeepLevels } from '../cave/caveLevels.js';
 import { RegionId } from '../regionIds.js';
 
 export const Habitat = Object.freeze({
@@ -11,15 +12,17 @@ export const Habitat = Object.freeze({
   AMAZON_RIVER: 'amazon-river',
   AMAZON_VILLAGE: 'amazon-village',
   SOUTHERN_PLAINS: 'southern-plains',
+  UNDERGROUND: 'underground',
 });
 
-const { COUNTRY_ROAD, FIELD, FRESH_WATER, REMOTE_PLACE, HOUSE, SEASHORE } = Habitat;
+const { COUNTRY_ROAD, FIELD, FRESH_WATER, REMOTE_PLACE, HOUSE, SEASHORE, UNDERGROUND } = Habitat;
 
 export const REGION_HABITATS = Object.freeze({
   [RegionId.FARM]: Object.freeze([FIELD, FRESH_WATER]),
   [RegionId.ROAD]: Object.freeze([COUNTRY_ROAD, FIELD, FRESH_WATER]),
   [RegionId.RUINS]: Object.freeze([FIELD, REMOTE_PLACE]),
-  [RegionId.CAVE]: Object.freeze([REMOTE_PLACE]),
+  [RegionId.CAVE]: Object.freeze([REMOTE_PLACE, UNDERGROUND]),
+  ...inDeepLevels(Object.freeze([UNDERGROUND])),
   [RegionId.BEACH]: Object.freeze([SEASHORE]),
   [RegionId.HOME]: Object.freeze([HOUSE]),
 });

@@ -14,6 +14,7 @@ import { ItemId } from '../src/domain/items.js';
 import { RegionId } from '../src/domain/regions.js';
 import { createGameStore } from '../src/gameStore.js';
 import { createShopOptions } from '../src/village/shopPanel.js';
+import { LESSONS, isPractical } from '../src/domain/library/lessons.js';
 import { readBook, withPracticalLessons } from './support/learned.js';
 
 const placeOf = (match) => READING_PLACES.find(match);
@@ -177,5 +178,5 @@ test('o caderno separa o que já se sabe do que ainda dá para estudar', () => {
   const labelsIn = (section) =>
     view().options.filter((option) => option.section === section).map(({ label }) => label);
   assert.deepEqual(labelsIn(NotebookSection.LEARNED), ['Fundamentos da pesca', 'Hábitos dos peixes']);
-  assert.equal(labelsIn(NotebookSection.AHEAD).length, 4);
+  assert.equal(labelsIn(NotebookSection.AHEAD).length, Object.keys(LESSONS).filter(isPractical).length - 1);
 });

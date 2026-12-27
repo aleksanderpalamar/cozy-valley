@@ -24,6 +24,7 @@ export const LEGENDS = Object.freeze({
   [LegendId.CORPO_SECO]: legend('Corpo-Seco', Nature.UNCERTAIN, [Habitat.REMOTE_PLACE], LessonId.CORPO_SECO_TALES),
   [LegendId.CUCA]: legend('Cuca', Nature.ENIGMATIC, [Habitat.HOUSE], LessonId.CUCA_TALES),
   [LegendId.NEGRINHO]: legend('Negrinho do Pastoreio', Nature.PROTECTIVE, [Habitat.SOUTHERN_PLAINS], LessonId.NEGRINHO_TALES),
+  [LegendId.MAE_DO_OURO]: legend('Mãe do Ouro', Nature.PROTECTIVE, [Habitat.UNDERGROUND], LessonId.MAE_DO_OURO_TALES),
 });
 
 export const findRegionsOf = (legendId, regionHabitats = REGION_HABITATS) =>

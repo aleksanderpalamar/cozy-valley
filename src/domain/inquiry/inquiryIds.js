@@ -2,6 +2,7 @@ export const CaseId = Object.freeze({
   WIND: 'borrowed-wind',
   RIVER: 'river-voice',
   STONES: 'stone-messages',
+  DEPTHS: 'resting-gallery',
 });
 
 export const EvidenceId = Object.freeze({
@@ -36,6 +37,19 @@ export const EvidenceId = Object.freeze({
   FOLDED_NOTE: 'folded-note',
   HOME_STONE: 'home-stone',
   DRAWN_CHAPTER: 'drawn-chapter',
+  TOOL_ROW: 'tool-row',
+  TALLY_BEAM: 'tally-beam',
+  PEBBLE_NICHE: 'pebble-niche',
+  STONE_BASIN: 'stone-basin',
+  STACKED_WALL: 'stacked-wall',
+  CLOSING_SLAB: 'closing-slab',
+  LAST_PAGE: 'last-page',
+  UNDATED_NOTEBOOK: 'undated-notebook',
+  BENTO_GOLD: 'bento-gold',
+  NILO_LIGHT: 'nilo-light',
+  AMORA_WATER: 'amora-water',
+  BREU_SHIFT: 'breu-shift',
+  CAVE_CHAPTER: 'cave-chapter',
 });
 
 export const PuzzleId = Object.freeze({
@@ -48,6 +62,10 @@ export const PuzzleId = Object.freeze({
   FIVE_MARKS: 'five-marks',
   LANTERN_COUNT: 'lantern-count',
   HOME_MESSAGE: 'home-message',
+  CALM_LEAVING: 'calm-leaving',
+  WATER_MEMORY: 'water-memory',
+  SLAB_WORDS: 'slab-words',
+  WHY_THEY_STOPPED: 'why-they-stopped',
 });
 
 export const EvidenceOrigin = Object.freeze({

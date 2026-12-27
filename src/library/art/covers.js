@@ -6,6 +6,7 @@ import { CHEST, LANTERN } from './farmSprites.js';
 import { BIRD, CANDLE, CAP, FIRE, PINK_DOLPHIN } from './legendSprites.js';
 import { FOOTPRINTS } from './signSketches.js';
 import { FISH, HEN, LEAF, RADISH_PLANT } from './natureSprites.js';
+import { AMETHYST_CLUSTER } from './stoneSprites.js';
 import { COIN, CUP, HAMMER, HOURGLASS, NOTE } from './thingSprites.js';
 
 export const COVER_SIZE = Object.freeze({ width: 26, height: 32 });
@@ -47,6 +48,7 @@ const EMBLEMS = Object.freeze({
   [BookId.ROAD_LEGENDS]: CANDLE,
   [BookId.VALLEY_TALES]: FIRE,
   [BookId.PATH_SIGNS]: FOOTPRINTS,
+  [BookId.ROCKS]: AMETHYST_CLUSTER,
 });
 
 const SPINE_WIDTH = 4;

@@ -1,40 +1,15 @@
 import { BEACH_ROWS } from './beachRows.js';
 import { BEACH_LEGEND, CAVE_LEGEND, RUINS_LEGEND } from './biomeLegends.js';
+import { CAVE_DESCENT, DEEP_CAVE_REGIONS } from './cave/caveRegions.js';
 import { CAVE_ROWS } from './caveRows.js';
+import { connection, longWay, outdoor } from './describeRegion.js';
 import { ExitId } from './exits.js';
 import { FARM_ROWS } from './farmRows.js';
-import { LEGEND } from './mapLegend.js';
 import { Prop } from './props.js';
 import { Ground, RegionId } from './regionIds.js';
 import { ROAD_ROWS } from './roadRows.js';
 import { RUINS_ROWS } from './ruinsRows.js';
 import { VILLAGE_ROWS } from './villageRows.js';
-
-const connection = (regionId, exitId) => Object.freeze({ regionId, exitId });
-
-const longWay = (regionId, exitId, journey) => Object.freeze({ regionId, exitId, journey });
-
-const outdoor = ({
-  name,
-  rows,
-  connections,
-  legend = LEGEND,
-  buildings = {},
-  welcome = '',
-  ground = Ground.GRASS,
-  isDark = false,
-}) =>
-  Object.freeze({
-    name,
-    rows,
-    legend,
-    welcome,
-    ground,
-    isDark,
-    buildings: Object.freeze(buildings),
-    connections: Object.freeze(connections),
-    interior: null,
-  });
 
 export const OUTDOOR_REGIONS = Object.freeze({
   [RegionId.FARM]: outdoor({
@@ -115,8 +90,10 @@ export const OUTDOOR_REGIONS = Object.freeze({
         ExitId.NORTH,
         'O túnel faz uma curva longa, e os ecos viram ondas…',
       ),
+      ...CAVE_DESCENT,
     },
   }),
+  ...DEEP_CAVE_REGIONS,
   [RegionId.BEACH]: outdoor({
     name: 'Praia da Maré Mansa',
     rows: BEACH_ROWS,

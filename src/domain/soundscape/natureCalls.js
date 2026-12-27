@@ -5,6 +5,7 @@ import { StructureKind } from '../structures.js';
 import { seasonOf } from '../time/calendar.js';
 import { isNightAt } from '../time/dayPeriod.js';
 import { biomeOf } from './ambientBeds.js';
+import { listCaveCalls } from './caveSounds.js';
 import { HABITS, SPOT_SOURCES, Spot } from './natureHabits.js';
 import { NatureCall } from './soundCues.js';
 import { SourceKind, sourcesIn } from './soundSources.js';
@@ -88,7 +89,7 @@ const listRooms = ({ location: { regionId }, clock }) => {
     ...(crystals.length > 0
       ? [localized(NatureCall.CRYSTAL, 13, crystals, CRYSTAL_RANGE)]
       : []),
-    ...(regionId === RegionId.CAVE ? [around(NatureCall.DRIP, 2.8)] : []),
+    ...listCaveCalls(regionId).map(({ call, every }) => around(call, every)),
     ...(regionId === RegionId.RUINS ? [around(NatureCall.STONE_ECHO, 24)] : []),
   ];
 };

@@ -8,4 +8,7 @@ export const STRUCTURE_CATALOG = Object.freeze({
   [StructureKind.CHEST]: entry('Baú', 'Mais um lugar para guardar tudo.', 42),
   [StructureKind.SHED]: entry('Galpão', 'Tem baú e bancada lá dentro.', 39),
   [StructureKind.COOP]: entry('Galinheiro', 'Abriga até quatro galinhas.', 40),
+  [StructureKind.IRON_LAMP]: entry('Lampião de ferro', 'Acende sozinho quando escurece.', 84),
+  [StructureKind.CRYSTAL_BED]: entry('Canteiro de cristais', 'Um pedaço da gruta no jardim.', 85),
+  [StructureKind.SUNDIAL]: entry('Relógio de sol', 'Mostra a hora sem ter pressa.', 86),
 });

@@ -9,6 +9,7 @@ export const LegendId = Object.freeze({
   CORPO_SECO: 'corpo-seco',
   CUCA: 'cuca',
   NEGRINHO: 'negrinho',
+  MAE_DO_OURO: 'mae-do-ouro',
 });
 
 export const ClueId = Object.freeze({

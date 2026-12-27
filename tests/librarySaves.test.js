@@ -7,7 +7,7 @@ import { createSaveCodec } from '../src/saves/saveCodec.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { findSaveIssues, isValidSaveData } from '../src/saves/saveSchema.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
-import { PRACTICAL_LESSONS, readBook, readUntilLastPage } from './support/learned.js';
+import { LESSONS_BEFORE_THE_LIBRARY, readBook, readUntilLastPage } from './support/learned.js';
 import { createAdvancedState, createMemoryDatabase } from './support/saveFixtures.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
@@ -27,7 +27,8 @@ test('uma partida antiga recebe pesca e construção, e o resto fica como estava
   assert.equal(ok, true);
   const { library, ...kept } = save.data;
   assert.deepEqual(kept, copy(data));
-  assert.deepEqual([...library.lessons].sort(), [...PRACTICAL_LESSONS].sort());
+  assert.deepEqual([...library.lessons].sort(), [...LESSONS_BEFORE_THE_LIBRARY].sort());
+  assert.equal(hasLearned({ library }, LessonId.MINERALS), false);
   assert.equal(hasLearned({ library }, LessonId.FISH_HABITS), false);
 });
 

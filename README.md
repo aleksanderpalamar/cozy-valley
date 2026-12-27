@@ -140,7 +140,7 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 
 ## Som
 
-Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você muda de lugar ou abre um menu. Nas conversas e no descanso, fica mais baixa.
+Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você abre um menu. Na estrada, nas ruínas e na gruta ficam só os sons do lugar. Nas conversas e no descanso, fica mais baixa.
 
 - **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento e eco nas ruínas, gotas, nascente e cristais na gruta. Água, árvores, fogo e animais soam de onde estão.
 - **Estações e horas**: o amanhecer desperta os pássaros, a noite traz grilos, sapos e coruja, o verão tem cigarras, o outono, folhas caindo, e o inverno é quase silêncio.
@@ -252,7 +252,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 
 - Gravetos, pedras soltas e fibra se colhem sem ferramenta e bastam para fabricar a enxada, o regador, o machado, a picareta, o martelo e a vara. O Bento também vende as seis.
 - O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
-- Na fazenda, árvores, pedras e arbustos retirados não voltam, e o lugar deles vira terra cultivável. As cercas da horta inicial devolvem a tábua inteira, para você montar outra horta onde quiser. Fora da fazenda, só dá para coletar no bosque da estrada e na gruta, e tudo cresce de novo depois de algumas horas do vale.
+- Na fazenda, árvores, pedras e arbustos retirados não voltam, e o lugar deles vira terra cultivável. As cercas da horta inicial devolvem a tábua inteira, para você montar outra horta onde quiser. Fora da fazenda, só dá para coletar no bosque da estrada e na gruta. No bosque e na entrada da gruta, tudo volta depois de algumas horas do vale; nos níveis de baixo, depois de um ou mais dias.
 - Os cantinhos do bosque e da vila dão uma coisa em cada estação: flor-de-mel, mirtilo-do-vale, cogumelo-dourado e pinhão.
 - Receitas ficam em **Mochila → Fabricar**. Faltando material, espaço ou fôlego para carregar, nada é consumido.
 
@@ -303,12 +303,23 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 2. **Estrada para Flora-Lume**: bosque, riacho e ponte.
 3. **Vila de Flora-Lume**: praça, casas e moradores.
 4. **Ruínas de Alto-Lume**: ao norte da estrada, com a praça antiga, o mural e o sino. Quem encontrar o badalo pode prendê-lo e tocar o sino a qualquer hora.
-5. **Gruta dos Ecos**: ao norte das ruínas, escura, com cristais, cogumelos-lume e a nascente.
+5. **Gruta dos Ecos**: ao norte das ruínas, escura, com cristais, cogumelos-lume e a nascente. Quatro níveis descem a partir dela: **Galerias Rochosas**, **Salão dos Cristais**, **Cavernas Profundas** e **Galerias Antigas**.
 6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda.
 
 A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta, use **E** para entrar ou sair.
 
 As regiões se ligam pelas saídas nas bordas do mapa, sempre nos dois sentidos, e formam uma volta: estrada, ruínas, gruta, praia e vila. Inventário, plantas, moedas e missões são mantidos nas viagens, e a plantação continua crescendo em qualquer região.
+
+## Mineração
+
+Quanto mais fundo na gruta, mais raros os minerais: ferro e quartzo, depois ametista e quartzo-rosa, prata e turmalina, ouro e topázio-imperial.
+
+- Pedra e cobre não pedem estudo. Os outros se aprendem em “O que a pedra conta”, na biblioteca. Antes disso, a placa embaixo do relógio descreve a pedra que está à sua frente e diz o que ler.
+- Cada veio pede de 4 a 9 golpes e volta depois de alguns dias.
+- Os minerais viram pregos, peças de ourivesaria, um lampião de ferro, um canteiro de cristais e um relógio de sol, ou podem ser vendidos.
+- Subir nunca depende de picareta, energia ou moedas.
+
+Níveis, prazos e receitas: [docs/gruta.md](docs/gruta.md).
 
 ## Vila
 
@@ -343,10 +354,10 @@ Preços, efeitos e como acrescentar um prato: [docs/cantina.md](docs/cantina.md)
 
 Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichário do acervo ou na mesa de leitura. O fichário mostra todos os livros, e a mesa, os que você já começou.
 
-- São dezessete livros curtos e ilustrados: pesca, construção, agricultura, animais, natureza, recursos, matemática, filosofia, convivência, história do vale, Vivaldi, folclore brasileiro, tradições orais e causos do vale.
+- São dezenove livros curtos e ilustrados: pesca, construção, rochas e minerais, agricultura, animais, natureza, recursos, matemática, filosofia, convivência, história do vale, Vivaldi, folclore brasileiro, tradições orais e causos do vale.
 - Ler não gasta nada, e o relógio do vale espera. Dá para fechar quando quiser e voltar à mesma página.
 - **Concluir o capítulo**, na última página, registra o conhecimento, que não se perde. Reler é livre.
-- Só pesca e construção pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
+- Só pesca, construção e os minerais dos níveis de baixo da gruta pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
 
 | Capítulo | Libera |
 |---|---|
@@ -354,6 +365,10 @@ Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichá
 | Manual de quem constrói, 1 e 2 | Cerca e portão |
 | Manual de quem constrói, 1 e 3 | Baú |
 | Manual de quem constrói, 1, 2 e 4 | Galpão e galinheiro |
+| Manual de quem constrói, “Pedra, luz e enfeite” | Lampião de ferro, canteiro de cristais e relógio de sol |
+| O que a pedra conta, 1 | Ferro e quartzo |
+| O que a pedra conta, 1 e 2 | Quartzo-rosa, ametista, turmalina e topázio-imperial |
+| O que a pedra conta, 1 e 3 | Prata e ouro |
 
 O que você aprendeu fica no **Caderno de conhecimentos**, na biblioteca e em **Mochila → Almanaque**. As perguntas dos livros são opcionais: não dão nota e aceitam quantas tentativas você quiser.
 

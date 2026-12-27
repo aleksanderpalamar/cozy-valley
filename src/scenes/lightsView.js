@@ -4,6 +4,7 @@ import { isGathered } from '../domain/exploration.js';
 import { GATHERABLES, toSpotId } from '../domain/gathering.js';
 import { Prop } from '../domain/props.js';
 import { resolveLights } from '../domain/regionLights.js';
+import { shadeOf } from './cave/caveLook.js';
 import { createDarkness } from './darkness.js';
 import { Depth } from './depth.js';
 
@@ -25,7 +26,7 @@ const createGlow = (scene, { x, y, radius, color }, size) =>
     .setDepth(Depth.LIGHT);
 
 export const createLightsView = (scene, { regionId, map, world, props, player, store, isDark }) => {
-  const darkness = isDark ? createDarkness(scene, world) : null;
+  const darkness = isDark ? createDarkness(scene, world, shadeOf(regionId)) : null;
   const { alpha, pulse, size } = isDark ? NIGHT_GLOW : DAY_GLOW;
   let glows = [];
   let shownKey = null;

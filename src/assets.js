@@ -25,6 +25,7 @@ export const TextureKey = Object.freeze({
   SUMMER_WEEDS: 'weeds-summer',
   AUTUMN_WEEDS: 'weeds-autumn',
   WINTER_WEEDS: 'weeds-winter',
+  STONEWORK: 'stonework',
   SUMMER_TERRAIN: 'terrain-summer',
   AUTUMN_TERRAIN: 'terrain-autumn',
   WINTER_TERRAIN: 'terrain-winter',

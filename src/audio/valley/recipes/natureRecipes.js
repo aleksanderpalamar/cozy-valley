@@ -80,6 +80,14 @@ export const NATURE_RECIPES = Object.freeze({
     tone({ wave: 'triangle', from: between(random, 260, 340), to: 210, gain: 0.07, seconds: 0.08 }),
     noise({ from: 1300, q: 3, gain: 0.05, seconds: 0.04 }),
   ]),
+  [NatureCall.DEEP_DRIP]: composed(LOW, (random) => [
+    drop(random, { lowest: 330, highest: 520, gain: 0.07 }),
+    { ...drop(random, { lowest: 330, highest: 520, gain: 0.028 }), delay: 0.42 },
+  ]),
+  [NatureCall.PASSAGE_WIND]: composed(LOW, (random) => {
+    const from = between(random, 420, 620);
+    return [noise({ from, to: from * 0.7, q: 2.2, gain: 0.06, seconds: between(random, 1.8, 2.6), attack: 0.8 })];
+  }),
   [NatureCall.CRACKLE]: composed(LOW, (random) =>
     Array.from({ length: 1 + Math.floor(random() * 3) }, () =>
       noise({

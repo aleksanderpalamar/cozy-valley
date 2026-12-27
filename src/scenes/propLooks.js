@@ -75,6 +75,10 @@ const LOOKS = Object.freeze({
   [Prop.WEED_GRASS]: look({ variants: 2, jitter: 1 }),
   [Prop.WEED_DENSE]: look({ variants: 2, jitter: 1 }),
   [Prop.WEED_THICKET]: look({ variants: 2 }),
+  [Prop.ORE_CART]: look({ columns: 2 }),
+  [Prop.FLOWSTONE]: look({ columns: 2 }),
+  [Prop.STAIRS_UP]: look({ flat: true }),
+  [Prop.STAIRS_DOWN]: look({ flat: true }),
   [Prop.LILY]: look({ variants: 2, flat: true }),
 });
 

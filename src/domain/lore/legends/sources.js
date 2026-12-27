@@ -12,5 +12,6 @@ export const SOURCES = Object.freeze({
   BOTO_ECHOES: source('Socorro Viana de Almeida e Cleidiane Oliveira de Paula', 'Ecos da mitologia grega: a ressimbolização semiótica da lenda do boto', 2018),
   BOTO_MARAJO: source('Cristiane do Socorro Gonçalves Farias', 'O encantado malino: a face obscura do Boto', 2017),
   SOUTHERN_LEGENDS: source('João Simões Lopes Neto', 'Lendas do Sul', 1913),
+  GOLD_AND_WATER: source('Atilio Bergamini Junior', 'Capitalismo como praga: Água funda, de Ruth Guimarães', 2024),
   FOLKLORE_CHARTER: source('Comissão Nacional de Folclore', 'Carta do Folclore Brasileiro', 1995),
 });

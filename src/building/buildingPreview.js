@@ -1,5 +1,6 @@
 import { EffectFrame, TextureKey } from '../assets.js';
 import { STRUCTURES, StructureKind, coveredTiles, doorstepTiles } from '../domain/structures.js';
+import { isStonework } from '../mining/art/stoneSheet.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { Depth } from '../scenes/depth.js';
 
@@ -9,6 +10,9 @@ const DOORSTEP_TINT = 0xfde7a0;
 const GHOST_ALPHA = 0.72;
 const TILE_ALPHA = 0.85;
 const GHOST_FRAMES = Object.freeze({ [StructureKind.FENCE]: 'fence-0' });
+
+const sheetOf = (kind) =>
+  isStonework({ type: STRUCTURES[kind].prop }) ? TextureKey.STONEWORK : TextureKey.PROPS;
 
 const frameOf = (kind) => GHOST_FRAMES[kind] ?? `${STRUCTURES[kind].prop}-0`;
 
@@ -37,7 +41,7 @@ export const createBuildingPreview = (scene) => {
       const { ok, kind, column, row } = preview;
       const tint = ok ? VALID_TINT : INVALID_TINT;
       ghost
-        .setFrame(frameOf(kind))
+        .setTexture(sheetOf(kind), frameOf(kind))
         .setPosition((column + STRUCTURES[kind].width / 2) * TILE_SIZE, (row + 1) * TILE_SIZE)
         .setTint(tint);
       marks = [

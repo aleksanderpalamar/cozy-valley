@@ -29,6 +29,8 @@ const PROP_SOURCES = Object.freeze({
   [Prop.TREE]: Object.freeze({ kind: SourceKind.TREE, center: 0 }),
   [Prop.FOREST]: Object.freeze({ kind: SourceKind.TREE, center: 0 }),
   [Prop.CRYSTAL]: Object.freeze({ kind: SourceKind.CRYSTAL, center: 0 }),
+  [Prop.GIANT_CRYSTAL]: Object.freeze({ kind: SourceKind.CRYSTAL, center: 0 }),
+  [Prop.GEODE]: Object.freeze({ kind: SourceKind.CRYSTAL, center: 0 }),
   [Prop.DEW_CRYSTAL]: Object.freeze({ kind: SourceKind.CRYSTAL, center: 0 }),
 });
 

@@ -16,6 +16,7 @@ import { createInquiries } from '../inquiry/createInquiries.js';
 import { createJournalBook } from '../journal/createJournalBook.js';
 import { createLegends } from '../legends/createLegends.js';
 import { createReading } from '../library/createReading.js';
+import { createCaveGuide } from '../mining/createCaveGuide.js';
 import { createRest } from '../rest/createRest.js';
 import { createFatigueNotices } from '../stamina/fatigueNotices.js';
 import { createVillage } from '../village/createVillage.js';
@@ -66,6 +67,7 @@ export const createGameplay = (scene, context) => {
   const legends = createLegends(scene, { ...context, isBusy, inquiries });
   const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy(), building });
   const doors = createDoorsView(scene, context);
+  const caveGuide = createCaveGuide(scene, context);
   dialogs = createDialogs([
     village.session,
     exploration.session,
@@ -96,6 +98,7 @@ export const createGameplay = (scene, context) => {
     legends,
     journal,
     doors,
+    caveGuide,
     dialogs,
     fatigue,
     gate,

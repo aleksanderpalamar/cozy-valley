@@ -56,6 +56,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 | Estrada para Flora-Lume | O marco morno e o banco de quem parou na metade |
 | Ruínas de Alto-Lume | Os nichos do “um dia”, o sino, a mesa do último jantar |
 | Gruta dos Ecos | A nascente limpa pedra a pedra e a parede dos nomes |
+| Níveis de baixo da gruta | As galerias de quem parou de cavar para a água voltar a quem morava em cima |
 | Praia da Maré Mansa | O farol, o barco dos três bancos e as cartas da outra margem |
 
 ## Descobertas

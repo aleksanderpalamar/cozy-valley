@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { drawAt } from '../src/domain/climate/randomDraw.js';
 import { Weather } from '../src/domain/climate/weatherConfig.js';
 import { createGameState } from '../src/domain/gameState.js';
+import { DEEP_LEVEL_IDS } from '../src/domain/cave/caveLevels.js';
 import { RegionId } from '../src/domain/regions.js';
 import { Bed } from '../src/domain/soundscape/ambientBeds.js';
 import { createCallTimer } from '../src/domain/soundscape/callTimer.js';
@@ -171,4 +172,15 @@ test('os chamados variam o intervalo e o lugar, e param com quem os fazia', () =
   assert.ok(new Set(gaps).size > 2 && new Set(birds.map(({ pan }) => pan)).size > 3);
   assert.ok(heard.every(({ level }) => level > 0 && level <= 1));
   assert.deepEqual(timer.advance(50, [], listener), []);
+});
+
+test('cada nível da gruta tem um som próprio, sem chuva, vento de fora nem bichos', () => {
+  const voices = DEEP_LEVEL_IDS.map((regionId) => {
+    const heard = hear({ regionId, column: 28, row: 34, season: 3, weather: Weather.RAIN });
+    assert.ok(heard.beds[Bed.GROTTO].level > 0 && heard.echo > 0.5);
+    assert.equal(heard.beds[Bed.WIND].level + heard.beds[Bed.LEAVES].level + heard.beds[Bed.DOWNPOUR].level, 0);
+    assert.ok(heard.calls.some(({ call }) => call === NatureCall.DRIP));
+    return heard.calls.map(({ call, every }) => `${call}:${every}`).join();
+  });
+  assert.equal(new Set(voices).size, DEEP_LEVEL_IDS.length);
 });

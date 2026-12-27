@@ -20,6 +20,7 @@ export const BOOKS = Object.freeze({
     chapter('fences-and-gates', 4, LessonId.SIMPLE_STRUCTURES),
     chapter('chests', 3, LessonId.STORAGE),
     chapter('shed-and-coop', 4, LessonId.RURAL_BUILDINGS),
+    chapter('stone-and-light', 4, LessonId.STONE_CRAFT),
   ),
   [BookId.SOIL]: book(
     FARMING,
@@ -90,6 +91,7 @@ export const BOOKS = Object.freeze({
     chapter('mula', 3, LessonId.MULA_TALES),
     chapter('corpo-seco', 3, LessonId.CORPO_SECO_TALES),
     chapter('negrinho', 3, LessonId.NEGRINHO_TALES),
+    chapter('mae-do-ouro', 4, LessonId.MAE_DO_OURO_TALES),
   ),
   [BookId.VALLEY_TALES]: book(
     VALLEY_TALES,
@@ -101,6 +103,13 @@ export const BOOKS = Object.freeze({
     chapter('wind', 3, LessonId.WIND_SIGNS),
     chapter('sound', 3, LessonId.WATER_SOUNDS),
     chapter('drawings', 3, LessonId.DRAWN_WORDS),
+  ),
+  [BookId.ROCKS]: book(
+    RESOURCES,
+    chapter('rock-or-mineral', 5, LessonId.MINERALS),
+    chapter('crystals', 5, LessonId.CRYSTALS),
+    chapter('metal-veins', 5, LessonId.METAL_VEINS),
+    chapter('cave-manners', 4, LessonId.CAVE_CARE),
   ),
 });
 

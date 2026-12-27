@@ -1,36 +1,16 @@
 import { CaseId, EvidenceId, SketchId } from '../../domain/inquiry/inquiryIds.js';
 import { SCENERY } from '../../domain/lore/inquiries/scenery.js';
 import { sprite } from '../../library/art/brushes.js';
+import { DEPTH_SPRITES } from './depthSprites.js';
+import { MARKS, markSlab, overlay } from './markedSlab.js';
 import { CARD, CLOTH, LID, RIBBON, SKETCHES } from '../../library/art/signSketches.js';
 
 const CLEAR = '.';
 
-const overlay = (base, top, x, y) =>
-  base.map((row, rowIndex) =>
-    [...row]
-      .map((ink, column) => {
-        const drawn = top[rowIndex - y]?.[column - x] ?? CLEAR;
-        return drawn === CLEAR ? ink : drawn;
-      })
-      .join(''),
-  );
-
 const blank = (width, height) => Array(height).fill(CLEAR.repeat(width));
 
-const SLAB = sprite(
-  '...hhhhhhhh...', '..hhhhhhhhha..', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.',
-  '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.', '.hhhhhhhhhhaa.',
-  'ghhhhhhhhhaaag', 'gghhaahhhaaagg', '.ggg.ggg.ggg..',
-);
-const MARKS = Object.freeze({
-  hood: ['..n..', '.n.n.', 'n...n'],
-  beads: ['.n.', '...', '.n.', '...', '.n.'],
-  rings: ['.nnn.', 'n.n.n', '.nnn.'],
-  arch: ['.nnn.', 'n...n', 'nnnnn'],
-  fork: ['n...n', '.n.n.', '..n..', '..n..'],
-});
-const LAKE_SLAB = [['hood', 5, 3], ['beads', 6, 7], ['rings', 5, 13]].reduce((slab, [mark, x, y]) => overlay(slab, MARKS[mark], x, y), SLAB);
-const DOOR_SLAB = [['hood', 5, 3], ['beads', 6, 7], ['arch', 5, 13]].reduce((slab, [mark, x, y]) => overlay(slab, MARKS[mark], x, y), SLAB);
+const LAKE_SLAB = markSlab(['hood', 5, 3], ['beads', 6, 7], ['rings', 5, 13]);
+const DOOR_SLAB = markSlab(['hood', 5, 3], ['beads', 6, 7], ['arch', 5, 13]);
 const SEAT = overlay(
   overlay(sprite('.hhhhhhhhhhhhhhhh.', 'hhhhhhhhhhhhhhhhha', 'hhhhhhhhhhhhhhhhha', 'aahhhhhhhhhhhhhhaa', '.aahhhhhhhhhhhhaa.', '.aahhhhhhhhhhhhaa.', '.aahhhhhhhhhhhhaa.', '.ghhhhhhhhhhhhhhg.', 'gg.gggg.ggg.gggg.g'), MARKS.hood, 5, 5),
   MARKS.fork, 11, 4,
@@ -68,6 +48,7 @@ export const EVIDENCE_SPRITES = Object.freeze({
   [EvidenceId.TRACING_SHEET]: FOLDER,
   [EvidenceId.FOLDED_NOTE]: FOLDED_PAPER,
   [EvidenceId.HOME_STONE]: ROW_STONE,
+  ...DEPTH_SPRITES,
   [`${CaseId.WIND}-trace`]: CRATE,
   [`${CaseId.RIVER}-trace`]: REEDS,
   [`${CaseId.STONES}-trace`]: ROW_STONE,

@@ -7,7 +7,7 @@ import { SceneId } from '../art/sceneIds.js';
 import { bookText, chapterText, page } from '../page.js';
 import { ingredientsOf, materialsOf, recipeOf } from '../valleyFacts.js';
 
-const { FENCE, GATE, CHEST, SHED, COOP } = StructureKind;
+const { FENCE, GATE, CHEST, SHED, COOP, IRON_LAMP, CRYSTAL_BED, SUNDIAL } = StructureKind;
 const CAPACITY_UNIT = 1_000;
 const sizeOf = (kind) => `${STRUCTURES[kind].width} por ${STRUCTURES[kind].depth} quadrados`;
 const describeRecipe = (recipeId) => {
@@ -97,6 +97,29 @@ export const BUILDING_BOOK = bookText({
       page(
         'Você não precisa juntar tudo em um dia. Uma pilha de tábuas hoje, outra amanhã.\n\nGrandes construções são pequenas tarefas que ficaram amigas.',
         { scene: SceneId.MATERIALS, valley: `Erguer uma delas usa ${EFFORTS[Effort.RAISE].cost} de energia. Dá para mudar de lugar sem gastar nada.` },
+      ),
+    ),
+    'stone-and-light': chapterText(
+      'Pedra, luz e enfeite',
+      page(
+        'Nem tudo o que se constrói precisa ser útil o dia inteiro. Uma luz na entrada diz: pode vir, tem gente.',
+        { scene: SceneId.STONE_GARDEN, valley: `Um lampião de ferro pede ${materialsOf(IRON_LAMP)}. Ele acende sozinho quando escurece.` },
+      ),
+      page(
+        'Cristal gosta de companhia. Junte pedras de alturas diferentes e deixe um espacinho para a terra respirar.',
+        { scene: SceneId.STONE_GARDEN, valley: `Um canteiro de cristais pede ${materialsOf(CRYSTAL_BED)}.` },
+      ),
+      page(
+        'O relógio de sol é um ponteiro parado. Quem anda é a sombra.\n\nEm dia nublado ele não diz nada, e ninguém reclama.',
+        {
+          scene: SceneId.CLOCK,
+          valley: `Um relógio de sol pede ${materialsOf(SUNDIAL)}.`,
+          life: 'No Brasil, abaixo da linha do Equador, a sombra do meio-dia quase sempre aponta para o sul.',
+        },
+      ),
+      page(
+        'Estes materiais vêm da gruta. Leve a picareta, uma mochila leve e nenhuma pressa.',
+        { scene: SceneId.TOOLS, valley: 'Para reconhecer ferro, quartzo e topázio, leia “O que a pedra conta”, na estante de recursos.' },
       ),
     ),
   },

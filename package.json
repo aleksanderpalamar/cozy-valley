@@ -1,6 +1,6 @@
 {
   "name": "cozy-valley",
-  "version": "0.43.0",
+  "version": "0.44.0",
   "private": true,
   "description": "RPG de fazenda em pixel art para navegador",
   "type": "module",

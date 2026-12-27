@@ -25,6 +25,8 @@ const LIGHTS = Object.freeze({
   [Prop.NAME_WALL]: light(46, LightColor.LILAC, { width: 3 }),
   [Prop.CAMPFIRE]: light(64, LightColor.FIRE),
   [Prop.CAVE_LAMP]: light(76, LightColor.FIRE, { lift: 22, when: afterTunnel }),
+  [Prop.GIANT_CRYSTAL]: light(72, LightColor.DEW, { lift: 18 }),
+  [Prop.GEODE]: light(40, LightColor.LILAC),
   [Prop.BRAZIER]: light(44, LightColor.DEW, { lift: 28, when: afterBell }),
   [Prop.LIGHTHOUSE]: light(70, LightColor.DEW, { width: 4, lift: 98, when: afterBell }),
 });

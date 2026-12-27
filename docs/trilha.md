@@ -27,6 +27,8 @@ O tema da abertura é uma composição original do projeto e continua como era (
 | Outono, RV 293 | *Allegro*, Fá maior: dança dos camponeses, compassos 1 a 32 | *Adagio molto*: os que adormecem, completo |
 | Inverno, RV 297 | *Allegro non molto*, fá menor: o gelo, o vento e o bater dos pés | *Largo*, Mi bemol maior: a chuva vista de dentro, completo |
 
+As peças tocam na fazenda, na vila e na praia, dentro e fora das casas. Na estrada, nas ruínas e na gruta ficam só os sons do lugar (`PLACES_WITH_MUSIC`, em `src/domain/soundscape/seasonalTrack.js`).
+
 De dia, cada peça toca duas vezes antes de recomeçar: uma cheia e outra sem percussão, com timbre mais macio.
 
 ## Escolhas do arranjo

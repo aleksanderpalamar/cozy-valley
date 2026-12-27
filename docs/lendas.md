@@ -28,6 +28,7 @@ O avô tinha um **caderno número quinze**, só de causos, sem nenhuma conta. As
 | Matinta Pereira | Ninguém sabe ao certo | Povoado amazônico | Relatos, livro e o assobio de um passarinho; espera uma região futura |
 | Boto | Mais de um lado | Rio amazônico | Relatos e livro; espera uma região futura. Nunca aparece na praia |
 | Negrinho do Pastoreio | Proteção | Campos do sul | Relatos e livro; espera uma região futura |
+| Mãe do Ouro | Proteção | Debaixo da terra | Relatos e livro. É um dos motivos que contam para a gruta ter parado de ser cavada; ninguém diz que a viu |
 
 ## Como uma lenda aparece
 
@@ -77,6 +78,7 @@ Documentado é o que está em uma das fontes abaixo. É ficção tudo o que acon
 | Corpo-Seco | A terra não o quis; em um relato, alguém cuida dele | Sem corpo e sem imagem de morte. O tema é memória e palavra dada |
 | Cuca | A Coca ibérica e palavras de línguas africanas; quase sem descrição | Aqui é uma sombra roxa. Não usa a forma de jacaré, que é de uma obra moderna |
 | Negrinho do Pastoreio | Lenda dos campos do sul, do tempo da escravidão | Diz que foi injusto, sem descrever violência, e termina com ele livre |
+| Mãe do Ouro | Luz que risca o céu; guarda o que está na terra. No sul, serras que já foram vivas; em Goiás, um poço de rio; em Mato Grosso, uma mulher que ajuda um homem escravizado | Cada versão fica no seu lugar. O livro diz que a escravidão aconteceu, sem descrever violência. Na investigação, ela não é a resposta |
 
 ## Fontes
 
@@ -92,6 +94,7 @@ Os textos e desenhos do jogo são originais. As fontes serviram para conferir fa
 - Socorro Viana de Almeida e Cleidiane Oliveira de Paula, “Ecos da mitologia grega: a ressimbolização semiótica da lenda do boto”, *Contra Corrente*, 2018. [Artigo](https://periodicos.uea.edu.br/index.php/contracorrente/article/download/1205/754).
 - Cristiane do Socorro Gonçalves Farias, “O encantado malino: a face obscura do Boto”, *Boitatá*, 2017. [Artigo](https://ojs.uel.br/revistas/uel/index.php/boitata/article/download/32954/23333/152577).
 - João Simões Lopes Neto, *Lendas do Sul*, 1913, em domínio público. [Projeto Gutenberg](https://www.gutenberg.org/ebooks/2837).
+- Atilio Bergamini Junior, “Capitalismo como praga: Água funda, de Ruth Guimarães”, *Aletria*, v. 34, n. 4, 2024. [Artigo](https://periodicos.ufmg.br/index.php/aletria/article/view/49448). Cita as versões de Goiás (Hugo de Carvalho Ramos, *Tropas e boiadas*, 1917) e de Mato Grosso (*Lendas e fábulas do Brasil*, 1968), que não foram consultadas no original.
 - Comissão Nacional de Folclore, *Carta do Folclore Brasileiro*, 1995. [Texto](https://www.gov.br/iphan/pt-br/unidades-especiais/centro-nacional-de-folclore-e-cultura-popular/CartadoFolcloreBrasileiro1995.pdf).
 
 ## Onde fica cada parte

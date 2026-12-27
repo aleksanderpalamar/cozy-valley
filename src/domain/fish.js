@@ -1,5 +1,6 @@
 import { weatherOf } from './climate/climate.js';
 import { Weather } from './climate/weatherConfig.js';
+import { inDeepLevels } from './cave/caveLevels.js';
 import { ItemId } from './items.js';
 import { RegionId } from './regionIds.js';
 import { Terrain } from './terrain.js';
@@ -20,6 +21,7 @@ const HABITATS = Object.freeze({
   [RegionId.ROAD]: Habitat.RIVER,
   [RegionId.BEACH]: Habitat.SEA,
   [RegionId.CAVE]: Habitat.GROTTO,
+  ...inDeepLevels(Habitat.GROTTO),
 });
 const WATERS = Object.freeze([Terrain.WATER, Terrain.SEA, Terrain.CAVE_WATER]);
 

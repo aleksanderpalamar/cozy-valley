@@ -59,6 +59,7 @@ export const CAVE_LEGEND = new Map([
   [SPAWN_SYMBOL, open(CAVE_FLOOR)],
   ['!', open(CAVE_FLOOR)],
   ['>', open(CAVE_FLOOR)],
+  ['^', open(CAVE_FLOOR, Prop.STAIRS_DOWN)],
   ['X', blocked(CAVE_FLOOR)],
   ['~', blocked(CAVE_WATER)],
   ['s', blocked(CAVE_FLOOR, Prop.STALAGMITE)],
