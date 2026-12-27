@@ -39,13 +39,14 @@ test('dormir na última noite da estação acorda com a música da seguinte', ()
   assert.equal(chooseTrack(awake), Track.SUMMER_DAY);
 });
 
-test('a trilha das estações toca só na fazenda, na vila e na praia, com os interiores delas', () => {
+test('a trilha das estações toca na fazenda, na estrada, na vila e na praia, com os interiores delas', () => {
   const trackIn = (regionId) => chooseTrack({ ...at(createGameState(), 0, 12), location: { regionId, column: 5, row: 5 } });
   const quiet = Object.values(RegionId).filter((regionId) => trackIn(regionId) === null);
   assert.deepEqual(quiet.toSorted(), [
     RegionId.CAVE, RegionId.CAVE_ANCIENT, RegionId.CAVE_CRYSTALS, RegionId.CAVE_DEPTHS, RegionId.CAVE_GALLERIES,
-    RegionId.ROAD, RegionId.RUINS,
+    RegionId.RUINS,
   ].toSorted());
+  assert.equal(trackIn(RegionId.ROAD), Track.SPRING_DAY);
   assert.equal(trackIn(RegionId.HOME), Track.SPRING_DAY);
   assert.equal(trackIn(RegionId.LIBRARY), Track.SPRING_DAY);
 });

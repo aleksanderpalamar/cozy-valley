@@ -140,7 +140,7 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 
 ## Som
 
-Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você abre um menu. Na estrada, nas ruínas e na gruta ficam só os sons do lugar. Nas conversas e no descanso, fica mais baixa.
+Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na estrada, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você passa de um desses lugares a outro ou abre um menu. Nas ruínas e na gruta ficam só os sons do lugar. Nas conversas e no descanso, fica mais baixa.
 
 - **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento e eco nas ruínas, gotas, nascente e cristais na gruta. Água, árvores, fogo e animais soam de onde estão.
 - **Estações e horas**: o amanhecer desperta os pássaros, a noite traz grilos, sapos e coruja, o verão tem cigarras, o outono, folhas caindo, e o inverno é quase silêncio.

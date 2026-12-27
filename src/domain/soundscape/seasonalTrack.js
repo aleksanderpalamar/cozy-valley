@@ -15,7 +15,7 @@ export const Track = Object.freeze({
 });
 
 const LAMPS_TAKE_OVER = 0.5;
-const PLACES_WITH_MUSIC = Object.freeze([RegionId.FARM, RegionId.VILLAGE, RegionId.BEACH]);
+const PLACES_WITH_MUSIC = Object.freeze([RegionId.FARM, RegionId.ROAD, RegionId.VILLAGE, RegionId.BEACH]);
 
 const SEASON_TRACKS = Object.freeze({
   [Season.SPRING]: Object.freeze({ day: Track.SPRING_DAY, night: Track.SPRING_NIGHT }),
