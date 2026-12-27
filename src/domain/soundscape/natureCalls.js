@@ -90,7 +90,6 @@ const listRooms = ({ location: { regionId }, clock }) => {
       ? [localized(NatureCall.CRYSTAL, 13, crystals, CRYSTAL_RANGE)]
       : []),
     ...listCaveCalls(regionId).map(({ call, every }) => around(call, every)),
-    ...(regionId === RegionId.RUINS ? [around(NatureCall.STONE_ECHO, 24)] : []),
   ];
 };
 

@@ -66,7 +66,6 @@ test('cada região tem a sua marca', () => {
   assert.ok(hear({ regionId: RegionId.BEACH, column: 46, row: 20 }).beds[Bed.SEA].level > 0.7);
   assert.ok(hear({ regionId: RegionId.VILLAGE, column: 29, row: 24 }).beds[Bed.FOUNTAIN].level > 0.5);
   assert.ok(hear({ regionId: RegionId.RUINS }).beds[Bed.WIND].level > hear().beds[Bed.WIND].level);
-  assert.ok(hear({ regionId: RegionId.RUINS }).echo > 0 && hear({ regionId: RegionId.CAVE }).echo > 0);
   assert.equal(hear({ column: 40, row: 14 }).beds[Bed.LAKE].level, 0);
 });
 
@@ -183,4 +182,16 @@ test('cada nível da gruta tem um som próprio, sem chuva, vento de fora nem bic
     return heard.calls.map(({ call, every }) => `${call}:${every}`).join();
   });
   assert.equal(new Set(voices).size, DEEP_LEVEL_IDS.length);
+});
+
+test('gotas, ecos e ventos de caverna só existem na gruta', () => {
+  const { DRIP, DEEP_DRIP, STONE_ECHO, PASSAGE_WIND } = NatureCall;
+  const outside = Object.values(RegionId).filter((id) => id !== RegionId.CAVE && !DEEP_LEVEL_IDS.includes(id));
+  outside.forEach((regionId) =>
+    [12, 23].forEach((hour) => {
+      const { calls, echo } = hear({ regionId, hour });
+      assert.equal(echo, 0, regionId);
+      assert.ok(!calls.some(({ call }) => [DRIP, DEEP_DRIP, STONE_ECHO, PASSAGE_WIND].includes(call)), regionId);
+    }),
+  );
 });
