@@ -26,7 +26,9 @@ export const createValleyAudio = ({ settings, openContext, timer, openSong }) =>
     else timer.stop();
   };
 
-  const shouldRun = () => isVisible && engine.isBusy;
+  const isPlaying = () => scene.mood !== Mood.SILENT;
+
+  const shouldRun = () => isVisible && (isPlaying() || engine.isBusy);
 
   const switchPower = async () => {
     const { context } = engine;
@@ -50,7 +52,7 @@ export const createValleyAudio = ({ settings, openContext, timer, openSong }) =>
 
   const tick = () => {
     engine.schedule();
-    if (!engine.isBusy) settle();
+    if (!shouldRun()) settle();
   };
 
   const openEngine = () => {
@@ -71,10 +73,10 @@ export const createValleyAudio = ({ settings, openContext, timer, openSong }) =>
   const isAudible = () =>
     engine !== null &&
     isVisible &&
-    scene.track !== null &&
+    isPlaying() &&
     engine.context.state === Power.RUNNING;
 
-  const isNeeded = () => isAllowed && !isUnavailable && scene.track !== null;
+  const isNeeded = () => isAllowed && !isUnavailable && isPlaying();
 
   const render = () => {
     forgetClosed();
