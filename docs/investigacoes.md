@@ -71,7 +71,7 @@ O recado do avô, a escrita de Alto-Lume e os sinais dos barqueiros são invenç
 | Mecânicas | `src/domain/inquiry/mechanics.js` | Pôr em ordem, relacionar, escolher e contar |
 | Anotações | `src/domain/journal` | Limites, limpeza do texto e referências |
 | No mapa | `src/inquiry` | Objetos, desenhos e avisos |
-| Diário | `src/journal`, `src/hud/journal*.js`, `src/journal.css` | Páginas, filtros, formulário e desenhos |
+| Diário | `src/journal`, `src/hud/journal*.js`, `src/styles/journal.css` | Páginas, filtros, formulário e desenhos |
 
 O estado separa `evidence`, `started`, `attempts`, `hints`, `solved`, `endings` e `reconciled`. Conhecimentos de livros e pistas de lendas são lidos da biblioteca e do folclore, sem cópia. As anotações ficam em `journal`, à parte.
 
