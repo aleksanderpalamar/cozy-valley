@@ -1,7 +1,8 @@
 import { BEACH_ROWS } from './beachRows.js';
-import { BEACH_LEGEND, CAVE_LEGEND, RUINS_LEGEND } from './biomeLegends.js';
+import { BEACH_LEGEND, CAVE_LEGEND, CEMETERY_LEGEND, RUINS_LEGEND } from './biomeLegends.js';
 import { CAVE_DESCENT, DEEP_CAVE_REGIONS } from './cave/caveRegions.js';
 import { CAVE_ROWS } from './caveRows.js';
+import { CEMETERY_ROWS } from './cemeteryRows.js';
 import { connection, longWay, outdoor } from './describeRegion.js';
 import { ExitId } from './exits.js';
 import { FARM_ROWS } from './farmRows.js';
@@ -51,6 +52,24 @@ export const OUTDOOR_REGIONS = Object.freeze({
         RegionId.BEACH,
         ExitId.WEST,
         'O caminho desce, e o vento começa a cheirar a sal…',
+      ),
+      [ExitId.NORTH]: longWay(
+        RegionId.CEMETERY,
+        ExitId.SOUTH,
+        'A ladeira sobe entre as árvores, e a vila vai falando mais baixo…',
+      ),
+    },
+  }),
+  [RegionId.CEMETERY]: outdoor({
+    name: 'Alto da Saudade',
+    rows: CEMETERY_ROWS,
+    legend: CEMETERY_LEGEND,
+    welcome: 'Alto da Saudade, o antigo cemitério da vila: nomes na pedra, flores no chão e tempo de sobra.',
+    connections: {
+      [ExitId.SOUTH]: longWay(
+        RegionId.VILLAGE,
+        ExitId.NORTH,
+        'A ladeira desce, e o barulho da fonte volta aos poucos…',
       ),
     },
   }),

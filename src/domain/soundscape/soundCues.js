@@ -63,6 +63,8 @@ export const NatureCall = Object.freeze({
   FROG: 'frog',
   HEN: 'hen',
   FALLING_LEAVES: 'falling-leaves',
+  GATE_CHIME: 'gate-chime',
+  BRANCH: 'branch',
   FISH_JUMP: 'fish-jump',
   RAINDROP: 'raindrop',
   WINDOW_DROP: 'window-drop',

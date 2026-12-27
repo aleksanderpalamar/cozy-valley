@@ -3,10 +3,13 @@ import { RegionId } from '../domain/regionIds.js';
 import { caveLookOf } from './cave/caveLook.js';
 import { Depth } from './depth.js';
 
-const RUINS_MOTES = Object.freeze({ tint: 0xf6f0b8, frequency: 90 });
+const OUTDOOR_MOTES = Object.freeze({
+  [RegionId.RUINS]: Object.freeze({ tint: 0xf6f0b8, frequency: 90 }),
+  [RegionId.CEMETERY]: Object.freeze({ tint: 0xf3dfd0, frequency: 260 }),
+});
 
 const motesOf = (regionId) =>
-  regionId === RegionId.RUINS ? RUINS_MOTES : (caveLookOf(regionId)?.motes ?? null);
+  OUTDOOR_MOTES[regionId] ?? caveLookOf(regionId)?.motes ?? null;
 
 export const createMotes = (scene, regionId, { width, height }) => {
   const motes = motesOf(regionId);

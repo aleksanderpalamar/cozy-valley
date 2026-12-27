@@ -4,6 +4,8 @@ import { DEPOSITS } from '../src/domain/cave/deposits.js';
 import { DEEP_LEVEL_IDS } from '../src/domain/cave/caveLevels.js';
 import { regionMapOf } from '../src/domain/regionMaps.js';
 import { STRUCTURES, StructureKind } from '../src/domain/structures.js';
+import { GRAVE_SHAPES } from '../src/cemetery/art/graveShapes.js';
+import { settleSnow, withSnow } from '../src/cemetery/art/snowfall.js';
 import { inksOf } from '../src/mining/art/stoneInks.js';
 import { STONE_FRAME } from '../src/mining/art/stoneShapes.js';
 import { drawStonework, isStonework } from '../src/mining/art/stoneSheet.js';
@@ -39,4 +41,16 @@ test('todo objeto novo dos níveis e das construções tem desenho', () => {
   );
   const placed = new Set(DEEP_LEVEL_IDS.flatMap((regionId) => regionMapOf(regionId).props.map(({ type }) => type)));
   assert.ok([...placed].filter((type) => isStonework({ type })).length >= 17);
+});
+
+test('no inverno a neve pousa só nas pedras do cemitério, sem mudar a silhueta', () => {
+  const shapeOf = ({ cells }) => cells.map((ink) => ink === null);
+  drawn.forEach((drawing) => {
+    const snowy = settleSnow(drawing);
+    assert.deepEqual(shapeOf(snowy.grid), shapeOf(drawing.grid), drawing.type);
+    assert.equal(snowy.grid.cells.includes('S'), drawing.type in GRAVE_SHAPES, drawing.type);
+    snowy.grid.cells
+      .filter((ink) => ink !== null)
+      .forEach((ink) => assert.match(withSnow(inksOf(drawing.type))[ink] ?? '', /^#[0-9a-f]{6}$/));
+  });
 });

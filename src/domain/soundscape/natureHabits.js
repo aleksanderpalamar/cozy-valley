@@ -28,7 +28,7 @@ const inSeasons = (spring, summer, autumn, winter) =>
     [Season.WINTER]: winter,
   });
 
-const { FARM, ROAD, VILLAGE, RUINS, BEACH } = RegionId;
+const { FARM, ROAD, VILLAGE, RUINS, BEACH, CEMETERY } = RegionId;
 
 const DAYTIME = curve([4.5, 0], [5.5, 0.7], [8, 1], [11, 0.7], [14, 0.5], [17, 0.8], [19, 0]);
 const DAWN = curve([4.3, 0], [5.3, 1], [6.8, 1], [8, 0]);
@@ -44,7 +44,7 @@ export const HABITS = Object.freeze([
     every: 5.5,
     hours: DAYTIME,
     seasons: inSeasons(1, 0.75, 0.4, 0.14),
-    places: { [FARM]: 1, [ROAD]: 1.2, [VILLAGE]: 0.7, [RUINS]: 0.4, [BEACH]: 0.25 },
+    places: { [FARM]: 1, [ROAD]: 1.2, [VILLAGE]: 0.7, [RUINS]: 0.4, [BEACH]: 0.25, [CEMETERY]: 0.6 },
     spot: Spot.TREE,
     range: 17,
     rain: 0.15,
@@ -53,7 +53,7 @@ export const HABITS = Object.freeze([
     every: 7,
     hours: DAWN,
     seasons: inSeasons(1, 0.8, 0.4, 0.12),
-    places: { [FARM]: 1, [ROAD]: 1.1, [VILLAGE]: 0.8, [RUINS]: 0.4 },
+    places: { [FARM]: 1, [ROAD]: 1.1, [VILLAGE]: 0.8, [RUINS]: 0.4, [CEMETERY]: 0.8 },
     spot: Spot.TREE,
     range: 18,
     rain: 0.2,
@@ -62,7 +62,7 @@ export const HABITS = Object.freeze([
     every: 34,
     hours: DEEP_NIGHT,
     seasons: inSeasons(0.8, 0.7, 1, 0.6),
-    places: { [FARM]: 0.7, [ROAD]: 1.2, [RUINS]: 1, [VILLAGE]: 0.4 },
+    places: { [FARM]: 0.7, [ROAD]: 1.2, [RUINS]: 1, [VILLAGE]: 0.4, [CEMETERY]: 0.7 },
     spot: Spot.TREE,
     range: 20,
   }),
@@ -79,7 +79,7 @@ export const HABITS = Object.freeze([
     every: 2.6,
     hours: EVENING,
     seasons: inSeasons(0.6, 1, 0.5, 0),
-    places: { [FARM]: 1, [ROAD]: 1.1, [VILLAGE]: 0.7, [RUINS]: 0.8, [BEACH]: 0.3 },
+    places: { [FARM]: 1, [ROAD]: 1.1, [VILLAGE]: 0.7, [RUINS]: 0.8, [BEACH]: 0.3, [CEMETERY]: 0.8 },
     spot: Spot.AROUND,
     rain: 0.1,
     level: 0.7,
@@ -88,7 +88,7 @@ export const HABITS = Object.freeze([
     every: 16,
     hours: HOT_HOURS,
     seasons: inSeasons(0, 1, 0, 0),
-    places: { [FARM]: 1, [ROAD]: 1.2, [RUINS]: 0.8, [VILLAGE]: 0.5 },
+    places: { [FARM]: 1, [ROAD]: 1.2, [RUINS]: 0.8, [VILLAGE]: 0.5, [CEMETERY]: 0.4 },
     spot: Spot.TREE,
     range: 17,
   }),
@@ -114,9 +114,26 @@ export const HABITS = Object.freeze([
     every: 9,
     hours: () => 1,
     seasons: inSeasons(0, 0, 1, 0),
-    places: { [FARM]: 1, [ROAD]: 1.3, [VILLAGE]: 0.8, [RUINS]: 0.8 },
+    places: { [FARM]: 1, [ROAD]: 1.3, [VILLAGE]: 0.8, [RUINS]: 0.8, [CEMETERY]: 1.2 },
     spot: Spot.TREE,
     range: 13,
     rain: 0.4,
+  }),
+  habit(NatureCall.GATE_CHIME, {
+    every: 47,
+    hours: () => 1,
+    seasons: inSeasons(0.8, 0.6, 1, 1),
+    places: { [CEMETERY]: 1 },
+    spot: Spot.AROUND,
+    level: 0.7,
+  }),
+  habit(NatureCall.BRANCH, {
+    every: 21,
+    hours: () => 1,
+    seasons: inSeasons(0.8, 0.7, 1, 0.9),
+    places: { [CEMETERY]: 1 },
+    spot: Spot.TREE,
+    range: 15,
+    rain: 0.5,
   }),
 ]);

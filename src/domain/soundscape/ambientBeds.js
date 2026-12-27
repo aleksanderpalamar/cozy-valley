@@ -32,6 +32,7 @@ const BIOMES = Object.freeze({
   [RegionId.VILLAGE]: biome(0.16, 0.25),
   [RegionId.RUINS]: biome(0.55, 0.22),
   [RegionId.BEACH]: biome(0.34, 0.08),
+  [RegionId.CEMETERY]: biome(0.3, 0.5),
   [RegionId.CAVE]: biome(0, 0),
 });
 const STILL = biome(0, 0);

@@ -4,6 +4,7 @@ import { block, lineUp, put } from './brushes.js';
 import * as farm from './farmSprites.js';
 import * as nature from './natureSprites.js';
 import { LEGEND_SCENES } from './legendScenes.js';
+import { MEMORY_SCENES } from './memoryScenes.js';
 import { PATH_SCENES } from './pathScenes.js';
 import { SceneId } from './sceneIds.js';
 import { STONE_SCENES } from './stoneScenes.js';
@@ -70,6 +71,7 @@ const SCENES = Object.freeze({
   ...LEGEND_SCENES,
   ...PATH_SCENES,
   ...STONE_SCENES,
+  ...MEMORY_SCENES,
 });
 
 export const drawScene = (sceneId) => compose(SCENE_SIZE, SCENES[sceneId]());

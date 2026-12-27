@@ -1,4 +1,6 @@
 import { CaseId } from '../../inquiry/inquiryIds.js';
+import { BANK_CASE } from './bankCase.js';
+import { CHAIR_CASE } from './chairCase.js';
 import { DEPTH_CASE } from './depthCase.js';
 import { RIVER_CASE } from './riverCase.js';
 import { STONE_CASE } from './stoneCase.js';
@@ -9,6 +11,8 @@ export const CASES = Object.freeze({
   [CaseId.RIVER]: RIVER_CASE,
   [CaseId.STONES]: STONE_CASE,
   [CaseId.DEPTHS]: DEPTH_CASE,
+  [CaseId.CHAIR]: CHAIR_CASE,
+  [CaseId.BANKS]: BANK_CASE,
 });
 
 export const PUZZLES = Object.freeze(

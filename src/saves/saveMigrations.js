@@ -1,7 +1,7 @@
 import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
 
-export const SAVE_VERSION = 22;
+export const SAVE_VERSION = 23;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -156,10 +156,7 @@ const fillWateringCans = (data) => ({
   homeChest: fillCans(data.homeChest),
   homestead: {
     ...data.homestead,
-    buildings: data.homestead.buildings.map((building) => ({
-      ...building,
-      storage: fillCans(building.storage),
-    })),
+    buildings: data.homestead.buildings.map((building) => ({ ...building, storage: fillCans(building.storage) })),
   },
 });
 
@@ -173,7 +170,7 @@ const addInquiry = (data) => ({
   journal: { lastNoteId: 0, notes: [] },
 });
 
-const openDeepCave = (data) => data;
+const openNewPlaces = (data) => data;
 
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
@@ -196,5 +193,6 @@ export const SAVE_MIGRATIONS = Object.freeze({
   18: addDining,
   19: addFolklore,
   20: addInquiry,
-  21: openDeepCave,
+  21: openNewPlaces,
+  22: openNewPlaces,
 });

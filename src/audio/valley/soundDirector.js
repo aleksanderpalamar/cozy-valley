@@ -2,7 +2,7 @@ import { createCallTimer } from '../../domain/soundscape/callTimer.js';
 import { feetOf, stepCueAt, tileOf } from '../../domain/soundscape/footing.js';
 import { createStride } from '../../domain/soundscape/footsteps.js';
 import { listPassageCues } from '../../domain/soundscape/passages.js';
-import { chooseTrack } from '../../domain/soundscape/seasonalTrack.js';
+import { chooseTrack } from '../../domain/soundscape/regionalMusic.js';
 import { SoundCue } from '../../domain/soundscape/soundCues.js';
 import { SILENT_SOUNDSCAPE, composeSoundscape } from '../../domain/soundscape/soundscape.js';
 import { createVillageLife } from '../../domain/soundscape/villageLife.js';

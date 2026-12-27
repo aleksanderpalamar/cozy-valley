@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { Karma, measureReputation, resolveKarma } from '../src/domain/bondLevels.js';
 import { advanceClimate } from '../src/domain/climate/climate.js';
 import { resolveConversation } from '../src/domain/conversation.js';
+import { inspectPoint } from '../src/domain/exploration.js';
 import { ConversationAction } from '../src/domain/conversationOptions.js';
 import { FailureReason } from '../src/domain/failureReason.js';
 import { createGameState } from '../src/domain/gameState.js';
@@ -19,6 +20,7 @@ import { LessonId } from '../src/domain/library/libraryIds.js';
 import { CASES } from '../src/domain/lore/inquiries/cases.js';
 import { EVIDENCE } from '../src/domain/lore/inquiries/evidence.js';
 import { NpcId } from '../src/domain/npcs.js';
+import { PointId } from '../src/domain/pointIds.js';
 import { RegionId } from '../src/domain/regionIds.js';
 import { finishCase, gatherEvidence, solutionOf, solveCase } from './support/inquiryScenario.js';
 
@@ -65,6 +67,9 @@ test('pela observação e pela conversa, tudo é alcançável em poucos dias', (
       );
     });
   }
+  Object.values(PointId).forEach((pointId) => {
+    state = inspectPoint(state, pointId).state ?? state;
+  });
   Object.keys(CASES).forEach((caseId) => {
     assert.equal(findLead(state, caseId), null, caseId);
     state = solveCase(state, caseId);

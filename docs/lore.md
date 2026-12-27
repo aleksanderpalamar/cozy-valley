@@ -39,6 +39,9 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 | Há uns 110 anos | Os três combinados | Na mesa do jantar, o povo escolhe o que levar de Alto-Lume: escutar, pedir licença e ficar. |
 | Há uns 109 anos | Dois caminhos | Metade desce e funda Flora-Lume em volta da fonte. A outra metade atravessa o mar e promete escutar. |
 | Há uns 105 anos | A casa do orvalho | Vésper segue a água da nascente e constrói a fazenda onde ela brota. |
+| Há uns 91 anos | A primeira pedra | Alguém de fora chega com sementes de ipê no bolso e não segue viagem. A vila sobe a ladeira, planta a árvore e abre o Alto da Saudade. |
+| Há uns 77 anos | O ano sem ponte | A cheia leva a ponte, e a vila atravessa o rio de barco até levantar outra. |
+| Há uns 69 anos | A primeira cadeira | O Anacleto faz uma cadeira e não cobra. Quase ninguém se lembra para quem foi. |
 | Há uns 50 anos | Na próxima lua | Seu avô, Amora e Cora planejam atravessar o mar. A lua certa não chega. |
 | Há uns 30 anos | Os anos contados | Seu avô anota o que rende cada hora e recusa os almoços de domingo. |
 | Há uns 14 anos | O Ano Seco | Sem água não há colheita. Seu avô sobe o morro e, pela primeira vez, passa uma tarde inteira sentado. |
@@ -52,6 +55,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 | Lugar | O que guarda do passado |
 | --- | --- |
 | Fazenda do Orvalho | A casa de Vésper, os cadernos do avô, o bilhete no espantalho, os nomes na caixa de correio |
+| Alto da Saudade | O antigo cemitério: as primeiras famílias, a pedra que já estava e o costume da cadeira ([cemiterio.md](cemiterio.md)) |
 | Vila de Flora-Lume | A fonte trazida do morro, o registro dos fundadores, o escaninho da carta que esperou |
 | Estrada para Flora-Lume | O marco morno e o banco de quem parou na metade |
 | Ruínas de Alto-Lume | Os nichos do “um dia”, o sino, a mesa do último jantar |
@@ -86,6 +90,20 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 - **A outra margem**: Do outro lado do mar, cada guardião ensina a mesma letra miúda ao seguinte. Assim a carta nunca envelhece.
 - **Os três combinados**: No jantar de despedida, Alto-Lume levou só três combinados: escutar antes de responder, pedir licença antes de ajudar e ficar quando não houver mais o que fazer.
 - **O quarto combinado**: Embaixo da mesa da Amora, seu avô riscou um combinado a mais: “Se falhar, volte.” Foi no domingo em que ele finalmente veio almoçar.
+- **O Alto da Saudade**: Em cima da vila fica o antigo cemitério de Flora-Lume. Lá os anos se contam pela fonte: o Ano 1 é o da chegada.
+- **As casas do começo**: As primeiras famílias punham um sinal na porta: corda, panela, remo. O mural do cemitério guarda os sinais e deixa espaço para quem faltou.
+- **A casa da corda**: Zeferino, Eulália e Firmino cuidaram da barraca antes do pai do Bento. Firmino contava as histórias da família, até as que não viu.
+- **A casa da panela**: Quitéria cozinhou para a vila inteira, e a filha, Celestina, remendou as roupas. São a avó e a mãe da Dona Amora.
+- **A casa do remo**: Damiana levava a vila de uma margem à outra. O filho, Tomé, ficou com o barco. São a avó e o pai da Cora.
+- **A jardineira Otília**: Otília plantou as árvores do Alto da Saudade sabendo que a sombra seria dos outros. Alguém ainda rega as flores dela.
+- **O viajante das sementes**: Alguém passou por Flora-Lume no Ano 19 com sementes de ipê no bolso. Ninguém soube o nome.
+- **A pedra que já estava**: No Alto da Saudade há uma pedra em pé mais velha que a vila. A placa só diz: “Já estava.” Ninguém sabe quem a pôs ali.
+- **A parteira Rosalina**: Rosalina chegou com 17 anos e andou de porta em porta, de noite, até o Ano 44. A pedra dela tem uma cadeira gravada.
+- **A cadeira de pedra**: No Alto da Saudade há uma cadeira de pedra vazia, com sete portas no encosto e a marca do Ano 41.
+- **O marceneiro Anacleto**: A pedra do Anacleto diz que ele fez “a primeira” no Ano 41 e não cobrou.
+- **Um remo na pedra do feirante**: Zeferino vendia na feira e nunca teve barco. Mesmo assim, pediu um remo na pedra.
+- **Uma balança na pedra da barqueira**: Damiana levava gente de uma margem à outra. Na pedra dela há uma balança de feira.
+- **O banco gasto nas pontas**: Embaixo do banco está escrito: “Z e D, Ano 35. Combinado: sempre deste lado.”
 
 ## Moradores
 
@@ -338,6 +356,8 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Neve em Alto-Lume**: A neve cobriu as ruínas e as casas novas do mesmo jeito, como quem não vê diferença.
 - **Chuva na varanda**: A terra bebeu, o telhado cantou, e não havia nada para regar.
 - **Inverno em volta do fogo**: O estoque estava cheio, a janela, branca, e o tempo, finalmente, todo seu.
+- **Orvalho no Alto da Saudade**: Cada nome tinha uma gota na última letra. Quando o sol chegou, elas foram embora sem fazer barulho.
+- **Fim de tarde no Alto da Saudade**: A luz passou pelos nomes devagar, como quem lê. Você leu junto.
 - **O sino, por nós dois**: A corda era áspera, e o bronze, morno. Quando o eco voltou, parecia que vinha com mais alguém.
 
 ## O sino de Alto-Lume
@@ -420,5 +440,8 @@ O prólogo (`src/domain/prologue`) mostra só o que qualquer pessoa da vila cont
 
 9. **Lenda não é resposta nem inimiga.** Quem mora no vale discorda sobre ela, e nenhum texto a culpa pelo que aconteceu com o avô.
 10. **Investigação não fecha mistério.** Ela explica o que as pistas explicam e deixa escrito o que ficou em aberto. O que o avô deixou nelas é lembrança, não paradeiro ([investigacoes.md](investigacoes.md)).
+
+11. **O avô não tem pedra no cemitério.** Ninguém sabe o que o caminho fez com ele, e nenhum texto escreve o contrário.
+12. **Data de antepassado sai do catálogo** (`src/domain/cemetery/ancestors.js`), em anos da fonte. O Ano 1 é o da chegada.
 
 Os testes `tests/lore.test.js`, `tests/storyLore.test.js` e `tests/bonds.test.js` cobram essas regras e percorrem a história inteira para garantir que nada fica preso.

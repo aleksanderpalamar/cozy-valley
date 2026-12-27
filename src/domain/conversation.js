@@ -9,6 +9,7 @@ import { listAboutMe, resolveIntroduction } from './introductions.js';
 import { BOOK_LINES } from './lore/bookLines.js';
 import { BOND_TALK } from './lore/bondTalk.js';
 import { CARE_LINES } from './lore/careLines.js';
+import { VISIT_LINES } from './lore/cemetery/visitLines.js';
 import { CHAPTERS } from './lore/chapters.js';
 import { SEASON_LINES } from './lore/seasonLines.js';
 import { CIRCLE_LINES } from './lore/circleLines.js';
@@ -65,6 +66,7 @@ const resolveIdleText = (state, npcId, scene) => {
     ...BOOK_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...LEGEND_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...INQUIRY_LINES[npcId].filter(({ when }) => isMet(state, when)),
+    ...VISIT_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
     ...listBondLines(state, npcId, karma),
   ];
   const halfDays = 2 * state.clock.day + Math.floor(state.clock.minutes / HALF_DAY);

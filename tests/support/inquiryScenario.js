@@ -1,4 +1,5 @@
 import { attemptPuzzle, hasEvidence, resolvePuzzleStatus, PuzzleStatus } from '../../src/domain/inquiry/casework.js';
+import { learnFacts } from '../../src/domain/exploration.js';
 import { concludeCase, noteEvidence } from '../../src/domain/inquiry/inquiry.js';
 import { Mechanic, SourceKind } from '../../src/domain/inquiry/inquiryIds.js';
 import { learn } from '../../src/domain/library/learning.js';
@@ -20,8 +21,9 @@ export const solutionOf = (puzzleId) => {
 export const gatherEvidence = (state, caseId) =>
   Object.entries(EVIDENCE)
     .filter(([, evidence]) => evidence.caseId === caseId)
-    .reduce((next, [evidenceId, { source, lessonId }]) => {
+    .reduce((next, [evidenceId, { source, lessonId, when }]) => {
       if (source !== SourceKind.KNOWN) return noteEvidence(next, evidenceId);
+      if (when.facts) return learnFacts(next, when.facts);
       return lessonId ? learn(next, lessonId) : next;
     }, state);
 

@@ -1,4 +1,5 @@
 import { placesIn } from './agendaBlocks.js';
+import { CEMETERY_VISITS } from './cemetery/visits.js';
 import { isMet } from './conditions.js';
 import { Direction } from './direction.js';
 import { habit } from './habit.js';
@@ -18,6 +19,7 @@ const afterInvitation = Object.freeze({ completed: [QuestId.TABLE] });
 
 export const HABITS = Object.freeze([
   ...WEATHER_HABITS,
+  ...CEMETERY_VISITS,
   habit(NpcId.CORA, LUNCH_BLOCK, afterInvitation, cantina(17, 13, 24, LEFT)),
   habit(NpcId.PINGO, LUNCH_BLOCK, afterInvitation, cantina(20, 13, 24, LEFT)),
   habit(

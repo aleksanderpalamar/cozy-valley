@@ -18,4 +18,7 @@ export const SKETCH_NAMES = Object.freeze({
   [SketchId.FOOTPRINT]: 'pegada',
   [SketchId.RIBBON]: 'fita',
   [SketchId.SHELL]: 'conchinha',
+  [SketchId.CHAIR]: 'cadeira',
+  [SketchId.OAR]: 'remo',
+  [SketchId.SCALE]: 'balança',
 });

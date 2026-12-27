@@ -60,6 +60,26 @@ Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diá
 
 As pistas estão nos níveis 2, 3, 4 e 5, na biblioteca e em conversas com Bento, Nilo, Dona Amora e Breu. Ninguém precisa resolver nada para minerar, subir ou descer.
 
+### Uma cadeira na porta
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| Em que ordem as coisas aconteceram? | Lógica | Chegada, menina na casa da panela, três nascimentos, cadeiras nas portas | Anos 1, 40, 41 e 44. A cadeira do correio não está em registro nenhum |
+| Como você ficou sabendo? | Interpretação | Pedra, caderno, palpite, família | O Bento admite que não tem prova; a frase da Dona Amora veio da mãe |
+| Que idade tinha a Rosalina? | Contas do vale | 57 | Chegou com 17 no Ano 1, e até o Ano 41 passam 40 |
+| Para que servia a cadeira? | Interpretação | Descanso dela e, depois, lembrança sem combinar | Caderno da parteira e folha da despedida |
+
+### A outra margem
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| Onde estava cada pessoa? | Exploração | Damiana na vila, Zeferino na fazenda, Firmino na serra | Diário, relato do Bento e página da cheia. A ponte não existia |
+| O que causou o desencontro? | Observação | “A outra margem” e a névoa | O recado saiu da margem da fazenda e foi lido na vila |
+| O que aconteceu depois? | Lógica | Espera, banco, balança, remo | Anos 33, 35, 61 e 73 |
+| O que dizer às famílias? | Interpretação | Cada uma guardou uma metade, e os dois se entenderam | O banco desmente a mágoa eterna, e Firmino não estava lá |
+
+As pistas estão no Alto da Saudade, na biblioteca, no posto de cartas, na praia e em conversas com Bento, Tico, Dona Amora e Cora. Quem são essas pessoas está em [cemiterio.md](cemiterio.md).
+
 ## Regras de escrita
 
 1. **Toda resposta sai do jogo.** Cada pergunta só abre quando as pistas que a justificam já estão no diário.
@@ -92,7 +112,7 @@ O texto das anotações entra na tela só como texto, nunca como HTML, e não sa
 ## Acrescentar uma investigação
 
 1. Crie os identificadores em `inquiryIds.js`. Eles vão para os saves e não mudam mais.
-2. Escreva as pistas com `seen`, `recorded`, `heardFrom`, `readInBook` ou `alreadySeen`, só em regiões que existem.
+2. Escreva as pistas com `seen`, `recorded`, `heardFrom`, `readInBook`, `readOnStone` ou `alreadySeen`, só em regiões que existem.
 3. Descreva as perguntas em `needs`, com uma frase que oriente sem dizer o lugar, e ligue as que dependem de outras com `after`.
 4. Dê três dicas, um texto de erro, três finais e uma fala para cada final em `inquiryLines.js`.
 5. Desenhe os objetos em `src/inquiry/art` e os símbolos em `src/library/art/signSketches.js`.

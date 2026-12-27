@@ -61,4 +61,8 @@ export const LESSON_CATALOG = Object.freeze({
   [LessonId.WATER_SOUNDS]: entry('Sons da água', 'Você aprendeu como o som anda perto da água.', 'Ajuda a escutar com mais atenção.'),
   [LessonId.DRAWN_WORDS]: entry('Desenho que é palavra', 'Você aprendeu a comparar sinais.', 'Ajuda a ler desenhos antigos sem adivinhar.'),
   [LessonId.STORY_CIRCLE]: entry('Regras da roda', 'Você conheceu as regras da roda de causos.', 'Quem conta não precisa provar. Quem escuta não precisa acreditar.'),
+  [LessonId.FOUNTAIN_YEARS]: entry('Anos da fonte', 'Você aprendeu a contar os anos da fonte.', 'Ajuda a ler as datas do Alto da Saudade.'),
+  [LessonId.FIRST_FAMILIES]: entry('As primeiras casas', 'Você conheceu as famílias que começaram a vila.', 'Ajuda a ligar os nomes das pedras aos moradores de hoje.'),
+  [LessonId.FAREWELL_CUSTOMS]: entry('Jeitos de lembrar', 'Você conheceu costumes de memória e despedida.', 'Ajuda a entender por que um gesto continua sem explicação.'),
+  [LessonId.MANY_VERSIONS]: entry('Duas versões', 'Você aprendeu três perguntas para comparar relatos.', 'Ajuda quando duas pessoas lembram a mesma coisa de jeitos diferentes.'),
 });

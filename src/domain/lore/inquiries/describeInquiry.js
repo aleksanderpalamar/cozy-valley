@@ -1,4 +1,5 @@
 import { EvidenceOrigin, SourceKind } from '../../inquiry/inquiryIds.js';
+import { RegionId } from '../../regionIds.js';
 
 const NONE = Object.freeze([]);
 
@@ -33,6 +34,9 @@ export const heardFrom = (caseId, npcId, regionId, details) =>
 
 const known = (origin) => (caseId, when, details) =>
   evidence({ regionId: null, ...details, when, origin, caseId, source: SourceKind.KNOWN });
+
+export const readOnStone = (caseId, factId, details) =>
+  known(EvidenceOrigin.RECORD)(caseId, { facts: [factId] }, { ...details, regionId: RegionId.CEMETERY });
 
 export const readInBook = (caseId, lessonId, details) =>
   known(EvidenceOrigin.BOOK)(caseId, { knows: [lessonId] }, { ...details, lessonId });

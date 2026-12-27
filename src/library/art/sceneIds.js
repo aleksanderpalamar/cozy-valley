@@ -61,4 +61,8 @@ export const SceneId = Object.freeze({
   CAVE_DRIPS: 'cave-drips',
   STONE_GARDEN: 'stone-garden',
   MAE_DO_OURO: 'mae-do-ouro',
+  HEADSTONES: 'headstones',
+  HOUSE_SIGNS: 'house-signs',
+  PAINTED_TRUNKS: 'painted-trunks',
+  DOOR_CHAIR: 'door-chair',
 });

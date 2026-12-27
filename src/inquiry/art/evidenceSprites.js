@@ -2,6 +2,7 @@ import { CaseId, EvidenceId, SketchId } from '../../domain/inquiry/inquiryIds.js
 import { SCENERY } from '../../domain/lore/inquiries/scenery.js';
 import { sprite } from '../../library/art/brushes.js';
 import { DEPTH_SPRITES } from './depthSprites.js';
+import { MEMORY_EVIDENCE_SPRITES } from './memoryEvidenceSprites.js';
 import { MARKS, markSlab, overlay } from './markedSlab.js';
 import { CARD, CLOTH, LID, RIBBON, SKETCHES } from '../../library/art/signSketches.js';
 
@@ -49,6 +50,7 @@ export const EVIDENCE_SPRITES = Object.freeze({
   [EvidenceId.FOLDED_NOTE]: FOLDED_PAPER,
   [EvidenceId.HOME_STONE]: ROW_STONE,
   ...DEPTH_SPRITES,
+  ...MEMORY_EVIDENCE_SPRITES,
   [`${CaseId.WIND}-trace`]: CRATE,
   [`${CaseId.RIVER}-trace`]: REEDS,
   [`${CaseId.STONES}-trace`]: ROW_STONE,
