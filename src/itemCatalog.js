@@ -81,6 +81,11 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.AMETHYST_PENDANT]: entry('Pingente de ametista', 81),
   [ItemId.TOURMALINE_BROOCH]: entry('Broche de turmalina', 82),
   [ItemId.GOLD_FILIGREE]: entry('Filigrana de ouro', 83),
+  [ItemId.GRILLED_FISH]: entry('Peixe assado', 87),
+  [ItemId.BOILED_EGG]: entry('Ovo cozido', 88),
+  [ItemId.SAUTEED_MUSHROOMS]: entry('Cogumelos salteados', 89),
+  [ItemId.BOILED_PINE_NUTS]: entry('Pinhão cozido', 90),
+  [ItemId.ROASTED_PUMPKIN]: entry('Abóbora assada', 91),
 });
 
 export const SPECIES_ICONS = Object.freeze({ [SpeciesId.HEN]: 41 });

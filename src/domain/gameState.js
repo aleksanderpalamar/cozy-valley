@@ -1,6 +1,7 @@
 import { createConfidences } from './acquaintance.js';
 import { createBonds } from './bonds.js';
 import { createClimate } from './climate/climate.js';
+import { createCooking } from './cooking/skill.js';
 import { createEconomy } from './commerce.js';
 import { createDining } from './dining/orders.js';
 import { createTool, issueTools } from './durability.js';
@@ -72,6 +73,7 @@ export const createGameState = ({
   inquiry: createInquiry(),
   journal: createJournal(),
   dining: createDining(),
+  cooking: createCooking(),
   festivals: createFestivals(),
   lighthouse: createLighthouse(),
   wilds: createWilds(),

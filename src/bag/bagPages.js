@@ -8,7 +8,7 @@ import { describeToolLesson, describeMissingLesson } from '../library/lessonGuid
 import { checkStructureLesson } from '../domain/library/learning.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 
-export const BagAction = Object.freeze({ CRAFT: 'craft', BUILD: 'build', MOVE: 'move' });
+export const BagAction = Object.freeze({ CRAFT: 'craft', BUILD: 'build', MOVE: 'move', COOK: 'cook' });
 
 const BUILD_SECTION = 'Construir';
 const MOVE_SECTION = 'Suas construções';

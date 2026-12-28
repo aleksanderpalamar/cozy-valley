@@ -93,6 +93,8 @@ export const createHomestead = (scene, context) => {
           return bag.openChest(fixture.buildingId ?? buildingId ?? HOME_CHEST_ID);
         case FixtureId.WORKBENCH:
           return bag.open(BagPage.CRAFT);
+        case FixtureId.STOVE:
+          return bag.open(BagPage.COOK);
         case FixtureId.BED:
           return rest.open();
         case FixtureId.TROUGH:

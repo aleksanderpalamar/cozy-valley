@@ -1,3 +1,5 @@
+import { needsCooking } from './cooking/rawFoods.js';
+import { feelUpset, isUpsetBy } from './cooking/upset.js';
 import { FailureReason, failure } from './failureReason.js';
 import { eat, isBeverage, isFood } from './foods.js';
 import { sipAt } from './waterActions.js';
@@ -11,15 +13,25 @@ export const useKindOf = (itemId) => {
   return isContainer(itemId) ? UseKind.DRINK : null;
 };
 
-export const consumeAt = (state, index) => {
+const STEADY_LUCK = 1;
+
+const settleStomach = (meal, luck) =>
+  meal.ok && isUpsetBy(meal.itemId, luck)
+    ? { ...meal, isUpset: true, state: feelUpset(meal.state) }
+    : meal;
+
+export const consumeAt = (state, index, luck = STEADY_LUCK) => {
   const itemId = state.inventory[index]?.itemId ?? null;
   const kind = useKindOf(itemId);
   if (kind === null) return failure(FailureReason.NOT_USABLE);
-  return { kind, ...(isContainer(itemId) ? sipAt(state, index) : eat(state, itemId)) };
+  if (isContainer(itemId)) return { kind, ...sipAt(state, index) };
+  return { kind, ...settleStomach(eat(state, itemId), luck) };
 };
 
 export const describeUse = (state, index) => {
-  const kind = useKindOf(state.inventory[index]?.itemId ?? null);
+  const itemId = state.inventory[index]?.itemId ?? null;
+  const kind = useKindOf(itemId);
   if (kind === null) return null;
-  return { kind, gains: consumeAt(state, index).gains ?? null };
+  const gains = consumeAt(state, index).gains ?? null;
+  return { kind, gains, ...(needsCooking(itemId) && { isRaw: true }) };
 };

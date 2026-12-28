@@ -11,7 +11,7 @@ import { FOODS } from '../src/domain/foods.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { countItem, createInventory } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
-import { RECIPES } from '../src/domain/recipes.js';
+import { COOKBOOK } from '../src/domain/cooking/cookbook.js';
 import { SEASON_DAYS, Season, seasonOf } from '../src/domain/time/calendar.js';
 
 const { SOUP, HERB_TEA, JAM, WINTER_BROTH, FISH_STEW } = ItemId;
@@ -35,10 +35,9 @@ test('todo prato do cardápio é um alimento do catálogo, com ingredientes e pr
     assert.ok(Object.values(Course).includes(course), itemId);
   });
   [JAM, WINTER_BROTH].forEach((itemId) => {
-    const recipe = Object.values(RECIPES).find(({ product }) => product.itemId === itemId);
     assert.deepEqual(
       [...DISHES[itemId].ingredients].sort(),
-      recipe.ingredients.map((entry) => entry.itemId).sort(),
+      COOKBOOK[itemId].ingredients.map((entry) => entry.itemId).sort(),
     );
   });
 });

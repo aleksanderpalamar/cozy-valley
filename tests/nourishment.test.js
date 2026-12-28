@@ -59,7 +59,7 @@ test('satisfeita, ela guarda a comida em vez de desperdiçar', () => {
   const almost = { ...state, needs: { satiety: 98, hydration: 99 } };
   assert.equal(consumeAt(almost, 0).reason, FailureReason.NOT_HUNGRY);
   assert.equal(consumeAt({ ...state, stamina: 50 }, 0).ok, true);
-  assert.deepEqual(describeUse(state, 0), { kind: UseKind.EAT, gains: null });
+  assert.deepEqual(describeUse(state, 0), { kind: UseKind.EAT, gains: null, isRaw: true });
   assert.equal(describeUse(state, 5), null);
 });
 

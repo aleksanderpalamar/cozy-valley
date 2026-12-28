@@ -1,43 +1,34 @@
 import { findChest } from '../domain/chests.js';
 import { checkCosts } from '../domain/construction.js';
 import { consumeAt, describeUse } from '../domain/consume.js';
-import { craft } from '../domain/crafting.js';
 import { FailureReason, failure } from '../domain/failureReason.js';
 import { capacityOf, describeLoad } from '../domain/load.js';
 import { PROPERTY_ID } from '../domain/property.js';
 import { swapSlots } from '../domain/storage.js';
-import { describeMeal } from '../eating/describeMeal.js';
+import { describeKitchen } from '../cooking/kitchenPage.js';
+import { describeMeal, warnAboutRaw } from '../eating/describeMeal.js';
+import { createRawCaution } from '../eating/rawCaution.js';
 import { describeSeed } from '../farming/describeSeed.js';
 import { describeFailure } from '../library/lessonGuide.js';
 import { listNotebook } from '../library/notebook.js';
-import { ITEM_CATALOG } from '../itemCatalog.js';
 import { describeToday, listCrops } from './almanac.js';
 import { BagAction, listRecipes, listStructures } from './bagPages.js';
-import { TransferStep, transferStack } from './bagTransfer.js';
+import { BagPage } from './bagPage.js';
+import { PAGE_TEXTS, describeTransfer } from './bagTexts.js';
+import { isMaking, makeFrom } from './bagMaking.js';
+import { transferStack } from './bagTransfer.js';
 
-export const BagPage = Object.freeze({
-  ITEMS: 'items',
-  CRAFT: 'craft',
-  BUILD: 'build',
-  ALMANAC: 'almanac',
-  CHEST: 'chest',
-});
+export { BagPage };
 
 export const GRID_COLUMNS = 6;
 
 const CYCLE = Object.freeze([BagPage.ITEMS, BagPage.CRAFT, BagPage.BUILD, BagPage.ALMANAC]);
-const PAGE_TEXTS = Object.freeze({
-  [BagPage.ITEMS]: 'Escolha um item e depois o lugar dele. A primeira parte é a barra rápida.',
-  [BagPage.CRAFT]: 'O que vamos fabricar hoje?',
-  [BagPage.BUILD]:
-    'Com um martelo na mochila, escolha uma construção e veja a prévia no terreno. O machado desmonta e devolve o material.',
-  [BagPage.CHEST]: 'Escolha uma pilha para guardar no baú ou trazer para a mochila.',
-});
 const CLOSED = null;
 
-export const createBagSession = ({ store, regionId, render, onBuild, onConsume = () => {} }) => {
+export const createBagSession = ({ store, regionId, render, onBuild, onConsume = () => {}, rollLuck = Math.random }) => {
   let view = CLOSED;
   let chestId = null;
+  const caution = createRawCaution();
 
   const describeChest = (slots) => {
     const chest = findChest(store.state, chestId);
@@ -64,6 +55,8 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
           options: [...listCrops(store.state), ...listNotebook(store.state)],
           text: describeToday(store.state),
         };
+      case BagPage.COOK:
+        return describeKitchen(store.state);
       case BagPage.CHEST:
         return describeChest(inventory);
       default:
@@ -105,15 +98,11 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
       isError: true,
     });
 
-  const make = ({ recipeId }, selected) => {
-    const result = craft(store.state, recipeId);
+  const make = (action, selected) => {
+    const result = makeFrom(store.state, action);
     if (!result.ok) return fail(result, selected);
     store.update(result.state);
-    const { itemId, quantity } = result.product;
-    return show(BagPage.CRAFT, {
-      selected,
-      text: `Feito! +${quantity} ${ITEM_CATALOG[itemId].name}.`,
-    });
+    return show(view.page, { selected, text: result.text });
   };
 
   const checkPlan = ({ type, kind }) => {
@@ -131,7 +120,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
   const chooseOption = (index) => {
     const action = view.options[index]?.action;
     if (!action) return show(view.page, { selected: index });
-    return action.type === BagAction.CRAFT ? make(action, index) : plan(action, index);
+    return isMaking(action) ? make(action, index) : plan(action, index);
   };
 
   const arrange = (index) => {
@@ -141,14 +130,6 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
     }
     store.update({ inventory: swapSlots(store.state.inventory, view.held, index) });
     show(view.page, { selected: index });
-  };
-
-  const describeTransfer = ({ step, itemId, moved, left }) => {
-    if (step === TransferStep.NONE || left === 0) return PAGE_TEXTS[BagPage.CHEST];
-    const { name } = ITEM_CATALOG[itemId];
-    return step === TransferStep.STORE
-      ? `Você guardou ${moved} de ${name}. O resto não coube no baú.`
-      : `Você pegou ${moved} de ${name}. O resto ficou no baú, à sua espera.`;
   };
 
   const transfer = (index) => {
@@ -161,8 +142,11 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
   const eatSelected = () => {
     if (!view || view.meal === null) return undefined;
     const { selected } = view;
-    const result = consumeAt(store.state, selected);
+    const result = consumeAt(store.state, selected, rollLuck());
     if (!result.ok) return fail(result, selected);
+    if (caution.stops(result.itemId)) {
+      return show(view.page, { selected, text: warnAboutRaw(result.itemId), isError: true });
+    }
     store.update(result.state);
     onConsume(result);
     return show(view.page, { selected, text: describeMeal(result) });

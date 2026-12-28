@@ -15,7 +15,7 @@ export const surround = (room) => {
 export const HOME_ROWS = surround([
   'AAAAAAAAAAAAAA',
   'aaawaaaapaaawa',
-  'kX..fXX..qX..l',
+  'kXoXfXX..qX..l',
   '............XX',
   '............XX',
   'x...r.......bX',

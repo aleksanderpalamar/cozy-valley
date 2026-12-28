@@ -5,13 +5,16 @@ import { isSaltWater } from '../domain/waterSources.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { liftProduce } from '../farming/actionEffects.js';
 import { Gesture } from '../player/gestures.js';
-import { describeMeal } from './describeMeal.js';
+import { createRawCaution } from './rawCaution.js';
+import { describeMeal, warnAboutRaw } from './describeMeal.js';
 
 const MESSAGE_DURATION_MS = 2600;
+const WARNING_DURATION_MS = 6000;
 const BITE_HEIGHT = 14;
 
 export const createEating = (scene, context) => {
   const { store, player, announcer, farming, regionId, map, effects } = context;
+  const caution = createRawCaution();
 
   const explain = ({ reason }) => {
     const isBySea = isSaltWater(regionId, map, player.target);
@@ -35,9 +38,13 @@ export const createEating = (scene, context) => {
     use() {
       const { state } = store;
       if (useKindOf(selectedItemOf(state)) === null || farming.isFacingRipe()) return false;
-      const result = consumeAt(state, state.selectedSlot);
+      const result = consumeAt(state, state.selectedSlot, Math.random());
       if (!result.ok) {
         announcer.announce(explain(result), MESSAGE_DURATION_MS);
+        return true;
+      }
+      if (caution.stops(result.itemId)) {
+        announcer.announce(warnAboutRaw(result.itemId), WARNING_DURATION_MS);
         return true;
       }
       store.update(result.state);
