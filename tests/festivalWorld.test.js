@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createPerformance } from '../src/audio/performance.js';
-import { hasVisited } from '../src/domain/festival/editions.js';
 import { FestivalId } from '../src/domain/festival/festivalIds.js';
 import { FestiveProp } from '../src/domain/festival/festiveProps.js';
-import { openFestival } from '../src/domain/festival/festivalClock.js';
 import { InteractionKind, resolveInteraction } from '../src/domain/interaction.js';
 import { bouquet } from '../src/domain/minigames/bouquet.js';
 import { NatureCall } from '../src/domain/soundscape/soundCues.js';
@@ -64,17 +62,15 @@ const watchFrom = (state, regionId) => {
   return { store, seen, pass };
 };
 
-test('cada edição se apresenta uma vez, e se despede só de quem está lá', () => {
+test('a festa se despede uma vez, e só de quem está lá', () => {
   const { store, seen, pass } = watchFrom(festivalDay(FIRST_FLOWERS), 'village');
   pass();
   pass();
-  assert.equal(seen.length, 1);
-  assert.match(seen[0], /Festa das Primeiras Flores/);
-  assert.ok(hasVisited(store.state, openFestival(store.state)));
+  assert.deepEqual(seen, []);
   pass({ clock: { ...store.state.clock, minutes: 18 * 60 } });
   pass();
-  assert.equal(seen.length, 2);
-  assert.match(seen[1], /terminou/);
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /Festa das Primeiras Flores terminou/);
   const away = watchFrom(festivalDay(FIRST_FLOWERS), 'farm');
   away.pass();
   assert.deepEqual(away.seen, []);

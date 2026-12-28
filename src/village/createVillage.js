@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { EffectFrame } from '../assets.js';
+import { frameMsOf } from '../scenes/frameTime.js';
 import { findHabits } from '../domain/habits.js';
 import { NPCS, isWithinReach } from '../domain/npcs.js';
 import { QUESTS, QuestStatus } from '../domain/quests.js';
@@ -35,6 +36,7 @@ export const createVillage = (scene, context) => {
     routines: store.state.routines,
     habits: () => findHabits(store.state),
   });
+  let isStaged = false;
   const questNotice = createQuestNotice(hud.questToast);
   const session = createVillageSession({
     store,
@@ -114,10 +116,19 @@ export const createVillage = (scene, context) => {
     },
     greet,
     tiptoe: (npcId) => announcer.announce(describeSleep(npcId), MESSAGE_DURATION_MS),
+    stage(guests) {
+      crowd.gather(guests);
+      isStaged = true;
+    },
+    dismiss() {
+      isStaged = false;
+    },
     update(elapsedMs, nearbyNpcId) {
-      crowd.advance(store.state.clock, elapsedMs, player.position, session.speaker());
+      const { clock } = store.state;
+      if (isStaged) crowd.advance(clock, frameMsOf(scene), null);
+      else crowd.advance(clock, elapsedMs, player.position, session.speaker());
       saveRoutines();
-      view.render(crowd.villagers, resolveMarkFrame(nearbyNpcId));
+      view.render(crowd.villagers, isStaged ? () => null : resolveMarkFrame(nearbyNpcId));
       sleepersView.render(crowd.sleepers);
     },
   };

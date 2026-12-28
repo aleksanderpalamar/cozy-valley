@@ -18,6 +18,15 @@ Quatro festas por ano, uma no começo de cada estação. Ir, chegar tarde, sair 
 - Se um enfeite surgir onde a personagem está, ela dá um passo para o lado livre mais próximo (`src/domain/stepAside.js`).
 - Cada edição é identificada por festa e ano, como `lights-2`. No ano seguinte tudo recomeça, sem apagar nem repetir o que já foi recebido.
 
+## Cena de abertura
+
+Na primeira vez que a pessoa está no lugar da festa durante o horário dela, uma cena de menos de 20 segundos apresenta a edição: a câmera passeia, os convidados chegam andando e quem recebe dá as boas-vindas.
+
+- Falas em `src/domain/festival/openingLines.js`, uma versão ao ar livre e outra para a cantina. Quem recebe precisa estar na festa durante todo o horário.
+- `src/domain/festival/openingGuests.js` traz os moradores de verdade para a festa. Quem teria outro compromisso fica um pouco e depois segue a própria rotina.
+- O relógio para durante a cena. E, Enter, espaço ou toque avançam; Esc ou **Pular** encerram. Fechar o jogo no meio não conta como vista.
+- Com **Efeitos reduzidos**, a câmera fica parada, os convidados já estão nos lugares e nada voa pela tela.
+
 ## Minijogos
 
 Regras puras em `src/domain/minigames`, telas em `src/minigames`. Não conhecem cena, calendário nem moradores. Nenhum tem tempo, pontos ou derrota: há dica, conferir, recomeçar, concluir do jeito que está e guardar para depois. O relógio do vale para enquanto a tela está aberta.

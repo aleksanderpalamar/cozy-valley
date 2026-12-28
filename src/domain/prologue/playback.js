@@ -60,5 +60,8 @@ export const tick = (timeline, state, elapsedMs) => {
 export const advance = (timeline, state) =>
   state.phase === Phase.LEAVING ? state : moveOn(timeline, state);
 
+export const leave = (state) =>
+  [Phase.LEAVING, Phase.ENDED].includes(state.phase) ? state : enter(state, { phase: Phase.LEAVING });
+
 export const skip = (state) =>
   state.phase === Phase.ENDED ? state : enter(state, { phase: Phase.ENDED });
