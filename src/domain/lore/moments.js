@@ -67,4 +67,20 @@ export const MOMENTS = Object.freeze({
     'Fim de tarde no Alto da Saudade',
     'A luz passou pelos nomes devagar, como quem lê. Você leu junto.',
   ),
+  [MomentId.FLOWERS_FEAST]: moment(
+    'Festa das Primeiras Flores',
+    'O seu arranjo ficou entre os outros, na mesa da praça. Nenhum era igual, e a mesa parecia uma só.',
+  ),
+  [MomentId.SUN_FEAST]: moment(
+    'Festa da Chegada do Sol',
+    'Todo mundo virou para o mesmo lado e esperou. O sol não fez nada de novo. Foi por isso que vocês vieram.',
+  ),
+  [MomentId.HARVEST_FEAST]: moment(
+    'Festa da Colheita',
+    'Os pratos deram a volta na mesa e voltaram misturados. Você comeu um pouco da horta de cada pessoa.',
+  ),
+  [MomentId.LIGHTS_FEAST]: moment(
+    'Festa das Luzes e do Aconchego',
+    'Uma lanterna acendeu a outra e continuou do mesmo tamanho. Você guardou isso para um dia comprido.',
+  ),
 });

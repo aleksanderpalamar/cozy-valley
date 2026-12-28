@@ -2,7 +2,7 @@ import { InteractionKind, resolveInteraction } from '../domain/interaction.js';
 import { performInteraction } from './performInteraction.js';
 
 export const createInteractions = ({ player, gameplay }) => {
-  const { village, doors, exploration, homestead, hydration, building, reading, dining, legends, isBusy } = gameplay;
+  const { village, doors, exploration, homestead, hydration, building, reading, dining, legends, festival, isBusy } = gameplay;
 
   const listPlaces = () => ({
     doors: doors.doors,
@@ -14,6 +14,7 @@ export const createInteractions = ({ player, gameplay }) => {
     books: reading.places,
     menus: dining.places,
     signs: legends.signs,
+    stations: festival.places,
   });
 
   const asWater = (source) => source && { kind: InteractionKind.WATER, ...source };

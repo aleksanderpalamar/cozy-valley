@@ -38,6 +38,7 @@ import { POINTS, PointId } from '../src/domain/points.js';
 import { QUESTS, QuestId, QuestStatus, canDeliver, resolveQuestStatus } from '../src/domain/quests.js';
 import { hearChapter, isDecided, keepMoment, makeChoice } from '../src/domain/story.js';
 import { DayPeriod } from '../src/domain/time/dayPeriod.js';
+import { EVERYDAY_MOMENTS } from './support/everydayMoments.js';
 
 const npcIds = Object.values(NpcId);
 const chapters = Object.values(CHAPTERS);
@@ -227,10 +228,9 @@ test('dá para viver toda a história no próprio ritmo, sem missão impossível
   const settleQuests = () =>
     Object.values(QuestId).forEach((questId) => {
       const status = resolveQuestStatus(state, questId);
-      const isBond = QUESTS[questId].goal !== null;
       if (status === QuestStatus.AVAILABLE) state.quests = { ...state.quests, [questId]: QuestStatus.ACTIVE };
       if (resolveQuestStatus(state, questId) !== QuestStatus.ACTIVE) return;
-      if (isBond && !canDeliver(state, questId)) return;
+      if (QUESTS[questId].goal !== null && !canDeliver(state, questId)) return;
       state.quests = { ...state.quests, [questId]: QuestStatus.COMPLETED };
       state = learnFacts(state, QUESTS[questId].reward.facts);
     });
@@ -262,7 +262,7 @@ test('dá para viver toda a história no próprio ritmo, sem missão impossível
 
   assert.deepEqual(chapters.filter(({ id }) => !(id in state.story.heard)).map(({ id }) => id), []);
   assert.deepEqual(state.exploration.facts.toSorted(), Object.values(FactId).sort());
-  assert.deepEqual(state.story.moments.toSorted(), Object.values(MomentId).sort());
+  assert.deepEqual(state.story.moments.toSorted(), EVERYDAY_MOMENTS);
   Object.values(QuestId).forEach((questId) => assert.equal(state.quests[questId], QuestStatus.COMPLETED, questId));
   assert.equal(isMet(state, TODAY_PAGE.when), true);
   Object.values(ChoiceId)

@@ -6,6 +6,7 @@ import { createDining } from '../dining/createDining.js';
 import { createEating } from '../eating/createEating.js';
 import { createExploration } from '../exploration/createExploration.js';
 import { createFarming } from '../farming/createFarming.js';
+import { createFestival } from '../festival/createFestival.js';
 import { createFishing } from '../fishing/createFishing.js';
 import { createHarvesting } from '../harvesting/createHarvesting.js';
 import { createHomestead } from '../homestead/createHomestead.js';
@@ -65,6 +66,7 @@ export const createGameplay = (scene, context) => {
   const dining = createDining(scene, { ...context, village });
   const inquiries = createInquiries(scene, context);
   const legends = createLegends(scene, { ...context, isBusy, inquiries });
+  const festival = createFestival(scene, { ...context, village, isBusy });
   const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy(), building });
   const doors = createDoorsView(scene, context);
   const caveGuide = createCaveGuide(scene, context);
@@ -78,6 +80,7 @@ export const createGameplay = (scene, context) => {
     reading.session,
     legends.session,
     inquiries.session,
+    festival.session,
     journal,
     ...dining.sessions,
   ]);
@@ -96,6 +99,7 @@ export const createGameplay = (scene, context) => {
     reading,
     dining,
     legends,
+    festival,
     journal,
     doors,
     caveGuide,

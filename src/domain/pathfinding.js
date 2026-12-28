@@ -11,11 +11,14 @@ const TRODDEN = Object.freeze([
 ]);
 const TRODDEN_COST = 1;
 const WILD_COST = 2;
+const DETOUR_COST = 6;
+const NO_DETOURS = Object.freeze(new Set());
 
 const keyOf = ({ column, row }) => `${column},${row}`;
 
-const costOf = (map, { column, row }) => {
+const costOf = (map, { column, row }, detours) => {
   if (map.solid[row]?.[column] ?? true) return Infinity;
+  if (detours.has(keyOf({ column, row }))) return DETOUR_COST;
   return TRODDEN.includes(map.terrain[row][column]) ? TRODDEN_COST : WILD_COST;
 };
 
@@ -32,7 +35,7 @@ const isCorner = (tile, index, tiles) => {
   return before.column !== after.column && before.row !== after.row;
 };
 
-const explore = (map, start, goal) => {
+const explore = (map, start, goal, detours) => {
   const visits = new Map([[keyOf(start), { cost: 0, from: null }]]);
   const frontier = [[start]];
   for (let cost = 0; cost < frontier.length; cost += 1) {
@@ -41,7 +44,7 @@ const explore = (map, start, goal) => {
       if (keyOf(tile) === keyOf(goal)) return visits;
       STEPS.forEach(([x, y]) => {
         const next = { column: tile.column + x, row: tile.row + y };
-        const total = cost + costOf(map, next);
+        const total = cost + costOf(map, next, detours);
         if (total >= (visits.get(keyOf(next))?.cost ?? Infinity)) return;
         visits.set(keyOf(next), { cost: total, from: tile });
         (frontier[total] ??= []).push(next);
@@ -51,7 +54,7 @@ const explore = (map, start, goal) => {
   return null;
 };
 
-export const findPath = (map, start, goal) => {
-  const visits = explore(map, start, goal);
+export const findPath = (map, start, goal, detours = NO_DETOURS) => {
+  const visits = explore(map, start, goal, detours);
   return visits && traceBack(visits, goal).filter(isCorner);
 };

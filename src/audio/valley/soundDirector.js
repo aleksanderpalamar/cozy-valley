@@ -24,17 +24,17 @@ const describePlace = (location) => {
   return [location.regionId, location.buildingId, column, row].join();
 };
 
-const describeMoment = ({ clock, location }, mood) =>
+const describeMoment = ({ clock, location }, mood, performed) =>
   mood === Mood.SILENT
     ? mood
-    : [mood, describePlace(location), clock.day, Math.floor(clock.minutes)].join();
+    : [mood, performed, describePlace(location), clock.day, Math.floor(clock.minutes)].join();
 
-const composeScene = (state, mood) =>
+const composeScene = (state, mood, performed) =>
   mood === Mood.SILENT
     ? SILENT_SCENE
-    : { track: chooseTrack(state), mood, soundscape: composeSoundscape(state) };
+    : { track: performed ?? chooseTrack(state), mood, soundscape: composeSoundscape(state) };
 
-export const createSoundDirector = ({ store, audio, events, readMood, now, random }) => {
+export const createSoundDirector = ({ store, audio, events, readMood, readPerformance = () => null, now, random }) => {
   const stride = createStride();
   const village = createVillageLife();
   const callTimer = createCallTimer(random);
@@ -85,10 +85,11 @@ export const createSoundDirector = ({ store, audio, events, readMood, now, rando
     tick() {
       isWorking = false;
       const mood = readMood();
-      const moment = describeMoment(store.state, mood);
+      const performed = readPerformance();
+      const moment = describeMoment(store.state, mood, performed);
       if (moment !== lastMoment) {
         lastMoment = moment;
-        scene = composeScene(store.state, mood);
+        scene = composeScene(store.state, mood, performed);
         audio.follow(scene);
       }
       callNature();

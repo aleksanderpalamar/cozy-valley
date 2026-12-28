@@ -6,6 +6,7 @@ import {
 } from '../domain/crops.js';
 import { describeForecast } from '../domain/climate/forecast.js';
 import { Season, describeDate, seasonOf } from '../domain/time/calendar.js';
+import { describeFestivalNews } from '../festival/festivalNews.js';
 import { describeCropPlan } from '../farming/describeSeed.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 
@@ -39,5 +40,7 @@ export const listCrops = (state) => {
     .sort((a, b) => SECTION_ORDER.indexOf(a.section) - SECTION_ORDER.indexOf(b.section));
 };
 
-export const describeToday = ({ calendar, clock, climate }) =>
-  `Hoje, ${describeDate(calendar, clock.day)}: ${describeForecast(climate.today)}. ${WILD_NOTES[seasonOf({ calendar, clock })]} O que a terra gosta de plantar em cada época:`;
+export const describeToday = (state) => {
+  const { calendar, clock, climate } = state;
+  return `Hoje, ${describeDate(calendar, clock.day)}: ${describeForecast(climate.today)}. ${describeFestivalNews(state)} ${WILD_NOTES[seasonOf(state)]} O que a terra gosta de plantar em cada época:`;
+};

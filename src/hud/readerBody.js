@@ -1,6 +1,7 @@
 import { OptionRole } from '../library/chapterPage.js';
 import { ReaderPage } from '../library/readerActions.js';
 import { createCover, createDishArt, createScene } from './artCanvas.js';
+import { createBoard } from './boardView.js';
 import { createElement } from './elements.js';
 import { createRecoveryBars } from './recoveryBars.js';
 import { createOptionButton, createOptionList } from './optionList.js';
@@ -60,14 +61,34 @@ const createIntroduction = (view) => {
   return introduction;
 };
 
-export const createReaderBody = (view, choose) =>
-  view.page === ReaderPage.READING
-    ? createPageBody(view, choose)
-    : [
-        createIntroduction(view),
-        ...(view.recovery === undefined ? [] : [createRecoveryBars(view.recovery)]),
-        createOptionList(view, choose),
-      ];
+const createColumn = (...children) => {
+  const column = createElement('div', 'reader-column');
+  column.append(...children);
+  return column;
+};
+
+const isPlayable = ({ board }) => (board?.spots.length ?? 0) > 0;
+
+const createFigurePage = (view, choose, onSpot) => {
+  const figure = view.stage?.canvas ?? createBoard(view.board, onSpot);
+  const text = createIntroduction(view);
+  const options = createOptionList(view, choose);
+  return isPlayable(view)
+    ? [createColumn(figure, text), createColumn(options)]
+    : [createColumn(figure), createColumn(text, options)];
+};
+
+export const hasFigure = ({ board, stage }) => board !== undefined || stage !== undefined;
+
+export const createReaderBody = (view, choose, onSpot) => {
+  if (view.page === ReaderPage.READING) return createPageBody(view, choose);
+  if (hasFigure(view)) return createFigurePage(view, choose, onSpot);
+  return [
+    createIntroduction(view),
+    ...(view.recovery === undefined ? [] : [createRecoveryBars(view.recovery)]),
+    createOptionList(view, choose),
+  ];
+};
 
 export const createReaderMoves = (view, choose) =>
   view.page === ReaderPage.READING

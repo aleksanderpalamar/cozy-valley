@@ -140,7 +140,7 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 
 ## Som
 
-Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na estrada, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você passa de um desses lugares a outro ou abre um menu. No Alto da Saudade toca uma peça original, só dele, em qualquer hora e estação. Nas ruínas e na gruta ficam só os sons do lugar. Nas conversas e no descanso, a música fica mais baixa.
+Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na estrada, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você passa de um desses lugares a outro ou abre um menu. No Alto da Saudade toca uma peça original, só dele, em qualquer hora e estação. Nas ruínas e na gruta ficam só os sons do lugar. Durante a dança da festa de inverno toca uma peça própria, e a da estação volta em seguida. Nas conversas e no descanso, a música fica mais baixa.
 
 - **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento, folhas e fogueira nas ruínas, vento leve, galhos e a sineta do portão no Alto da Saudade, gotas, nascente e cristais na gruta. Água, árvores, fogo e animais soam de onde estão.
 - **Estações e horas**: o amanhecer desperta os pássaros, a noite traz grilos, sapos e coruja, o verão tem cigarras, o outono, folhas caindo, e o inverno é quase silêncio.
@@ -399,6 +399,17 @@ O vale tem uma história maior, contada aos pedaços por lugares, objetos e mora
 
 A referência completa, com todas as revelações, está em [docs/lore.md](docs/lore.md).
 
+## Festas das estações
+
+Uma festa por estação, com enfeites, moradores reunidos, comida e um minijogo próprio:
+
+- **Primavera, dia 6**: Festa das Primeiras Flores, na praça, com arranjos e troca de sementes.
+- **Verão, dia 5**: Festa da Chegada do Sol, na praia, com mosaico de conchas e pôr do sol.
+- **Outono, dia 5**: Festa da Colheita, na praça, com cestas e uma mesa comprida.
+- **Inverno, dia 5**: Festa das Luzes e do Aconchego, na praça, com lanternas, caldo e uma roda de dança.
+
+O quadro de avisos da vila e o almanaque contam quando e onde. Ninguém precisa ir: dá para chegar tarde, sair, voltar ou só olhar. Com chuva, a festa vai para dentro da cantina. Regras, minijogos e fontes: [docs/festas.md](docs/festas.md).
+
 ## Causos e lendas
 
 O vale é inventado e inspirado no Brasil. Os moradores contam histórias de Saci, Iara, Boitatá e outras lendas, e nem sempre concordam.
@@ -523,6 +534,9 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/village`: moradores, conversas, loja e missões.
 - `src/domain/library`: livros, capítulos, conhecimentos, requisitos e progresso da leitura.
 - `src/domain/legends` e `src/domain/lore/legends`: catálogo das lendas, ambientes, sinais, relatos, pistas e encontros.
+- `src/domain/festival` e `src/domain/lore/festivals`: catálogo das festas, calendário, disposição, convidados, registro por edição e falas.
+- `src/domain/minigames` e `src/minigames`: regras puras dos minijogos e suas telas.
+- `src/festival`: atividades, dança, avisos e desenho dos objetos das festas.
 - `src/legends`: tela, desenho e movimento dos sinais e páginas de lendas do caderno.
 - `src/library`: textos e ilustrações do acervo, caderno e sessão de leitura.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.

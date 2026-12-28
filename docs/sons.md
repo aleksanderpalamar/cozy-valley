@@ -21,6 +21,10 @@ Cada nível tem os seus chamados em `src/domain/soundscape/caveSounds.js`: gotas
 
 Vento leve nas árvores, folhas, pássaros de dia, coruja e grilos à noite. De vez em quando, um galho range ou a sineta do portão balança (`GATE_CHIME`). Não há sustos nem som de caverna, e nenhuma pista depende de som.
 
+## Festas
+
+Enquanto uma festa está aberta, somam-se bandeirinhas ao vento, palmas abafadas e cadeiras se ajeitando (`src/domain/soundscape/festivalSounds.js`), com pausas longas. Não há vozes. Tudo para quando a festa termina.
+
 ## Grupos
 
 **Música**, **Ambiente** e **Efeitos** têm volume e botão de calar próprios, e o **Geral** vale para todos, inclusive para a música da abertura. As preferências ficam no aparelho (`localStorage`), fora do save.

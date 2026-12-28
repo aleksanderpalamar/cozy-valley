@@ -1,0 +1,117 @@
+#reader:has(.reader-body[data-figure='true']) {
+  width: min(1040px, calc(100vw - 24px));
+}
+
+[data-controls='touch'] #reader:has(.reader-body[data-figure='true']) {
+  max-width: 1040px;
+}
+
+.reader-body[data-figure='true'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.reader-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.reader-column:first-child {
+  position: sticky;
+  top: 0;
+}
+
+.game-board {
+  position: relative;
+  align-self: center;
+  width: min(100%, calc(56vh * var(--board-shape)));
+  width: min(100%, calc(56dvh * var(--board-shape)));
+  aspect-ratio: var(--board-ratio);
+}
+
+.game-board-art,
+.dance-stage {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.dance-stage {
+  box-sizing: border-box;
+  border: 2px solid #a9744a;
+}
+
+.board-spot {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.board-spot:hover {
+  background: rgb(255 248 226 / 28%);
+}
+
+.option-picture {
+  flex: none;
+  width: 30px;
+  image-rendering: pixelated;
+}
+
+#reader .panel-option:has(.panel-detail) .option-picture {
+  grid-row: 1 / 3;
+  grid-column: 1;
+}
+
+.reader-column .panel-group {
+  flex: 1 1 100%;
+  flex-flow: row wrap;
+}
+
+.reader-column .panel-section {
+  flex-basis: 100%;
+}
+
+.reader-column .panel-option {
+  flex: 1 1 210px;
+}
+
+@media (max-height: 520px) {
+  .reader-body[data-figure='true'] > * + * {
+    margin-top: 0;
+  }
+
+  .reader-column {
+    gap: 6px;
+  }
+
+  .game-board {
+    width: min(100%, calc(50dvh * var(--board-shape)));
+  }
+}
+
+@media (max-width: 640px) {
+  .reader-body[data-figure='true'] {
+    display: flex;
+  }
+
+  .reader-column {
+    width: 100%;
+  }
+
+  .reader-column:first-child {
+    z-index: 1;
+    padding-bottom: 6px;
+    background: #f8e8c4;
+  }
+
+  .game-board {
+    width: min(100%, calc(30dvh * var(--board-shape)));
+  }
+}

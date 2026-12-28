@@ -1,4 +1,5 @@
 import { findDoors, resolveTripArrival } from './doors.js';
+import { listFestiveGround } from './festival/festiveGround.js';
 import { findPath } from './pathfinding.js';
 import { regionMapOf } from './regionMaps.js';
 import { REGIONS, resolveArrival } from './regions.js';
@@ -47,7 +48,7 @@ const passThrough = (regionId, { column, row }) =>
   Object.freeze({ regionId, column, row, pauseMs: 0, facing: null, isDelivery: false });
 
 const walkLeg = (regionId, start, goal) =>
-  (findPath(regionMapOf(regionId), start, goal) ?? [start, goal]).map((tile) =>
+  (findPath(regionMapOf(regionId), start, goal, listFestiveGround(regionId)) ?? [start, goal]).map((tile) =>
     passThrough(regionId, tile),
   );
 

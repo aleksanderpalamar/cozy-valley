@@ -2,6 +2,8 @@ import { placesIn } from './agendaBlocks.js';
 import { CEMETERY_VISITS } from './cemetery/visits.js';
 import { isMet } from './conditions.js';
 import { Direction } from './direction.js';
+import { currentFestival } from './festival/festivalClock.js';
+import { FESTIVAL_GATHERINGS } from './festival/gatherings.js';
 import { habit } from './habit.js';
 import { ChoiceId } from './lore/storyIds.js';
 import { NpcId } from './npcs.js';
@@ -31,4 +33,8 @@ export const HABITS = Object.freeze([
   ),
 ]);
 
-export const findHabits = (state) => HABITS.filter(({ when }) => isMet(state, when));
+const listCandidates = (state) =>
+  currentFestival(state) === null ? HABITS : [...FESTIVAL_GATHERINGS, ...HABITS];
+
+export const findHabits = (state) =>
+  listCandidates(state).filter(({ when }) => isMet(state, when));

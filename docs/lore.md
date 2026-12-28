@@ -358,6 +358,10 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Inverno em volta do fogo**: O estoque estava cheio, a janela, branca, e o tempo, finalmente, todo seu.
 - **Orvalho no Alto da Saudade**: Cada nome tinha uma gota na última letra. Quando o sol chegou, elas foram embora sem fazer barulho.
 - **Fim de tarde no Alto da Saudade**: A luz passou pelos nomes devagar, como quem lê. Você leu junto.
+- **Festa das Primeiras Flores**: O seu arranjo ficou entre os outros, na mesa da praça. Nenhum era igual, e a mesa parecia uma só.
+- **Festa da Chegada do Sol**: Todo mundo virou para o mesmo lado e esperou. O sol não fez nada de novo. Foi por isso que vocês vieram.
+- **Festa da Colheita**: Os pratos deram a volta na mesa e voltaram misturados. Você comeu um pouco da horta de cada pessoa.
+- **Festa das Luzes e do Aconchego**: Uma lanterna acendeu a outra e continuou do mesmo tamanho. Você guardou isso para um dia comprido.
 - **O sino, por nós dois**: A corda era áspera, e o bronze, morno. Quando o eco voltou, parecia que vinha com mais alguém.
 
 ## O sino de Alto-Lume

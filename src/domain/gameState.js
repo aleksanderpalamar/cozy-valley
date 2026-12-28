@@ -5,6 +5,7 @@ import { createEconomy } from './commerce.js';
 import { createDining } from './dining/orders.js';
 import { createTool, issueTools } from './durability.js';
 import { createExploration } from './exploration.js';
+import { createFestivals } from './festival/editions.js';
 import { createHomestead } from './homestead.js';
 import { createInquiry } from './inquiry/inquiry.js';
 import { createInventory } from './inventory.js';
@@ -70,6 +71,7 @@ export const createGameState = ({
   inquiry: createInquiry(),
   journal: createJournal(),
   dining: createDining(),
+  festivals: createFestivals(),
   wilds: createWilds(),
   homestead: createHomestead(),
   location: null,

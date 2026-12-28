@@ -1,6 +1,6 @@
 import { ReaderPage } from '../library/readerActions.js';
 import { createButton, createElement } from './elements.js';
-import { createReaderBody, createReaderMoves } from './readerBody.js';
+import { createReaderBody, createReaderMoves, hasFigure } from './readerBody.js';
 import { nextTextSize } from './textSize.js';
 
 const HINTS = Object.freeze({
@@ -48,7 +48,8 @@ export const createReader = (container, textSize) => {
 
   const createScroll = (view, choose) => {
     const body = createElement('div', 'reader-body');
-    body.append(...createReaderBody(view, choose));
+    body.dataset.figure = String(hasFigure(view));
+    body.append(...createReaderBody(view, choose, (index) => handlers.onSpot(index)));
     return body;
   };
 
@@ -78,7 +79,7 @@ export const createReader = (container, textSize) => {
         createHeading(view),
         body,
         ...createReaderMoves(view, choose),
-        createElement('p', 'panel-hint reader-hint', HINTS[view.page] ?? HINTS.default),
+        createElement('p', 'panel-hint reader-hint', view.hint ?? HINTS[view.page] ?? HINTS.default),
       );
       body.scrollTop = scroll;
       if (view.selected > 0) {

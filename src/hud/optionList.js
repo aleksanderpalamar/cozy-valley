@@ -1,5 +1,6 @@
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createCover, createDishArt } from './artCanvas.js';
+import { createPicture } from './boardView.js';
 import { createButton, createElement, createItemIcon } from './elements.js';
 import { createSketches } from './sketches.js';
 import { createIngredientList } from './ingredients.js';
@@ -12,6 +13,7 @@ export const createOptionButton = (option, isSelected, onPress) => {
   button.dataset.available = String(isAvailable);
   if (option.bookId !== undefined) button.append(createCover(option.bookId));
   if (option.dishId !== undefined) button.append(createDishArt(option.dishId));
+  if (option.picture !== undefined) button.append(createPicture(option.picture));
   if (icon !== undefined) button.append(createItemIcon(icon));
   if (option.mark !== undefined) button.append(createElement('span', 'panel-mark', option.mark));
   if (option.sketches?.length > 0) button.append(createSketches(option.sketches, option));

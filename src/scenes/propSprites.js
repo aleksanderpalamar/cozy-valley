@@ -3,6 +3,7 @@ import { Prop } from '../domain/props.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
 import { isWeed } from '../domain/wilds.js';
+import { isFestive } from '../festival/art/festiveSheet.js';
 import { isStonework } from '../mining/art/stoneSheet.js';
 import { Depth } from './depth.js';
 import { resolveLook } from './propLooks.js';
@@ -47,6 +48,7 @@ const createSprite = (scene, prop, textureKey, frame) => {
 };
 
 const sheetOf = (prop, attire) => {
+  if (isFestive(prop)) return TextureKey.FESTIVE;
   if (isStonework(prop)) return attire.stonework;
   return isWeed(prop) ? attire.weeds : attire.props;
 };
