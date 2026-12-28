@@ -25,7 +25,7 @@ export const RESTING_PLACES = Object.freeze({
     seen('A luz baixa atravessa a cerca e deita na terra. Neste degrau, alguém já largou o serviço a esta mesma hora.', during(DUSK)),
     seen('Grilos. Muitos. Nenhum com pressa de terminar a música.', during(NIGHT, LATE_NIGHT)),
     seen('A chuva bate no telhado e escorre pela calha. A horta bebe sozinha. Hoje o regador fica de folga, e você também.', under(Weather.RAIN), MomentId.RAIN_PORCH),
-  ], ['Uma formiga passa com uma folha. Você torce por ela.', 'O vento muda de lado. {folhinha?A folhinha no seu cabelo também.|Seu cabelo também.}', 'Você não pensou em nada por um tempo. Foi bom.']),
+  ], ['Uma formiga passa com uma folha. Você torce por ela.', 'O vento muda de lado. Seu cabelo também.', 'Você não pensou em nada por um tempo. Foi bom.']),
   [PointId.HOME_HEARTH]: restingPlace('Lareira', at(RegionId.HOME, Prop.FIREPLACE, 15, 11, 3), [
     seen('As brasas dormem. Mesmo assim, o tapete em frente é o lugar mais quente da casa.', {}),
     seen('O fogo estala baixinho. As sombras dos móveis parecem uma família grande, sentada em volta.', during(NIGHT, LATE_NIGHT), MomentId.HEARTH_NIGHT),
@@ -48,7 +48,7 @@ export const RESTING_PLACES = Object.freeze({
     seen('Alguém tirou a neve de metade do banco e deixou a outra metade para você escolher.', inSeason(WINTER)),
     seen('O céu fica cor de pêssego, e as lâmpadas acendem uma por uma, sem combinar.', during(DUSK), MomentId.PLAZA_DUSK),
     seen('A praça está quase vazia, e a fonte continua contando a mesma história para as pedras.', during(NIGHT, LATE_NIGHT)),
-  ], ['Alguém deixou metade de um biscoito para os passarinhos. Os passarinhos aprovaram.', 'Você reconhece um passo sem precisar olhar. Está virando {moradora|morador|gente daqui}.']),
+  ], ['Alguém deixou metade de um biscoito para os passarinhos. Os passarinhos aprovaram.', 'Você reconhece um passo sem precisar olhar. Está virando gente daqui.']),
   [PointId.RUINS_STEP]: restingPlace('Degrau da praça antiga', at(RegionId.RUINS, Prop.BRAZIER, 24, 21), [
     seen('Uma pedra boa de sentar, ao lado do braseiro. A praça antiga parece menor daqui, e mais amiga.', {}),
     seen('Nas frestas das pedras, flores pequenas. Alto-Lume também tem primavera, mesmo sem ninguém para marcar no calendário.', inSeason(SPRING)),

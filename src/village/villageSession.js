@@ -2,7 +2,7 @@ import { villagerVoice } from '../domain/acquaintance.js';
 import { apologize, respondToScene, shareScene } from '../domain/bonding.js';
 import { ConversationAction, createOption, resolveConversation } from '../domain/conversation.js';
 import { QUEST_LINES } from '../domain/dialogueLines.js';
-import { introduce, resolveAboutMe, tellAboutMe } from '../domain/introductions.js';
+import { introduce } from '../domain/introductions.js';
 import { describeClosure, isOpenAt } from '../domain/openingHours.js';
 import { composeLine } from '../domain/protagonist/composeLine.js';
 import { QuestStatus, acceptQuest, completeQuest } from '../domain/quests.js';
@@ -106,11 +106,7 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
     const { type, questId, factId, neighborId } = action;
     switch (type) {
       case ConversationAction.INTRODUCE:
-        return open(introduce(store.state, speaker(), action.topics));
-      case ConversationAction.ABOUT_ME:
-        return showNode(resolveAboutMe(store.state, speaker()), speaker());
-      case ConversationAction.CONFIDE:
-        return open(tellAboutMe(store.state, speaker(), action.topic));
+        return open(introduce(store.state, speaker()));
       case ConversationAction.TALK:
         return talk(speaker());
       case ConversationAction.ASK:

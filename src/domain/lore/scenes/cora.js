@@ -15,7 +15,7 @@ export const CORA_SCENES = Object.freeze([
       ),
       [RESPECT]: reply(
         'Você sabe da sua vida melhor que ninguém.',
-        'Sei. E, quando não sei, pergunto à maré. Gosto do seu jeito, {menina|menino|criança}. Você bate na porta antes de ter pena.',
+        'Sei. E, quando não sei, pergunto à maré. Gosto do seu jeito, criança. Você bate na porta antes de ter pena.',
       ),
       [HASTE]: reply(
         'Coitada, deve ser triste mesmo.',
@@ -53,7 +53,7 @@ export const CORA_SCENES = Object.freeze([
       ),
       [LOVE]: reply(
         'Eu lembro do seu nome por aquela pedra.',
-        'Lembra, é? Então o sal perdeu. …Fazia tempo que ninguém me dizia uma coisa tão bonita, {menina|menino|criança}.',
+        'Lembra, é? Então o sal perdeu. …Fazia tempo que ninguém me dizia uma coisa tão bonita, criança.',
       ),
       [HASTE]: reply(
         'É só gravar de novo.',

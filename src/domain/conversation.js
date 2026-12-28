@@ -6,7 +6,7 @@ import { ConversationAction, createOption } from './conversationOptions.js';
 import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
 import { findFestiveLine, isFestive, listFestiveLines } from './festival/festiveTalk.js';
 import { listInquiryOptions } from './inquiry/inquiryTalk.js';
-import { listAboutMe, resolveIntroduction } from './introductions.js';
+import { resolveIntroduction } from './introductions.js';
 import { BOOK_LINES } from './lore/bookLines.js';
 import { BOND_TALK } from './lore/bondTalk.js';
 import { CARE_LINES } from './lore/careLines.js';
@@ -132,7 +132,6 @@ export const resolveConversation = (state, npcId, scene = {}) => {
       ...listInquiryOptions(state, npcId),
       ...listStories(state, npcId, scene),
       ...listBondOptions(state, npcId),
-      ...listAboutMe(state, npcId),
       ...chat,
       createOption('Até logo', ConversationAction.CLOSE),
     ],

@@ -3,9 +3,11 @@ import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import {
   DEFAULT_LOOK,
+  FacialHair,
   Headwear,
   LOOK_OPTIONS,
   LookPart,
+  Neckwear,
 } from '../src/domain/protagonist/lookCatalog.js';
 import { PHYSIQUES, Physique } from '../src/domain/protagonist/physique.js';
 import { HEROINE_SHEETS, HeroineSheet, composeSheet } from '../src/people/heroineSheets.js';
@@ -13,10 +15,16 @@ import { MOTIONS, framesOf } from '../src/people/motions.js';
 import { toPixels } from '../src/people/pixelGrid.js';
 import { WARDROBE, resolvePalette } from '../src/people/wardrobe.js';
 
-const COLOR_PARTS = [LookPart.SKIN, LookPart.HAIR_COLOR, LookPart.OUTFIT, LookPart.SCARF];
+const COLOR_PARTS = [
+  LookPart.SKIN,
+  LookPart.HAIR_COLOR,
+  LookPart.FACIAL_HAIR_COLOR,
+  LookPart.OUTFIT,
+  LookPart.ACCESSORY_COLOR,
+];
 const SHEETS = Object.values(HeroineSheet);
 
-const drawn = (sheet, look, physique = Physique.TYPE_A) => composeSheet(sheet, { physique, look });
+const drawn = (sheet, look, physique = Physique.FEMININE) => composeSheet(sheet, { physique, look });
 
 const eachLook = (check) =>
   PHYSIQUES.forEach((physique) =>
@@ -66,7 +74,7 @@ test('cada opção tem nome, tinta completa e um resultado só dela', () => {
     assert.ok(labels.every(Boolean) && WARDROBE[part].label, part);
     assert.equal(new Set(labels).size, options.length);
     const drawings = options.map((option) =>
-      digest(HeroineSheet.PLAYER, { ...DEFAULT_LOOK, [part]: option }),
+      digest(HeroineSheet.PLAYER, { ...DEFAULT_LOOK, facialHair: FacialHair.FULL_BEARD, [part]: option }),
     );
     assert.equal(new Set(drawings).size, options.length, part);
   });
@@ -95,21 +103,31 @@ test('todo penteado mostra o rosto de frente e de lado, e só cabelo de costas',
   });
 });
 
-test('sem a folhinha, só ela some: o resto do corpo fica igual', () => {
-  const leafInks = new Set('hijlo');
-  LOOK_OPTIONS[LookPart.HAIR_STYLE].forEach((hairStyle) => {
-    const worn = { ...DEFAULT_LOOK, hairStyle };
-    const bare = { ...worn, headwear: Headwear.NONE };
-    [HeroineSheet.PLAYER, HeroineSheet.CARE, HeroineSheet.WORK, HeroineSheet.REST].forEach((sheet) => {
-      const [dressed, plain] = [drawn(sheet, worn), drawn(sheet, bare)];
-      dressed.forEach(({ cells }, index) => {
-        assert.ok(cells.some((cell) => leafInks.has(cell)));
-        assert.ok(!plain[index].cells.some((cell) => leafInks.has(cell)));
-        cells.forEach((cell, at) => {
-          if (!leafInks.has(cell)) assert.equal(plain[index].cells[at], cell);
-        });
+test('todo chapéu cobre o topo, deixa o rosto à mostra e sai para dormir', () => {
+  const bare = { ...DEFAULT_LOOK, neckwear: Neckwear.NONE };
+  LOOK_OPTIONS[LookPart.HAIR_STYLE].forEach((hairStyle) =>
+    [Headwear.HAT, Headwear.CAP, Headwear.BOW].forEach((headwear) => {
+      const plain = { ...bare, hairStyle };
+      const worn = { ...plain, headwear };
+      drawn(HeroineSheet.PLAYER, worn).forEach(({ cells, width }, index) => {
+        const label = `${hairStyle} ${headwear} ${index}`;
+        assert.ok(cells.slice(0, width * 11).some((cell) => 'yz'.includes(cell)), label);
+        const eyes = (grid) => grid.cells.slice(width * 15, width * 18).join();
+        assert.equal(eyes({ cells }), eyes(drawn(HeroineSheet.PLAYER, plain)[index]), label);
       });
-    });
+      [HeroineSheet.REST, HeroineSheet.FACES].forEach((sheet) =>
+        assert.equal(drawn(sheet, worn).map(({ cells }) => cells.join()).join(), drawn(sheet, plain).map(({ cells }) => cells.join()).join()),
+      );
+    }),
+  );
+});
+
+test('barba e bigode aparecem de frente e de lado, nunca de costas', () => {
+  Object.values(FacialHair).filter((option) => option !== FacialHair.NONE).forEach((facialHair) => {
+    const frames = drawn(HeroineSheet.PLAYER, { ...DEFAULT_LOOK, facialHair }, Physique.MASCULINE);
+    const isShown = ({ cells }) => cells.includes('E');
+    [0, 8, 12].forEach((index) => assert.ok(isShown(frames[index]), `${facialHair} ${index}`));
+    assert.equal(isShown(frames[4]), false, facialHair);
   });
 });
 

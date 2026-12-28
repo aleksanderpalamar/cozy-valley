@@ -10,7 +10,7 @@ const SIDEBURNS = part(6, 15, [
   '.d............d.',
 ]);
 
-const SIDE_CUT = part(5, 13, [
+export const SIDE_CUT = part(5, 13, [
   'eeeeeeeeeeeeed.ed.',
   'eeeeeeeeeeed......',
   '.eeeeeeded........',
@@ -19,7 +19,7 @@ const SIDE_CUT = part(5, 13, [
   '..ddd.............',
 ]);
 
-const BACK_CUT = part(7, 18, [
+export const BACK_CUT = part(7, 18, [
   '.eeeeeeeeeedd.',
   '..dedeedeedd..',
 ]);

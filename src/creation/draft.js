@@ -1,75 +1,70 @@
-import { isGender } from '../domain/protagonist/gender.js';
-import { LOOK_OPTIONS, LookPart } from '../domain/protagonist/lookCatalog.js';
+import { isOffered } from '../domain/protagonist/fitting.js';
+import { FacialHair, LOOK_OPTIONS, LOOK_PARTS } from '../domain/protagonist/lookCatalog.js';
 import { checkName } from '../domain/protagonist/name.js';
 import { isPhysique } from '../domain/protagonist/physique.js';
 import { createProtagonist } from '../domain/protagonist/protagonist.js';
-import { createPronounDraft } from './pronounDraft.js';
 import { SUGGESTED_LOOKS } from './suggestions.js';
+
+const listChosen = ({ look } = {}) => {
+  if (look === undefined) return {};
+  const { facialHairColor, ...chosen } = look;
+  return facialHairColor === look.hairColor ? chosen : look;
+};
 
 export const createDraft = (current = null) => {
   const initial = current ?? createProtagonist();
-  const pronounDraft = createPronounDraft(initial.pronouns);
-  let { name, physique, gender } = initial;
-  let clothes = current?.look ?? SUGGESTED_LOOKS[physique];
-  let chosenHair = current?.look.hairStyle ?? null;
+  let { name, physique } = initial;
+  let chosen = listChosen(current ?? undefined);
 
-  const lookOn = (body) => ({
-    ...clothes,
-    hairStyle: chosenHair ?? SUGGESTED_LOOKS[body].hairStyle,
-  });
+  const isKept = (body, part, option) =>
+    body === current?.physique && option === current.look[part];
+
+  const fits = (body, part, option) =>
+    option !== undefined && (isOffered(body, part, option) || isKept(body, part, option));
+
+  const lookOn = (body) => {
+    const suggested = SUGGESTED_LOOKS[body];
+    const look = Object.fromEntries(
+      LOOK_PARTS.map((part) => [part, fits(body, part, chosen[part]) ? chosen[part] : suggested[part]]),
+    );
+    return { ...look, facialHairColor: chosen.facialHairColor ?? look.hairColor };
+  };
 
   return {
     lookOn,
-    addressAs: pronounDraft.choose,
-    spell: pronounDraft.spell,
     get name() {
       return name;
     },
     get physique() {
       return physique;
     },
-    get gender() {
-      return gender;
-    },
-    get pronounKind() {
-      return pronounDraft.kind;
-    },
-    get spelledPronouns() {
-      return pronounDraft.spelled;
-    },
     get look() {
       return lookOn(physique);
+    },
+    get hasFacialHair() {
+      return lookOn(physique).facialHair !== FacialHair.NONE;
     },
     get problem() {
       return checkName(name).problem ?? null;
     },
-    get pronounProblem() {
-      return pronounDraft.problem;
-    },
     get protagonist() {
       const checked = checkName(name);
-      const { pronouns } = pronounDraft;
-      if (!checked.ok || pronouns === null) return null;
-      const look = lookOn(physique);
-      return createProtagonist({ name: checked.name, physique, gender, pronouns, look });
+      return checked.ok
+        ? createProtagonist({ name: checked.name, physique, look: lookOn(physique) })
+        : null;
     },
+    offers: (part, option) => isOffered(physique, part, option),
     rename(text) {
       name = text;
     },
     embody(option) {
       if (isPhysique(option)) physique = option;
     },
-    identify(option) {
-      if (isGender(option)) gender = option;
-    },
     wear(part, option) {
-      if (!LOOK_OPTIONS[part]?.includes(option)) return;
-      if (part === LookPart.HAIR_STYLE) chosenHair = option;
-      else clothes = { ...clothes, [part]: option };
+      if (LOOK_OPTIONS[part]?.includes(option)) chosen = { ...chosen, [part]: option };
     },
     restoreLook() {
-      clothes = SUGGESTED_LOOKS[physique];
-      chosenHair = null;
+      chosen = {};
     },
   };
 };

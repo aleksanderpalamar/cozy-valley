@@ -1,5 +1,4 @@
 import { MAX_NAME_LENGTH, NameProblem } from '../domain/protagonist/name.js';
-import { MAX_PRONOUN_LENGTH, PronounProblem } from '../domain/protagonist/pronouns.js';
 import { SaveChoice, option } from '../saves/saveMessages.js';
 import { slotNumber } from '../saves/slots.js';
 
@@ -8,15 +7,6 @@ export const NAME_PROBLEMS = Object.freeze({
   [NameProblem.TOO_LONG]: `Use até ${MAX_NAME_LENGTH} letras.`,
   [NameProblem.SYMBOLS]: 'Use só letras, números, espaço, hífen, ponto e apóstrofo.',
 });
-
-export const PRONOUN_PROBLEMS = Object.freeze({
-  [PronounProblem.EMPTY]: 'Escreva o pronome e a posse, como “ile” e “dile”.',
-  [PronounProblem.TOO_LONG]: `Use até ${MAX_PRONOUN_LENGTH} letras em cada um.`,
-  [PronounProblem.SYMBOLS]: 'Use só letras, sem espaço.',
-});
-
-export const PRIVACY_NOTE =
-  'Cada morador só sabe o que você contar. Dá para mudar tudo depois.';
 
 const describePlace = (slotId, isOccupied) => {
   if (slotId === null) return 'Esta partida não será salva.';
@@ -28,7 +18,7 @@ const describePlace = (slotId, isOccupied) => {
 
 export const describeCreation = (draft, { slotId = null, isOccupied = false } = {}) => ({
   title: 'Sua personagem',
-  text: `Escolha o nome, a aparência, a identidade e os pronomes. ${describePlace(slotId, isOccupied)}`,
+  text: `Escolha o nome, a aparência e os acessórios. ${describePlace(slotId, isOccupied)}`,
   draft,
   back: option(SaveChoice.CLOSE, 'Voltar'),
   start: option(SaveChoice.START, 'Começar'),
@@ -36,7 +26,7 @@ export const describeCreation = (draft, { slotId = null, isOccupied = false } = 
 
 export const describeRevision = (draft) => ({
   title: 'Sua personagem',
-  text: 'O progresso continua como está. Os moradores que já conheciam você passam a usar os dados novos e esquecem o que você apagar.',
+  text: 'O progresso continua como está. Os moradores que já conheciam você passam a usar o nome novo.',
   draft,
   back: option(SaveChoice.CLOSE, 'Voltar'),
   start: option(SaveChoice.START, 'Guardar'),

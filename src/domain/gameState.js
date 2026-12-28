@@ -1,4 +1,3 @@
-import { createConfidences } from './acquaintance.js';
 import { createBonds } from './bonds.js';
 import { createClimate } from './climate/climate.js';
 import { createCooking } from './cooking/skill.js';
@@ -62,7 +61,6 @@ export const createGameState = ({
   economy: createEconomy(),
   quests: {},
   metNpcs: [],
-  confidences: createConfidences(),
   routines: {},
   exploration: createExploration(),
   story: createStory(),

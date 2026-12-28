@@ -10,6 +10,7 @@ import { SlotId } from '../src/saves/slots.js';
 import { chooseOpening } from '../src/scenes/chooseOpening.js';
 import { SceneKey } from '../src/scenes/sceneKeys.js';
 import { createSlotScenario, dataWith } from './support/slotScenario.js';
+import { withOldCharacter } from './support/oldCharacter.js';
 
 const { FIRST, SECOND } = SlotId;
 
@@ -49,7 +50,7 @@ test('depois de visto, continuar vai direto para o vale, em cada slot por si', a
 test('partidas da versão 13 já começaram, então não veem a abertura à força', () => {
   const { prologue, ...data } = dataWith(145);
   const codec = createSaveCodec({ version: 13, migrations: {}, findIssues: () => [] });
-  const { ok, save } = createSaveCodec().open(structuredClone(codec.seal({ data, revision: 3, savedAt: 7 })));
+  const { ok, save } = createSaveCodec().open(structuredClone(codec.seal({ data: withOldCharacter(data, 13), revision: 3, savedAt: 7 })));
   assert.equal(ok, true);
   assert.deepEqual(save.data, { ...structuredClone(data), prologue: PrologueStatus.DONE });
 });

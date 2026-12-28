@@ -19,7 +19,7 @@ const faceFront = (person) => drawStanding(person, Direction.DOWN, Step.STILL, f
 const withEyes = (figure, eyes) => overlay(figure, compose(figure, eyes));
 
 export const drawFaces = (person) => {
-  const figure = faceFront({ ...person, hat: null });
+  const figure = faceFront(person);
   return FACE_EYES.map((eyes) =>
     compose(FACE_FRAME, [
       move(crop(withEyes(figure, eyes), FACE_AREA), -FACE_AREA.x, -FACE_AREA.y),

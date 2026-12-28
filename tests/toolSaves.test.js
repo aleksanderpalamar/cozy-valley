@@ -11,6 +11,7 @@ import { isValidSaveData } from '../src/saves/saveSchema.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
 import { shedAt } from './support/homesteadScenario.js';
 import { createAdvancedState, createMemoryDatabase } from './support/saveFixtures.js';
+import { withOldCharacter } from './support/oldCharacter.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const strip = (slot) => slot && Object.fromEntries(Object.entries(slot).filter(([key]) => !['toolId', 'durability', 'water'].includes(key)));
@@ -25,7 +26,7 @@ const openOld = ({ inventory, homeChest, storage = null }) => {
     homestead: { buildings, animals: [], lastId: buildings.length },
   };
   const codec = createSaveCodec({ version: 15, migrations: {}, findIssues: () => [] });
-  const opened = createSaveCodec().open(copy(codec.seal({ data: old, revision: 2, savedAt: 5 })));
+  const opened = createSaveCodec().open(copy(codec.seal({ data: withOldCharacter(old, 15), revision: 2, savedAt: 5 })));
   assert.equal(opened.ok, true);
   return { old, state: restoreGameState(opened.save.data) };
 };

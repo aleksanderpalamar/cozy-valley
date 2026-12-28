@@ -1,4 +1,5 @@
 import { Direction } from '../domain/direction.js';
+import { Headwear, LookPart } from '../domain/protagonist/lookCatalog.js';
 import { createHeroine } from './heroine.js';
 import { FACE_FRAME, SLEEP_FRAME, drawFaces, drawSleeping } from './restPoses.js';
 import { Stance, drawCaring, drawWorking } from './actionPoses.js';
@@ -52,14 +53,21 @@ export const HEROINE_SHEETS = Object.freeze({
   [HeroineSheet.FACES]: sheet(FACE_FRAME, 3, 3, drawFaces),
 });
 
+const BAREHEADED = Object.freeze([HeroineSheet.REST, HeroineSheet.FACES]);
+const SHAPE_PARTS = Object.freeze([
+  LookPart.HAIR_STYLE,
+  LookPart.FACIAL_HAIR,
+  LookPart.HEADWEAR,
+  LookPart.NECKWEAR,
+]);
+
 const composed = new Map();
 
 export const composeSheet = (sheetId, { physique, look }) => {
-  const { hairStyle, headwear } = look;
-  const key = `${sheetId}/${physique}/${hairStyle}/${headwear}`;
+  const worn = BAREHEADED.includes(sheetId) ? { ...look, headwear: Headwear.NONE } : look;
+  const key = [sheetId, physique, ...SHAPE_PARTS.map((part) => worn[part])].join('/');
   if (!composed.has(key)) {
-    const heroine = createHeroine({ physique, hairStyle, headwear });
-    composed.set(key, HEROINE_SHEETS[sheetId].draw(heroine));
+    composed.set(key, HEROINE_SHEETS[sheetId].draw(createHeroine({ physique, look: worn })));
   }
   return composed.get(key);
 };

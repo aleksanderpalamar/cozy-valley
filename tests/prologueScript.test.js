@@ -5,7 +5,6 @@ import { resolveTripArrival } from '../src/domain/doors.js';
 import { isStandable } from '../src/domain/location.js';
 import { FACTS } from '../src/domain/lore/facts.js';
 import { NpcId } from '../src/domain/npcs.js';
-import { PRONOUN_KINDS, PronounKind, createPronouns } from '../src/domain/protagonist/pronouns.js';
 import { composeLine } from '../src/domain/protagonist/composeLine.js';
 import { createProtagonist } from '../src/domain/protagonist/protagonist.js';
 import { narratorVoice } from '../src/domain/protagonist/voice.js';
@@ -108,12 +107,10 @@ test('a narração não entrega as descobertas do jogo', () => {
   });
 });
 
-test('as falas usam as escolhas da personagem, em qualquer combinação', () => {
+test('as falas usam o nome da personagem', () => {
   assert.ok(LINES.some((line) => line.includes('{nome}')));
-  PRONOUN_KINDS.filter((kind) => kind !== PronounKind.CUSTOM).forEach((kind) => {
-    const voice = narratorVoice(createProtagonist({ name: 'Lua', pronouns: createPronouns(kind) }));
-    LINES.forEach((line) => assert.doesNotMatch(composeLine(line, voice), /[{}]|undefined/));
-  });
+  const voice = narratorVoice(createProtagonist({ name: 'Lua' }));
+  LINES.forEach((line) => assert.doesNotMatch(composeLine(line, voice), /[{}]|undefined/));
   LINES.forEach((line) => assert.ok(line.length <= 110, line));
 });
 

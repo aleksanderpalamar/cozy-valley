@@ -27,7 +27,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 
 **O avô.** Neto de Vésper, viu a avó largar o serviço todo fim de tarde e não entendeu. Passou décadas contando horas em cadernos, recusou almoços e adiou uma viagem com Amora e Cora. No Ano Seco, sem nada para colher, subiu o morro e ficou uma tarde sentado. Depois limpou a nascente em onze anos, uma pedra por visita, quando poderia ter feito em uma semana. Embaixo da última pedra estava o badalo, que ele guardou para quem viesse depois, em vez de terminar a história sozinho.
 
-**Protagonista.** Neta, neto ou nenhum dos dois: quem joga escolhe o nome, a identidade e os pronomes, ou prefere não informar, e as falas usam só o que foi contado a cada morador. O avô já dizia o nome escolhido. Não chega tarde nem deve nada a ninguém. Devolve a voz ao sino, reaproxima quem se afastou e decide o que fazer com o nome de Vésper e com a página de hoje.
+**Protagonista.** Quem joga escolhe o nome e a aparência, e as falas usam só o nome. O avô já dizia o nome escolhido. Não chega tarde nem deve nada a ninguém. Devolve a voz ao sino, reaproxima quem se afastou e decide o que fazer com o nome de Vésper e com a página de hoje.
 
 ## Cronologia
 
@@ -410,15 +410,13 @@ Os quatro combinados viram gestos. Em cada cena (“Passar um tempo junto”), q
 | Pingo | Ele não quer outra concha. Quer que alguém entenda que a número quatro era importante.<br>Ele está vendo se você sabe esperar.<br>É uma pergunta séria. Merece uma resposta do tamanho dela. |
 | Breu | Ele se culpa por ter ficado calado. Um puxão de orelha pesaria demais.<br>Um passo pequeno também é um passo. Ele não quer aplauso.<br>Ele não pergunta das lâmpadas. |
 
-## Nome, pronomes e confiança
+## Nome e apresentação
 
-No vale, quem chega diz como quer ser chamado, e ninguém supõe. É costume antigo: na pedra de Alto-Lume há um nome alisado e gravado de novo, e no livro de registro cada pessoa escreve o próprio. Cada morador acolhe do seu jeito, e a acolhida é a mesma para toda identidade.
+No vale, quem chega diz o próprio nome, e cada morador acolhe do seu jeito.
 
-- A primeira fala (`intro`) não usa nome nem supõe nada. O nome aparece a partir de `introductionLines.js`.
-- Um morador só usa os pronomes que ouviu da própria personagem, e nunca conta a identidade a outro.
-- Marcas de fala: `{nome}`, `{ela}`/`{Ela}`, `{dela}`, `{feminina|masculina|neutra}` e `{folhinha?com|sem}`. Sem pronomes conhecidos, `{ela}` vira o nome e `{dela}` vira “de” e o nome.
-- A forma neutra é uma construção natural em português, não uma palavra adaptada.
-- Contar algo não rende nem custa nada: laços continuam vindo do que se faz.
+- A primeira fala (`intro`) ainda não usa o nome. Ele aparece a partir de `introductionLines.js`.
+- A única marca de fala é `{nome}`.
+- As falas não supõem gênero e não mudam com a aparência. Prefira construções naturais, como “meu bem” e “criança”.
 
 ## Cuidar de si
 

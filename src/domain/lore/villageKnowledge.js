@@ -35,7 +35,7 @@ export const VILLAGE_KNOWLEDGE = Object.freeze({
       'Toda lua nova seu avô calçava as botas e subia para as ruínas. Voltava coberto de pó cinza, pedia o terceiro prato e só dizia: “Quase, Amora. Quase.”',
       {
         when: afterLetter,
-        text: 'Então era isso o “quase”… Ele achou o que procurava e guardou para você. Aquele teimoso. Me passe o pano, {querida|querido|meu bem}, foi a cebola.',
+        text: 'Então era isso o “quase”… Ele achou o que procurava e guardou para você. Aquele teimoso. Me passe o pano, meu bem, foi a cebola.',
       },
     ),
     [FactId.LUMEIROS]: knows(

@@ -9,6 +9,7 @@ import { isValidSaveData } from '../src/saves/saveSchema.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
 import { createAdvancedState, createMemoryDatabase } from './support/saveFixtures.js';
 import { landOf, passDays, useItem, weedAt } from './support/wildScenario.js';
+import { withOldCharacter } from './support/oldCharacter.js';
 
 const FIELD = { column: 16, row: 12 };
 const reload = (state) => restoreGameState(JSON.parse(JSON.stringify(captureSaveData(state))));
@@ -17,7 +18,7 @@ const tilled = () => useItem(createGameState(), ItemId.HOE, FIELD).state;
 const versionFourteen = (changes = {}) => {
   const { wilds, ...data } = captureSaveData({ ...createAdvancedState(), ...changes });
   const codec = createSaveCodec({ version: 14, migrations: {}, findIssues: () => [] });
-  return JSON.parse(JSON.stringify(codec.seal({ data, revision: 3, savedAt: 9 })));
+  return JSON.parse(JSON.stringify(codec.seal({ data: withOldCharacter(data, 14), revision: 3, savedAt: 9 })));
 };
 
 test('salvar e recarregar a cada dia não muda nem duplica nada', () => {

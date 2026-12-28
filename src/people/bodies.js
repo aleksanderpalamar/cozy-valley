@@ -24,13 +24,13 @@ const ROLLED_SLEEVES = Object.freeze({
 const view = (torso, face = []) => Object.freeze({ torso, face });
 
 export const BODIES = Object.freeze({
-  [Physique.TYPE_A]: Object.freeze({
+  [Physique.FEMININE]: Object.freeze({
     sleeves: PLAIN_SLEEVES,
     front: view([SHIRT, POCKET], [CHEEKS, SMILE, LASHES]),
     side: view([SHIRT], [SIDE_CHEEK, SIDE_SMILE, SIDE_LASH]),
     back: view([SHIRT]),
   }),
-  [Physique.TYPE_B]: Object.freeze({
+  [Physique.MASCULINE]: Object.freeze({
     sleeves: ROLLED_SLEEVES,
     front: view([WORK_SHIRT, OVERALLS], [JAW, CROOKED_SMILE, STURDY_BROWS]),
     side: view([WORK_SHIRT, OVERALLS_SIDE], [SIDE_JAW, SIDE_SMILE, STURDY_SIDE_BROW]),

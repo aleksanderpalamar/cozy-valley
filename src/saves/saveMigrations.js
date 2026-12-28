@@ -1,8 +1,9 @@
-import { addCooking, addDining, addFestivals, addLighthouse, openNewPlaces } from './placeMigrations.js';
+import { addCooking, addDining, addFestivals, addLighthouse, markPrologueDone, openNewPlaces } from './placeMigrations.js';
+import { redressProtagonist } from './lookMigration.js';
 import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
 
-export const SAVE_VERSION = 27;
+export const SAVE_VERSION = 28;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -129,8 +130,6 @@ const addConfidences = (data) => ({
   confidences: {},
 });
 
-const markPrologueDone = (data) => ({ ...data, prologue: 'done' });
-
 const HOME_SPOT = 'farm:';
 
 const listWorkedTiles = ({ plots, land }) => [
@@ -196,4 +195,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   24: addLighthouse,
   25: addCooking,
   26: openNewPlaces,
+  27: redressProtagonist,
 });

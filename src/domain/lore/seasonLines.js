@@ -30,7 +30,7 @@ export const SEASON_LINES = Object.freeze({
     summer: 'No verão eu uso muito tomate e pouco fogo. Hoje a sopa é fria, e o Bento pediu mais.',
     autumn: 'No outono seu avô trazia abóbora no carrinho e fingia que era presente. Era o preço do almoço.',
     winter: 'Inverno foi feito para panela grande. Couve, nabo e pinhão. O resto é companhia.',
-    rain: 'Ouça a chuva no telhado, {querida|querido|meu bem}. É a única visita que faz barulho e não quer nada em troca.',
+    rain: 'Ouça a chuva no telhado, meu bem. É a única visita que faz barulho e não quer nada em troca.',
     snow: 'Coloquei mais lenha na lareira. Quando neva, a porta fica encostada: ninguém precisa bater.',
   }),
   [NpcId.TICO]: talk({

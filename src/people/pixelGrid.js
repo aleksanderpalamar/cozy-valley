@@ -16,6 +16,9 @@ export const dye = ({ x, y, rows }, inks) =>
 export const shorten = ({ x, y, rows }, height) =>
   part(x, y + height, [...rows.slice(0, rows.length - 1 - height), rows.at(-1)]);
 
+export const trimAbove = ({ x, y, rows }, line) =>
+  part(x, Math.max(y, line), rows.slice(Math.max(line - y, 0)));
+
 const createCells = (width, height) => Array(width * height).fill(null);
 
 export const compose = ({ width, height }, parts) => {

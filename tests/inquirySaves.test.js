@@ -15,6 +15,7 @@ import { findSaveIssues, isValidSaveData } from '../src/saves/saveSchema.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
 import { finishCase, gatherEvidence } from './support/inquiryScenario.js';
 import { createAdvancedState, createMemoryDatabase } from './support/saveFixtures.js';
+import { withOldCharacter } from './support/oldCharacter.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const { WIND, RIVER } = CaseId;
@@ -30,7 +31,7 @@ const sleuth = (endingId = 'board') => {
 test('uma partida da versão 20 ganha diário e investigações vazios e mantém todo o resto', () => {
   const { inquiry: _inquiry, journal: _journal, ...old } = captureSaveData(createAdvancedState());
   const codec = createSaveCodec({ version: 20, migrations: {}, findIssues: () => [] });
-  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: old, revision: 4, savedAt: 7 })));
+  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: withOldCharacter(old, 20), revision: 4, savedAt: 7 })));
   assert.equal(ok, true);
   assert.equal(save.version, SAVE_VERSION);
   const { inquiry, journal, ...kept } = save.data;

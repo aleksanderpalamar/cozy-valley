@@ -60,6 +60,6 @@ export const BENTO_SCENES = Object.freeze([
         'São. Uma sorte. Claro. Vou… guardar a lista. Mais alguma coisa? Um nabo?',
       ),
     },
-    forgiveness: 'Fiquei remoendo, confesso. Depois pensei: {freguesa|freguês|freguesia} não volta para pedir desculpas. {Amiga|Amigo|Amizade} volta. Já passei você para a outra lista.',
+    forgiveness: 'Fiquei remoendo, confesso. Depois pensei: freguesia não volta para pedir desculpas. Amizade volta. Já passei você para a outra lista.',
   }),
 ]);

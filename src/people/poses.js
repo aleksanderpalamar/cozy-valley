@@ -81,13 +81,15 @@ export const facingSide = (draw) => (person, facing, ...details) =>
     ? mirror(draw(person, Direction.RIGHT, ...details))
     : draw(person, facing, ...details);
 
-const wear = (grid, { hat }, step) =>
-  hat === null ? grid : overlay(grid, compose(grid, [move(hat, 0, liftOf(step))]));
+const wear = (grid, { hat }, facing, step) =>
+  hat === null
+    ? grid
+    : overlay(grid, outline(compose(grid, shift(hat[facing], liftOf(step))), INK));
 
 export const standFacing = (person, facing, step, isBlinking) => {
   const parts = shift(VIEWS[facing](person, step, isBlinking), person.baseline);
   const figure = outline(compose(PERSON_FRAME, parts), INK);
-  return wear(figure, person, step);
+  return wear(figure, person, facing, step);
 };
 
 export const drawStanding = facingSide(standFacing);

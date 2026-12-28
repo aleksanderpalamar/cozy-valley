@@ -11,9 +11,12 @@ const HUMAN_LOOK = Object.freeze({
   skin: 'tan',
   hairStyle: 'braids',
   hairColor: 'black',
+  facialHair: 'none',
+  facialHairColor: 'black',
   outfit: 'plum',
-  scarf: 'sea',
   headwear: 'none',
+  neckwear: 'scarf',
+  accessoryColor: 'sea',
 });
 const FOX_FURS = Object.freeze(['orange', 'red', 'honey', 'cocoa', 'rose', 'snow', 'silver', 'night']);
 
@@ -36,9 +39,7 @@ test('um save da versão 11 vira gente sem perder nome, roupa nem progresso', ()
     ...structuredClone(data),
     protagonist: {
       name: 'Raposa do Vale',
-      physique: 'type-a',
-      gender: 'undisclosed',
-      pronouns: { kind: 'undisclosed' },
+      physique: 'feminine',
       look: HUMAN_LOOK,
     },
   });

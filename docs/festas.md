@@ -42,7 +42,7 @@ As peças se distinguem por forma e nome, e não só pela cor. Tudo funciona com
 
 Na festa de inverno, a roda gira em volta do fogo. Dá para entrar na roda, dançar no próprio canto, convidar alguém, aceitar um convite ou só olhar. Não há comando no ritmo: a dança acontece, e a pessoa fica o quanto quiser. Quem usa **Efeitos reduzidos** vê a mesma roda, bem mais calma, e a cena não depende de ouvir a música.
 
-O convite pode ser recusado pelos dois lados, com carinho e sem consequência. Nenhum par depende de aparência, identidade ou pronomes: só de quem está por perto e do quanto se conhecem. A tela não se fecha sozinha, e a festa segue até as luzes, com um lugar para ficar em silêncio.
+O convite pode ser recusado pelos dois lados, com carinho e sem consequência. Nenhum par depende de aparência: só de quem está por perto e do quanto se conhecem. A tela não se fecha sozinha, e a festa segue até as luzes, com um lugar para ficar em silêncio.
 
 ## O que entra e sai da mochila
 

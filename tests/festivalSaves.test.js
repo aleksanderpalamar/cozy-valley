@@ -13,6 +13,7 @@ import { SAVE_VERSION } from '../src/saves/saveMigrations.js';
 import { findSaveIssues, isValidSaveData } from '../src/saves/saveSchema.js';
 import { festivalDay } from './support/festivalScenario.js';
 import { createAdvancedState } from './support/saveFixtures.js';
+import { withOldCharacter } from './support/oldCharacter.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const { bouquet, lanterns } = GAMES;
@@ -29,7 +30,7 @@ const partying = () => {
 test('uma partida da versão 23 ganha festas vazias e mantém todo o resto', () => {
   const { festivals: _festivals, ...old } = captureSaveData(createAdvancedState());
   const codec = createSaveCodec({ version: 23, migrations: {}, findIssues: () => [] });
-  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: old, revision: 4, savedAt: 7 })));
+  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: withOldCharacter(old, 23), revision: 4, savedAt: 7 })));
   assert.equal(ok, true);
   assert.equal(save.version, SAVE_VERSION);
   assert.deepEqual(save.data, { ...copy(old), festivals: { editions: {}, draft: null } });

@@ -16,7 +16,7 @@ export const STORY_KNOWLEDGE = Object.freeze({
     [FactId.HOUR_LEDGERS]: knows(WITNESS, 'Conheço os cadernos. Uma vez procurei a página de um domingo em que ele quase veio almoçar. Estava lá: “12h, capinar, rendeu 10”. Chorei em cima do 10.'),
     [FactId.THREE_SEATS]: knows(WITNESS, 'O barco! Eu tinha até costurado um chapéu. A gente falava tanto da viagem que hoje eu me lembro dela. Tinha golfinhos. Olhe que coisa: nunca fomos, e eu me lembro dos golfinhos.'),
     [FactId.THIRD_PLATE]: knows(WITNESS, 'Todo dia eu ponho a mesa e conto três pratos sem querer. Antes eu guardava um. Agora chamo alguém que esteja passando.'),
-    [FactId.LAST_WALK]: knows(BELIEVES, 'Dizem que ele estava contente. Eu acredito. Mas eu vi aquele homem cansado e não me deixam ter visto. As duas coisas estavam ali, {querida|querido|meu bem}, sentadas à mesa.'),
+    [FactId.LAST_WALK]: knows(BELIEVES, 'Dizem que ele estava contente. Eu acredito. Mas eu vi aquele homem cansado e não me deixam ter visto. As duas coisas estavam ali, meu bem, sentadas à mesa.'),
     [FactId.LAST_SUPPER]: knows(BELIEVES, '“Sete lanternas desceram o morro, uma para cada panela.” Então a música era a sobra da festa! Minha avó cantava um jantar inteiro, e eu dormia no meio.'),
     [FactId.FARM_ROOTS]: knows(WITNESS, 'A avó dele! Lembro de uma senhora na varanda, ao fim da tarde, com as mãos paradas no colo. A gente passava correndo e gritava boa-tarde. Ela sempre respondia, um pouquinho depois.'),
     [FactId.THREE_AGREEMENTS]: knows(WITNESS, 'Minha avó batia na mesa com a colher, três vezes: escute, peça licença, fique. O primeiro eu aprendi. O segundo, mais ou menos. O terceiro é o mais difícil quando a panela chama.'),
