@@ -256,7 +256,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 - O **machado** derruba árvores e tocos; a **picareta** quebra pedras e minério.
 - Na fazenda, árvores, pedras e arbustos retirados não voltam, e o lugar deles vira terra cultivável. As cercas da horta inicial devolvem a tábua inteira, para você montar outra horta onde quiser. Fora da fazenda, só dá para coletar no bosque da estrada e na gruta. No bosque e na entrada da gruta, tudo volta depois de algumas horas do vale; nos níveis de baixo, depois de um ou mais dias.
 - Os cantinhos do bosque e da vila dão uma coisa em cada estação: flor-de-mel, mirtilo-do-vale, cogumelo-dourado e pinhão.
-- Receitas ficam em **Mochila → Fabricar**. Faltando material, espaço ou fôlego para carregar, nada é consumido.
+- Receitas de ferramentas e materiais ficam em **Mochila → Fabricar**; as de comida, no [fogão de casa](#cozinha). Faltando material, espaço ou fôlego para carregar, nada é consumido.
 
 ### Água do regador
 
@@ -343,6 +343,17 @@ Em **E o seu dia?**, o morador conta o que está fazendo naquela hora.
 Em **Conversar**, cada morador fala dos vizinhos que conhece e dos assuntos que você já descobriu, com a própria opinião.
 
 O balão `!` indica missão nova e o `✔`, entrega pronta. No diário (**J**), a aba **Missões** separa as que estão em andamento das concluídas, com o pedido, o que falta e a recompensa. Ao concluir uma, um aviso aparece por 4 segundos embaixo do relógio.
+
+## Cozinha
+
+Use **E** no fogão da sua casa para cozinhar.
+
+- Você começa com nove receitas simples, como peixe assado, ovo cozido e sopa. **Cozinhar ensina a cozinhar**: com 3, 8 e 15 pratos preparados, você sobe de nível e aprende outras, até a abóbora recheada.
+- Cada receita mostra o que rende, o que recupera e o que falta. “Qualquer peixe” usa primeiro o de menor valor.
+- Peixe, ovo, abóbora, cogumelo e pinhão pedem preparo. Dá para comer sem cozinhar, mas o jogo avisa antes e só come se você usar de novo. Eles alimentam menos e, em metade das vezes, fazem mal: você perde 20 de energia e 15 de hidratação. O mal-estar nunca leva nenhuma das duas abaixo de 10.
+- Frutas, verduras, nabo e rabanete podem ser comidos na hora.
+
+Receitas, níveis e valores: [docs/cozinha.md](docs/cozinha.md).
 
 ## Cantina
 

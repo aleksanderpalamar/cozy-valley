@@ -1,8 +1,8 @@
-import { addDining, addFestivals, addLighthouse } from './placeMigrations.js';
+import { addCooking, addDining, addFestivals, addLighthouse } from './placeMigrations.js';
 import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
 
-export const SAVE_VERSION = 25;
+export const SAVE_VERSION = 26;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -196,4 +196,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   22: openNewPlaces,
   23: addFestivals,
   24: addLighthouse,
+  25: addCooking,
 });

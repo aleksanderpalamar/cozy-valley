@@ -15,10 +15,7 @@ export const describeIngredients = ({ inventory }, ingredients) =>
 export const hasIngredients = (state, ingredients) =>
   describeIngredients(state, ingredients).every(({ owned, required }) => owned >= required);
 
-export const craft = (state, recipeId) => {
-  if (!Object.hasOwn(RECIPES, recipeId)) return failure(FailureReason.UNKNOWN_RECIPE);
-
-  const { ingredients, product } = RECIPES[recipeId];
+export const makeProduct = (state, { ingredients, product }) => {
   if (isAlreadyOwned(state.inventory, product.itemId)) return failure(FailureReason.ALREADY_OWNED);
   if (!hasIngredients(state, ingredients)) return failure(FailureReason.MISSING_INGREDIENTS);
 
@@ -28,5 +25,10 @@ export const craft = (state, recipeId) => {
   if (!addition.ok) return addition;
   return { ok: true, product, state: { ...state, ...issueTools(addition.inventory, state.lastToolId) } };
 };
+
+export const craft = (state, recipeId) =>
+  Object.hasOwn(RECIPES, recipeId)
+    ? makeProduct(state, RECIPES[recipeId])
+    : failure(FailureReason.UNKNOWN_RECIPE);
 
 export const canMake = (state, recipeId) => craft(state, recipeId).ok;

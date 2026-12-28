@@ -12,11 +12,13 @@ export const FixtureId = Object.freeze({
   TROUGH: 'trough',
   NEST: 'nest',
   BED: 'bed',
+  STOVE: 'stove',
 });
 
 const fixture = (fixtureId, width, label) => Object.freeze({ fixtureId, width, label });
 
 const BED = Object.freeze({ ...fixture(FixtureId.BED, 2, 'Dormir'), height: 3 });
+const STOVE = Object.freeze({ ...fixture(FixtureId.STOVE, 2, 'Cozinhar'), height: 1 });
 const CHEST = Object.freeze({ ...fixture(FixtureId.CHEST, 1, 'Abrir o baú'), height: 1 });
 const CHEST_REGIONS = Object.freeze([RegionId.HOME, RegionId.SHED]);
 
@@ -52,7 +54,9 @@ const findFurniture = (map) =>
 export const findFixtures = (map, regionId) => [
   ...findFurniture(map),
   ...(CHEST_REGIONS.includes(regionId) ? findWide(map, Prop.CHEST, CHEST) : []),
-  ...(regionId === RegionId.HOME ? findWide(map, Prop.BED, BED) : []),
+  ...(regionId === RegionId.HOME
+    ? [...findWide(map, Prop.BED, BED), ...findWide(map, Prop.STOVE, STOVE)]
+    : []),
 ];
 
 const isEmpty = ({ storage }) => storage.every((slot) => slot === null);

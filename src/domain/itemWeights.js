@@ -78,4 +78,9 @@ export const ITEM_WEIGHTS = Object.freeze({
   [ItemId.AMETHYST_PENDANT]: 150,
   [ItemId.TOURMALINE_BROOCH]: 200,
   [ItemId.GOLD_FILIGREE]: 150,
+  [ItemId.GRILLED_FISH]: 300,
+  [ItemId.BOILED_EGG]: 60,
+  [ItemId.SAUTEED_MUSHROOMS]: 100,
+  [ItemId.BOILED_PINE_NUTS]: 120,
+  [ItemId.ROASTED_PUMPKIN]: 700,
 });

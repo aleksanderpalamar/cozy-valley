@@ -76,4 +76,9 @@ export const ItemId = Object.freeze({
   AMETHYST_PENDANT: 'amethyst-pendant',
   TOURMALINE_BROOCH: 'tourmaline-brooch',
   GOLD_FILIGREE: 'gold-filigree',
+  GRILLED_FISH: 'grilled-fish',
+  BOILED_EGG: 'boiled-egg',
+  SAUTEED_MUSHROOMS: 'sauteed-mushrooms',
+  BOILED_PINE_NUTS: 'boiled-pine-nuts',
+  ROASTED_PUMPKIN: 'roasted-pumpkin',
 });

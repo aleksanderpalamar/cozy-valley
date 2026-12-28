@@ -9,7 +9,8 @@ const describeCount = ({ itemId, owned, required }) => {
 
 const createIngredient = (ingredient) => {
   const { itemId, owned, required } = ingredient;
-  const { name, icon } = ITEM_CATALOG[itemId];
+  const { icon } = ITEM_CATALOG[itemId];
+  const name = ingredient.name ?? ITEM_CATALOG[itemId].name;
   const chip = createElement('span', 'ingredient');
   chip.dataset.enough = String(owned >= required);
   chip.title = `${name}: ${owned} de ${required}`;

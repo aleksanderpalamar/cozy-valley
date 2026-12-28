@@ -20,6 +20,7 @@ import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { areBonds } from './bondsSchema.js';
 import { areSeasonsCoherent, isCalendar, isClimate } from './climateSchema.js';
 import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
+import { isCooking } from './cookingSchema.js';
 import { isDining } from './diningSchema.js';
 import { areFestivals } from './festivalSchema.js';
 import { isFolklore, isFolkloreCoherent } from './folkloreSchema.js';
@@ -129,6 +130,7 @@ const SECTION_CHECKS = Object.freeze({
   inquiry: ({ inquiry }) => isInquiry(inquiry),
   journal: ({ journal }) => isJournal(journal),
   dining: ({ dining }) => isDining(dining),
+  cooking: ({ cooking }) => isCooking(cooking),
   festivals: ({ festivals }) => areFestivals(festivals),
   lighthouse: ({ lighthouse }) => isLighthouse(lighthouse),
   wilds: ({ wilds }) => areWilds(wilds),

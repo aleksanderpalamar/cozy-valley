@@ -5,7 +5,7 @@
 | Parte | Onde | Responsabilidade |
 |---|---|---|
 | Regras | `src/domain/dining` | Cardápio, horários, preços, pedido, lugares à mesa, sem textos nem tela |
-| Valores | `src/domain/foods.js`, `itemWeights.js` | Efeito e peso, os mesmos na cantina, na mochila e na cozinha |
+| Valores | `src/domain/foods.js`, `itemWeights.js` | Efeito e peso, os mesmos na cantina, na mochila e no [fogão](cozinha.md) |
 | Falas | `src/domain/lore/tableLines.js` | Recepção e cenas da mesa, por hora, estação, prato e companhia |
 | Páginas | `src/dining/diningSession.js` | Transforma escolhas em regras e entrega uma visão pronta |
 | Refeição | `src/dining/mealSession.js`, `mealView.js` | Tempo da refeição e o que aparece na sala |
