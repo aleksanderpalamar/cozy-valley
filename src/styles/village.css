@@ -3,8 +3,7 @@
 }
 
 #panel,
-#quests,
-#wallet {
+#quests {
   border: 3px solid #83543f;
   box-shadow:
     0 0 0 3px #3a2a3d,
@@ -164,14 +163,6 @@
 
 .quest[data-ready='true'] .quest-goal::before {
   content: '✔ ';
-}
-
-#wallet {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
-  padding: 10px 16px;
 }
 
 #prompt {

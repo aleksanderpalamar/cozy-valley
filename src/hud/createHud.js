@@ -4,6 +4,7 @@ import { createCaveSign } from './caveSign.js';
 import { createClockView } from './clock.js';
 import { createFestivalOpening } from './festivalOpening.js';
 import { createHotbar } from './hotbar.js';
+import { drawHudIcons } from './hudIcons.js';
 import { createJournal } from './journal.js';
 import { createNeedMeters } from './needMeters.js';
 import { createPanel } from './panel.js';
@@ -21,6 +22,7 @@ export const createHud = (root, textSize) => {
   root.body.style.setProperty('--clock', `url("${ASSETS_PATH}/clock.png")`);
   root.body.style.setProperty('--seasons', `url("${ASSETS_PATH}/seasons.png")`);
   root.body.style.setProperty('--needs', `url("${ASSETS_PATH}/needs.png")`);
+  drawHudIcons(root);
 
   return {
     showResting(isResting) {
