@@ -14,7 +14,7 @@ const describeSun = (state) => {
   }
   const { minutes } = state.clock;
   if (minutes < GOLDEN_HOUR) {
-    return 'O sol ainda está alto, e a água, cheia de moedas que ninguém junta. As ondas chegam, contam alguma coisa para a areia e voltam para buscar o resto.';
+    return 'O sol ainda está alto, e a água brilha como se estivesse cheia de moedas. As ondas chegam, contam alguma coisa para a areia e voltam para buscar o resto.';
   }
   if (minutes < AFTER_SUNSET) {
     return 'O sol encosta na água e, em vez de apagar, se espalha. Por um tempo ninguém fala. Depois alguém ri, sem motivo nenhum, e os outros entendem.';
@@ -25,7 +25,7 @@ const describeSun = (state) => {
 const describeLights = ({ clock }) =>
   clock.minutes < AFTER_SUNSET
     ? 'O chão está frio, a almofada, não. As lanternas balançam no mesmo vento, cada uma no seu tempo. Você não precisa fazer nada com isso.'
-    : 'A música vai baixando sem avisar. Uma lanterna apaga, e alguém a acende de novo com a chama da vizinha. A segunda não ficou menor. Você repara nisso e fica mais um pouco.';
+    : 'A música vai baixando sem avisar. Uma lanterna apaga, e alguém a acende de novo com a chama da vizinha. A chama que ajudou não ficou menor. Você repara nisso e fica mais um pouco.';
 
 const TEXTS = Object.freeze({
   [ActivityId.SUNSET]: Object.freeze({

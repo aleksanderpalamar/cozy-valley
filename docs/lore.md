@@ -74,7 +74,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 - **As caminhadas do avô**: Seu avô saía da fazenda na lua nova e voltava com as botas cobertas de pó cinza.
 - **A carta do avô**: Seu avô achou o badalo e o deixou na gruta, para você. “Não foi medo. Foi cuidado.”
 - **A luz da mata**: O que pisca na mata é um marco de pedra morno, no começo da trilha das ruínas.
-- **O farol que acende só**: Em algumas noites, o farol da praia se acende sem óleo e sem ninguém.
+- **O farol que acende sozinho**: Em algumas noites, o farol da praia se acende sem óleo e sem ninguém.
 - **A luz da Maré Mansa**: O farol voltou a acender: escada, engrenagens, lente e óleo. O cristal azul ficou, ao lado da lamparina.
 - **A nascente do orvalho**: A água que nasce na gruta corre por baixo da terra até a sua fazenda.
 - **A parede dos nomes**: Na gruta há uma lista de nomes. Ao lado de cada um, uma lanterna riscada com calma.
@@ -130,7 +130,7 @@ Histórias:
 - **Duvida:** A Noite sem Lume.
 - **Acredita ou ouviu contar:** A pedra da fonte; A nascente do orvalho; Os nichos do “um dia”; Os três combinados; O quarto combinado.
 - **Viu ou viveu:** A voz do sino; O livro das horas; O Ano Seco.
-- **Não sabe:** Os lumeiros; O sino mudo; A estátua da lanterna; As caminhadas do avô; A carta do avô; A luz da mata; O farol que acende só; A parede dos nomes; A carta da garrafa; A viagem de três; O terceiro prato; A última caminhada; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho; A outra margem.
+- **Não sabe:** Os lumeiros; O sino mudo; A estátua da lanterna; As caminhadas do avô; A carta do avô; A luz da mata; O farol que acende sozinho; A parede dos nomes; A carta da garrafa; A viagem de três; O terceiro prato; A última caminhada; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho; A outra margem.
 
 ### Dona Amora
 
@@ -151,7 +151,7 @@ Histórias:
 
 - **Viu ou viveu:** As caminhadas do avô; A voz do sino; O livro das horas; A viagem de três; O terceiro prato; A primeira casa do orvalho; Os três combinados; O quarto combinado.
 - **Acredita ou ouviu contar:** Os lumeiros; A estátua da lanterna; A carta do avô; A última caminhada; O jantar das lanternas.
-- **Não sabe:** A Noite sem Lume; O sino mudo; A pedra da fonte; A luz da mata; O farol que acende só; A nascente do orvalho; A parede dos nomes; A carta da garrafa; O Ano Seco; Os nichos do “um dia”; Vésper, a sineira; A outra margem.
+- **Não sabe:** A Noite sem Lume; O sino mudo; A pedra da fonte; A luz da mata; O farol que acende sozinho; A nascente do orvalho; A parede dos nomes; A carta da garrafa; O Ano Seco; Os nichos do “um dia”; Vésper, a sineira; A outra margem.
 
 ### Tico
 
@@ -171,7 +171,7 @@ Histórias:
 
 - **Viu ou viveu:** A luz da mata; A carta da garrafa; A voz do sino.
 - **Acredita ou ouviu contar:** A Noite sem Lume; A parede dos nomes; O terceiro prato; A outra margem; Vésper, a sineira; Os três combinados.
-- **Não sabe:** Os lumeiros; O sino mudo; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A carta do avô; O farol que acende só; A nascente do orvalho; O livro das horas; O Ano Seco; A viagem de três; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; A primeira casa do orvalho; O quarto combinado.
+- **Não sabe:** Os lumeiros; O sino mudo; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A carta do avô; O farol que acende sozinho; A nascente do orvalho; O livro das horas; O Ano Seco; A viagem de três; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; A primeira casa do orvalho; O quarto combinado.
 
 ### Celina
 
@@ -191,7 +191,7 @@ Histórias:
 - **Entregar o prato do Nilo** (recado): O prato do Nilo e uma lista da Celina contaram juntos o que nenhum dos dois sabia.
 
 - **Acredita ou ouviu contar:** Os lumeiros; A Noite sem Lume; A pedra da fonte; A luz da Maré Mansa; A parede dos nomes; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho.
-- **Duvida:** O farol que acende só; Os nichos do “um dia”; Os três combinados.
+- **Duvida:** O farol que acende sozinho; Os nichos do “um dia”; Os três combinados.
 - **Não sabe:** O sino mudo; A estátua da lanterna; As caminhadas do avô; A carta do avô; A luz da mata; A nascente do orvalho; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; A viagem de três; O terceiro prato; A última caminhada; A outra margem; O quarto combinado.
 
 ### Jasmim
@@ -211,7 +211,7 @@ Histórias:
 - **Que cor era?**: Você contou a cor da tarde, e a Jasmim resolveu ver uma sem levar as tintas.
 
 - **Acredita ou ouviu contar:** A nascente do orvalho; A primeira casa do orvalho; A viagem de três; Os três combinados.
-- **Viu ou viveu:** A estátua da lanterna; O farol que acende só; As caminhadas do avô.
+- **Viu ou viveu:** A estátua da lanterna; O farol que acende sozinho; As caminhadas do avô.
 - **Não sabe:** Os lumeiros; A Noite sem Lume; O sino mudo; A pedra da fonte; A carta do avô; A luz da mata; A parede dos nomes; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; O terceiro prato; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A outra margem; O quarto combinado.
 
 ### Nilo
@@ -232,7 +232,7 @@ Histórias:
 
 - **Viu ou viveu:** O sino mudo; As caminhadas do avô; Os nichos do “um dia”; O jantar das lanternas; A última caminhada.
 - **Acredita ou ouviu contar:** A Noite sem Lume; Os lumeiros; A pedra da fonte; Vésper, a sineira; Os três combinados; O quarto combinado.
-- **Não sabe:** A estátua da lanterna; A carta do avô; A luz da mata; O farol que acende só; A nascente do orvalho; A parede dos nomes; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; A viagem de três; O terceiro prato; A primeira casa do orvalho; A outra margem.
+- **Não sabe:** A estátua da lanterna; A carta do avô; A luz da mata; O farol que acende sozinho; A nascente do orvalho; A parede dos nomes; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; A viagem de três; O terceiro prato; A primeira casa do orvalho; A outra margem.
 
 ### Cora
 
@@ -252,7 +252,7 @@ Histórias:
 - **Outra luz**: O farol acendeu sem ser obrigação, e Cora viu a luz de baixo pela primeira vez.
 - **Entregar o convite da Amora** (recado): Cora devolvia a vasilha da sopa com uma concha dentro. A concha era um convite.
 
-- **Viu ou viveu:** O farol que acende só; A luz da Maré Mansa; As caminhadas do avô; O Ano Seco; A viagem de três; A última caminhada.
+- **Viu ou viveu:** O farol que acende sozinho; A luz da Maré Mansa; As caminhadas do avô; O Ano Seco; A viagem de três; A última caminhada.
 - **Acredita ou ouviu contar:** A Noite sem Lume; A carta da garrafa; O terceiro prato; A outra margem; Os três combinados; O quarto combinado.
 - **Não sabe:** Os lumeiros; O sino mudo; A pedra da fonte; A estátua da lanterna; A carta do avô; A luz da mata; A nascente do orvalho; A parede dos nomes; A voz do sino; O livro das horas; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho.
 
@@ -272,7 +272,7 @@ Histórias:
 - **O caranguejo que dançou**: Pingo perdeu a dança de um caranguejo porque estava contando conchas.
 - **Um mar pequeno**: Breu ouviu um mar inteiro numa concha, e Pingo aprendeu a escutar parado.
 
-- **Viu ou viveu:** O farol que acende só; A luz da Maré Mansa; A carta da garrafa; A voz do sino.
+- **Viu ou viveu:** O farol que acende sozinho; A luz da Maré Mansa; A carta da garrafa; A voz do sino.
 - **Acredita ou ouviu contar:** A luz da mata; A viagem de três; A outra margem; Os três combinados.
 - **Não sabe:** Os lumeiros; A Noite sem Lume; O sino mudo; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A carta do avô; A nascente do orvalho; A parede dos nomes; O livro das horas; O Ano Seco; O terceiro prato; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho; O quarto combinado.
 
@@ -295,7 +295,7 @@ Histórias:
 
 - **Viu ou viveu:** A nascente do orvalho; A luz da Maré Mansa; A parede dos nomes; A carta do avô; A voz do sino; O Ano Seco; Vésper, a sineira; A última caminhada.
 - **Acredita ou ouviu contar:** A Noite sem Lume; O sino mudo; Os nichos do “um dia”; Os três combinados; O quarto combinado.
-- **Não sabe:** Os lumeiros; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A luz da mata; O farol que acende só; A carta da garrafa; O livro das horas; A viagem de três; O terceiro prato; O jantar das lanternas; A primeira casa do orvalho; A outra margem.
+- **Não sabe:** Os lumeiros; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A luz da mata; O farol que acende sozinho; A carta da garrafa; O livro das horas; A viagem de três; O terceiro prato; O jantar das lanternas; A primeira casa do orvalho; A outra margem.
 
 ## Relações
 

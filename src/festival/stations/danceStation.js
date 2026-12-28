@@ -11,7 +11,7 @@ const nameOf = (npcId) => NPCS[npcId].name;
 
 const WAYS = Object.freeze({
   [CIRCLE]: () =>
-    'Quatro passos para um lado, um respiro, todo mundo para o meio, e palmas. Se você se perder, a pessoa do lado leva. Não é preciso ouvir a música nem acertar nada: a roda anda sozinha.',
+    'Quatro passos para um lado, um respiro, todo mundo para o meio, e palmas. Se você se perder, a pessoa do lado ajuda. Não é preciso ouvir a música nem acertar nada: a roda anda sozinha.',
   [ALONE]: () =>
     'Você dança no seu canto, do seu jeito, e a roda passa por perto como quem cumprimenta. Aqui o passo certo é o que o corpo quiser.',
   [PAIR]: (partner) =>
@@ -32,7 +32,7 @@ export const createDanceStation = (tools) => {
 
   const describeWelcome = (host) => {
     const scene = 'A roda gira devagar em volta do fogo, ao som de uma sanfona antiga que alguém consertou com linha.';
-    if (hasJoined(state(), ActivityId.DANCE)) return `${scene} O seu lugar ainda está aberto.`;
+    if (hasJoined(state(), ActivityId.DANCE)) return `${scene} O seu lugar continua guardado.`;
     if (host === null) return `${scene} Dá para entrar em qualquer ponto, e sair também.`;
     return `${scene}\n\n${nameOf(host)} chega perto e oferece a mão, sem puxar: “Quer dançar? Se não quiser, a gente conversa do mesmo jeito.”`;
   };

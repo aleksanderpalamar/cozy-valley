@@ -107,7 +107,7 @@ export const WILDS_POINTS = Object.freeze({
     at(RegionId.BEACH, Prop.SIGN, 44, 16),
     [
       {
-        text: 'Um bilhete na placa: “O óleo acabou faz anos. Se ele acender hoje, não fui eu. — Cora”. Lá em cima, um cristal azul no lugar da lâmpada.',
+        text: 'Um bilhete na placa: “O óleo acabou há anos. Se ele acender hoje, não fui eu. — Cora”. Lá em cima, um cristal azul no lugar da lâmpada.',
       },
       {
         when: afterBell,

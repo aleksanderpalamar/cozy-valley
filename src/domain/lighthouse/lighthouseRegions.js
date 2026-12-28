@@ -27,7 +27,7 @@ export const LIGHTHOUSE_REGIONS = Object.freeze({
     'Sala da lanterna',
     LANTERN_ROOM_ROWS,
     { [Prop.FLOOR_HATCH]: RegionId.LIGHTHOUSE_WORKS },
-    'Sala da lanterna: vidro por todo lado, e o mar inteiro do outro lado do vidro.',
+    'Sala da lanterna: vidro por todo lado, e o mar inteiro lá fora.',
     InteriorTheme.LANTERN_ROOM,
   ),
 });

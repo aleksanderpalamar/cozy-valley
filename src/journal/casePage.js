@@ -18,7 +18,7 @@ const describePuzzle = (state, puzzleId) => {
   const status = resolvePuzzleStatus(state, puzzleId);
   if (status === PuzzleStatus.WAITING) {
     return {
-      ...option('Uma pergunta que ainda não tem forma', JournalAction.LEAD, {
+      ...option('Uma pergunta que você ainda vai descobrir', JournalAction.LEAD, {
         section: QUESTIONS,
         detail: `${family} · faltam pistas`,
       }),

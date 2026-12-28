@@ -29,7 +29,7 @@ export const LIGHTHOUSE_POINTS = Object.freeze({
   ]),
   [PointId.LIGHTHOUSE_PORTRAIT]: point('Retrato antigo', at(LIGHTHOUSE, Prop.PORTRAIT, 17, 8), [
     seen('Uma moça de trança, em cima de uma escada nova, com uma lata de óleo na mão. Ela olha para o lado, para alguém que não coube na foto.'),
-    seen('Cora de trança escura, com uma lata de óleo na mão. Agora você sabe quem não coube na foto: tinha mais dois, e um barco.', { facts: [FactId.THREE_SEATS] }),
+    seen('Cora de trança escura, com uma lata de óleo na mão. Agora você sabe quem não coube na foto: havia mais duas pessoas, e um barco.', { facts: [FactId.THREE_SEATS] }),
   ]),
   [PointId.LIGHTHOUSE_GEARS]: point(
     'Engrenagens do farol',
@@ -55,7 +55,7 @@ export const LIGHTHOUSE_POINTS = Object.freeze({
     'Tanque de óleo',
     at(LANTERN_ROOM, Prop.OIL_TANK, 23, 12, 2),
     [
-      seen('Seco faz anos. Na tampa, uma receita riscada a prego: “sardinha-maré, que já vem brilhando, e fibra trançada para o pavio”.'),
+      seen('Está seco há anos. Na tampa, uma receita riscada a prego: “sardinha-maré, que já vem brilhando, e fibra trançada para o pavio”.'),
       seen('O óleo brilha baixinho atrás do vidro. Dá para muitas noites, e para algumas de folga também.', once(RepairId.LAMP)),
     ],
     { repairId: RepairId.LAMP },
@@ -63,7 +63,7 @@ export const LIGHTHOUSE_POINTS = Object.freeze({
   [PointId.LIGHTHOUSE_WINDOW]: restingPlace('Almofada da janela', at(LANTERN_ROOM, Prop.WINDOW_SEAT, 13, 10, 2), [
     seen('A almofada é funda de um lado só. Daqui o mar parece parado, e a praia é um risco fino que dá para cobrir com o dedo.'),
     seen('O sol sai da água sem espirrar uma gota. A primeira gaivota finge que foi ela quem avisou.', { periods: [DAWN] }),
-    seen('O mar fica cor de pêssego, depois cor de ameixa. Lá embaixo, duas pegadas de tamanhos diferentes seguem pela areia.', { periods: [DUSK] }),
+    seen('O mar fica cor de pêssego, depois cor de ameixa. Lá embaixo, pegadas de dois tamanhos seguem lado a lado pela areia.', { periods: [DUSK] }),
     seen('Escuro em cima, escuro embaixo, e no meio uma linha que só dá para ver se você não procurar.', { periods: [NIGHT, LATE_NIGHT] }),
     seen('A chuva desce pelo vidro em caminhos tortos. Cada gota escolhe o seu, e todas chegam.', { weathers: [Weather.RAIN] }),
     seen('A luz sai, passa pelas ondas e volta. Entre uma volta e outra, o escuro também é bonito.', { ...lit, periods: [NIGHT, LATE_NIGHT] }),

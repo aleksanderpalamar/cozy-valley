@@ -34,7 +34,7 @@ export const createVisualEffects = (openStorage, { prefersCalm = false } = {}) =
 
 export const describeEffects = (currentMode, closeChoice) => ({
   title: 'Efeitos visuais',
-  text: 'Nos reduzidos, chuva, neve e neblina ficam leves, sem folhas nem sombras de nuvem. O clima e a fazenda são os mesmos.',
+  text: 'Com os efeitos reduzidos, chuva, neve e neblina ficam leves, sem folhas nem sombras de nuvem. O clima e a fazenda são os mesmos.',
   options: [
     ...Object.entries(MODE_LABELS).map(([mode, label]) => ({
       choice: mode,

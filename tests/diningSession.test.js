@@ -124,7 +124,7 @@ test('sem moedas ou sem espaço, a opção explica e insistir não muda nada', (
   assert.equal(view().isError, true);
   pick(/Voltar/);
   pick(/Sopa/);
-  assert.match(find(/viagem/).detail, /cheio/);
+  assert.match(find(/viagem/).detail, /mochila está cheia/);
   const before = economyOf(store.state);
   pick(/viagem/);
   assert.deepEqual(economyOf(store.state), before);

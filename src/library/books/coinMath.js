@@ -81,7 +81,7 @@ export const COIN_MATH_BOOK = bookText({
         {
           scene: SceneId.HENS,
           question: question(
-            `O comedouro aguenta ${countOf(ItemId.FEED, coop.troughSize)}. Quantos rabanetes enchem ele?`,
+            `O comedouro aguenta ${countOf(ItemId.FEED, coop.troughSize)}. Quantos rabanetes são precisos para encher tudo?`,
             [radishesForTrough, feed, coop.troughSize],
             radishesForTrough,
             `${coop.troughSize} ÷ ${feed} = ${radishesForTrough}. Confira pelo outro lado: ${radishesForTrough} × ${feed} = ${coop.troughSize}.`,
@@ -97,7 +97,7 @@ export const COIN_MATH_BOOK = bookText({
       ),
       page(
         `Você plantou e regou um rabanete às ${formatTime(atTime(PLANTING_HOUR))}. Ele pede ${radishHours} horas de terra molhada.\n\n${PLANTING_HOUR} + ${radishHours} = ${PLANTING_HOUR + radishHours}\n\nVolte perto das ${formatTime(atTime(PLANTING_HOUR + radishHours))}, com a cesta.`,
-        { scene: SceneId.GROWTH, valley: 'Isso vale na época certa. O tempo do dia pode apressar ou atrasar um pouco.' },
+        { scene: SceneId.GROWTH, valley: 'Isso vale na época certa. O clima do dia pode apressar ou atrasar um pouco.' },
       ),
       page(
         `Uma rega molha a terra por ${wetHours} horas.`,

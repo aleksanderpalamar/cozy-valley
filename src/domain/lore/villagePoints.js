@@ -61,7 +61,7 @@ export const VILLAGE_POINTS = Object.freeze({
   ),
   [PointId.VILLAGE_BOARD]: Object.freeze({
     ...point('Quadro do tempo', at(RegionId.VILLAGE, Prop.NOTICE_BOARD, 43, 20, 2), [
-      { text: 'O Nilo atualiza o tempo todas as manhãs. A Celina corrige a letra dele à tarde.' },
+      { text: 'O Nilo atualiza o quadro todas as manhãs. A Celina corrige a letra dele à tarde.' },
     ]),
     isForecast: true,
   }),

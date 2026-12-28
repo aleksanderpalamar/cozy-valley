@@ -14,7 +14,7 @@ A porta da praia está sempre aberta. A escada do térreo só deixa subir depois
 
 ## A missão
 
-**Uma luz para a Maré Mansa** é pedida pelo Pingo a quem já conhece a história do farol que acende só. O quadro da missão mostra o próximo conserto e quanto falta de cada recurso.
+**Uma luz para a Maré Mansa** é pedida pelo Pingo a quem já conhece a história do farol que acende sozinho. O quadro da missão mostra o próximo conserto e quanto falta de cada recurso.
 
 | Conserto | Onde | Recursos |
 | --- | --- | --- |

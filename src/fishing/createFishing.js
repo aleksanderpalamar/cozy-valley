@@ -10,7 +10,7 @@ import { createFishingView } from './fishingView.js';
 
 const MESSAGE_DURATION_MS = 2600;
 const END_MESSAGES = Object.freeze({
-  [FishingPhase.ESCAPED]: 'O peixe escapou… Ele também gosta do rio.',
+  [FishingPhase.ESCAPED]: 'O peixe escapou… Tudo bem, dá para tentar de novo.',
   [FishingPhase.RETRIEVED]: 'Você recolheu a linha.',
 });
 const PROMPTS = Object.freeze({

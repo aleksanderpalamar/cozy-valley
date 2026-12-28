@@ -18,7 +18,7 @@ const SATIETY_NOTICES = Object.freeze({
   [NeedLevel.LOW]: 'A barriga roncou baixinho. Quando der vontade, um lanche cai bem.',
 });
 const HYDRATION_NOTICES = Object.freeze({
-  [NeedLevel.LOW]: 'Um gole de água fresca viria bem. Sem pressa: o poço e o rio esperam.',
+  [NeedLevel.LOW]: 'Um gole de água fresca cairia bem. Sem pressa: o poço e o rio esperam.',
 });
 
 const createWatch = (read, notices) => {

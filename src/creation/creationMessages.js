@@ -36,7 +36,7 @@ export const describeCreation = (draft, { slotId = null, isOccupied = false } = 
 
 export const describeRevision = (draft) => ({
   title: 'Sua personagem',
-  text: 'O progresso continua como está. Quem já sabia passa a usar a mudança; o que você deixar de informar, os moradores deixam de usar.',
+  text: 'O progresso continua como está. Os moradores que já conheciam você passam a usar os dados novos e esquecem o que você apagar.',
   draft,
   back: option(SaveChoice.CLOSE, 'Voltar'),
   start: option(SaveChoice.START, 'Guardar'),

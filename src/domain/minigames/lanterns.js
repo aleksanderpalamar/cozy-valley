@@ -18,19 +18,19 @@ const hang = (...lines) => {
 
 export const LANTERN_ROUNDS = Object.freeze([
   hang(
-    line('araRarAr', 'Uma de cada, sempre trocando.', 'Olhe a vizinha da esquerda: a da vez é a outra.'),
+    line('araRarAr', 'Uma de cada, sempre trocando.', 'Olhe a vizinha da esquerda: esta é da outra cor.'),
     line('bbgbBgbB', 'Duas iguais, uma diferente, e recomeça.', 'Conte de três em três. A terceira é sempre a verde.'),
-    line('abaabAaa', 'Entre uma azul e outra, mora uma âmbar a mais.', 'Uma âmbar, azul, duas âmbar, azul, três âmbar.'),
+    line('abaabAaa', 'Entre uma azul e a próxima, há sempre uma âmbar a mais do que antes.', 'Uma âmbar, azul, duas âmbar, azul, três âmbar.'),
   ),
   hang(
-    line('gagaGagA', 'Uma de cada, sempre trocando.', 'Olhe a vizinha da esquerda: a da vez é a outra.'),
+    line('gagaGagA', 'Uma de cada, sempre trocando.', 'Olhe a vizinha da esquerda: esta é da outra cor.'),
     line('rabrAbRa', 'Três cores em fila, sempre na mesma ordem.', 'Rosa, âmbar, azul. Depois, tudo de novo.'),
     line('abrggRbA', 'Quem vai até o meio volta igual, como num espelho.', 'A primeira combina com a última, a segunda com a penúltima.'),
   ),
   hang(
     line('aabbaABb', 'De duas em duas.', 'Forme pares: âmbar, azul, âmbar, azul.'),
     line('grrgRrgR', 'Uma diferente, duas iguais, e recomeça.', 'Conte de três em três. A primeira é sempre a verde.'),
-    line('babbabBb', 'Entre uma âmbar e outra, mora uma azul a mais.', 'Uma azul, âmbar, duas azuis, âmbar, três azuis.'),
+    line('babbabBb', 'Entre uma âmbar e a próxima, há sempre uma azul a mais do que antes.', 'Uma azul, âmbar, duas azuis, âmbar, três azuis.'),
   ),
 ]);
 

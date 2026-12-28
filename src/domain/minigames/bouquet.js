@@ -40,7 +40,7 @@ const describeColors = (tones) => {
     return 'Quente ao lado de frio: uma cor acorda a outra, e as duas aparecem mais.';
   }
   if (tones.has(Tone.WARM)) return 'Só cores de fogão aceso. Vistas de longe, parecem uma flor grande.';
-  if (tones.has(Tone.COOL)) return 'Cores de fim de tarde. Este é para olhar sentando.';
+  if (tones.has(Tone.COOL)) return 'Cores de fim de tarde. Este é para olhar sem pressa.';
   return 'Quase tudo claro. Quem passa depressa não vê; quem para, não esquece.';
 };
 

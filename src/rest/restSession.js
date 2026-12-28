@@ -22,7 +22,7 @@ const describeChoice = (state, { minutes, wakesAt }) => {
   const { gained } = forecastRest(state, wakesAt);
   return {
     label: nameRest(minutes, time),
-    detail: `acorda ${time}, dia ${day} · +${gained} de energia`,
+    detail: `acorda às ${time}, dia ${day} · +${gained} de energia`,
     action: { type: RestAction.REST, minutes, wakesAt },
   };
 };
@@ -30,7 +30,7 @@ const describeChoice = (state, { minutes, wakesAt }) => {
 const describeRest = (state) => {
   const { day, time } = describeClock(state.clock);
   return {
-    text: `São ${time} do dia ${day}, e sua energia está em ${Math.round(state.stamina)}. O travesseiro já está fofo.\nQuanto tempo vamos dar ao descanso? O vale segue no ritmo dele enquanto isso.`,
+    text: `São ${time} do dia ${day}, e sua energia está em ${Math.round(state.stamina)}. O travesseiro já está fofo.\nQuanto tempo você quer descansar? O vale segue no ritmo dele enquanto isso.`,
     options: [
       ...listRests(state.clock).map((choice) => describeChoice(state, choice)),
       { label: 'Ficar mais um pouco', action: { type: RestAction.STAY } },

@@ -22,7 +22,7 @@ export const GATHERING_CHOICES = Object.freeze({
       'Você enrola o papel e solta a garrafa. Uma pergunta demora mais que uma resposta, mas faz companhia nos dois sentidos do mar.',
     ),
     thanks: answer(
-      '“Obrigada por continuarem escutando.”',
+      '“Que bom que vocês continuaram escutando.”',
       'Você enrola o papel e solta a garrafa. Cento e tantos anos de cartas, e esta é a primeira que vai no outro sentido.',
     ),
   }),
