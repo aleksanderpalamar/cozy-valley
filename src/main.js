@@ -111,6 +111,7 @@ const timekeeper = createTimekeeper({
     !dialog.isOpen &&
     !hud.reader.isOpen &&
     !hud.journal.isOpen &&
+    !hud.festivalOpening.isOpen &&
     !document.hidden &&
     !game.scene.isActive(SceneKey.REST),
 });

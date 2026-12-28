@@ -67,6 +67,10 @@ export const createVillagerCrowd = ({
       return npc && doingOf(npc);
     },
     isDelivering: isHandingLetter,
+    gather(guests) {
+      everyone = everyone.map((npc) => guests[npc.npcId] ?? npc);
+      villagers = listVillagers();
+    },
     advance(now, elapsedMs, visitor, partnerId = null) {
       const current = habits();
       everyone = everyone.map((npc) =>

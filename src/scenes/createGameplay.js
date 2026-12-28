@@ -80,6 +80,7 @@ export const createGameplay = (scene, context) => {
     reading.session,
     legends.session,
     inquiries.session,
+    festival.opening,
     festival.session,
     journal,
     ...dining.sessions,

@@ -6,6 +6,11 @@ const CAMERA_SMOOTHING = 0.12;
 
 export const FADE_MS = 280;
 
+export const followClosely = (camera, target, smoothing = CAMERA_SMOOTHING) => {
+  const { x, y } = camera.followOffset;
+  camera.startFollow(target, true, smoothing, smoothing, x, y);
+};
+
 const extendDown = (area, inset) => ({ ...area, height: area.height + inset });
 
 export const setUpRegionCamera = (scene, { map, world, sprite, viewport }) => {

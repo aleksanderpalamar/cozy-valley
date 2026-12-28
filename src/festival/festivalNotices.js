@@ -1,12 +1,9 @@
-import { editionIdOf, hasVisited, visitFestival } from '../domain/festival/editions.js';
+import { editionIdOf } from '../domain/festival/editions.js';
 import { openFestival } from '../domain/festival/festivalClock.js';
 import { FESTIVALS } from '../domain/festival/festivals.js';
 import { venueOf } from '../domain/festival/festivalVenue.js';
 
 const NOTICE_DURATION_MS = 6000;
-
-const describeWelcome = ({ festivalId }) =>
-  `${FESTIVALS[festivalId].name}! Chegue como quiser: dá para participar, só olhar ou ir e voltar.`;
 
 const describeMove = ({ festivalId }) =>
   `Por causa da chuva, a ${FESTIVALS[festivalId].name} está na cantina. A porta está aberta.`;
@@ -19,12 +16,6 @@ export const createFestivalNotices = ({ store, regionId, announcer, isBusy }) =>
   let movedEdition = null;
   let waiting = null;
 
-  const welcome = (state, current) => {
-    if (hasVisited(state, current)) return;
-    store.update(visitFestival(state));
-    waiting = describeWelcome(current);
-  };
-
   const tellMove = (current) => {
     if (movedEdition === editionIdOf(current)) return;
     movedEdition = editionIdOf(current);
@@ -35,8 +26,8 @@ export const createFestivalNotices = ({ store, regionId, announcer, isBusy }) =>
     const venue = venueOf(state, current);
     const isHere = venue.regionId === regionId;
     attending = isHere ? current : null;
-    if (isHere) welcome(state, current);
-    else if (venue.isSheltered && FESTIVALS[current.festivalId].regionId === regionId) tellMove(current);
+    if (isHere) return;
+    if (venue.isSheltered && FESTIVALS[current.festivalId].regionId === regionId) tellMove(current);
   };
 
   const farewell = () => {

@@ -1,10 +1,12 @@
 import Phaser from 'phaser';
 import { listStations } from '../domain/festival/decoration.js';
 import { describeMoment } from '../exploration/describeFind.js';
+import { frameMsOf } from '../scenes/frameTime.js';
 import { createBouquetDisplay } from './bouquetDisplay.js';
 import { createDance } from './dance/createDance.js';
 import { createFestivalNotices } from './festivalNotices.js';
 import { createFestivalSession } from './festivalSession.js';
+import { createOpening } from './opening/createOpening.js';
 import { createFestiveMotion } from './festiveMotion.js';
 import { STATION_LABELS } from './stations/stations.js';
 
@@ -35,11 +37,14 @@ export const createFestival = (scene, context) => {
 
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, session.close);
 
+  const opening = createOpening(scene, context);
+
   let placesOf = null;
   let places = [];
 
   return {
     session,
+    opening,
     get places() {
       if (placesOf !== landscape.current) {
         placesOf = landscape.current;
@@ -59,6 +64,9 @@ export const createFestival = (scene, context) => {
       });
       session.open(stationId);
     },
-    update: () => views.forEach((view) => view.update()),
+    update() {
+      opening.update(frameMsOf(scene));
+      views.forEach((view) => view.update());
+    },
   };
 };
