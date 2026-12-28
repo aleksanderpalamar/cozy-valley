@@ -6,7 +6,7 @@ import { describeClosure } from '../domain/openingHours.js';
 import { RegionId } from '../domain/regionIds.js';
 import { formatTime } from '../domain/time/clock.js';
 import { inSeason } from '../domain/time/calendar.js';
-import { FAILURE_MESSAGES } from '../failureMessages.js';
+import { FAILURE_MESSAGES, describeShortage } from '../failureMessages.js';
 
 export const VALUE_NAMES = Object.freeze({
   satiety: 'Saciedade',
@@ -45,8 +45,6 @@ const describeTimes = ({ times }) => {
   return `Servido ${joinWords(times.map((time) => AT_SERVING[time]))}, a partir das ${formatTime(startsAt)}.`;
 };
 
-const describeShortage = (coins) => (coins === 1 ? 'Falta 1 moeda.' : `Faltam ${coins} moedas.`);
-
 export const describeRefusal = (state, itemId, reason) => {
   switch (reason) {
     case FailureReason.CANTINA_CLOSED:
@@ -62,4 +60,11 @@ export const describeRefusal = (state, itemId, reason) => {
     default:
       return FAILURE_MESSAGES[reason];
   }
+};
+
+export const explainRefusal = (state, itemId, reason) => {
+  const refusal = describeRefusal(state, itemId, reason);
+  return reason === FailureReason.NOT_ENOUGH_COINS
+    ? `${FAILURE_MESSAGES[reason]} ${refusal}`
+    : refusal;
 };

@@ -1,7 +1,7 @@
 import { orderMeal, takeMeal } from '../domain/dining/orders.js';
 import { DiningAction, DiningPage } from './diningActions.js';
 import { describeDish, describePacked } from './dishView.js';
-import { describeRefusal } from './dishText.js';
+import { explainRefusal } from './dishText.js';
 import { describeHome, describeList } from './menuView.js';
 
 const CLOSED = null;
@@ -31,7 +31,7 @@ export const createDiningSession = (context) => {
       ...view,
       selected,
       isError: true,
-      text: describeRefusal(store.state, view.dishId, reason),
+      text: explainRefusal(store.state, view.dishId, reason),
     });
 
   const eatHere = (itemId, selected) => {
