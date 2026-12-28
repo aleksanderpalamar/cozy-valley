@@ -42,13 +42,21 @@
     0 6px 0 #f8e8c4;
 }
 
+[data-controls='touch'] #bag {
+  --bag-header-height: 64px;
+}
+
 [data-controls='touch'] #bag[data-page='cook'] {
-  scroll-padding-top: 150px;
+  scroll-padding-top: calc(var(--bag-header-height) + 86px);
 }
 
 [data-controls='touch'] #bag[data-page='cook'] .panel-text {
-  top: 54px;
+  top: calc(var(--bag-header-height) - 10px);
   box-shadow:
     0 -20px 0 #f8e8c4,
     0 6px 0 #f8e8c4;
+}
+
+[data-controls='touch'] #bag[data-page='cook'] .bag-header {
+  z-index: 2;
 }
