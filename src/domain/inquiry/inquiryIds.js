@@ -3,6 +3,8 @@ export const CaseId = Object.freeze({
   RIVER: 'river-voice',
   STONES: 'stone-messages',
   DEPTHS: 'resting-gallery',
+  CHAIR: 'door-chair',
+  BANKS: 'other-bank',
 });
 
 export const EvidenceId = Object.freeze({
@@ -50,6 +52,26 @@ export const EvidenceId = Object.freeze({
   AMORA_WATER: 'amora-water',
   BREU_SHIFT: 'breu-shift',
   CAVE_CHAPTER: 'cave-chapter',
+  TWIG_CHAIRS: 'twig-chairs',
+  MIDWIFE_STONE: 'midwife-stone',
+  CHAIR_STONE: 'chair-stone',
+  WOODWORKER_STONE: 'woodworker-stone',
+  BIRTH_NOTEBOOK: 'birth-notebook',
+  FAREWELL_PAGE: 'farewell-page',
+  BENTO_CHAIR: 'bento-chair',
+  TICO_CHAIR: 'tico-chair',
+  AMORA_CHAIR: 'amora-chair',
+  FAREWELL_CHAPTER: 'farewell-chapter',
+  PEBBLE_PATH: 'pebble-path',
+  MARKET_STONE: 'market-stone',
+  BOAT_STONE: 'boat-stone',
+  MEETING_BENCH: 'meeting-bench',
+  COPIED_MESSAGE: 'copied-message',
+  CROSSING_LOG: 'crossing-log',
+  FLOOD_PAGE: 'flood-page',
+  BENTO_VERSION: 'bento-version',
+  CORA_VERSION: 'cora-version',
+  VERSIONS_CHAPTER: 'versions-chapter',
 });
 
 export const PuzzleId = Object.freeze({
@@ -66,6 +88,14 @@ export const PuzzleId = Object.freeze({
   WATER_MEMORY: 'water-memory',
   SLAB_WORDS: 'slab-words',
   WHY_THEY_STOPPED: 'why-they-stopped',
+  CHAIR_YEARS: 'chair-years',
+  CHAIR_SOURCES: 'chair-sources',
+  MIDWIFE_AGE: 'midwife-age',
+  CHAIR_MEANING: 'chair-meaning',
+  WHO_WAITED: 'who-waited',
+  LOST_WORDS: 'lost-words',
+  OAR_AND_SCALE: 'oar-and-scale',
+  BOTH_HALVES: 'both-halves',
 });
 
 export const EvidenceOrigin = Object.freeze({
@@ -115,4 +145,7 @@ export const SketchId = Object.freeze({
   FOOTPRINT: 'footprint',
   RIBBON: 'ribbon',
   SHELL: 'shell',
+  CHAIR: 'chair',
+  OAR: 'oar',
+  SCALE: 'scale',
 });

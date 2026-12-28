@@ -111,4 +111,60 @@ export const FACTS = Object.freeze({
     'O quarto combinado',
     'Embaixo da mesa da Amora, seu avô riscou um combinado a mais: “Se falhar, volte.” Foi no domingo em que ele finalmente veio almoçar.',
   ),
+  [FactId.MEMORY_GARDEN]: place(
+    'O Alto da Saudade',
+    'Em cima da vila fica o antigo cemitério de Flora-Lume. Lá os anos se contam pela fonte: o Ano 1 é o da chegada.',
+  ),
+  [FactId.FIRST_HOUSES]: story(
+    'As casas do começo',
+    'As primeiras famílias punham um sinal na porta: corda, panela, remo. O mural do cemitério guarda os sinais e deixa espaço para quem faltou.',
+  ),
+  [FactId.ROPE_HOUSE]: story(
+    'A casa da corda',
+    'Zeferino, Eulália e Firmino cuidaram da barraca antes do pai do Bento. Firmino contava as histórias da família, até as que não viu.',
+  ),
+  [FactId.POT_HOUSE]: story(
+    'A casa da panela',
+    'Quitéria cozinhou para a vila inteira, e a filha, Celestina, remendou as roupas. São a avó e a mãe da Dona Amora.',
+  ),
+  [FactId.OAR_HOUSE]: story(
+    'A casa do remo',
+    'Damiana levava a vila de uma margem à outra. O filho, Tomé, ficou com o barco. São a avó e o pai da Cora.',
+  ),
+  [FactId.GARDENER]: story(
+    'A jardineira Otília',
+    'Otília plantou as árvores do Alto da Saudade sabendo que a sombra seria dos outros. Alguém ainda rega as flores dela.',
+  ),
+  [FactId.SEED_TRAVELER]: story(
+    'O viajante das sementes',
+    'Alguém passou por Flora-Lume no Ano 19 com sementes de ipê no bolso. Ninguém soube o nome.',
+  ),
+  [FactId.STANDING_STONE]: place(
+    'A pedra que já estava',
+    'No Alto da Saudade há uma pedra em pé mais velha que a vila. A placa só diz: “Já estava.” Ninguém sabe quem a pôs ali.',
+  ),
+  [FactId.MIDWIFE]: story(
+    'A parteira Rosalina',
+    'Rosalina chegou com 17 anos e andou de porta em porta, de noite, até o Ano 44. A pedra dela tem uma cadeira gravada.',
+  ),
+  [FactId.STONE_CHAIR]: story(
+    'A cadeira de pedra',
+    'No Alto da Saudade há uma cadeira de pedra vazia, com sete portas no encosto e a marca do Ano 41.',
+  ),
+  [FactId.WOODWORKER]: story(
+    'O marceneiro Anacleto',
+    'A pedra do Anacleto diz que ele fez “a primeira” no Ano 41 e não cobrou.',
+  ),
+  [FactId.OAR_STONE]: story(
+    'Um remo na pedra do feirante',
+    'Zeferino vendia na feira e nunca teve barco. Mesmo assim, pediu um remo na pedra.',
+  ),
+  [FactId.SCALE_STONE]: story(
+    'Uma balança na pedra da barqueira',
+    'Damiana levava gente de uma margem à outra. Na pedra dela há uma balança de feira.',
+  ),
+  [FactId.SHARED_BENCH]: story(
+    'O banco gasto nas pontas',
+    'Embaixo do banco está escrito: “Z e D, Ano 35. Combinado: sempre deste lado.”',
+  ),
 });

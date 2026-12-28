@@ -1,7 +1,9 @@
+import { PlaceTrack } from '../domain/soundscape/regionalMusic.js';
 import { Track } from '../domain/soundscape/seasonalTrack.js';
 import { Pass, arrange } from './arrangement.js';
 import { AUTUMN_DAY } from './scores/autumnDay.js';
 import { AUTUMN_NIGHT } from './scores/autumnNight.js';
+import { CEMETERY } from './scores/cemetery.js';
 import { SPRING_DAY } from './scores/springDay.js';
 import { SPRING_NIGHT } from './scores/springNight.js';
 import { SUMMER_DAY } from './scores/summerDay.js';
@@ -26,6 +28,7 @@ export const SONGBOOK = Object.freeze({
   [Track.AUTUMN_NIGHT]: byNight(AUTUMN_NIGHT),
   [Track.WINTER_DAY]: byDay(WINTER_DAY),
   [Track.WINTER_NIGHT]: byNight(WINTER_NIGHT),
+  [PlaceTrack.CEMETERY]: byNight(CEMETERY),
 });
 
 const arranged = new Map();

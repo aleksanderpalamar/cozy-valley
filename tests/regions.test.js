@@ -36,7 +36,7 @@ test('cada mapa é válido e só tem as saídas ligadas a outra região', () => 
   );
   assert.deepEqual(exitIdsOf(mapOf(FARM)), [ExitId.EAST]);
   assert.deepEqual(exitIdsOf(mapOf(ROAD)), [ExitId.EAST, ExitId.NORTH, ExitId.WEST]);
-  assert.deepEqual(exitIdsOf(mapOf(VILLAGE)), [ExitId.EAST, ExitId.WEST]);
+  assert.deepEqual(exitIdsOf(mapOf(VILLAGE)), [ExitId.EAST, ExitId.NORTH, ExitId.WEST]);
 });
 
 for (const regionId of regionIds) {

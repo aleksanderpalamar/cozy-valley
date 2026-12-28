@@ -25,6 +25,24 @@ export const RUINS_LEGEND = new Map([
   ['a', blocked(GRASS, Prop.CAMPFIRE)],
 ]);
 
+export const CEMETERY_LEGEND = new Map([
+  ...LEGEND,
+  ['_', open(FLAGSTONE)],
+  ['=', blocked(FLAGSTONE)],
+  ['1', blocked(GRASS, Prop.OLD_HEADSTONE)],
+  ['2', blocked(GRASS, Prop.ROUND_HEADSTONE)],
+  ['3', blocked(GRASS, Prop.NEW_HEADSTONE)],
+  ['4', blocked(FLAGSTONE, Prop.FAMILY_WALL)],
+  ['5', blocked(GRASS, Prop.STANDING_STONE)],
+  ['6', blocked(GRASS, Prop.STONE_BENCH)],
+  ['7', blocked(GRASS, Prop.STONE_CHAIR)],
+  ['8', blocked(GRASS, Prop.IPE_TREE)],
+  ['9', blocked(GRASS, Prop.GATE_POST)],
+  ['d', blocked(GRASS, Prop.GARDEN_LANTERN)],
+  ['n', blocked(GRASS, Prop.LOW_WALL)],
+  ['v', open(GRASS, Prop.FLOWER_BED)],
+]);
+
 export const BEACH_LEGEND = new Map([
   ...LEGEND,
   ['_', open(SAND)],

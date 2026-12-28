@@ -15,6 +15,7 @@ export const RegionId = Object.freeze({
   CAVE_DEPTHS: 'cave-depths',
   CAVE_ANCIENT: 'cave-ancient',
   BEACH: 'beach',
+  CEMETERY: 'cemetery',
   SHED: 'shed',
   COOP: 'coop',
 });

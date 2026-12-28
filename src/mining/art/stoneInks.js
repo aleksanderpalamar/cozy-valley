@@ -1,3 +1,4 @@
+import { GRAVE_INKS } from '../../cemetery/art/graveInks.js';
 import { Prop } from '../../domain/props.js';
 
 const EDGE = Object.freeze({ K: '#2d2740' });
@@ -11,6 +12,7 @@ const crystal = (w, l, m, d) => Object.freeze({ ...STONE, w, l, m, d });
 const DEW = crystal('#effffa', '#a5e3e6', '#6fb0d8', '#4a6fb5');
 
 const INKS = Object.freeze({
+  ...GRAVE_INKS,
   [Prop.IRON_VEIN]: { ...STONE, r: '#a5523c', o: '#d98350' },
   [Prop.QUARTZ_VEIN]: crystal('#fffdf2', '#dfe6ea', '#b0bccd', '#8089a8'),
   [Prop.ROSE_QUARTZ_VEIN]: crystal('#fff0ee', '#f4bfc6', '#dd8fa6', '#a9617f'),

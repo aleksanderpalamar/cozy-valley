@@ -5,6 +5,7 @@ import { ANIMALS_BOOK, SOIL_BOOK } from './books/farming.js';
 import { FISHING_BOOK } from './books/fishing.js';
 import { FOREST_LEGENDS_BOOK, WATER_LEGENDS_BOOK } from './books/folklore.js';
 import { VILLAGE_BOOK, VIVALDI_BOOK } from './books/history.js';
+import { MEMORY_BOOK } from './books/memory.js';
 import { ROCKS_BOOK } from './books/minerals.js';
 import { SEASONS_BOOK } from './books/nature.js';
 import { ROAD_LEGENDS_BOOK, WHISTLES_BOOK } from './books/oralTradition.js';
@@ -48,6 +49,7 @@ export const BOOK_TEXTS = Object.freeze({
   [BookId.VALLEY_TALES]: VALLEY_TALES_BOOK,
   [BookId.PATH_SIGNS]: PATH_SIGNS_BOOK,
   [BookId.ROCKS]: ROCKS_BOOK,
+  [BookId.MEMORY]: MEMORY_BOOK,
 });
 
 export const chapterTextOf = (bookId, chapterId) => BOOK_TEXTS[bookId].chapters[chapterId];

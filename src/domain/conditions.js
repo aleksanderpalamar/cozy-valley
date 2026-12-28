@@ -41,6 +41,7 @@ const CHECKS = Object.freeze({
     Object.entries(endings).every(([caseId, endingId]) => endingOf(state, caseId) === endingId),
   reconciled: (state, caseIds) => caseIds.every((caseId) => isReconciled(state, caseId)),
   fromDay: ({ clock }, day) => clock.day >= day,
+  dayCycle: ({ clock }, { every, on }) => clock.day % every === on,
   periods: ({ clock }, periods) => periods.includes(periodOf(clock)),
   mealTimes: ({ clock }, mealTimes) => mealTimes.includes(mealTimeOf(clock)),
   seasons: (state, seasons) => seasons.includes(seasonOf(state)),

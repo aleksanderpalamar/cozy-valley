@@ -45,6 +45,16 @@ export const NATURE_RECIPES = Object.freeze({
     rustle(random, 0),
     rustle(random, between(random, 0.12, 0.25)),
   ]),
+  [NatureCall.GATE_CHIME]: composed(LOW, (random) => {
+    const from = between(random, 620, 700);
+    return [1, 2.4].map((ratio, index) =>
+      tone({ from: from * ratio, gain: 0.034 / (index + 1), seconds: 1.8 - index * 0.6, attack: 0.02 }),
+    );
+  }),
+  [NatureCall.BRANCH]: composed(LOW, (random) => [
+    tone({ wave: 'triangle', from: between(random, 150, 190), to: 125, gain: 0.05, seconds: 0.35, attack: 0.1 }),
+    rustle(random, 0.12),
+  ]),
   [NatureCall.FISH_JUMP]: composed(LOW, (random) => [
     noise({ from: 1000, to: 500, q: 0.9, gain: 0.12, seconds: 0.16, attack: 0.01 }),
     drop(random, { lowest: 300, highest: 420, gain: 0.09 }),

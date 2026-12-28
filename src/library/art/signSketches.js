@@ -1,5 +1,6 @@
 import { SketchId } from '../../domain/inquiry/inquiryIds.js';
 import { sprite } from './brushes.js';
+import { CHAIR, OAR, SCALE } from './memorySprites.js';
 
 const HOOD = Object.freeze(['.....e.....', '....eee....', '...ee.ee...', '..ee...ee..', '.ee.....ee.', 'ee.......ee']);
 const BEADS = Object.freeze(['....ee....', '...eeee...', '....ee....', '..........', '....ee....', '...eeee...', '....ee....', '..........', '....ee....', '...eeee...', '....ee....']);
@@ -40,4 +41,7 @@ export const SKETCHES = Object.freeze({
   [SketchId.FOOTPRINT]: FOOTPRINT,
   [SketchId.RIBBON]: RIBBON,
   [SketchId.SHELL]: SHELL,
+  [SketchId.CHAIR]: CHAIR,
+  [SketchId.OAR]: OAR,
+  [SketchId.SCALE]: SCALE,
 });

@@ -1,3 +1,5 @@
+import { BANK_EVIDENCE } from './bankEvidence.js';
+import { CHAIR_EVIDENCE } from './chairEvidence.js';
 import { DEPTH_EVIDENCE } from './depthEvidence.js';
 import { RIVER_EVIDENCE } from './riverEvidence.js';
 import { STONE_EVIDENCE } from './stoneEvidence.js';
@@ -8,4 +10,6 @@ export const EVIDENCE = Object.freeze({
   ...RIVER_EVIDENCE,
   ...STONE_EVIDENCE,
   ...DEPTH_EVIDENCE,
+  ...CHAIR_EVIDENCE,
+  ...BANK_EVIDENCE,
 });

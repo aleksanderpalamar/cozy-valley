@@ -140,9 +140,9 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 
 ## Som
 
-Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na estrada, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você passa de um desses lugares a outro ou abre um menu. Nas ruínas e na gruta ficam só os sons do lugar. Nas conversas e no descanso, fica mais baixa.
+Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na estrada, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você passa de um desses lugares a outro ou abre um menu. No Alto da Saudade toca uma peça original, só dele, em qualquer hora e estação. Nas ruínas e na gruta ficam só os sons do lugar. Nas conversas e no descanso, a música fica mais baixa.
 
-- **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento, folhas e fogueira nas ruínas, gotas, nascente e cristais na gruta. Água, árvores, fogo e animais soam de onde estão.
+- **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento, folhas e fogueira nas ruínas, vento leve, galhos e a sineta do portão no Alto da Saudade, gotas, nascente e cristais na gruta. Água, árvores, fogo e animais soam de onde estão.
 - **Estações e horas**: o amanhecer desperta os pássaros, a noite traz grilos, sapos e coruja, o verão tem cigarras, o outono, folhas caindo, e o inverno é quase silêncio.
 - **Tempo**: chuva leve, chuva forte e vento são diferentes, e a tempestade de verão troveja ao longe. Dentro de casa, tudo chega abafado, e a chuva bate no telhado. A chuva acalma a percussão, e a tempestade a anima.
 - **Passos e ações**: cada chão tem o seu passo, e cada ferramenta, o seu som. Uma ação que não deu certo não soa como sucesso.
@@ -305,10 +305,11 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 4. **Ruínas de Alto-Lume**: ao norte da estrada, com a praça antiga, o mural e o sino. Quem encontrar o badalo pode prendê-lo e tocar o sino a qualquer hora.
 5. **Gruta dos Ecos**: ao norte das ruínas, escura, com cristais, cogumelos-lume e a nascente. Quatro níveis descem a partir dela: **Galerias Rochosas**, **Salão dos Cristais**, **Cavernas Profundas** e **Galerias Antigas**.
 6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda.
+7. **Alto da Saudade**: ao norte da vila, o antigo cemitério, com as pedras das primeiras famílias, o mural, um ipê e bancos para ficar um pouco. Histórias e mapa: [docs/cemiterio.md](docs/cemiterio.md).
 
 A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta, use **E** para entrar ou sair.
 
-As regiões se ligam pelas saídas nas bordas do mapa, sempre nos dois sentidos, e formam uma volta: estrada, ruínas, gruta, praia e vila. Inventário, plantas, moedas e missões são mantidos nas viagens, e a plantação continua crescendo em qualquer região.
+As regiões se ligam pelas saídas nas bordas do mapa, sempre nos dois sentidos, e formam uma volta: estrada, ruínas, gruta, praia e vila. O Alto da Saudade fica no fim da ladeira da vila. Inventário, plantas, moedas e missões são mantidos nas viagens, e a plantação continua crescendo em qualquer região.
 
 ## Mineração
 
@@ -354,7 +355,7 @@ Preços, efeitos e como acrescentar um prato: [docs/cantina.md](docs/cantina.md)
 
 Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichário do acervo ou na mesa de leitura. O fichário mostra todos os livros, e a mesa, os que você já começou.
 
-- São dezenove livros curtos e ilustrados: pesca, construção, rochas e minerais, agricultura, animais, natureza, recursos, matemática, filosofia, convivência, história do vale, Vivaldi, folclore brasileiro, tradições orais e causos do vale.
+- São vinte livros curtos e ilustrados: pesca, construção, rochas e minerais, agricultura, animais, natureza, recursos, matemática, filosofia, convivência, história do vale, memória e costumes, Vivaldi, folclore brasileiro, tradições orais e causos do vale.
 - Ler não gasta nada, e o relógio do vale espera. Dá para fechar quando quiser e voltar à mesma página.
 - **Concluir o capítulo**, na última página, registra o conhecimento, que não se perde. Reler é livre.
 - Só pesca, construção e os minerais dos níveis de baixo da gruta pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
@@ -413,7 +414,7 @@ Fontes, conteúdo dos encontros e como acrescentar uma lenda: [docs/lendas.md](d
 
 ## Investigações e diário
 
-O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte ou um sinal riscado numa pedra bastam para começar. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
+O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte, um sinal riscado numa pedra ou uma fila de cadeirinhas de graveto bastam para começar. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
 
 - **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido. O papel do avô, o cartão e o pano você pega: eles saem do chão e ficam guardados no diário.
 - **Diário (J)**: seis partes: missões, investigações, pistas, relatos, conhecimentos e as suas anotações. As quatro últimas têm busca e filtros. Ler e escrever nele pausa o relógio, a fome e a sede.

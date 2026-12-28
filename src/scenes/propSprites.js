@@ -47,7 +47,7 @@ const createSprite = (scene, prop, textureKey, frame) => {
 };
 
 const sheetOf = (prop, attire) => {
-  if (isStonework(prop)) return TextureKey.STONEWORK;
+  if (isStonework(prop)) return attire.stonework;
   return isWeed(prop) ? attire.weeds : attire.props;
 };
 

@@ -59,4 +59,12 @@ export const MOMENTS = Object.freeze({
     'O sino, por nós dois',
     'A corda era áspera, e o bronze, morno. Quando o eco voltou, parecia que vinha com mais alguém.',
   ),
+  [MomentId.HILL_DAWN]: moment(
+    'Orvalho no Alto da Saudade',
+    'Cada nome tinha uma gota na última letra. Quando o sol chegou, elas foram embora sem fazer barulho.',
+  ),
+  [MomentId.HILL_DUSK]: moment(
+    'Fim de tarde no Alto da Saudade',
+    'A luz passou pelos nomes devagar, como quem lê. Você leu junto.',
+  ),
 });

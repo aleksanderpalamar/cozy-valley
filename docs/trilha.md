@@ -27,7 +27,28 @@ O tema da abertura é uma composição original do projeto e continua como era (
 | Outono, RV 293 | *Allegro*, Fá maior: dança dos camponeses, compassos 1 a 32 | *Adagio molto*: os que adormecem, completo |
 | Inverno, RV 297 | *Allegro non molto*, fá menor: o gelo, o vento e o bater dos pés | *Largo*, Mi bemol maior: a chuva vista de dentro, completo |
 
-As peças tocam na fazenda, na estrada, na vila e na praia, dentro e fora das casas. Nas ruínas e na gruta ficam só os sons do lugar (`PLACES_WITH_MUSIC`, em `src/domain/soundscape/seasonalTrack.js`).
+As peças tocam na fazenda, na estrada, na vila e na praia, dentro e fora das casas.
+
+## Que música toca em cada lugar
+
+`src/domain/soundscape/regionalMusic.js` é o único lugar que liga região e música. Cada região declara a própria escolha:
+
+| Região | Música |
+| --- | --- |
+| Fazenda, estrada, vila, praia e casas | A da estação e da hora (`seasonalTrack.js`) |
+| Alto da Saudade | *Alto da Saudade*, em qualquer hora, estação ou clima |
+| Ruínas e gruta | Nenhuma: só os sons do lugar |
+
+Ao trocar de lugar, a música que toca some por inteiro antes de a próxima começar. Pedir a mesma música não recomeça nada. A abertura tem a trilha dela e não passa por aqui. Para dar música a uma região, crie a peça, registre em `songbook.js` e troque a linha da região.
+
+## Alto da Saudade
+
+Peça original deste projeto, em Ré menor, compasso 3/4, a 63 semínimas por minuto: 50 compassos, cerca de 2 min 23 s. Não usa nenhum trecho de Vivaldi nem de outra obra.
+
+- **Motivo:** quarta que sobe e para (Lá, Ré, Mi, Fá), como um nome chamado de longe.
+- **Forma:** portão, caminho, nomes, luz (em Fá maior), pausa, caminho e flores.
+- **Vozes:** pulso macio, baixo de triângulo e arpejos de acalanto, sem percussão.
+- **Pausas:** compassos inteiros quase vazios, para os sons do lugar aparecerem. O fim em Ré menor encontra o começo sem corte.
 
 De dia, cada peça toca duas vezes antes de recomeçar: uma cheia e outra sem percussão, com timbre mais macio.
 

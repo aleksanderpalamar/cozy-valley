@@ -111,6 +111,13 @@ export const BOOKS = Object.freeze({
     chapter('metal-veins', 5, LessonId.METAL_VEINS),
     chapter('cave-manners', 4, LessonId.CAVE_CARE),
   ),
+  [BookId.MEMORY]: book(
+    HISTORY,
+    chapter('fountain-years', 3, LessonId.FOUNTAIN_YEARS),
+    chapter('first-houses', 4, LessonId.FIRST_FAMILIES),
+    chapter('farewells', 4, LessonId.FAREWELL_CUSTOMS),
+    chapter('two-versions', 3, LessonId.MANY_VERSIONS),
+  ),
 });
 
 export const findChapter = (bookId, chapterId) =>

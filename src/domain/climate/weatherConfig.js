@@ -40,6 +40,7 @@ const NO_ADJUSTMENT = Object.freeze({ rain: 1, snow: 1, fog: 1 });
 const REGION_ADJUSTMENTS = Object.freeze({
   [RegionId.BEACH]: Object.freeze({ rain: 1, snow: 0.45, fog: 1.2 }),
   [RegionId.RUINS]: Object.freeze({ rain: 0.9, snow: 1.2, fog: 1.4 }),
+  [RegionId.CEMETERY]: Object.freeze({ rain: 0.9, snow: 1.1, fog: 1.3 }),
   [RegionId.ROAD]: Object.freeze({ rain: 1, snow: 1, fog: 1.15 }),
 });
 
