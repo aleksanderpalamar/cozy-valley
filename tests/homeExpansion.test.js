@@ -8,6 +8,7 @@ import { RESIDENCES } from '../src/domain/home/residences.js';
 import { countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { capacityOf, weighSlots } from '../src/domain/load.js';
+import { StructureKind } from '../src/domain/structures.js';
 import { shedAt, withBuildings } from './support/homesteadScenario.js';
 import { put, readyToExpand, withHome } from './support/homeScenario.js';
 
@@ -60,6 +61,23 @@ test('terreno ocupado mostra cada obstáculo, sem derrubar nada', () => {
   assert.deepEqual(planExpansion(planted).obstacles, [{ column: 7, row: 9, reason: FailureReason.ON_CROP }]);
   const wild = { ...readyToExpand(1), land: { cleared: {} } };
   assert.equal(planExpansion(wild).check.reason, FailureReason.LAND_TAKEN);
+});
+
+test('a ampliação não fecha quem está em um cercado encostado na casa', () => {
+  const posts = [5, 6, 7, 8, 9, 10].map((row) => [3, row]);
+  const rails = [4, 5].flatMap((column) => [[column, 5], [column, 10]]);
+  const fences = [...posts, ...rails].map(([column, row], index) => ({
+    buildingId: `cerca-${index}`,
+    kind: StructureKind.FENCE,
+    column,
+    row,
+  }));
+  const state = { ...readyToExpand(0), ...withBuildings(fences) };
+  const inside = [{ column: 5, row: 7 }];
+  assert.equal(expandHome(state, inside).reason, FailureReason.CLOSES_PATH);
+  assert.equal(planExpansion(state, inside).check.reason, FailureReason.CLOSES_PATH);
+  assert.equal(expandHome(state, [{ column: 5, row: 12 }]).ok, true);
+  assert.equal(expandHome(state).ok, true);
 });
 
 test('móvel no lugar da passagem nova precisa sair antes', () => {
