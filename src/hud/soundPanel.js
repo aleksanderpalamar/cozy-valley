@@ -49,7 +49,7 @@ const createBackButton = ({ choice, label }, choose) => {
   return actions;
 };
 
-export const createSoundPanel = ({ settings, labels, credits, back }, choose) => {
+export const createSoundPanel = ({ settings, labels, back }, choose) => {
   const fields = createElement('div', 'sound-fields');
   fields.append(
     ...Object.entries(labels.groups).map(([name, label]) =>
@@ -57,6 +57,6 @@ export const createSoundPanel = ({ settings, labels, credits, back }, choose) =>
     ),
   );
   const panel = createElement('div', 'sound-panel');
-  panel.append(fields, createBackButton(back, choose), createElement('small', 'sound-credits', credits));
+  panel.append(fields, createBackButton(back, choose));
   return panel;
 };

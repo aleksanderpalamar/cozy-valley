@@ -56,11 +56,11 @@ test('os efeitos visuais podem ser reduzidos pelo menu da partida', async () => 
   assert.deepEqual(scene.asked, ['Menu', 'Efeitos visuais', 'Menu', 'Efeitos visuais', 'Menu']);
 });
 
-test('os volumes ficam no menu da partida, com os créditos da trilha', async () => {
+test('os volumes ficam no menu da partida, sem créditos na tela', async () => {
   const scene = createScene([MenuChoice.SOUND, MenuChoice.CLOSE, MenuChoice.CLOSE]);
   await scene.menu.open();
   assert.deepEqual(scene.asked, ['Menu', 'Som', 'Menu']);
-  assert.match(describeSound({}, MenuChoice.CLOSE).credits, /Vivaldi.*1725/);
+  assert.doesNotMatch(JSON.stringify(describeSound({}, MenuChoice.CLOSE)), /Vivaldi|gallica/i);
 });
 
 test('Salvar fica no menu e, ao terminar, volta direto ao jogo', async () => {

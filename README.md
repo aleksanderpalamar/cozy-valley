@@ -149,6 +149,8 @@ Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*,
 - **Volumes**: em **Menu → Som**, há um geral, um para a música, um para o ambiente e um para os efeitos, cada um com o seu botão de calar. A escolha fica neste aparelho e não muda o save.
 - **Quando toca**: o navegador só libera o som depois do primeiro toque ou tecla. Com a aba escondida, tudo pausa e depois continua de onde parou. Sem áudio, o jogo funciona igual.
 
+**Créditos.** Trilha das estações: “As Quatro Estações”, de Antonio Vivaldi, lida na edição de Le Cène (Amsterdã, 1725; Source gallica.bnf.fr / Bibliothèque nationale de France). Arranjos em 8 bits, tema da abertura e sons: Cozy Valley.
+
 Como a paisagem sonora funciona está em [docs/sons.md](docs/sons.md). A fonte histórica, os créditos e as escolhas dos arranjos estão em [docs/trilha.md](docs/trilha.md).
 
 ### Ajustar o som
