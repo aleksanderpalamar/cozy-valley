@@ -15,7 +15,7 @@ Todos os sons são originais e criados na hora por síntese (Web Audio): não h�
 
 ## Gruta
 
-Cada nível tem os seus chamados em `src/domain/soundscape/caveSounds.js`: gotas, água funda, vento nas passagens e ecos discretos, em ritmos diferentes. A música das estações não toca ali (`seasonalTrack.js`).
+Cada nível tem os seus chamados em `src/domain/soundscape/caveSounds.js`: gotas, água funda, vento nas passagens e ecos discretos, em ritmos diferentes. Gotas e eco de caverna só existem ali; nas ruínas, a céu aberto, ficam vento, folhas, bichos e fogueira. A música das estações não toca ali (`seasonalTrack.js`).
 
 ## Grupos
 
