@@ -11,7 +11,7 @@ const dish = (...dishes) => ({ dishes });
 const withHost = Object.freeze({ near: NpcId.AMORA });
 
 export const HOST_GREETINGS = Object.freeze([
-  said('“Chegue mais, {querida|querido|meu bem}. A mesa está posta, e a pressa ficou lá fora.”'),
+  said('“Chegue mais, meu bem. A mesa está posta, e a pressa ficou lá fora.”'),
   said('“Bom dia! O pão acabou de sair. Quem acorda com fome já fez metade do trabalho.”', at(MealTime.BREAKFAST)),
   said('“Hora boa. No almoço a cantina inteira fala ao mesmo tempo, e todo mundo se entende.”', at(MealTime.LUNCH)),
   said('“Meio da tarde pede coisa pequena: um bolinho, um chá, dez minutos de cadeira.”', at(MealTime.SNACK)),

@@ -26,6 +26,7 @@ import { SAVE_VERSION } from '../src/saves/saveMigrations.js';
 import { findSaveIssues } from '../src/saves/saveSchema.js';
 import { restoreLighthouse } from './support/lighthouseScenario.js';
 import { createAdvancedState } from './support/saveFixtures.js';
+import { withOldCharacter } from './support/oldCharacter.js';
 
 const { BEACH, LIGHTHOUSE, LIGHTHOUSE_WORKS, LANTERN_ROOM } = RegionId;
 const FLOORS = [LIGHTHOUSE, LIGHTHOUSE_WORKS, LANTERN_ROOM];
@@ -127,7 +128,7 @@ test('o caminho da praia ao topo passa pelos três andares, sem atravessar móve
 test('uma partida da versão 24 ganha o farol por consertar e mantém todo o resto', () => {
   const { lighthouse: _lighthouse, ...old } = captureSaveData(createAdvancedState());
   const codec = createSaveCodec({ version: 24, migrations: {}, findIssues: () => [] });
-  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: old, revision: 4, savedAt: 7 })));
+  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: withOldCharacter(old, 24), revision: 4, savedAt: 7 })));
   assert.equal(ok, true);
   assert.equal(save.version, SAVE_VERSION);
   assert.deepEqual(save.data, { ...copy(old), lighthouse: { repaired: [] } });

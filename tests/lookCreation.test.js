@@ -4,9 +4,7 @@ import { createDraft } from '../src/creation/draft.js';
 import { SUGGESTED_LOOKS } from '../src/creation/suggestions.js';
 import { resolvePreviewFrame, turn } from '../src/creation/previewPose.js';
 import { createGameState } from '../src/domain/gameState.js';
-import { GENDERS, Gender } from '../src/domain/protagonist/gender.js';
 import { PHYSIQUES, Physique } from '../src/domain/protagonist/physique.js';
-import { PronounKind, createPronouns } from '../src/domain/protagonist/pronouns.js';
 import { createProtagonist, isProtagonist } from '../src/domain/protagonist/protagonist.js';
 import { SaveChoice } from '../src/saves/saveMessages.js';
 import { createSaveCodec } from '../src/saves/saveCodec.js';
@@ -16,24 +14,23 @@ import { createSlotScenario, pick } from './support/slotScenario.js';
 const { FIRST, SECOND, THIRD } = SlotId;
 const FLORA = createProtagonist({
   name: 'Flora',
-  physique: Physique.TYPE_B,
-  gender: Gender.NON_BINARY,
-  pronouns: createPronouns(PronounKind.THEY),
+  physique: Physique.MASCULINE,
   look: {
     skin: 'brown',
     hairStyle: 'afro',
     hairColor: 'black',
+    facialHair: 'full-beard',
+    facialHairColor: 'silver',
     outfit: 'plum',
-    scarf: 'sea',
-    headwear: 'none',
+    headwear: 'hat',
+    neckwear: 'neckerchief',
+    accessoryColor: 'sea',
   },
 });
 
-const dress = (choice, { name, physique, gender, pronouns, look } = FLORA) => ({ draft }) => {
+const dress = (choice, { name, physique, look } = FLORA) => ({ draft }) => {
   draft.rename(name);
   draft.embody(physique);
-  draft.identify(gender);
-  draft.addressAs(pronouns.kind);
   Object.entries(look).forEach(([part, option]) => draft.wear(part, option));
   return choice;
 };
@@ -46,8 +43,7 @@ test('o rascunho começa no padrão, aceita escolhas e volta à aparência origi
   assert.deepEqual(draft.protagonist, FLORA);
   draft.wear('hairColor', 'neon');
   draft.wear('fur', 'snow');
-  draft.identify('constructor');
-  draft.embody(Gender.NON_BINARY);
+  draft.embody('constructor');
   assert.deepEqual(draft.protagonist, FLORA);
   draft.restoreLook();
   assert.deepEqual(draft.protagonist, {
@@ -57,34 +53,6 @@ test('o rascunho começa no padrão, aceita escolhas e volta à aparência origi
   draft.rename('<b>');
   assert.equal(draft.protagonist, null);
   assert.ok(draft.problem);
-});
-
-test('toda identidade combina com todo tipo, e uma escolha nunca muda a outra', () => {
-  PHYSIQUES.forEach((physique) =>
-    GENDERS.forEach((gender) => {
-      const draft = createDraft();
-      draft.identify(gender);
-      draft.embody(physique);
-      const { name, look } = draft;
-      GENDERS.forEach((other) => {
-        draft.identify(other);
-        assert.deepEqual([draft.physique, draft.name, draft.look], [physique, name, look]);
-      });
-      draft.identify(gender);
-      PHYSIQUES.forEach((other) => {
-        draft.embody(other);
-        assert.deepEqual([draft.gender, draft.name], [gender, name]);
-      });
-    }),
-  );
-});
-
-test('sem escolha, a identidade fica não informada', () => {
-  const draft = createDraft();
-  PHYSIQUES.forEach((physique) => {
-    draft.embody(physique);
-    assert.equal(draft.protagonist.gender, Gender.UNDISCLOSED);
-  });
 });
 
 test('cada tipo começa com um penteado, e o escolhido vale para os dois', () => {
@@ -103,8 +71,8 @@ test('cada tipo começa com um penteado, e o escolhido vale para os dois', () =>
 });
 
 test('toda combinação é salva no próprio slot e volta igual ao continuar', async (t) => {
-  const combinations = PHYSIQUES.flatMap((physique) =>
-    GENDERS.map((gender) => createProtagonist({ ...FLORA, physique, gender })),
+  const combinations = PHYSIQUES.map((physique) =>
+    createProtagonist({ ...FLORA, physique, look: { ...FLORA.look, facialHair: 'none' } }),
   );
   for (const protagonist of combinations) {
     const { games, script, session, store, ...scenario } = await createSlotScenario(t);
@@ -248,19 +216,17 @@ test('um save sem protagonista ganha a personagem padrão e mais nada muda', asy
 test('aparência ou nome adulterado deixa o save inválido, mesmo com o resumo refeito', async (t) => {
   const { database } = await createSlotScenario(t, { [FIRST]: 145 });
   const { data } = database.slot(FIRST).slots.current;
-  const { physique, gender, pronouns, look } = data.protagonist;
+  const { physique, look } = data.protagonist;
   const seal = (protagonist) =>
     createSaveCodec({ findIssues: () => [] }).seal({ data: { ...data, protagonist }, revision: 1, savedAt: 1 });
   assert.equal(createSaveCodec().open(seal(data.protagonist)).ok, true);
   [
-    { name: '<script>', physique, gender, pronouns, look },
-    { name: 'Flora', physique, gender, pronouns, look: { ...look, skin: 'neon' } },
-    { name: 'Flora', physique, gender, pronouns, look: { ...look, speed: 2 } },
-    { name: 'Flora', physique, gender, pronouns },
-    { name: 'Flora', physique, pronouns, look },
-    { name: 'Flora', gender, pronouns, look },
-    { name: 'Flora', physique, gender: 'neon', pronouns, look },
-    { name: 'Flora', physique, gender, look },
+    { name: '<script>', physique, look },
+    { name: 'Flora', physique, look: { ...look, skin: 'neon' } },
+    { name: 'Flora', physique, look: { ...look, speed: 2 } },
+    { name: 'Flora', physique },
+    { name: 'Flora', look },
+    { name: 'Flora', physique: 'neon', look },
     null,
   ].forEach((protagonist) => assert.equal(createSaveCodec().open(seal(protagonist)).ok, false));
 });

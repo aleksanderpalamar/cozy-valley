@@ -9,6 +9,7 @@ import { findSaveIssues, isValidSaveData } from '../src/saves/saveSchema.js';
 import { createSaveVault } from '../src/saves/saveVault.js';
 import { LESSONS_BEFORE_THE_LIBRARY, readBook, readUntilLastPage } from './support/learned.js';
 import { createAdvancedState, createMemoryDatabase } from './support/saveFixtures.js';
+import { withOldCharacter } from './support/oldCharacter.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const reader = () => readUntilLastPage(readBook(createGameState(), BookId.FISHING), BookId.TIME, 'where-the-day-goes');
@@ -23,7 +24,7 @@ test('livros, posição e conhecimentos voltam iguais ao recarregar', () => {
 test('uma partida antiga recebe pesca e construção, e o resto fica como estava', () => {
   const { library: _, ...data } = captureSaveData(createAdvancedState());
   const codec = createSaveCodec({ version: 17, migrations: {}, findIssues: () => [] });
-  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data, revision: 6, savedAt: 9 })));
+  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: withOldCharacter(data, 17), revision: 6, savedAt: 9 })));
   assert.equal(ok, true);
   const { library, ...kept } = save.data;
   assert.deepEqual(kept, copy(data));

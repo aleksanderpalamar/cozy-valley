@@ -16,7 +16,7 @@ export const BOND_LINES = Object.freeze({
   }),
   [QuestId.TABLE]: lines({
     offer:
-      '{Querida|Querido|Meu bem}, você passa pela praia de vez em quando, não passa? Leve um recado à Cora por mim: tem almoço ao meio-dia, com cadeira. Para ela. Quando ela quiser.',
+      'Meu bem, você passa pela praia de vez em quando, não passa? Leve um recado à Cora por mim: tem almoço ao meio-dia, com cadeira. Para ela. Quando ela quiser.',
     accepted: 'Não diga que eu fiquei nervosa. Diga só que a cadeira é confortável.',
     waiting: 'Falou com a Cora? Sem pressa. Já esperei quarenta anos, espero mais uma maré.',
     ready: 'Você está com cheiro de sal. Então foi lá? E ela… o que ela disse?',

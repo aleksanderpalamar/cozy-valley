@@ -19,7 +19,6 @@ import { MAX_STAMINA } from '../domain/staminaConfig.js';
 import { DAY_MINUTES } from '../domain/time/timeConfig.js';
 import { areBonds } from './bondsSchema.js';
 import { areSeasonsCoherent, isCalendar, isClimate } from './climateSchema.js';
-import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
 import { isCooking } from './cookingSchema.js';
 import { isDining } from './diningSchema.js';
 import { areFestivals } from './festivalSchema.js';
@@ -119,7 +118,6 @@ const SECTION_CHECKS = Object.freeze({
   plots: ({ plots }) => isPlotList(plots),
   quests: ({ quests }) => isQuestLog(quests),
   metNpcs: ({ metNpcs }) => isUniqueList(NpcId, metNpcs),
-  confidences: ({ confidences }) => areConfidences(confidences),
   routines: ({ routines }) => isRoutineBook(routines),
   exploration: ({ exploration }) => isExploration(exploration),
   story: ({ story }) => isStory(story),
@@ -146,7 +144,6 @@ const COHERENCE_CHECKS = Object.freeze({
   legends: isFolkloreCoherent,
   investigation: isInquiryCoherent,
   notes: isJournalCoherent,
-  privacy: areConfidencesCoherent,
   beacon: isLighthouseCoherent,
 });
 const NOT_A_SAVE = Object.freeze(['format']);

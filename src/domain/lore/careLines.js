@@ -9,7 +9,7 @@ export const CARE_LINES = Object.freeze({
   ),
   [NpcId.AMORA]: care(
     'Conheço essa carinha, é cara de quem esqueceu o almoço. Acontece com gente ocupada e com gente distraída. Eu já fui as duas.',
-    'Bebeu água hoje, {querida|querido|meu bem}? Eu pergunto a todos, até ao vaso da janela. Só ele me responde sempre.',
+    'Bebeu água hoje, meu bem? Eu pergunto a todos, até ao vaso da janela. Só ele me responde sempre.',
   ),
   [NpcId.TICO]: care(
     'Todo explorador para no lanche! Está no regulamento. Eu escrevi o regulamento, então tenho certeza.',
@@ -28,7 +28,7 @@ export const CARE_LINES = Object.freeze({
     'Beba um gole, sente um pouco. Estas pedras esperam há um século e ainda não reclamaram.',
   ),
   [NpcId.CORA]: care(
-    'O mar também recua para voltar cheio. Coma alguma coisa quando puder, {menina|menino|criança}.',
+    'O mar também recua para voltar cheio. Coma alguma coisa quando puder, criança.',
     'A água daqui é só para olhar. Para beber, suba o rio. O corpo da gente é um barquinho de água doce.',
   ),
   [NpcId.PINGO]: care(

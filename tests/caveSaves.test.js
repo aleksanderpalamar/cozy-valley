@@ -23,6 +23,7 @@ import { createSaveVault } from '../src/saves/saveVault.js';
 import { finishCase } from './support/inquiryScenario.js';
 import { withPracticalLessons } from './support/learned.js';
 import { createAdvancedState, createMemoryDatabase } from './support/saveFixtures.js';
+import { withOldCharacter } from './support/oldCharacter.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const reload = (state) => restoreGameState(copy(captureSaveData(state)));
@@ -49,7 +50,7 @@ const explorer = () => {
 test('uma partida da versão 21 abre na nova com tudo igual: gruta, bolsa, progresso e moedas', () => {
   const old = captureSaveData(mineFirst(createAdvancedState(), RegionId.CAVE, Prop.ORE));
   const codec = createSaveCodec({ version: 21, migrations: {}, findIssues: () => [] });
-  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: old, revision: 4, savedAt: 7 })));
+  const { ok, save } = createSaveCodec().open(copy(codec.seal({ data: withOldCharacter(old, 21), revision: 4, savedAt: 7 })));
   assert.equal(ok, true);
   assert.equal(save.version, SAVE_VERSION);
   assert.deepEqual(save.data, copy(old));

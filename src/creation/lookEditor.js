@@ -1,14 +1,31 @@
-import { LOOK_PARTS } from '../domain/protagonist/lookCatalog.js';
+import { Headwear, LookPart, Neckwear } from '../domain/protagonist/lookCatalog.js';
+import { listOffers } from '../domain/protagonist/fitting.js';
 import { MAX_NAME_LENGTH } from '../domain/protagonist/name.js';
 import { createElement } from '../hud/elements.js';
-import { NAME_PROBLEMS, PRIVACY_NOTE } from './creationMessages.js';
-import { createGenderChoices } from './genderChoices.js';
+import { createAccessoryChoices } from './accessoryChoices.js';
+import { NAME_PROBLEMS } from './creationMessages.js';
 import { createLookPreview } from './lookPreview.js';
 import { createLookChoices } from './lookChoices.js';
 import { createPhysiqueChoices } from './physiqueChoices.js';
-import { createPronounChoices } from './pronounChoices.js';
 
 const PROBLEM_ID = 'look-name-problem';
+const CATALOG_PARTS = Object.freeze([
+  LookPart.SKIN,
+  LookPart.HAIR_STYLE,
+  LookPart.HAIR_COLOR,
+  LookPart.FACIAL_HAIR,
+  LookPart.FACIAL_HAIR_COLOR,
+  LookPart.OUTFIT,
+]);
+
+const hasAccessory = ({ headwear, neckwear }) =>
+  headwear !== Headwear.NONE || neckwear !== Neckwear.NONE;
+
+const VISIBILITY = Object.freeze({
+  [LookPart.FACIAL_HAIR]: ({ physique }) => listOffers(physique, LookPart.FACIAL_HAIR).length > 1,
+  [LookPart.FACIAL_HAIR_COLOR]: ({ hasFacialHair }) => hasFacialHair,
+  [LookPart.ACCESSORY_COLOR]: ({ look }) => hasAccessory(look),
+});
 
 const createNameField = (draft, onRename) => {
   const input = createElement('input', 'look-name');
@@ -44,36 +61,35 @@ export const createLookEditor = ({ draft, back, start }, choose) => {
     render();
   };
   const name = createNameField(draft, (text) => update(() => draft.rename(text)));
-  const physiques = createPhysiqueChoices(draft, (option) => update(() => draft.embody(option)));
-  const genders = createGenderChoices((option) => update(() => draft.identify(option)));
-  const pronouns = createPronounChoices({
-    onPick: (option) => update(() => draft.addressAs(option)),
-    onSpell: (words) => update(() => draft.spell(words)),
-  });
-  const choices = LOOK_PARTS.map((part) => [
+  const physiques = createPhysiqueChoices((option) => update(() => draft.embody(option)));
+  const createPart = (part) => [
     part,
     createLookChoices(part, (option) => update(() => draft.wear(part, option))),
-  ]);
+  ];
+  const catalog = CATALOG_PARTS.map(createPart);
+  const accessories = createAccessoryChoices(draft, () => render());
+  const accessoryColor = createPart(LookPart.ACCESSORY_COLOR);
   const startButton = createAction(start.label, 'submit');
   const render = () => {
-    const { problem, physique, gender, look } = draft;
+    const { problem, physique, look } = draft;
     name.problem.textContent = problem === null ? '' : NAME_PROBLEMS[problem];
     name.input.setAttribute('aria-invalid', String(problem !== null));
     startButton.disabled = draft.protagonist === null;
     physiques.render(physique);
-    genders.render(gender);
-    pronouns.render(draft);
-    choices.forEach(([part, { render: renderChoice }]) => renderChoice(look[part]));
+    accessories.render();
+    [...catalog, accessoryColor].forEach(([part, group]) => {
+      group.render(look[part], (option) => draft.offers(part, option));
+      group.show(VISIBILITY[part]?.(draft) ?? true);
+    });
   };
 
   const fields = createElement('div', 'look-fields');
   fields.append(
     name.element,
     physiques.element,
-    genders.element,
-    pronouns.element,
-    createElement('p', 'look-privacy', PRIVACY_NOTE),
-    ...choices.map(([, { element }]) => element),
+    ...catalog.map(([, { element }]) => element),
+    accessories.element,
+    accessoryColor[1].element,
   );
   const actions = createElement('div', 'dialog-options');
   actions.append(

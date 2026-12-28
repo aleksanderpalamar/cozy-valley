@@ -14,7 +14,6 @@ import { offerLeaves, readLeaf } from './ledgerReading.js';
 import {
   NotebookAction,
   listNotes,
-  readAcquaintances,
   readBonds,
   readLegend,
   readLoosePages,
@@ -130,8 +129,6 @@ export const createExplorationSession = ({ store, presenter }) => {
         return showPage(readNeighbor(store.state, action));
       case NotebookAction.READ_BONDS:
         return showPage(readBonds(store.state, action));
-      case NotebookAction.READ_ACQUAINTANCES:
-        return showPage(readAcquaintances(store.state, action));
       case NotebookAction.READ_LEGEND:
         return showPage(readLegend(store.state, action));
       case NotebookAction.READ_LOOSE_PAGES:

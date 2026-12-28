@@ -38,7 +38,7 @@ O jogo nunca apaga uma partida, reinicia o progresso ou aplica punição por con
 
 O calendário e o clima também são conferidos: a semente é um inteiro de 32 bits, os dias de hoje e amanhã acompanham o relógio, e cada bloco tem um tempo e uma intensidade conhecidos. A validação não exige que o tempo bata com a semente, para que as chances possam mudar em versões futuras sem recusar partidas.
 
-O nome da personagem aceita até 16 letras, números, espaço, hífen, ponto e apóstrofo, e o tipo de corpo, a identidade de gênero e a aparência só aceitam opções do catálogo. Os pronomes personalizados aceitam até 10 letras cada, sem espaço nem símbolo. Essas regras valem na criação, na revisão e na leitura do save, inclusive de backups. Nome e pronomes são sempre escritos como texto, nunca como HTML, e nunca são lidos como marca de fala.
+O nome da personagem aceita até 16 letras, números, espaço, hífen, ponto e apóstrofo, e a aparência só aceita opções do catálogo. Essas regras valem na criação, na revisão e na leitura do save, inclusive de backups. O nome é sempre escrito como texto, nunca como HTML, e nunca é lido como marca de fala.
 
 A memória dos moradores guarda só o assunto contado, não uma cópia do valor. Um save em que alguém sabe algo sem ter conhecido a personagem, ou sabe algo que ela não informa, é recusado.
 

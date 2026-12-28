@@ -40,9 +40,9 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.AMORA]: Object.freeze({
     intro:
-      'Ora, então é você que veio para a fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta cantina. Você tem o mesmo jeito teimoso dele{folhinha?, e a mesma folhinha na cabeça|}. Como gosta que chamem você?',
+      'Ora, então é você que veio para a fazenda! Eu sou a Amora. Seu avô e eu dividimos muita sopa nesta cantina. Você tem o mesmo jeito teimoso dele. Como você se chama?',
     idle: Object.freeze([
-      said('Sente um pouco, {querida|querido|meu bem}. Horta e panela têm o mesmo segredo: paciência.'),
+      said('Sente um pouco, meu bem. Horta e panela têm o mesmo segredo: paciência.'),
       said(
         'A sopa ficou com gosto de antigamente. Seu avô ia pedir o terceiro prato, como sempre.',
         after(QuestId.SOUP),
@@ -51,7 +51,7 @@ export const VILLAGER_LINES = Object.freeze({
         'O Tico não larga aquela lanterna. Você faz bem para esta vila, sabia?',
         after(QuestId.SOUP, QuestId.LANTERN),
       ),
-      said('A lua já está na janela. Fique o tempo que quiser, {querida|querido|meu bem}, aqui ninguém conta as horas.', afterDark),
+      said('A lua já está na janela. Fique o tempo que quiser, meu bem, aqui ninguém conta as horas.', afterDark),
       said('Olhe só quem veio ver a tia! A Jasmim diz que é pelas flores do balcão. Eu finjo que acredito.', {
         near: NpcId.JASMIM,
       }),
@@ -94,7 +94,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.JASMIM]: Object.freeze({
     intro:
-      'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. {folhinha?Sua folhinha é linda, sabia? Está com cara de quem quer sol.|Seu cabelo é lindo, sabia? Está com cara de quem quer sol.} Como você se chama?',
+      'Oi! Cuidado com o balde! Eu sou a Jasmim. Cuido das flores e, nas horas vagas, das cores. Seu cabelo é lindo, sabia? Está com cara de quem quer sol. Como você se chama?',
     idle: Object.freeze([
       said('Cada flor tem uma hora em que fica com a cor certa. O difícil é estar olhando bem nessa hora.'),
       said('No escuro toda flor é azul. Tentei pintar isso e gastei a tinta azul inteira.', afterDark),

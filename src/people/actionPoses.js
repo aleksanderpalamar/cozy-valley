@@ -38,7 +38,7 @@ const careFacing = (person, facing, { isSipping, isLow }) => {
   const figure = bow(standFacing(reaching, facing, Step.STILL, true), depth);
   const mouth = isSipping
     ? []
-    : chewingMouth(facing, isLow).map((piece) => move(piece, 0, depth));
+    : chewingMouth(facing, isLow).map((piece) => move(dye(piece, person.mouthInks), 0, depth));
   const hands = HANDS[facing].map((piece) => dye(piece, person.sleeves.inks));
   return overlay(figure, compose(figure, [...mouth, ...hands]));
 };

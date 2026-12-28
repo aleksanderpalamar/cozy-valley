@@ -49,7 +49,7 @@ export const PINGO_SCENES = Object.freeze([
     answers: {
       [EMPATHY]: reply(
         'Você pensa muito nisso, não é?',
-        'Só de noite. E quando chove. E quando cai um dente. Você ficou {séria igual a mim|sério igual a mim|com a cara igual à minha}! Aí parece que a pergunta fica menor.',
+        'Só de noite. E quando chove. E quando cai um dente. Você ficou com a cara igual à minha! Aí parece que a pergunta fica menor.',
       ),
       [LOVE]: reply(
         'Quem ama a gente reconhece até crescido.',

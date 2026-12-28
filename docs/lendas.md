@@ -60,7 +60,7 @@ O avô tinha um **caderno número quinze**, só de causos, sem nenhuma conta. As
 | Cascos na estrada | Mula sem Cabeça | Noite | Abrir caminho, oferecer ajuda, encher a cuia | Folha da estrada |
 | Canto onde nada nasce | Corpo-Seco | Da manhã ao anoitecer | Molhar a terra, fazer companhia, prometer voltar | Folha da terra seca |
 
-Cada encontro acontece uma vez. **Agora não** deixa tudo como estava. Nenhuma resposta depende de aparência, gênero, pronomes ou crença.
+Cada encontro acontece uma vez. **Agora não** deixa tudo como estava. Nenhuma resposta depende de aparência ou crença.
 
 ## O que é documentado e o que é ficção
 

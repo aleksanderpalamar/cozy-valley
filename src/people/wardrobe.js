@@ -1,4 +1,10 @@
-import { HairStyle, Headwear, LookPart } from '../domain/protagonist/lookCatalog.js';
+import {
+  FacialHair,
+  HairStyle,
+  Headwear,
+  LookPart,
+  Neckwear,
+} from '../domain/protagonist/lookCatalog.js';
 import { BASE_INKS } from './inks.js';
 
 const paint = (keys) => (label, ...colors) =>
@@ -9,9 +15,28 @@ const paint = (keys) => (label, ...colors) =>
 
 const skin = paint('abcpr');
 const hair = paint('def');
+const facialHair = paint('DEF');
 const shape = paint('');
 const outfit = paint('tuv');
-const scarf = paint('xyz');
+const accessory = paint('xyz');
+
+const HAIR_DYES = Object.freeze({
+  copper: ['Acobreado', '#a34d33', '#d9773f', '#f3a65c'],
+  red: ['Ruivo', '#7a2c35', '#b04339', '#d96d50'],
+  honey: ['Loiro', '#b57b38', '#e6b855', '#f8da88'],
+  chestnut: ['Castanho', '#5f3a32', '#8c5a42', '#b57f58'],
+  coffee: ['Castanho-escuro', '#40272c', '#60403a', '#85604f'],
+  black: ['Preto', '#2b2438', '#453d58', '#6b6384'],
+  silver: ['Grisalho', '#8b8ea6', '#bcc3d0', '#e6ebf0'],
+  rose: ['Rosa', '#a54f70', '#dc8299', '#f6b8ba'],
+});
+
+const dyeWith = (pigment) =>
+  Object.freeze(
+    Object.fromEntries(
+      Object.entries(HAIR_DYES).map(([color, tones]) => [color, pigment(...tones)]),
+    ),
+  );
 
 export const WARDROBE = Object.freeze({
   [LookPart.SKIN]: Object.freeze({
@@ -40,21 +65,33 @@ export const WARDROBE = Object.freeze({
       [HairStyle.BUN]: shape('Coque'),
       [HairStyle.CURLY]: shape('Cacheado'),
       [HairStyle.AFRO]: shape('Black power'),
+      [HairStyle.QUIFF]: shape('Topete'),
+      [HairStyle.SPIKY]: shape('Espetado'),
+      [HairStyle.SIDE_PART]: shape('Repartido'),
+      [HairStyle.BUZZ]: shape('Raspado'),
+      [HairStyle.TOPKNOT]: shape('Samurai'),
     }),
   }),
   [LookPart.HAIR_COLOR]: Object.freeze({
     label: 'Cor do cabelo',
     swatch: 'e',
+    options: dyeWith(hair),
+  }),
+  [LookPart.FACIAL_HAIR]: Object.freeze({
+    label: 'Barba e bigode',
+    swatch: null,
     options: Object.freeze({
-      copper: hair('Acobreado', '#a34d33', '#d9773f', '#f3a65c'),
-      red: hair('Ruivo', '#7a2c35', '#b04339', '#d96d50'),
-      honey: hair('Loiro', '#b57b38', '#e6b855', '#f8da88'),
-      chestnut: hair('Castanho', '#5f3a32', '#8c5a42', '#b57f58'),
-      coffee: hair('Castanho-escuro', '#40272c', '#60403a', '#85604f'),
-      black: hair('Preto', '#2b2438', '#453d58', '#6b6384'),
-      silver: hair('Grisalho', '#8b8ea6', '#bcc3d0', '#e6ebf0'),
-      rose: hair('Rosa', '#a54f70', '#dc8299', '#f6b8ba'),
+      [FacialHair.NONE]: shape('Sem barba'),
+      [FacialHair.SHORT_BEARD]: shape('Barba curta'),
+      [FacialHair.FULL_BEARD]: shape('Barba cheia'),
+      [FacialHair.MUSTACHE]: shape('Bigode'),
+      [FacialHair.LONG_MUSTACHE]: shape('Bigode comprido'),
     }),
+  }),
+  [LookPart.FACIAL_HAIR_COLOR]: Object.freeze({
+    label: 'Cor da barba e do bigode',
+    swatch: 'E',
+    options: dyeWith(facialHair),
   }),
   [LookPart.OUTFIT]: Object.freeze({
     label: 'Roupinha',
@@ -70,26 +107,37 @@ export const WARDROBE = Object.freeze({
       cream: outfit('Creme', '#a9845f', '#dcc096', '#f3e2bd'),
     }),
   }),
-  [LookPart.SCARF]: Object.freeze({
-    label: 'Cachecol',
+  [LookPart.ACCESSORY_COLOR]: Object.freeze({
+    label: 'Cor dos acessórios',
     swatch: 'y',
     options: Object.freeze({
-      sun: scarf('Sol', '#c0643a', '#f3bb5d', '#fbe08d'),
-      cherry: scarf('Cereja', '#8a2f45', '#cf4f57', '#ee8a79'),
-      pink: scarf('Rosa', '#b0506c', '#e78ea0', '#f9c3bf'),
-      lilac: scarf('Lilás', '#6a5299', '#a78bcb', '#d3bfe8'),
-      blue: scarf('Azul', '#3a6aa0', '#79b1dc', '#b5dcf0'),
-      sea: scarf('Mar', '#2a6a82', '#4fa3ad', '#8fd3c6'),
-      grass: scarf('Folha', '#3f7a45', '#7fb257', '#bddc74'),
-      cloud: scarf('Nuvem', '#a39a9c', '#e6ddd0', '#fffaf0'),
+      sun: accessory('Sol', '#c0643a', '#f3bb5d', '#fbe08d'),
+      cherry: accessory('Cereja', '#8a2f45', '#cf4f57', '#ee8a79'),
+      pink: accessory('Rosa', '#b0506c', '#e78ea0', '#f9c3bf'),
+      lilac: accessory('Lilás', '#6a5299', '#a78bcb', '#d3bfe8'),
+      blue: accessory('Azul', '#3a6aa0', '#79b1dc', '#b5dcf0'),
+      sea: accessory('Mar', '#2a6a82', '#4fa3ad', '#8fd3c6'),
+      grass: accessory('Folha', '#3f7a45', '#7fb257', '#bddc74'),
+      cloud: accessory('Nuvem', '#a39a9c', '#e6ddd0', '#fffaf0'),
     }),
   }),
   [LookPart.HEADWEAR]: Object.freeze({
-    label: 'Enfeite',
+    label: 'Na cabeça',
     swatch: null,
     options: Object.freeze({
-      [Headwear.LEAF]: shape('Com folhinha'),
-      [Headwear.NONE]: shape('Sem folhinha'),
+      [Headwear.NONE]: shape('Nada'),
+      [Headwear.HAT]: shape('Chapéu'),
+      [Headwear.CAP]: shape('Boné'),
+      [Headwear.BOW]: shape('Lacinho'),
+    }),
+  }),
+  [LookPart.NECKWEAR]: Object.freeze({
+    label: 'No pescoço',
+    swatch: null,
+    options: Object.freeze({
+      [Neckwear.NONE]: shape('Nada'),
+      [Neckwear.NECKERCHIEF]: shape('Lenço no pescoço'),
+      [Neckwear.SCARF]: shape('Cachecol'),
     }),
   }),
 });

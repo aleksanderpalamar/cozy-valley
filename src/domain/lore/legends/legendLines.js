@@ -15,7 +15,7 @@ export const LEGEND_LINES = Object.freeze({
   ]),
   [NpcId.AMORA]: Object.freeze([
     said('O Pingo quer saber que cara tem a Cuca. Eu disse: a cara de quem precisa dormir. Ele correu para se olhar no espelho.', knowing(LegendId.CUCA)),
-    said('Você perguntou se ela precisava de ajuda. No escuro, sem saber quem era. {Querida|Querido|Meu bem}, essa história andou anos precisando de alguém que perguntasse.', answered(FAR_HOOVES, 'ask')),
+    said('Você perguntou se ela precisava de ajuda. No escuro, sem saber quem era. Meu bem, essa história andou anos precisando de alguém que perguntasse.', answered(FAR_HOOVES, 'ask')),
     said('A cuia da estrada estava cheia hoje. Não fui eu que enchi. Pode deixar que eu sei quem foi, e sei agradecer: tem bolo.', answered(FAR_HOOVES, 'water')),
     said('Contaram que você abriu caminho na estrada, de noite, e não saiu contando vantagem. Dá para conhecer uma pessoa pelo que ela não espalha.', answered(FAR_HOOVES, 'yield')),
   ]),

@@ -1,16 +1,24 @@
-import { Headwear } from '../domain/protagonist/lookCatalog.js';
 import { HAIR_STYLES } from './hairStyles.js';
 import { FOOT, RAISED_FOOT } from './parts/body.js';
 import { RELAXED_ARMS } from './parts/arms.js';
-import { LEAF } from './parts/ornaments.js';
-import { BLOWN_SCARF_KNOT, SCARF, SCARF_END, SCARF_KNOT } from './parts/scarf.js';
+import { FACIAL_HAIR } from './parts/facialHair.js';
+import { HEADWEAR, coversHair } from './parts/headwear.js';
+import { NECKWEAR } from './parts/neckwear.js';
 import { BODIES } from './bodies.js';
+import { trimAbove } from './pixelGrid.js';
 
-const HATS = Object.freeze({ [Headwear.LEAF]: LEAF, [Headwear.NONE]: null });
+const HAT_LINE = 9;
 const NOTHING_LOOSE = Object.freeze({ front: [], side: [], back: [] });
 
-export const createHeroine = ({ physique, hairStyle, headwear }) => {
+const tuck = (headwear) => (pieces) =>
+  coversHair(headwear) ? pieces.map((piece) => trimAbove(piece, HAT_LINE)) : pieces;
+
+export const createHeroine = ({ physique, look }) => {
+  const { hairStyle, facialHair, headwear, neckwear } = look;
   const body = BODIES[physique];
+  const beard = FACIAL_HAIR[facialHair];
+  const neck = NECKWEAR[neckwear];
+  const underHat = tuck(headwear);
   const { front, side, back, behind = [], sideBehind = [], loose = NOTHING_LOOSE } =
     HAIR_STYLES[hairStyle];
   return {
@@ -20,25 +28,28 @@ export const createHeroine = ({ physique, hairStyle, headwear }) => {
     raisedFoot: RAISED_FOOT,
     arms: RELAXED_ARMS,
     sleeves: body.sleeves,
-    hat: HATS[headwear],
+    mouthInks: beard.mouthInks,
+    hat: HEADWEAR[headwear],
     front: {
-      behind,
-      ...body.front,
-      hair: front,
-      over: [SCARF, SCARF_END, ...loose.front],
+      behind: underHat(behind),
+      torso: body.front.torso,
+      face: [...body.front.face, ...beard.front],
+      hair: underHat(front),
+      over: [...neck.front, ...loose.front],
     },
     side: {
-      behind: sideBehind,
-      ...body.side,
-      hair: side,
+      behind: underHat(sideBehind),
+      torso: body.side.torso,
+      face: [...body.side.face, ...beard.side],
+      hair: underHat(side),
       ear: [],
-      over: [SCARF, SCARF_KNOT, ...loose.side],
-      windblown: [SCARF, BLOWN_SCARF_KNOT, ...loose.side],
+      over: [...neck.side, ...loose.side],
+      windblown: [...neck.windblown, ...loose.side],
     },
     back: {
       ...body.back,
-      over: [SCARF],
-      hair: [...back, ...loose.back],
+      over: neck.back,
+      hair: underHat([...back, ...loose.back]),
     },
   };
 };

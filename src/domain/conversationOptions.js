@@ -1,7 +1,5 @@
 export const ConversationAction = Object.freeze({
   INTRODUCE: 'introduce',
-  ABOUT_ME: 'about-me',
-  CONFIDE: 'confide',
   ACCEPT_QUEST: 'accept-quest',
   DELIVER_QUEST: 'deliver-quest',
   OPEN_SHOP: 'open-shop',

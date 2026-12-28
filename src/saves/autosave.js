@@ -32,7 +32,6 @@ const MILESTONE_FIELDS = Object.freeze([
   'protagonist',
   'prologue',
   'metNpcs',
-  'confidences',
   'homeChest',
   'story',
   'bonds',

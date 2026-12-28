@@ -1,35 +1,35 @@
 import { PHYSIQUES, Physique } from '../domain/protagonist/physique.js';
-import { HeroineSheet } from '../people/heroineSheets.js';
-import { createFrameCanvas } from '../people/peopleCanvas.js';
+import { ART_PALETTE } from '../library/art/inks.js';
+import { paintGrid } from '../people/paintPeople.js';
+import { createCanvas } from '../people/peopleCanvas.js';
+import { compose, part } from '../people/pixelGrid.js';
+import { PHYSIQUE_ICONS, PHYSIQUE_ICON_SIZE } from './art/physiqueShapes.js';
 import { createChoiceGroup } from './choiceGroup.js';
 
-const FRONT_FRAME = 0;
+const SIZE = Object.freeze({ width: PHYSIQUE_ICON_SIZE, height: PHYSIQUE_ICON_SIZE });
 const LABELS = Object.freeze({
-  [Physique.TYPE_A]: 'Tipo A',
-  [Physique.TYPE_B]: 'Tipo B',
+  [Physique.FEMININE]: 'Feminino',
+  [Physique.MASCULINE]: 'Masculino',
 });
 
-export const createPhysiqueChoices = (draft, onPick) => {
-  const miniatures = PHYSIQUES.map((physique) => ({
-    physique,
-    ...createFrameCanvas(HeroineSheet.PLAYER, 'look-miniature'),
-  }));
-  const choices = miniatures.map(({ physique, canvas }) => ({
-    option: physique,
-    label: LABELS[physique],
-    picture: canvas,
-  }));
-  const { element, render } = createChoiceGroup(
-    { name: 'physique', label: 'Aparência', choices },
+const createIcon = (physique) => {
+  const { canvas, context } = createCanvas('physique-icon', SIZE);
+  const rows = PHYSIQUE_ICONS[physique];
+  canvas.setAttribute('aria-hidden', 'true');
+  if (context !== null) paintGrid(context, compose(SIZE, [part(0, 0, rows)]), ART_PALETTE);
+  return canvas;
+};
+
+export const createPhysiqueChoices = (onPick) =>
+  createChoiceGroup(
+    {
+      name: 'physique',
+      label: 'Aparência',
+      choices: PHYSIQUES.map((physique) => ({
+        option: physique,
+        label: LABELS[physique],
+        picture: createIcon(physique),
+      })),
+    },
     onPick,
   );
-  return {
-    element,
-    render(selected) {
-      miniatures.forEach(({ physique, draw }) =>
-        draw({ physique, look: draft.lookOn(physique) }, FRONT_FRAME),
-      );
-      render(selected);
-    },
-  };
-};

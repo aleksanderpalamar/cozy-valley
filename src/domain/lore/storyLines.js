@@ -17,7 +17,7 @@ export const STORY_LINES = Object.freeze({
     said('Hoje almocei sentada, {nome}. O Tico achou que eu estava doente. Mandei ele sentar também.', { heard: [ChapterId.AMORA_STANDING] }),
     said('A Cora vem ao meio-dia e traz o neto. Discordamos do sal, do seu avô e do tempo. Não há tempero melhor.', after(QuestId.TABLE)),
     said('Lembrei de mais um domingo em que eu chamei. Já são nove. Vou escrever junto com as receitas.', chose(ChoiceId.LAST_BOWL, 'invited')),
-    said('Achei um par de botas velhas no armário. Subi só até a primeira curva do morro. Que vista, {querida|querido|meu bem}! Aquele teimoso tinha razão.', chose(ChoiceId.LAST_BOWL, 'happy')),
+    said('Achei um par de botas velhas no armário. Subi só até a primeira curva do morro. Que vista, meu bem! Aquele teimoso tinha razão.', chose(ChoiceId.LAST_BOWL, 'happy')),
     said('Hoje fiquei zangada com seu avô enquanto cortava cebola. Depois ri. Depois coloquei mais água na sopa. Foi um dia bem completo.', chose(ChoiceId.LAST_BOWL, 'both')),
   ]),
   [NpcId.TICO]: Object.freeze([

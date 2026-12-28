@@ -1,10 +1,10 @@
 export const Physique = Object.freeze({
-  TYPE_A: 'type-a',
-  TYPE_B: 'type-b',
+  FEMININE: 'feminine',
+  MASCULINE: 'masculine',
 });
 
 export const PHYSIQUES = Object.freeze(Object.values(Physique));
 
-export const DEFAULT_PHYSIQUE = Physique.TYPE_A;
+export const DEFAULT_PHYSIQUE = Physique.FEMININE;
 
 export const isPhysique = (physique) => PHYSIQUES.includes(physique);

@@ -14,8 +14,6 @@ import { TRADITIONS } from '../src/domain/lore/legends/traditions.js';
 import { LessonId } from '../src/domain/library/libraryIds.js';
 import { NpcId } from '../src/domain/npcs.js';
 import { composeLine } from '../src/domain/protagonist/composeLine.js';
-import { GENDERS } from '../src/domain/protagonist/gender.js';
-import { PronounKind, createPronouns } from '../src/domain/protagonist/pronouns.js';
 import { createProtagonist } from '../src/domain/protagonist/protagonist.js';
 import { narratorVoice } from '../src/domain/protagonist/voice.js';
 import { QuestId } from '../src/domain/questIds.js';
@@ -116,14 +114,9 @@ test('os sinais são desenhados só com cores da paleta', () => {
   });
 });
 
-test('os textos funcionam com qualquer gênero e pronome', () => {
-  const people = [
-    ...GENDERS.map((gender) => createProtagonist({ name: 'Ari', gender })),
-    createProtagonist({ name: 'Ari', pronouns: createPronouns(PronounKind.THEY) }),
-  ];
-  people.forEach((person) =>
-    texts.forEach((text) => assert.doesNotMatch(composeLine(text, narratorVoice(person)), /[{}|]|undefined/)),
-  );
+test('os textos ficam sem marcas depois de receber o nome', () => {
+  const voice = narratorVoice(createProtagonist({ name: 'Ari' }));
+  texts.forEach((text) => assert.doesNotMatch(composeLine(text, voice), /[{}|]|undefined/));
 });
 
 test('a documentação registra cada lenda, fonte e região futura', () => {

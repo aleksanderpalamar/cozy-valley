@@ -50,23 +50,28 @@ Os controles aparecem sozinhos quando a tela de toque é a entrada principal do 
 
 ## Sua personagem
 
-Em **Novo jogo**, depois de escolher o slot, você dá um nome a quem herda a fazenda do avô e escolhe a aparência (Tipo A ou Tipo B), a identidade de gênero (homem, mulher, não binário ou prefiro não informar), os pronomes, o tom de pele, o penteado, a cor do cabelo, a roupinha, o cachecol e se usa a folhinha no cabelo. A prévia mostra as escolhas na hora, gira e anda. **Aparência original** desfaz essas escolhas e **Voltar** não grava nada. Se o slot já tiver uma partida, ela só é trocada depois da confirmação final.
+Em **Novo jogo**, depois de escolher o slot, você dá um nome a quem herda a fazenda do avô e escolhe:
 
-O tipo muda só o corpo desenhado em todas as poses. Os pronomes (ele/dele, ela/dela, elu/delu, personalizados ou não informados) definem a concordância das falas; na opção personalizada você escreve o pronome e a posse e escolhe o tratamento. Com elu/delu, ou sem pronomes informados, as falas usam construções neutras, e sem pronomes os moradores usam o nome. Uma escolha nunca altera nem sugere a outra, e nenhuma muda habilidades, reputação, preços ou missões.
+- **Aparência**: feminino ou masculino. Muda o corpo desenhado e as opções oferecidas.
+- **Pele, cabelo e roupinha**, com cor do cabelo. O masculino tem cinco penteados próprios: topete, espetado, repartido, raspado e samurai.
+- **Barba e bigode**, no masculino: barba curta ou cheia, bigode curto ou comprido. A cor acompanha a do cabelo até você escolher outra.
+- **Acessórios**: chapéu, boné, lenço no pescoço e cachecol; no feminino, também o lacinho. Dá para combinar um na cabeça com um no pescoço, ou não usar nenhum. A cor vale para todos, e no chapéu ela pinta a fita. Chapéu, boné e lacinho saem na hora de dormir.
 
-Cada morador só sabe o que você contou a ele. Na apresentação você diz o nome e, se quiser, os pronomes; depois, **Falar sobre mim** permite contar os pronomes ou a identidade a quem você escolher. A página **Quem me conhece**, no caderno da casa, mostra o que cada um sabe. Em **Configurações → Salvar → Sua personagem** dá para rever nome, aparência, identidade e pronomes sem mexer no progresso: quem já sabia passa a usar a mudança, e o que deixa de ser informado é esquecido por todos.
+A prévia mostra as escolhas na hora, gira e anda. **Aparência original** desfaz essas escolhas e **Voltar** não grava nada. Se o slot já tiver uma partida, ela só é trocada depois da confirmação final.
 
-Todo cabelo, cor e acessório serve para os dois tipos; o Tipo B só começa com outro penteado, até você escolher o seu. As outras escolhas são visuais, e todas ficam guardadas em cada partida. Os moradores usam o nome nas conversas. Partidas antigas continuam de onde pararam, com o mesmo nome, a mesma roupinha, o mesmo cachecol e a mesma folhinha; a cor da antiga pelagem vira a cor de cabelo mais parecida. Elas ficam no Tipo A, que mantém o desenho, e com a identidade e os pronomes não informados. Quem já tinha escolhido uma identidade continua com ela; os pronomes começam não informados, porque o jogo não os deduz.
+As escolhas são só visuais: não mudam falas, história, habilidades, reputação, preços ou missões. Os moradores chamam você pelo nome depois da apresentação. Em **Configurações → Salvar → Sua personagem** dá para rever nome e aparência sem mexer no progresso.
+
+Partidas antigas continuam com o mesmo nome, corpo, penteado, cores e cachecol. A folhinha no cabelo, a identidade de gênero e os pronomes deixaram de existir e saem do save.
 
 ### Ampliar o guarda-roupa
 
-1. Inclua a opção em `LOOK_OPTIONS`, em `src/domain/protagonist/lookCatalog.js`.
+1. Inclua a opção em `LOOK_OPTIONS`, em `src/domain/protagonist/lookCatalog.js`. Se ela for só do feminino ou do masculino, declare em `fitting.js`, na mesma pasta.
 2. Dê a ela um nome e as cores em `src/people/wardrobe.js`. A tela de criação e a validação do save usam essas listas.
-3. Para um chapéu novo, desenhe em `src/people/parts/ornaments.js` e ligue-o em `HATS`, em `src/people/heroine.js`.
-4. O corpo de cada tipo fica em `src/people/bodies.js`, com as peças do Tipo B em `src/people/parts/workwear.js`.
+3. Desenhe a peça em `src/people/parts`: `headwear.js`, `neckwear.js`, `facialHair.js` ou a pasta `hair`. Acessórios também entram em `src/creation/accessoryChoices.js`.
+4. O corpo de cada aparência fica em `src/people/bodies.js`, com as peças do masculino em `src/people/parts/workwear.js`.
 5. Uma categoria nova também precisa de uma migração, para as partidas que já existem.
 
-Nas falas, `{nome}` vira o nome escolhido e `{folhinha?com|sem}` escolhe o texto conforme o enfeite. `{querida|querido|meu bem}` traz as formas feminina, masculina e neutra, nesta ordem. As marcas valem nas conversas e nos pontos de exploração.
+Nas falas, `{nome}` vira o nome escolhido. Escreva o resto sem supor gênero, como em “meu bem”.
 
 ## Abertura
 
@@ -574,7 +579,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/audio/valley`: som da partida, com a trilha das estações, os efeitos e o tempo.
 - `src/music`: notação, arranjo em quatro canais e partituras das estações.
 - `src/domain/soundscape`: escolha da faixa, sons do tempo e dos acontecimentos.
-- `src/domain/protagonist`: nome, aparência, pronomes e composição das falas.
+- `src/domain/protagonist`: nome, aparência e composição das falas.
 - `src/domain/acquaintance.js`: o que cada morador sabe sobre a personagem.
 - `src/saves`: formato, validação, migração e gravação da partida.
 - `src/install`: convite de instalação e orientações por plataforma.

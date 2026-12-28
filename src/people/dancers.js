@@ -30,7 +30,6 @@ export const createVillagerDancer = (npcId) => {
 };
 
 export const createProtagonistDancer = ({ physique, look }) => {
-  const { hairStyle, headwear } = look;
-  const heroine = createHeroine({ physique, hairStyle, headwear });
+  const heroine = createHeroine({ physique, look });
   return { views: drawViews(heroine, RAISED_ARMS), palette: resolvePalette(look) };
 };

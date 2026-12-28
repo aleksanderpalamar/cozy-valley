@@ -9,7 +9,7 @@ const SCENES = Object.freeze({
     'O balde sobe com uma estrela dentro. Ela balança, mas não derrama.',
   ),
   [WaterSourceId.LAKE]: scene(
-    'A água está tão quieta que {a menina do reflexo|o menino do reflexo|a pessoa do reflexo} também parece ter vindo beber.',
+    'A água está tão quieta que a pessoa do reflexo também parece ter vindo beber.',
     'O lago guarda a noite inteira na superfície. Dá para beber um pouquinho de céu.',
   ),
   [WaterSourceId.RIVER]: scene(

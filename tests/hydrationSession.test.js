@@ -3,9 +3,6 @@ import { test } from 'node:test';
 import { createGameState } from '../src/domain/gameState.js';
 import { createInventory } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
-import { Gender } from '../src/domain/protagonist/gender.js';
-import { PronounKind, createPronouns } from '../src/domain/protagonist/pronouns.js';
-import { createProtagonist } from '../src/domain/protagonist/protagonist.js';
 import { waterIn } from '../src/domain/waterContainers.js';
 import { WaterSourceId } from '../src/domain/waterSources.js';
 import { createGameStore } from '../src/gameStore.js';
@@ -63,16 +60,9 @@ test('sem sede ou sem cantil, uma explicação gentil e nada muda', () => {
   assert.deepEqual([seen.drinks, seen.fills], [0, 0]);
 });
 
-test('o reflexo no lago acompanha os pronomes escolhidos, e não a identidade, sem marcas na tela', () => {
+test('o reflexo no lago não supõe nada e aparece sem marcas na tela', () => {
   const { store, session, seen } = setUp();
-  const reflectionOf = (kind) => {
-    const protagonist = createProtagonist({ gender: Gender.MAN, pronouns: createPronouns(kind) });
-    store.update({ protagonist, clock: { day: 1, minutes: 720 } });
-    session.open({ sourceId: WaterSourceId.LAKE });
-    return seen.panel.text;
-  };
-  assert.match(reflectionOf(PronounKind.SHE), /que a menina do reflexo também/);
-  assert.match(reflectionOf(PronounKind.HE), /que o menino do reflexo também/);
-  assert.match(reflectionOf(PronounKind.THEY), /que a pessoa do reflexo também/);
-  assert.match(reflectionOf(PronounKind.UNDISCLOSED), /que a pessoa do reflexo também/);
+  store.update({ clock: { day: 1, minutes: 720 } });
+  session.open({ sourceId: WaterSourceId.LAKE });
+  assert.match(seen.panel.text, /que a pessoa do reflexo também/);
 });
