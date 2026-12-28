@@ -5,7 +5,7 @@ import { WORKER_FILE, describeBuild } from './describeBuild.js';
 
 const WORKER_ENTRY = fileURLToPath(new URL('../src/offline/serviceWorker.js', import.meta.url));
 
-const buildWorker = (outDir, description) =>
+const buildWorker = (outDir, description, banner) =>
   build({
     configFile: false,
     publicDir: false,
@@ -14,6 +14,7 @@ const buildWorker = (outDir, description) =>
     build: {
       outDir,
       emptyOutDir: false,
+      rolldownOptions: { output: { postBanner: banner } },
       lib: {
         entry: WORKER_ENTRY,
         formats: ['iife'],
@@ -23,7 +24,7 @@ const buildWorker = (outDir, description) =>
     },
   });
 
-export const offlinePlugin = ({ packageVersion }) => {
+export const offlinePlugin = ({ packageVersion, banner }) => {
   let outDir = null;
   let hasFailed = false;
 
@@ -37,7 +38,8 @@ export const offlinePlugin = ({ packageVersion }) => {
       hasFailed = Boolean(error);
     },
     async closeBundle() {
-      if (!hasFailed) await buildWorker(outDir, await describeBuild(outDir, packageVersion));
+      if (hasFailed) return;
+      await buildWorker(outDir, await describeBuild(outDir, packageVersion), banner);
     },
   };
 };

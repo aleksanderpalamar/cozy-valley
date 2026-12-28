@@ -35,7 +35,7 @@ export const createWorkerRuntime = ({ precache, scope, fetch, clients, skipWaiti
     resolve({ url, method, mode }) {
       if (method !== 'GET') return null;
       const target = withoutQuery(url);
-      if (mode === NAVIGATION) return shellAliases.includes(target) ? shellUrl : null;
+      if (mode === NAVIGATION && shellAliases.includes(target)) return shellUrl;
       return precache.urls.includes(target) ? target : null;
     },
     async respond(target, request) {

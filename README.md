@@ -602,3 +602,15 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
 - `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), folhas de cada estação com o mesmo recorte (`terrain-*.png` e `props-*.png`), efeitos do tempo (`weather`, `fog.png` e `clouds.png`), estações do relógio (`seasons.png`), atlas de objetos (`props`), controles de toque (`controls.png`), relógio (`clock.png`), e ícones de fome e sede (`needs.png`). A protagonista e os moradores não estão aqui: são desenhados por `src/people`.
+
+## Licença / License
+
+O Cozy Valley é um jogo de código aberto com duas licenças, cada uma para uma parte:
+
+- **Código-fonte do Cozy Valley**: GNU GPL versão 3 (`GPL-3.0-only`). [Texto no repositório](LICENSE) · [página oficial](https://www.gnu.org/licenses/gpl-3.0.html)
+- **Conteúdo criativo original** (arte, mapas, textos, personagens, história, músicas e sons): CC BY-SA 4.0 (`CC-BY-SA-4.0`). [Texto no repositório](LICENSES/CC-BY-SA-4.0.txt) · [página oficial](https://creativecommons.org/licenses/by-sa/4.0/legalcode)
+- **Materiais de terceiros e obras históricas**: seguem os próprios termos ou estão em domínio público. Veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+As duas permitem uso comercial e modificação. Quem distribui o jogo oferece o código-fonte correspondente; quem compartilha a arte ou os textos dá o crédito e mantém a licença. O que vale para cada pasta e como publicar uma versão estão em [LICENSING.md](LICENSING.md).
+
+**English.** Cozy Valley's own source code is licensed under the GNU GPL version 3 only. Its original creative content (art, maps, writing, characters, lore, music and sounds) is licensed under CC BY-SA 4.0. Third-party materials and historical works keep their own terms or are in the public domain. Both licenses allow commercial use. See [LICENSING.md](LICENSING.md) for the exact scope.
