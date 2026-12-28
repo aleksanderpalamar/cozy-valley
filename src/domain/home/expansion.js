@@ -25,10 +25,10 @@ const listObstacles = (state, playerTiles) => {
     .filter(({ reason }) => reason !== null);
 };
 
-const keepsFarmOpen = (state) => {
+const keepsFarmOpen = (state, playerTiles) => {
   const map = regionMapOf(PROPERTY_ID);
   const entrances = listEntrances(map, state.homestead.buildings);
-  return keepsAccess(map, state, grow(state), { entrances, required: [] });
+  return keepsAccess(map, state, grow(state), { entrances, required: playerTiles });
 };
 
 const findCostProblem = (state, { lessonId, coins, materials }) => {
@@ -39,11 +39,11 @@ const findCostProblem = (state, { lessonId, coins, materials }) => {
   return state.economy.balance < coins ? failure(FailureReason.NOT_ENOUGH_COINS) : null;
 };
 
-const findSpaceProblem = (state, obstacles, misplaced) => {
+const findSpaceProblem = (state, { obstacles, misplaced, playerTiles }) => {
   if (obstacles.length > 0) return failure(FailureReason.LAND_TAKEN);
   if (misplaced.length > 0) return failure(FailureReason.FURNITURE_IN_THE_WAY);
   if (!isEasyToReach(grow(state).home)) return failure(FailureReason.CUTS_ACCESS);
-  return keepsFarmOpen(state) ? null : failure(FailureReason.CLOSES_PATH);
+  return keepsFarmOpen(state, playerTiles) ? null : failure(FailureReason.CLOSES_PATH);
 };
 
 export const planExpansion = (state, playerTiles = []) => {
@@ -52,12 +52,13 @@ export const planExpansion = (state, playerTiles = []) => {
   const { cost } = residence;
   const obstacles = listObstacles(state, playerTiles);
   const misplaced = listMisplaced(grow(state).home);
+  const space = findSpaceProblem(state, { obstacles, misplaced, playerTiles });
   return {
     residence,
     obstacles,
     misplaced,
     ingredients: describeIngredients(state, [HAMMER, ...cost.materials]),
-    check: findSpaceProblem(state, obstacles, misplaced) ?? findCostProblem(state, cost) ?? { ok: true },
+    check: space ?? findCostProblem(state, cost) ?? { ok: true },
   };
 };
 
