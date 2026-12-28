@@ -1,8 +1,8 @@
 import { BagPage } from '../bag/bagSession.js';
 import { createBag } from '../bag/createBag.js';
-import { createBuilding } from '../building/createBuilding.js';
 import { createHammerUse } from '../building/hammerUse.js';
 import { createDining } from '../dining/createDining.js';
+import { createEditor } from '../editor/createEditor.js';
 import { createEating } from '../eating/createEating.js';
 import { createExploration } from '../exploration/createExploration.js';
 import { createFarming } from '../farming/createFarming.js';
@@ -10,6 +10,7 @@ import { createFestival } from '../festival/createFestival.js';
 import { createFishing } from '../fishing/createFishing.js';
 import { createHarvesting } from '../harvesting/createHarvesting.js';
 import { createHomestead } from '../homestead/createHomestead.js';
+import { createSeats } from '../home/createSeats.js';
 import { createDialogs } from '../hud/dialogs.js';
 import { createHydration } from '../hydration/createHydration.js';
 import { createWaterEffects } from '../hydration/waterEffects.js';
@@ -30,7 +31,7 @@ const createTools = (handlers) => ({
 export const createGameplay = (scene, context) => {
   const { hud, gate } = context;
   let dialogs = null;
-  const isBusy = () => gate.isLeaving() || (dialogs?.isOpen() ?? false);
+  const isBusy = () => gate.isLeaving() || editor.isOpen() || (dialogs?.isOpen() ?? false);
 
   const farming = createFarming(scene, { ...context, hotbar: hud.hotbar });
   const village = createVillage(scene, {
@@ -44,16 +45,16 @@ export const createGameplay = (scene, context) => {
   const eating = createEating(scene, { ...context, farming, effects });
   const hydration = createHydration(scene, { ...context, effects });
   const fishing = createFishing(scene, context);
-  const building = createBuilding(scene, context);
+  const editor = createEditor(scene, {
+    ...context,
+    openCatalog: () => bag.open(BagPage.BUILD),
+    onExpand: context.onHomeGrown,
+  });
   const bag = createBag(scene, {
     ...context,
     canOpen: () => !isBusy(),
-    building,
     onConsume: eating.celebrate,
-    onBuild(kind) {
-      context.announcer.clear();
-      building.start(kind);
-    },
+    onBuild: editor.open,
   });
   const hammer = createHammerUse({
     store: context.store,
@@ -61,13 +62,14 @@ export const createGameplay = (scene, context) => {
     openPlans: () => bag.open(BagPage.BUILD),
   });
   const rest = createRest(scene, context);
-  const homestead = createHomestead(scene, { ...context, bag, rest });
+  const seats = createSeats(scene, context);
+  const homestead = createHomestead(scene, { ...context, bag, rest, seats });
   const reading = createReading(scene, context);
   const dining = createDining(scene, { ...context, village });
   const inquiries = createInquiries(scene, context);
   const legends = createLegends(scene, { ...context, isBusy, inquiries });
   const festival = createFestival(scene, { ...context, village, isBusy });
-  const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy(), building });
+  const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy() });
   const doors = createDoorsView(scene, context);
   const caveGuide = createCaveGuide(scene, context);
   dialogs = createDialogs([
@@ -75,6 +77,7 @@ export const createGameplay = (scene, context) => {
     exploration.session,
     bag,
     rest,
+    seats,
     hydration.session,
     fishing.session,
     reading.session,
@@ -93,7 +96,7 @@ export const createGameplay = (scene, context) => {
     village,
     exploration,
     fishing,
-    building,
+    editor,
     bag,
     homestead,
     hydration,

@@ -2,12 +2,14 @@ import { dressRegion } from '../domain/festival/decoration.js';
 import { resolveLand } from '../domain/land.js';
 import { HOUR_MINUTES } from '../domain/time/timeConfig.js';
 
-const describeLayout = ({ land, homestead, plots, clock, festivals }) =>
+const describeLayout = ({ land, homestead, home, plots, clock, festivals }) =>
   JSON.stringify([
     clock.day,
     Math.floor(clock.minutes / HOUR_MINUTES),
     Object.keys(land.cleared),
     homestead.buildings.map(({ buildingId, column, row }) => [buildingId, column, row]),
+    home.level,
+    home.furniture.map(({ furnitureId, column, row, facing }) => [furnitureId, column, row, facing]),
     [...plots.keys()],
     festivals.editions,
   ]);

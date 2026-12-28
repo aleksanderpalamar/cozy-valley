@@ -21,7 +21,7 @@ export const findRoomArea = (map) => {
   return {
     x: columns[0] * TILE_SIZE - ROOM_MARGIN,
     y: rows[0] * TILE_SIZE - ROOM_MARGIN,
-    width: columns.length * TILE_SIZE + 2 * ROOM_MARGIN,
+    width: (columns.at(-1) - columns[0] + 1) * TILE_SIZE + 2 * ROOM_MARGIN,
     height: rows.length * TILE_SIZE + ROOM_MARGIN + HUD_MARGIN,
   };
 };

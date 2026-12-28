@@ -1,0 +1,28 @@
+export const FurnitureKind = Object.freeze({
+  BED: 'bed',
+  HAMMOCK: 'hammock',
+  CHAIR: 'chair',
+  STOOL: 'stool',
+  BENCH: 'wooden-bench',
+  ROCKING_CHAIR: 'rocking-chair',
+  TABLE: 'table',
+  SIDE_TABLE: 'side-table',
+  CHEST: 'chest',
+  BOOKSHELF: 'bookshelf',
+  WARDROBE: 'wardrobe',
+  WALL_SHELF: 'wall-shelf',
+  FLOOR_LAMP: 'floor-lamp',
+  TABLE_LAMP: 'table-lamp',
+  RUG: 'rug',
+  PATCHWORK_RUG: 'patchwork-rug',
+  STRAW_MAT: 'straw-mat',
+  PAINTING: 'landscape-painting',
+  EMBROIDERY: 'embroidered-cloth',
+  HOUSE_PLANT: 'house-plant',
+  CLAY_FILTER: 'clay-filter',
+  CLAY_VASE: 'clay-vase',
+  CLAY_JUG: 'clay-jug',
+  BASKET: 'wicker-basket',
+});
+
+export const HeirloomKind = Object.freeze({ STOVE: 'stove', DRESSER: 'dresser' });

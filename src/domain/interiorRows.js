@@ -1,10 +1,13 @@
+import { RESIDENCES } from './home/residences.js';
 import { VOID_SYMBOL } from './interiorLegend.js';
 
 const COLUMNS = 36;
 const ROWS = 28;
+export const OLD_HOUSE_COLUMN = 16;
 
-export const surround = (room) => {
-  const left = Math.floor((COLUMNS - room[0].length) / 2);
+const centerOf = (room) => Math.floor((COLUMNS - room[0].length) / 2);
+
+export const surround = (room, left = centerOf(room)) => {
   const top = Math.floor((ROWS - room.length) / 2);
   const empty = VOID_SYMBOL.repeat(COLUMNS);
   const rows = room.map((row) => (VOID_SYMBOL.repeat(left) + row).padEnd(COLUMNS, VOID_SYMBOL));
@@ -12,18 +15,7 @@ export const surround = (room) => {
   return Object.freeze([...Array(top).fill(empty), ...rows, ...Array(below).fill(empty)]);
 };
 
-export const HOME_ROWS = surround([
-  'AAAAAAAAAAAAAA',
-  'aaawaaaapaaawa',
-  'kXoXfXX..qX..l',
-  '............XX',
-  '............XX',
-  'x...r.......bX',
-  '..............',
-  '.ctXc.........',
-  '......@......L',
-  '......D.......',
-]);
+export const HOME_ROWS = surround(RESIDENCES[0].room, OLD_HOUSE_COLUMN);
 
 export const CANTINA_ROWS = surround([
   'AAAAAAAAAAAAAAAAAA',

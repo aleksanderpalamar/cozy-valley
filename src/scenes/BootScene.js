@@ -8,6 +8,7 @@ import {
   TextureKey,
 } from '../assets.js';
 import { paintSleepers } from '../sleep/sleeperTextures.js';
+import { paintHome } from '../home/art/homeTextures.js';
 import { paintFestive } from '../festival/art/festiveTextures.js';
 import { paintLighthouse } from '../lighthouse/art/lighthouseTextures.js';
 import { paintWeeds } from '../flora/weedTextures.js';
@@ -54,6 +55,7 @@ export class BootScene extends Phaser.Scene {
     paintStonework(this.textures);
     paintFestive(this.textures);
     paintLighthouse(this.textures);
+    paintHome(this.textures);
     const missing = Object.values(TextureKey).filter((key) => !this.textures.exists(key));
     if (missing.length > 0) {
       this.status.show(`Falha ao carregar: ${missing.join(', ')}. Recarregue a página.`);

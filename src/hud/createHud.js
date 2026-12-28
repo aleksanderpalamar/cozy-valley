@@ -2,6 +2,7 @@ import { ASSETS_PATH } from '../assets.js';
 import { createBag } from './bag.js';
 import { createCaveSign } from './caveSign.js';
 import { createClockView } from './clock.js';
+import { createEditor } from './editor.js';
 import { createFestivalOpening } from './festivalOpening.js';
 import { createHotbar } from './hotbar.js';
 import { drawHudIcons } from './hudIcons.js';
@@ -34,6 +35,7 @@ export const createHud = (root, textSize) => {
     bag: createBag(root.querySelector('#bag'), root.querySelector('#bag-button')),
     caveSign: createCaveSign(root.querySelector('#cave-sign')),
     clock: createClockView(root.querySelector('#clock')),
+    editor: createEditor(root.querySelector('#editor')),
     festivalOpening: createFestivalOpening(root.querySelector('#festival-opening')),
     hotbar: createHotbar(root.querySelector('#hotbar')),
     journal: createJournal(root.querySelector('#journal'), root.querySelector('#journal-button')),

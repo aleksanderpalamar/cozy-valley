@@ -8,6 +8,7 @@ import { TILE_SIZE, Terrain } from '../domain/terrain.js';
 import { seasonOf } from '../domain/time/calendar.js';
 import { resolveDaylight } from '../domain/time/daylight.js';
 import { describeSky } from '../domain/time/sky.js';
+import { createLastRead } from '../world/lastRead.js';
 import { Depth } from './depth.js';
 
 const GLOW_RADIUS = 64;
@@ -52,15 +53,20 @@ const paintPanes = ({ night, rain, snow }, darkness, air) => {
   snow.setAlpha(Math.min(1, air.snow * PANE_STRENGTH) * daylight);
 };
 
-export const createIndoorDaylight = (scene, { map, props, store }) => {
+export const createIndoorDaylight = (scene, { map, landscape, props, store }) => {
   const room = createRoomMask(scene, map);
-  const hearths = findIndoorLights(map).map((light) => createHearth(scene, light).setMask(room));
+  let hearths = [];
+  const relight = createLastRead((current) => {
+    hearths.forEach((hearth) => hearth.destroy());
+    hearths = findIndoorLights(current).map((light) => createHearth(scene, light).setMask(room));
+  });
   const panes = map.props
     .filter(({ type }) => type === Prop.WINDOW)
     .map((prop) => createPanes(scene, props.find(prop)));
 
   return {
     render(clock) {
+      relight(landscape.current);
       const { lamps } = resolveDaylight(clock);
       const { night } = describeSky(clock);
       const air = readAir(store.state.climate, clock);

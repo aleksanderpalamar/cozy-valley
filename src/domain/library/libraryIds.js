@@ -88,6 +88,9 @@ export const LessonId = Object.freeze({
   FIRST_FAMILIES: 'first-families',
   FAREWELL_CUSTOMS: 'farewell-customs',
   MANY_VERSIONS: 'many-versions',
+  CARPENTRY: 'carpentry',
+  FURNITURE_MAKING: 'furniture-making',
+  HOME_PLANNING: 'home-planning',
 });
 
 export const Practice = Object.freeze({ FISHING: 'fishing' });

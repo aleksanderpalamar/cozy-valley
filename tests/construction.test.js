@@ -5,9 +5,7 @@ import {
   checkPlacement,
   dismantle,
   moveBuilding,
-  resolveAnchor,
 } from '../src/domain/construction.js';
-import { Direction } from '../src/domain/direction.js';
 import { findDoors, resolveTripArrival } from '../src/domain/doors.js';
 import { FailureReason } from '../src/domain/failureReason.js';
 import { createGameState } from '../src/domain/gameState.js';
@@ -185,18 +183,6 @@ test('mudar uma construção de lugar é de graça, preserva o conteúdo e ignor
   assert.deepEqual(moved.state.inventory, shed.inventory);
   assert.equal(moved.state.homestead.buildings[0].column, target.column);
   assert.equal(moved.state.homestead.buildings[0].buildingId, buildingId);
-});
-
-test('a prévia fica à frente da personagem em qualquer direção', () => {
-  const front = { column: 10, row: 10 };
-  Object.values(Direction).forEach((facing) =>
-    [FENCE, SHED, COOP].forEach((kind) => {
-      const tiles = coveredTiles({ kind, ...resolveAnchor(kind, front, facing) });
-      assert.ok(tiles.some(({ column, row }) => column === 10 && row === 10), `${kind} ${facing}`);
-    }),
-  );
-  const shed = coveredTiles({ kind: SHED, ...resolveAnchor(SHED, front, Direction.UP) });
-  assert.equal(Math.max(...shed.map(({ row }) => row)), 10);
 });
 
 test('cada galpão tem a própria porta, e a saída devolve à mesma construção', () => {

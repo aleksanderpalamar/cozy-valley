@@ -3,15 +3,15 @@ import { test } from 'node:test';
 import { FixtureId, findFixtures } from '../src/domain/fixtures.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { InteractionKind, resolveInteraction } from '../src/domain/interaction.js';
-import { regionMapOf } from '../src/domain/regionMaps.js';
 import { RegionId } from '../src/domain/regions.js';
 import { TapKind, resolveTap } from '../src/domain/tapTarget.js';
 import { atTime } from '../src/domain/time/timeConfig.js';
 import { createGameStore } from '../src/gameStore.js';
 import { createRestSession, greetWaking } from '../src/rest/restSession.js';
+import { mapAsItStarts } from './support/homeScenario.js';
 
 const bedsIn = (regionId) =>
-  findFixtures(regionMapOf(regionId), regionId).filter(({ fixtureId }) => fixtureId === FixtureId.BED);
+  findFixtures(mapAsItStarts(regionId), regionId).filter(({ fixtureId }) => fixtureId === FixtureId.BED);
 
 const setUp = (clock, stamina = 20) => {
   const store = createGameStore({ ...createGameState(), clock, stamina });
@@ -39,7 +39,7 @@ test('dá para deitar de qualquer lado livre da cama, mas não do outro lado do 
 
 test('no toque, qualquer parte da cama responde a quem está ao lado', () => {
   const [bed] = bedsIn(RegionId.HOME);
-  const { solid } = regionMapOf(RegionId.HOME);
+  const { solid } = mapAsItStarts(RegionId.HOME);
   const tile = { column: bed.column - 1, row: bed.row };
   assert.equal(solid[tile.row][tile.column], false);
   const position = { x: tile.column * 16 + 8, y: tile.row * 16 + 8 };

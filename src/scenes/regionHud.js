@@ -4,7 +4,7 @@ import { describeTouchActions } from '../input/touchActions.js';
 import { describeInteraction } from '../world/describeInteraction.js';
 
 export const createRegionHud = (scene, { hud, store, gameplay, interactions }) => {
-  const { fishing, building, farming, dialogs } = gameplay;
+  const { fishing, editor, farming, dialogs } = gameplay;
 
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
     hud.prompt.render(null);
@@ -14,9 +14,8 @@ export const createRegionHud = (scene, { hud, store, gameplay, interactions }) =
   const press = () => (dialogs.isOpen() ? dialogs.confirm() : interactions.interact());
 
   const renderPrompt = (interaction) => {
-    const text = fishing.prompt ?? building.prompt ?? describeInteraction(interaction);
-    const hint = building.isActive() ? building.hint : '';
-    hud.prompt.render(text && { text, hint, onPress: press });
+    const text = fishing.prompt ?? describeInteraction(interaction);
+    hud.prompt.render(text && { text, onPress: press });
   };
 
   const renderTouchControls = (interaction) => {
@@ -25,8 +24,7 @@ export const createRegionHud = (scene, { hud, store, gameplay, interactions }) =
     hud.touchControls.render(
       describeTouchActions({
         fishingPhase: line?.phase ?? null,
-        isBuilding: building.isActive(),
-        preview: building.preview,
+        isEditing: editor.isOpen(),
         interaction,
         itemId: selectedItemOf(store.state),
         isRipe: farming.isFacingRipe(),

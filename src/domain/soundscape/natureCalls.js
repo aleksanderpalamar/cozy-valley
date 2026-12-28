@@ -39,9 +39,9 @@ const rateOf = (habit, state, { rain, snow }) => {
   return place * seasons[seasonOf(state)] * hours(state.clock) * weather;
 };
 
-const locate = ({ spot, call, range, level }, every, regionId) => {
+const locate = ({ spot, call, range, level }, every, state) => {
   if (spot === Spot.AROUND) return around(call, every, level);
-  const sources = SPOT_SOURCES[spot].flatMap((kind) => sourcesIn(regionId, kind));
+  const sources = SPOT_SOURCES[spot].flatMap((kind) => sourcesIn(state, state.location.regionId, kind));
   return localized(call, every, sources, range, level);
 };
 
@@ -54,7 +54,7 @@ const listWildlife = (state, weather, shelter) => {
     if (rate < RAREST) return [];
     const every = habit.every / rate;
     if (isInside) return [around(habit.call, every, habit.level * BEHIND_WALLS)];
-    return [locate(habit, every, state.location.regionId)];
+    return [locate(habit, every, state)];
   });
 };
 
@@ -81,10 +81,11 @@ const listHens = ({ homestead, location, clock }) => {
   return coops.length === 0 ? [] : [localized(NatureCall.HEN, 9, coops, HEN_RANGE, 0.6)];
 };
 
-const listRooms = ({ location: { regionId }, clock }) => {
+const listRooms = (state) => {
+  const { clock, location: { regionId } } = state;
   const life = SHOP_LIFE[regionId];
-  const fires = sourcesIn(regionId, SourceKind.FIRE);
-  const crystals = sourcesIn(regionId, SourceKind.CRYSTAL);
+  const fires = sourcesIn(state, regionId, SourceKind.FIRE);
+  const crystals = sourcesIn(state, regionId, SourceKind.CRYSTAL);
   return [
     ...(life && isOpenAt(regionId, clock) ? [around(life.call, life.every)] : []),
     ...(fires.length > 0 ? [localized(NatureCall.CRACKLE, 0.9, fires, FIRE_RANGE)] : []),

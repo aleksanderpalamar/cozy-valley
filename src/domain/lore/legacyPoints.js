@@ -10,7 +10,7 @@ import { ChoiceId } from './storyIds.js';
 export const LEGACY_POINTS = Object.freeze({
   [PointId.HOME_DRESSER]: point(
     'Gaveta da cômoda',
-    at(RegionId.HOME, Prop.DRESSER, 20, 11, 2),
+    at(RegionId.HOME, Prop.DRESSER, 25, 11, 2),
     [
       {
         text: 'Catorze cadernos iguais, amarrados com barbante. “6h: arar, rendeu 12. 7h: regar, rendeu 9.” Páginas e páginas. No fim do último, com outra letra, mais solta: “Contei todas as horas e não me lembro de nenhuma.”',

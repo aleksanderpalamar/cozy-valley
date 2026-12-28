@@ -6,7 +6,7 @@ import { at, point } from './describePoint.js';
 
 export const VILLAGE_POINTS = Object.freeze({
   [PointId.HOME_NOTEBOOK]: Object.freeze({
-    ...point('Caderno do avô', at(RegionId.HOME, Prop.BOOKSHELF, 11, 11, 2), [
+    ...point('Caderno do avô', at(RegionId.HOME, Prop.BOOKSHELF, 16, 11, 2), [
       {
         text: 'O caderno do seu avô tem muitas páginas em branco. Na primeira está escrito: “O vale conta tudo. É só não ter pressa.”',
       },
@@ -19,7 +19,7 @@ export const VILLAGE_POINTS = Object.freeze({
   }),
   [PointId.HOME_PORTRAIT]: point(
     'Retrato na parede',
-    at(RegionId.HOME, Prop.PORTRAIT, 19, 10),
+    at(RegionId.HOME, Prop.PORTRAIT, 24, 10),
     [
       {
         text: 'Seu avô, mais novo, sorrindo de lado. Atrás da moldura, uma letra redonda: “Pose rápida, que ele já queria subir o morro de novo. — Amora”. Cai um pouquinho de pó cinza do papel.',

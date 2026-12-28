@@ -65,4 +65,7 @@ export const SceneId = Object.freeze({
   HOUSE_SIGNS: 'house-signs',
   PAINTED_TRUNKS: 'painted-trunks',
   DOOR_CHAIR: 'door-chair',
+  FURNITURE: 'furniture',
+  FLOOR_PLAN: 'floor-plan',
+  HOUSE_WINGS: 'house-wings',
 });

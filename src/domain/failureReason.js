@@ -65,6 +65,19 @@ export const FailureReason = Object.freeze({
   NO_ORDER: 'no-order',
   ALREADY_REPAIRED: 'already-repaired',
   NOT_RESTORED: 'not-restored',
+  NOTHING_HERE: 'nothing-here',
+  OUTSIDE_ROOM: 'outside-room',
+  NEEDS_WALL: 'needs-wall',
+  NEEDS_TABLE: 'needs-table',
+  RESERVED_WALL: 'reserved-wall',
+  CUTS_ACCESS: 'cuts-access',
+  THINGS_ON_TOP: 'things-on-top',
+  TREASURED: 'treasured',
+  ONLY_BED: 'only-bed',
+  NOT_AT_HOME: 'not-at-home',
+  LAND_TAKEN: 'land-taken',
+  FURNITURE_IN_THE_WAY: 'furniture-in-the-way',
+  HOUSE_COMPLETE: 'house-complete',
 });
 
 export const failure = (reason) => ({ ok: false, reason });

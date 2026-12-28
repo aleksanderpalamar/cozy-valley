@@ -5,7 +5,8 @@ import { findIndoorLights, findOutdoorLights } from '../domain/nightLights.js';
 import { MOISTURE_MS, plotKey } from '../domain/plots.js';
 import { Prop } from '../domain/props.js';
 import { REGIONS } from '../domain/regions.js';
-import { regionMapOf } from '../domain/regionMaps.js';
+import { createHome } from '../domain/home/heirlooms.js';
+import { livingMapOf } from '../domain/home/homeMap.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { resolveDaylight } from '../domain/time/daylight.js';
 import { createPlotsView } from '../farming/plotsView.js';
@@ -48,7 +49,7 @@ const resolveLight = ({ minutes, season, isHearthCold, brightness }, map, isIndo
 export const createScenery = (scene, shot, { isReduced }) => {
   const { regionId, season, crops, absentProps, isHearthCold } = shot;
   const region = REGIONS[regionId];
-  const map = without(regionMapOf(regionId), absentProps);
+  const map = without(livingMapOf({ home: createHome() }, regionId), absentProps);
   const attire = SEASON_ATTIRE[season];
   const world = { width: map.columns * TILE_SIZE, height: map.rows * TILE_SIZE };
   const isIndoors = Boolean(region.interior);

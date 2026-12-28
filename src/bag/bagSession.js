@@ -1,9 +1,6 @@
 import { findChest } from '../domain/chests.js';
-import { checkCosts } from '../domain/construction.js';
 import { consumeAt, describeUse } from '../domain/consume.js';
-import { FailureReason, failure } from '../domain/failureReason.js';
 import { capacityOf, describeLoad } from '../domain/load.js';
-import { PROPERTY_ID } from '../domain/property.js';
 import { swapSlots } from '../domain/storage.js';
 import { describeKitchen } from '../cooking/kitchenPage.js';
 import { describeMeal, warnAboutRaw } from '../eating/describeMeal.js';
@@ -12,11 +9,13 @@ import { describeSeed } from '../farming/describeSeed.js';
 import { describeFailure } from '../library/lessonGuide.js';
 import { listNotebook } from '../library/notebook.js';
 import { describeToday, listCrops } from './almanac.js';
-import { BagAction, listRecipes, listStructures } from './bagPages.js';
+import { listRecipes } from './bagPages.js';
 import { BagPage } from './bagPage.js';
 import { PAGE_TEXTS, describeTransfer } from './bagTexts.js';
 import { isMaking, makeFrom } from './bagMaking.js';
 import { transferStack } from './bagTransfer.js';
+import { listWorkshop } from './workshopPage.js';
+import { checkPlan } from './workshopPlan.js';
 
 export { BagPage };
 
@@ -49,7 +48,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
       case BagPage.CRAFT:
         return { options: listRecipes(store.state) };
       case BagPage.BUILD:
-        return { options: listStructures(store.state, regionId) };
+        return { options: listWorkshop(store.state, regionId) };
       case BagPage.ALMANAC:
         return {
           options: [...listCrops(store.state), ...listNotebook(store.state)],
@@ -105,16 +104,11 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
     return show(view.page, { selected, text: result.text });
   };
 
-  const checkPlan = ({ type, kind }) => {
-    if (regionId !== PROPERTY_ID) return failure(FailureReason.AWAY_FROM_HOME);
-    return type === BagAction.MOVE ? { ok: true } : checkCosts(store.state, kind);
-  };
-
   const plan = (action, selected) => {
-    const check = checkPlan(action);
+    const check = checkPlan(store.state, regionId, action);
     if (!check.ok) return fail(check, selected);
     close();
-    return onBuild({ kind: action.kind, buildingId: action.buildingId });
+    return onBuild(action);
   };
 
   const chooseOption = (index) => {

@@ -8,8 +8,7 @@ import { TouchAction, describeTouchActions } from '../src/input/touchActions.js'
 const describe = (context) =>
   describeTouchActions({
     fishingPhase: null,
-    preview: null,
-    isBuilding: false,
+    isEditing: false,
     interaction: null,
     itemId: null,
     isRipe: false,
@@ -71,11 +70,6 @@ test('na pesca, o botão só puxa quando há peixe e dá para recolher a linha',
   assert.equal(describe({ fishingPhase: FishingPhase.REELING }).primary.isUrgent, false);
 });
 
-test('na construção, dá para confirmar ou desistir, com aviso de lugar ruim', () => {
-  const good = describe({ isBuilding: true, preview: { ok: true } });
-  const bad = describe({ isBuilding: true, preview: { ok: false } });
-  assert.equal(good.primary.label, 'Construir');
-  assert.equal(good.primary.isReady, true);
-  assert.equal(bad.primary.isReady, false);
-  assert.equal(bad.secondary.action, TouchAction.CANCEL);
+test('durante a edição, os botões de ação saem da tela', () => {
+  assert.deepEqual(describe({ isEditing: true, itemId: ItemId.HOE }), { primary: null, secondary: null });
 });

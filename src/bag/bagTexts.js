@@ -6,7 +6,7 @@ export const PAGE_TEXTS = Object.freeze({
   [BagPage.ITEMS]: 'Escolha um item e depois o lugar dele. A primeira parte é a barra rápida.',
   [BagPage.CRAFT]: 'O que vamos fabricar hoje?',
   [BagPage.BUILD]:
-    'Com um martelo na mochila, escolha uma construção e veja a prévia no terreno. O machado desmonta e devolve o material.',
+    'Com um martelo na mochila, escolha o que fazer e veja a prévia antes de confirmar. O machado desmonta as construções e devolve o material.',
   [BagPage.CHEST]: 'Escolha uma pilha para guardar no baú ou trazer para a mochila.',
 });
 

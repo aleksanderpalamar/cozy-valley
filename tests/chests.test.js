@@ -9,9 +9,9 @@ import { ItemId } from '../src/domain/items.js';
 import { capacityOf, weighSlots } from '../src/domain/load.js';
 import { Prop } from '../src/domain/props.js';
 import { resolveInteraction } from '../src/domain/interaction.js';
-import { regionMapOf } from '../src/domain/regionMaps.js';
 import { RegionId } from '../src/domain/regions.js';
 import { STRUCTURES, StructureKind } from '../src/domain/structures.js';
+import { mapAsItStarts } from './support/homeScenario.js';
 import { createStockedStore, shedAt, withBuildings } from './support/homesteadScenario.js';
 
 const stack = (itemId, quantity) => ({ itemId, quantity });
@@ -28,7 +28,7 @@ const setUp = (inventory, changes = {}) => {
 };
 
 test('a casa tem um baú próprio, desde o primeiro dia', () => {
-  const ids = findFixtures(regionMapOf(RegionId.HOME), RegionId.HOME).map(({ fixtureId }) => fixtureId);
+  const ids = findFixtures(mapAsItStarts(RegionId.HOME), RegionId.HOME).map(({ fixtureId }) => fixtureId);
   assert.ok(ids.includes(FixtureId.CHEST));
   const { store, session, view } = setUp([stack(ItemId.WOOD, 9)]);
   session.openChest(HOME_CHEST_ID);
@@ -87,11 +87,11 @@ test('a mochila mostra a carga e deixa comer o alimento escolhido', () => {
 });
 
 const chestsIn = (regionId) =>
-  findFixtures(regionMapOf(regionId), regionId).filter(({ fixtureId }) => fixtureId === FixtureId.CHEST);
+  findFixtures(mapAsItStarts(regionId), regionId).filter(({ fixtureId }) => fixtureId === FixtureId.CHEST);
 
 test('casa e galpão têm um único baú, do mesmo tamanho', () => {
   [RegionId.HOME, RegionId.SHED].forEach((regionId) => {
-    const props = regionMapOf(regionId).props.filter(({ type }) => type === Prop.CHEST);
+    const props = mapAsItStarts(regionId).props.filter(({ type }) => type === Prop.CHEST);
     assert.equal(props.length, 1, regionId);
     const [chest] = chestsIn(regionId);
     assert.deepEqual([chest.column, chest.row], [props[0].column, props[0].row]);
@@ -100,7 +100,7 @@ test('casa e galpão têm um único baú, do mesmo tamanho', () => {
 
 test('o baú abre pela frente e pelo lado', () => {
   [RegionId.HOME, RegionId.SHED].forEach((regionId) => {
-    const map = regionMapOf(regionId);
+    const map = mapAsItStarts(regionId);
     const fixtures = findFixtures(map, regionId);
     const [{ column, row }] = chestsIn(regionId);
     [

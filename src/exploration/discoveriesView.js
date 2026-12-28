@@ -2,6 +2,7 @@ import { EffectFrame, TextureKey } from '../assets.js';
 import { isGathered, isInspected } from '../domain/exploration.js';
 import { InteractionKind } from '../domain/interaction.js';
 import { Depth } from '../scenes/depth.js';
+import { createLastRead } from '../world/lastRead.js';
 import { SPARKLE_ANIMATION, registerSparkle } from '../scenes/sparkle.js';
 
 const MARK_GAP = 4;
@@ -21,7 +22,7 @@ const MARK_FRAMES = Object.freeze({
   [InteractionKind.GATHER]: EffectFrame.MARK_TAKE,
 });
 
-export const createDiscoveriesView = (scene, { points, spots, props, store }) => {
+export const createDiscoveriesView = (scene, { listPoints, spots, props, store }) => {
   registerSparkle(scene.anims);
   const mark = scene.add
     .image(0, 0, TextureKey.PROPS, EffectFrame.MARK_LOOK)
@@ -30,13 +31,18 @@ export const createDiscoveriesView = (scene, { points, spots, props, store }) =>
     .setVisible(false);
   const burst = scene.add.particles(0, 0, TextureKey.PROPS, BURST).setDepth(Depth.AIR);
   const hints = new Map(
-    points.map((point) => {
-      const { x, y } = props.find(point).getCenter();
-      const hint = scene.add
-        .sprite(x, y, TextureKey.PROPS, EffectFrame.SPARKLES.at(-1))
+    listPoints().map(({ pointId }) => [
+      pointId,
+      scene.add
+        .sprite(0, 0, TextureKey.PROPS, EffectFrame.SPARKLES.at(-1))
         .setDepth(HINT_DEPTH)
-        .play(SPARKLE_ANIMATION);
-      return [point.pointId, hint];
+        .play(SPARKLE_ANIMATION),
+    ]),
+  );
+  const placeHints = createLastRead((points) =>
+    points.forEach((point) => {
+      const { x, y } = props.find(point).getCenter();
+      hints.get(point.pointId).setPosition(x, y);
     }),
   );
 
@@ -51,6 +57,7 @@ export const createDiscoveriesView = (scene, { points, spots, props, store }) =>
 
   return {
     render(interaction) {
+      placeHints(listPoints());
       renderMark(interaction);
       hints.forEach((hint, pointId) => hint.setVisible(!isInspected(store.state, pointId)));
       spots.forEach((spot) => props.findOf(spot.prop, spot)?.setVisible(!isGathered(store.state, spot.spotId)));

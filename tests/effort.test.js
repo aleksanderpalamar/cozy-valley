@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createBuildingSession } from '../src/building/buildingSession.js';
-import { Direction } from '../src/domain/direction.js';
+import { EditRequest } from '../src/editor/editRequests.js';
+import { editFarmOf } from './support/editorScenario.js';
 import { FailureReason } from '../src/domain/failureReason.js';
 import { countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
@@ -12,7 +12,7 @@ import { StructureKind } from '../src/domain/structures.js';
 import { createFarmingSession } from '../src/farming/farmingSession.js';
 import { createFishingSession } from '../src/fishing/fishingSession.js';
 import { createHarvestSession } from '../src/harvesting/harvestSession.js';
-import { createStockedStore, createTestLandscape, farmMap, holdItem } from './support/homesteadScenario.js';
+import { createStockedStore, createTestLandscape, holdItem } from './support/homesteadScenario.js';
 
 const tree = { column: 18, row: 13 };
 const field = { column: 28, row: 10 };
@@ -130,18 +130,11 @@ test('cansada ou carregada demais, a linha nem é lançada', () => {
 });
 
 test('construir cobra esforço junto com o material, ou nenhum dos dois', () => {
-  const player = { target: { column: 24, row: 25 }, facing: Direction.UP, tiles: [{ column: 24, row: 26 }] };
-  const failures = [];
   const store = createStockedStore([[ItemId.PLANK, 2], [ItemId.HAMMER, 1]], { stamina: 2 });
-  const presenter = {
-    renderPreview: () => {},
-    showBuilt: () => {},
-    showFailure: (reason) => failures.push(reason),
-  };
-  const session = createBuildingSession({ store, map: farmMap, player, presenter });
-  session.start({ kind: StructureKind.FENCE, buildingId: null });
+  const { session, seen } = editFarmOf(store);
+  session.open({ type: EditRequest.BUILD, kind: StructureKind.FENCE });
   session.confirm();
-  assert.deepEqual(failures, [FailureReason.TOO_TIRED]);
+  assert.deepEqual(seen.failures, [FailureReason.TOO_TIRED]);
   assert.equal(countItem(store.state.inventory, ItemId.PLANK), 2);
   store.update({ stamina: 50 });
   assert.equal(spentBy(store, session.confirm), EFFORTS[Effort.ASSEMBLE].cost);

@@ -1,13 +1,9 @@
 import Phaser from 'phaser';
 import { createBagSession } from './bagSession.js';
 
-export const createBag = (scene, { regionId, store, hud, canOpen, building, onBuild, onConsume }) => {
+export const createBag = (scene, { regionId, store, hud, canOpen, onBuild, onConsume }) => {
   const session = createBagSession({ regionId, store, render: hud.bag.render, onBuild, onConsume });
   const toggle = () => {
-    if (building.isActive()) {
-      building.cancel();
-      return;
-    }
     if (session.isOpen() || canOpen()) session.toggle();
   };
 

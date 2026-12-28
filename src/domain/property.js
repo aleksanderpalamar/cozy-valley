@@ -5,7 +5,7 @@ import { isSameTile, isWithin } from './tiles.js';
 
 export const PROPERTY_ID = RegionId.FARM;
 
-const PROPERTY_AREA = Object.freeze({ left: 2, top: 2, right: 44, bottom: 33 });
+export const PROPERTY_AREA = Object.freeze({ left: 2, top: 2, right: 44, bottom: 33 });
 const DECORATIONS = Object.freeze([Prop.FLOWERS, Prop.TALL_GRASS]);
 const OPEN_TERRAINS = Object.freeze([Terrain.GRASS, Terrain.MEADOW]);
 

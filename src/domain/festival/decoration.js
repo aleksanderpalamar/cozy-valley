@@ -3,21 +3,15 @@ import { TILE_SIZE } from '../terrain.js';
 import { tileKey } from '../tiles.js';
 import { hasJoined, listKeepsakes } from './editions.js';
 import { currentFestival } from './festivalClock.js';
-import { FestivalId, FestivalPhase } from './festivalIds.js';
+import { FestivalPhase } from './festivalIds.js';
 import { FESTIVALS } from './festivals.js';
 import { isSheltered } from './festivalVenue.js';
+import { KEEPSAKE_SPOTS } from './keepsakeSpots.js';
 import { Stage, flat, listCoveredTiles } from './layouts/pieces.js';
 import { INDOORS, OUTDOORS } from './layouts/venues.js';
 
 const { PREPARING, OPEN } = FestivalPhase;
 const NOTHING = Object.freeze([]);
-
-const KEEPSAKE_SPOTS = Object.freeze({
-  [FestivalId.FIRST_FLOWERS]: Object.freeze([12, 10]),
-  [FestivalId.SUN_ARRIVAL]: Object.freeze([13, 10]),
-  [FestivalId.HARVEST]: Object.freeze([18, 10]),
-  [FestivalId.LIGHTS]: Object.freeze([22, 10]),
-});
 
 const layoutOf = (state, current, regionId) =>
   (isSheltered(state, current) ? INDOORS : OUTDOORS)[current.festivalId][regionId] ?? NOTHING;
@@ -30,9 +24,10 @@ const listDecor = (state, regionId) => {
 };
 
 const listHomeKeepsakes = (state) =>
-  listKeepsakes(state).map((festivalId) =>
-    flat(FESTIVALS[festivalId].keepsake, ...KEEPSAKE_SPOTS[festivalId]),
-  );
+  listKeepsakes(state).map((festivalId) => {
+    const { column, row } = KEEPSAKE_SPOTS[festivalId];
+    return flat(FESTIVALS[festivalId].keepsake, column, row);
+  });
 
 export const listFestivePieces = (state, regionId) =>
   regionId === RegionId.HOME ? listHomeKeepsakes(state) : listDecor(state, regionId);

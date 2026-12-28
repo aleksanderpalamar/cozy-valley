@@ -13,13 +13,13 @@ import { FixtureId, findFixtures } from '../src/domain/fixtures.js';
 import { countItem, createInventory } from '../src/domain/inventory.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { ItemId } from '../src/domain/items.js';
-import { regionMapOf } from '../src/domain/regionMaps.js';
 import { RegionId } from '../src/domain/regionIds.js';
 import { createRawCaution } from '../src/eating/rawCaution.js';
 import { createGameStore } from '../src/gameStore.js';
 import { captureSaveData } from '../src/saves/saveData.js';
 import { SAVE_MIGRATIONS } from '../src/saves/saveMigrations.js';
 import { findSaveIssues } from '../src/saves/saveSchema.js';
+import { mapAsItStarts } from './support/homeScenario.js';
 
 const UNLUCKY = 0;
 const LUCKY = 0.99;
@@ -161,14 +161,14 @@ test('o fogão mostra o que se sabe, o que falta aprender e cozinha', () => {
 });
 
 test('a casa tem um fogão só, e quem está na porta chega até ele', () => {
-  const [stove, ...others] = findFixtures(regionMapOf(RegionId.HOME), RegionId.HOME).filter(
+  const [stove, ...others] = findFixtures(mapAsItStarts(RegionId.HOME), RegionId.HOME).filter(
     ({ fixtureId }) => fixtureId === FixtureId.STOVE,
   );
   assert.equal(others.length, 0);
-  const { solid } = regionMapOf(RegionId.HOME);
+  const { solid } = mapAsItStarts(RegionId.HOME);
   assert.equal(solid[stove.row][stove.column], true);
   assert.equal(solid[stove.row + 1][stove.column], false);
-  const cantina = findFixtures(regionMapOf(RegionId.CANTINA), RegionId.CANTINA);
+  const cantina = findFixtures(mapAsItStarts(RegionId.CANTINA), RegionId.CANTINA);
   assert.ok(cantina.every(({ fixtureId }) => fixtureId !== FixtureId.STOVE));
 });
 

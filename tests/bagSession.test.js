@@ -6,6 +6,7 @@ import { countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { RegionId } from '../src/domain/regions.js';
 import { StructureKind } from '../src/domain/structures.js';
+import { EditRequest } from '../src/editor/editRequests.js';
 import { createStockedStore, shedAt, withBuildings } from './support/homesteadScenario.js';
 
 const setUp = (stacks, { regionId = RegionId.FARM, buildings = [] } = {}) => {
@@ -75,7 +76,7 @@ test('escolher uma construção possível fecha a mochila e começa a prévia', 
   const { session, seen, pick } = setUp([[ItemId.PLANK, 3], [ItemId.HAMMER, 1]]);
   session.open(BagPage.BUILD);
   pick(/Cerca/);
-  assert.deepEqual(seen.builds, [{ kind: StructureKind.FENCE, buildingId: null }]);
+  assert.deepEqual(seen.builds, [{ type: EditRequest.BUILD, kind: StructureKind.FENCE }]);
   assert.equal(session.isOpen(), false);
 });
 
@@ -96,7 +97,7 @@ test('uma construção pronta pode mudar de lugar sem materiais', () => {
   const { session, seen, pick } = setUp([], { buildings: [shedAt(22, 26)] });
   session.open(BagPage.BUILD);
   pick(/Mudar/);
-  assert.deepEqual(seen.builds, [{ kind: StructureKind.SHED, buildingId: 'b1' }]);
+  assert.deepEqual(seen.builds, [{ type: EditRequest.MOVE, id: 'b1' }]);
 });
 
 test('o baú guarda e devolve pilhas inteiras', () => {

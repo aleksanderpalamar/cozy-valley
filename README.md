@@ -23,11 +23,11 @@ Node.js 22.12 ou superior.
 | WASD ou setas | Move o personagem |
 | 1 a 9, 0, - e = (ou clique) | Escolhe o item do inventário |
 | Espaço ou E | Usa, come ou bebe o item da mão, conversa com quem está perto, bebe ou coleta água, examina, coleta ou usa a porta |
-| I ou B (ou o botão Mochila) | Abre a mochila, a fabricação e a construção; durante a construção, desiste |
+| I ou B (ou o botão Mochila) | Abre a mochila, a fabricação e a construção |
 | Q | Troca de página na mochila |
 | J (ou o botão Diário) | Abre e fecha o diário de descobertas |
 | C | Come ou bebe o item escolhido na mochila |
-| Clique no mapa | Usa a ferramenta ou o item da mão no tile ao lado, ou age na porta, no animal ou no objeto que estiver ao alcance. Na pesca, puxa a linha. Na construção, muda o lugar da prévia; clicar nela constrói |
+| Clique no mapa | Usa a ferramenta ou o item da mão no tile ao lado, ou age na porta, no animal ou no objeto que estiver ao alcance. Na pesca, puxa a linha. No modo de edição, pega a peça e a coloca |
 | Clique em um morador | Conversa, se você estiver perto |
 | W/S ou setas, E ou Enter, Esc | Escolhe, confirma e sai, nos diálogos, na loja e na mochila |
 
@@ -38,13 +38,13 @@ Tudo pode ser jogado só com toque, em pé ou deitado.
 | Toque | Ação |
 |---|---|
 | Direcional, à esquerda | Move o personagem |
-| Botão grande, à direita | Faz a ação da vez: arar, plantar, colher, conversar, entrar, construir, fisgar |
-| Botão pequeno | Usa a ferramenta quando há algo para interagir por perto, ou desiste da construção e da pesca |
+| Botão grande, à direita | Faz a ação da vez: arar, plantar, colher, conversar, entrar, fisgar |
+| Botão pequeno | Usa a ferramenta quando há algo para interagir por perto, ou desiste da pesca |
 | Toque no mapa | Age no que está ao alcance, como uma porta, um morador, um animal ou o tile ao lado |
 | Barra rápida | Escolhe o item |
 | Mochila, Diário e Configurações | Abrem cada tela; listas longas rolam com o dedo |
 
-Durante uma construção, ande ou toque nos lados da personagem para mudar o lugar da prévia.
+No modo de edição, toque ou arraste para mudar o lugar da peça e toque na prévia para confirmar. O direcional e os botões da barra também servem.
 
 Os controles aparecem sozinhos quando a tela de toque é a entrada principal do aparelho. Em notebooks com tela de toque, eles aparecem ao tocar e somem ao usar o mouse ou o teclado. Em **Controles**, no menu inicial e no menu da partida, dá para mostrar ou esconder sempre. A escolha fica guardada no aparelho, separada dos saves.
 
@@ -287,12 +287,20 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 
 ## Construção e animais
 
-- **Mochila → Construir** mostra cerca, portão, baú, galpão e galinheiro. A prévia fica verde onde dá para construir e vermelha onde não dá, com o motivo.
-- Construir pede um **martelo** na mochila, feito com 2 gravetos, 3 pedras e 1 fibra ou comprado do Bento. Ele aparece antes dos materiais em cada construção e não é consumido: só gasta um uso. Com ele na mão, usar abre direto a página **Construir**. Mudar uma construção de lugar não pede martelo.
+- **Mochila → Construir** reúne construções, móveis, **Reorganizar a fazenda**, **Mover móveis** e **Ampliar casa**. Tudo usa o mesmo modo de edição: o tempo para, a prévia mostra com cor, símbolo e texto se cabe, e nada é gasto antes de confirmar.
+- Construir pede um **martelo** na mochila, feito com 2 gravetos, 3 pedras e 1 fibra ou comprado do Bento. Ele aparece antes dos materiais em cada construção e não é consumido: só gasta um uso. Com ele na mão, usar abre direto a página **Construir**. Mudar uma construção de lugar não pede martelo nem material, e isso vale também para cercas e portões.
 - Cada projeto pede também um capítulo do **Manual de quem constrói**, na [biblioteca](#biblioteca). A página **Construir** mostra qual. O que já está de pé continua funcionando, muda de lugar e é desmontado sem estudo.
 - O machado desmonta uma construção vazia e devolve o material.
 - O **galpão** tem baú e bancada, e a casa tem um baú desde o começo. Faltou espaço? Fabrique outros **baús** (8 tábuas e 2 pregos) e coloque onde quiser na fazenda. O machado desmonta um baú vazio, e **Mudar de lugar** leva o baú com tudo dentro. O **galinheiro** abriga até quatro galinhas, vendidas pelo Bento.
 - Galinha alimentada bota um ovo no ninho. Sem ração, ela só espera: nenhum animal adoece ou vai embora.
+
+### Casa e móveis
+
+- São 24 móveis para fabricar, de banquinho e rede a guarda-roupa e filtro de barro. Eles vão para a mochila, têm peso e podem ser colocados, girados e guardados de novo.
+- Dá para sentar nas cadeiras, bancos e rede, guardar coisas em baús de casa, dormir em qualquer cama e consultar a estante. O que era do seu avô muda de lugar, mas fica na casa.
+- A casa tem três tamanhos. Cada ampliação aumenta a fachada e o chão de verdade, pede estudo, material e moedas, e mostra a planta antes de você confirmar.
+
+Regras, catálogo e custos: [docs/casa.md](docs/casa.md).
 
 ### Ampliar o catálogo
 
@@ -387,7 +395,7 @@ Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichá
 - São vinte livros curtos e ilustrados: pesca, construção, rochas e minerais, agricultura, animais, natureza, recursos, matemática, filosofia, convivência, história do vale, memória e costumes, Vivaldi, folclore brasileiro, tradições orais e causos do vale.
 - Ler não gasta nada, e o relógio do vale espera. Dá para fechar quando quiser e voltar à mesma página.
 - **Concluir o capítulo**, na última página, registra o conhecimento, que não se perde. Reler é livre.
-- Só pesca, construção e os minerais dos níveis de baixo da gruta pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
+- Só pesca, construção, móveis e os minerais dos níveis de baixo da gruta pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
 
 | Capítulo | Libera |
 |---|---|
@@ -395,6 +403,9 @@ Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichá
 | Manual de quem constrói, 1 e 2 | Cerca e portão |
 | Manual de quem constrói, 1 e 3 | Baú |
 | Manual de quem constrói, 1, 2 e 4 | Galpão e galinheiro |
+| Manual de quem constrói, 1 e 6 | Móveis simples |
+| Manual de quem constrói, 1, 6 e 7 | Todos os móveis |
+| Manual de quem constrói, 1, 6 e 8 | Ampliar a casa |
 | Manual de quem constrói, “Pedra, luz e enfeite” | Lampião de ferro, canteiro de cristais e relógio de sol |
 | O que a pedra conta, 1 | Ferro e quartzo |
 | O que a pedra conta, 1 e 2 | Quartzo-rosa, ametista, turmalina e topázio-imperial |

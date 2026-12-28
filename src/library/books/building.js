@@ -4,6 +4,7 @@ import { TOOL_DURABILITY } from '../../domain/durabilityConfig.js';
 import { RecipeId } from '../../domain/recipes.js';
 import { STRUCTURES, StructureKind } from '../../domain/structures.js';
 import { SceneId } from '../art/sceneIds.js';
+import { HOME_CHAPTERS } from './homeChapters.js';
 import { bookText, chapterText, page } from '../page.js';
 import { ingredientsOf, materialsOf, recipeOf } from '../valleyFacts.js';
 
@@ -122,5 +123,6 @@ export const BUILDING_BOOK = bookText({
         { scene: SceneId.TOOLS, valley: 'Para reconhecer ferro, quartzo e topázio, leia “O que a pedra conta”, na estante de recursos.' },
       ),
     ),
+    ...HOME_CHAPTERS,
   },
 });

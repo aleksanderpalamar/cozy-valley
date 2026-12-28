@@ -23,6 +23,7 @@ import { isCooking } from './cookingSchema.js';
 import { isDining } from './diningSchema.js';
 import { areFestivals } from './festivalSchema.js';
 import { isFolklore, isFolkloreCoherent } from './folkloreSchema.js';
+import { isHome } from './homeSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isInquiry, isInquiryCoherent } from './inquirySchema.js';
 import { isJournal, isJournalCoherent } from './journalSchema.js';
@@ -133,6 +134,7 @@ const SECTION_CHECKS = Object.freeze({
   lighthouse: ({ lighthouse }) => isLighthouse(lighthouse),
   wilds: ({ wilds }) => areWilds(wilds),
   homestead: ({ homestead }) => isHomestead(homestead),
+  home: ({ home }) => isHome(home),
 });
 
 const COHERENCE_CHECKS = Object.freeze({

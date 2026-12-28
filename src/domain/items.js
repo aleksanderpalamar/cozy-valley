@@ -1,4 +1,7 @@
+import { FurnitureKind } from './home/furnitureKinds.js';
+
 export const ItemId = Object.freeze({
+  ...FurnitureKind,
   HOE: 'hoe',
   WATERING_CAN: 'watering-can',
   TURNIP_SEEDS: 'turnip-seeds',

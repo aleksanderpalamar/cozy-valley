@@ -91,8 +91,18 @@ const hasSown = ({ plots }, previous) =>
 const hasReaped = ({ plots }, previous) =>
   [...previous.plots].some(([key, plot]) => isMature(plot) && !plots.get(key)?.crop);
 
+const placesOf = ({ homestead }) =>
+  homestead.buildings.map(({ buildingId, column, row }) => [buildingId, column, row]).join();
+
+const hasRearranged = (state, previous) =>
+  state.home.furniture !== previous.home.furniture ||
+  (state.homestead.buildings !== previous.homestead.buildings &&
+    state.homestead.buildings.length === previous.homestead.buildings.length &&
+    placesOf(state) !== placesOf(previous));
+
 const changedStorage = (state, previous) =>
   state.homeChest !== previous.homeChest ||
+  hasRearranged(state, previous) ||
   state.homestead.buildings.some(({ buildingId, storage }) => {
     const before = previous.homestead.buildings.find((other) => other.buildingId === buildingId);
     return before !== undefined && before.storage !== storage;
@@ -128,6 +138,7 @@ const isThirstQuenched = ({ needs }, previous) =>
 
 export const listWorkCues = (state, previous) => {
   if (!isSameMoment(state, previous)) return [];
+  if (state.home.level !== previous.home.level) return [SoundCue.BUILD];
   if (state.economy.balance !== previous.economy.balance) return [SoundCue.COIN];
   if (state.dining !== previous.dining) return [];
   if (changedStorage(state, previous)) return [SoundCue.STOW];

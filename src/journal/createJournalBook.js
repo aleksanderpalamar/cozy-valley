@@ -1,13 +1,9 @@
 import Phaser from 'phaser';
 import { createJournalSession } from './journalSession.js';
 
-export const createJournalBook = (scene, { store, hud, canOpen, building }) => {
+export const createJournalBook = (scene, { store, hud, canOpen }) => {
   const session = createJournalSession({ store, render: hud.journal.render });
   const toggle = () => {
-    if (building.isActive()) {
-      building.cancel();
-      return;
-    }
     if (session.isOpen()) session.close();
     else if (canOpen()) session.open();
   };

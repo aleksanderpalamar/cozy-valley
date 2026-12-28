@@ -10,8 +10,8 @@ export const isToolRecord = ({ itemId, durability, toolId }) =>
     ? isDurability(itemId, durability) && typeof toolId === 'string' && TOOL_ID.test(toolId)
     : durability === undefined && toolId === undefined;
 
-const listToolIds = ({ inventory, homeChest, homestead }) =>
-  [inventory, homeChest, ...homestead.buildings.map(({ storage }) => storage)]
+const listToolIds = ({ inventory, homeChest, homestead, home }) =>
+  [inventory, homeChest, ...[...homestead.buildings, ...home.furniture].map(({ storage }) => storage)]
     .flat()
     .flatMap((slot) => slot?.toolId ?? []);
 

@@ -62,6 +62,7 @@ const PLAIN_FIELDS = Object.freeze([
   'lighthouse',
   'wilds',
   'homestead',
+  'home',
 ]);
 
 const pickFields = (record) =>

@@ -2,10 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { listStructures } from '../src/bag/bagPages.js';
 import { BagPage, createBagSession } from '../src/bag/bagSession.js';
-import { createBuildingSession } from '../src/building/buildingSession.js';
 import { findChest } from '../src/domain/chests.js';
 import { dismantle, moveBuilding } from '../src/domain/construction.js';
-import { Direction } from '../src/domain/direction.js';
 import { FailureReason } from '../src/domain/failureReason.js';
 import { FixtureId, findPlacedChests } from '../src/domain/fixtures.js';
 import { countItem, createInventory } from '../src/domain/inventory.js';
@@ -13,8 +11,10 @@ import { ItemId } from '../src/domain/items.js';
 import { HOME_CHEST } from '../src/domain/loadConfig.js';
 import { RegionId } from '../src/domain/regions.js';
 import { STRUCTURES, StructureKind } from '../src/domain/structures.js';
+import { EditRequest, EditorMode } from '../src/editor/editRequests.js';
 import { captureSaveData, restoreGameState } from '../src/saves/saveData.js';
 import { isValidSaveData } from '../src/saves/saveSchema.js';
+import { editFarmOf } from './support/editorScenario.js';
 import { createStockedStore, farmMap, holdItem } from './support/homesteadScenario.js';
 
 const { CHEST } = StructureKind;
@@ -24,15 +24,13 @@ const costs = (times) =>
 
 const setUp = (stacks = costs(2)) => {
   const store = createStockedStore([...stacks, [ItemId.HAMMER, 1]]);
-  const player = { target: { column: 24, row: 25 }, facing: Direction.UP, tiles: [{ column: 24, row: 26 }] };
-  const presenter = { renderPreview: () => {}, showBuilt: () => {}, showFailure: () => {} };
-  const building = createBuildingSession({ store, map: farmMap, player, presenter });
+  const { session } = editFarmOf(store);
   const place = (column) => {
-    player.target = { column, row: 25 };
-    building.start({ kind: CHEST, buildingId: null });
-    building.confirm();
+    session.open({ type: EditRequest.BUILD, kind: CHEST });
+    session.point({ column, row: 25 });
+    session.confirm();
   };
-  return { store, building, place };
+  return { store, session, place };
 };
 
 const openBag = (store, chestId) => {
@@ -43,9 +41,9 @@ const openBag = (store, chestId) => {
 };
 
 test('dá para fabricar mais de um baú, cada um com o próprio espaço', () => {
-  const { store, building, place } = setUp();
+  const { store, session, place } = setUp();
   place(24);
-  assert.equal(building.isActive(), false);
+  assert.equal(session.mode, EditorMode.BROWSE);
   place(26);
   const { buildings } = store.state.homestead;
   assert.equal(buildings.length, 2);
