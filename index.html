@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="/src/styles/festivalOpening.css" />
     <link rel="stylesheet" href="/src/styles/offline.css" />
     <link rel="stylesheet" href="/src/styles/controls.css" />
+    <link rel="stylesheet" href="/src/styles/hudCorner.css" />
     <link rel="stylesheet" href="/src/styles/touch.css" />
     <link rel="stylesheet" href="/src/styles/touchLayout.css" />
     <link rel="stylesheet" href="/src/styles/clock.css" />
@@ -43,20 +44,24 @@
   <body data-screen="title">
     <main id="game"></main>
     <div id="left-corner">
-      <section id="clock" role="img" aria-label="Relógio"></section>
+      <div id="clock-row">
+        <section id="clock" role="img" aria-label="Relógio"></section>
+        <p id="wallet" aria-label="Moedas" hidden></p>
+      </div>
       <section id="cave-sign" aria-label="Lugar na gruta" hidden></section>
       <p id="quest-toast" role="status" hidden></p>
       <section id="quests" aria-label="Missões" hidden></section>
     </div>
     <div id="corner">
-      <p id="wallet" aria-label="Moedas" hidden></p>
-      <button id="bag-button" type="button" tabindex="-1" hidden>
-        Mochila<span class="key-hint"> (I)</span>
+      <button id="bag-button" class="hud-button" type="button" tabindex="-1" aria-keyshortcuts="I" hidden>
+        <span class="hud-button-label">Mochila<span class="key-hint"> (I)</span></span>
       </button>
-      <button id="journal-button" type="button" tabindex="-1" hidden>
-        Diário<span class="key-hint"> (J)</span>
+      <button id="journal-button" class="hud-button" type="button" tabindex="-1" aria-keyshortcuts="J" hidden>
+        <span class="hud-button-label">Diário<span class="key-hint"> (J)</span></span>
       </button>
-      <button id="menu-button" type="button" tabindex="-1">Configurações</button>
+      <button id="menu-button" class="hud-button" type="button" tabindex="-1">
+        <span class="hud-button-label">Configurações</span>
+      </button>
     </div>
     <section id="panel" role="dialog" aria-label="Conversa" hidden></section>
     <section id="bag" role="dialog" aria-label="Mochila" hidden></section>

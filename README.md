@@ -89,7 +89,7 @@ O volume fica guardado neste aparelho. O relógio, a fome e a sede não andam du
 
 ## Dia e noite
 
-O relógio no canto superior esquerdo mostra a estação, o dia dela, a hora e o céu do vale. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
+O relógio no canto superior esquerdo mostra a estação, o dia dela, a hora e o céu do vale. As moedas ficam ao lado dele, e os ícones de Mochila, Diário e Configurações, no canto superior direito. Um dia inteiro leva 24 minutos de jogo ativo: cada segundo real é um minuto no vale.
 
 - **Pausa**: o tempo para no menu inicial, com o menu o diário, um livro ou uma janela de confirmação abertos e quando o jogo fica em segundo plano. Com o jogo fechado, nada avança. Conversas, loja e mochila não pausam.
 - **Descansar**: perto da cama, em casa, use **E** ou toque nela. Dá para cochilar 5, 10 ou 30 minutos, descansar 1 hora ou dormir até as 06:00, sempre no tempo do vale. Cada opção mostra quando ela acorda e quanta energia recupera; plantas, animais e vegetação seguem o ritmo deles enquanto isso.

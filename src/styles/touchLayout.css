@@ -17,9 +17,31 @@
   gap: 12px;
 }
 
-[data-controls='touch'] #corner button {
-  min-width: 76px;
-  min-height: 44px;
+[data-controls='touch'] #clock-row {
+  align-items: flex-end;
+  gap: 10px;
+}
+
+[data-controls='touch'] #wallet {
+  margin: 0 0 1px;
+  padding: 2px;
+  font-size: 14px;
+}
+
+[data-controls='touch'] #wallet .item-icon {
+  margin: 4px;
+  transform: scale(1.5);
+}
+
+[data-controls='touch'] .wallet-balance {
+  min-width: 44px;
+  padding: 5px 7px;
+}
+
+[data-controls='touch'][data-menu='open'] #wallet {
+  position: fixed;
+  top: calc(var(--edge) + var(--safe-top));
+  right: calc(var(--edge) + var(--safe-right));
 }
 
 [data-controls='touch'] #quests {
@@ -123,15 +145,6 @@
 }
 
 @media (max-height: 520px) {
-  [data-controls='touch'][data-screen='game'] #corner {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  [data-controls='touch'] #wallet {
-    padding-block: 6px;
-  }
-
   [data-controls='touch'] #quests {
     max-width: min(240px, calc(100vw - 440px));
     padding: 6px 10px;
@@ -141,11 +154,6 @@
     top: calc(76px + var(--safe-top));
     right: calc(var(--edge) + var(--safe-right));
     left: auto;
-  }
-
-  [data-controls='touch'][data-screen='game'][data-menu='open'] #corner {
-    flex-direction: column;
-    align-items: flex-end;
   }
 
   [data-controls='touch'] :is(#panel, #bag) {
@@ -158,11 +166,6 @@
 }
 
 @media (max-width: 640px) and (max-height: 640px) and (orientation: portrait) {
-  [data-controls='touch'][data-screen='game'] #corner {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   [data-controls='touch'] #quests {
     max-width: calc(100vw - 210px);
     padding: 6px 8px;

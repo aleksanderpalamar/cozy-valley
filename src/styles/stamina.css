@@ -81,7 +81,7 @@
   animation: weary 2.4s steps(2) infinite;
 }
 
-[data-resting='true'] :is(#hotbar, #touch-controls, #corner, #prompt, #status) {
+[data-resting='true'] :is(#hotbar, #touch-controls, #corner, #wallet, #prompt, #status) {
   visibility: hidden;
 }
 
