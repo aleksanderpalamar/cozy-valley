@@ -39,7 +39,7 @@ test('escolher o modo dos controles volta para o menu da partida', async () => {
   const scene = createScene([MenuChoice.CONTROLS, ControlsMode.KEYS, MenuChoice.CLOSE]);
   await scene.menu.open();
   assert.equal(scene.controls.mode, ControlsMode.KEYS);
-  assert.deepEqual(scene.asked, ['Menu', 'Controles de toque', 'Menu']);
+  assert.deepEqual(scene.asked, ['Configurações', 'Controles de toque', 'Configurações']);
 });
 
 test('voltar ou fechar a escolha dos controles não muda o modo', async () => {
@@ -53,13 +53,13 @@ test('os efeitos visuais podem ser reduzidos pelo menu da partida', async () => 
   const scene = createScene([MenuChoice.EFFECTS, EffectsMode.REDUCED, MenuChoice.EFFECTS, null, MenuChoice.CLOSE]);
   await scene.menu.open();
   assert.equal(scene.effects.isReduced, true);
-  assert.deepEqual(scene.asked, ['Menu', 'Efeitos visuais', 'Menu', 'Efeitos visuais', 'Menu']);
+  assert.deepEqual(scene.asked, ['Configurações', 'Efeitos visuais', 'Configurações', 'Efeitos visuais', 'Configurações']);
 });
 
 test('os volumes ficam no menu da partida, sem créditos na tela', async () => {
   const scene = createScene([MenuChoice.SOUND, MenuChoice.CLOSE, MenuChoice.CLOSE]);
   await scene.menu.open();
-  assert.deepEqual(scene.asked, ['Menu', 'Som', 'Menu']);
+  assert.deepEqual(scene.asked, ['Configurações', 'Som', 'Configurações']);
   assert.doesNotMatch(JSON.stringify(describeSound({}, MenuChoice.CLOSE)), /Vivaldi|gallica/i);
 });
 
@@ -67,20 +67,20 @@ test('Salvar fica no menu e, ao terminar, volta direto ao jogo', async () => {
   const scene = createScene([MenuChoice.SAVE]);
   await scene.menu.open();
   assert.equal(scene.saveVisits, 1);
-  assert.deepEqual(scene.asked, ['Menu']);
+  assert.deepEqual(scene.asked, ['Configurações']);
 });
 
 test('ir para o menu inicial encerra o menu da partida', async () => {
   const scene = createScene([MenuChoice.TITLE]);
   await scene.menu.open();
   assert.equal(scene.departures, 1);
-  assert.deepEqual(scene.asked, ['Menu']);
+  assert.deepEqual(scene.asked, ['Configurações']);
 });
 
 test('dois toques rápidos abrem um menu só', async () => {
   const scene = createScene([MenuChoice.CLOSE]);
   await Promise.all([scene.menu.open(), scene.menu.open()]);
-  assert.deepEqual(scene.asked, ['Menu']);
+  assert.deepEqual(scene.asked, ['Configurações']);
 });
 
 test('a escolha atual dos controles aparece marcada', () => {

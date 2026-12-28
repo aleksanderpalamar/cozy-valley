@@ -77,7 +77,7 @@ export const VIVALDI_BOOK = bookText({
       ),
       page(
         'O vale toca essas músicas do seu jeito, em quatro vozes pequenas: melodia, harmonia, baixo e percussão. De dia uma peça, de noite outra.\n\nQuando sair daqui, pare um instante. Em que estação você está?',
-        { scene: SceneId.VIOLIN, valley: 'Os arranjos foram feitos para este jogo a partir de uma edição histórica de 1725. O volume fica no Menu.' },
+        { scene: SceneId.VIOLIN, valley: 'Os arranjos foram feitos para este jogo a partir de uma edição histórica de 1725. O volume fica em Configurações.' },
       ),
     ),
   },

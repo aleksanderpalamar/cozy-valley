@@ -42,7 +42,7 @@ Tudo pode ser jogado só com toque, em pé ou deitado.
 | Botão pequeno | Usa a ferramenta quando há algo para interagir por perto, ou desiste da construção e da pesca |
 | Toque no mapa | Age no que está ao alcance, como uma porta, um morador, um animal ou o tile ao lado |
 | Barra rápida | Escolhe o item |
-| Mochila, Diário e Menu | Abrem cada tela; listas longas rolam com o dedo |
+| Mochila, Diário e Configurações | Abrem cada tela; listas longas rolam com o dedo |
 
 Durante uma construção, ande ou toque nos lados da personagem para mudar o lugar da prévia.
 
@@ -54,7 +54,7 @@ Em **Novo jogo**, depois de escolher o slot, você dá um nome a quem herda a fa
 
 O tipo muda só o corpo desenhado em todas as poses. Os pronomes (ele/dele, ela/dela, elu/delu, personalizados ou não informados) definem a concordância das falas; na opção personalizada você escreve o pronome e a posse e escolhe o tratamento. Com elu/delu, ou sem pronomes informados, as falas usam construções neutras, e sem pronomes os moradores usam o nome. Uma escolha nunca altera nem sugere a outra, e nenhuma muda habilidades, reputação, preços ou missões.
 
-Cada morador só sabe o que você contou a ele. Na apresentação você diz o nome e, se quiser, os pronomes; depois, **Falar sobre mim** permite contar os pronomes ou a identidade a quem você escolher. A página **Quem me conhece**, no caderno da casa, mostra o que cada um sabe. Em **Menu → Salvar → Sua personagem** dá para rever nome, aparência, identidade e pronomes sem mexer no progresso: quem já sabia passa a usar a mudança, e o que deixa de ser informado é esquecido por todos.
+Cada morador só sabe o que você contou a ele. Na apresentação você diz o nome e, se quiser, os pronomes; depois, **Falar sobre mim** permite contar os pronomes ou a identidade a quem você escolher. A página **Quem me conhece**, no caderno da casa, mostra o que cada um sabe. Em **Configurações → Salvar → Sua personagem** dá para rever nome, aparência, identidade e pronomes sem mexer no progresso: quem já sabia passa a usar a mudança, e o que deixa de ser informado é esquecido por todos.
 
 Todo cabelo, cor e acessório serve para os dois tipos; o Tipo B só começa com outro penteado, até você escolher o seu. As outras escolhas são visuais, e todas ficam guardadas em cada partida. Os moradores usam o nome nas conversas. Partidas antigas continuam de onde pararam, com o mesmo nome, a mesma roupinha, o mesmo cachecol e a mesma folhinha; a cor da antiga pelagem vira a cor de cabelo mais parecida. Elas ficam no Tipo A, que mantém o desenho, e com a identidade e os pronomes não informados. Quem já tinha escolhido uma identidade continua com ela; os pronomes começam não informados, porque o jogo não os deduz.
 
@@ -79,7 +79,7 @@ Toda partida nova começa com uma abertura de cerca de 100 segundos: as lembran�
 | Ligar e desligar a música | M | **Música** |
 | Pular | Esc | **Pular** |
 
-O volume fica guardado neste aparelho. O relógio, a fome e a sede não andam durante a abertura, e trocar de aba a pausa. Cada slot lembra se ela já foi vista: se você sair no meio, ela recomeça do início, com a mesma partida. Para assistir de novo, use **Menu → Rever a abertura**; nada muda no seu progresso. Com **Efeitos visuais → Reduzidos**, a câmera fica parada e as personagens não caminham.
+O volume fica guardado neste aparelho. O relógio, a fome e a sede não andam durante a abertura, e trocar de aba a pausa. Cada slot lembra se ela já foi vista: se você sair no meio, ela recomeça do início, com a mesma partida. Para assistir de novo, use **Configurações → Rever a abertura**; nada muda no seu progresso. Com **Efeitos visuais → Reduzidos**, a câmera fica parada e as personagens não caminham.
 
 ### Ajustar a abertura
 
@@ -127,7 +127,7 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 - **Cada partida tem o seu clima**: ele é definido no começo e guardado no save. Recarregar não muda o tempo.
 - **No corpo**: o calor do verão dá um pouco mais de sede, e o frio, um pouco mais de fome. Só isso: ninguém se machuca, desmaia ou perde itens.
 - **Moradores**: com chuva ou neve, quase todos procuram um teto. As rotinas e as conversas também mudam com a estação.
-- **Efeitos visuais**: no **Menu** da partida, escolha **Reduzidos** para deixar chuva, neve e neblina leves. Quem pede menos movimento no aparelho já começa assim.
+- **Efeitos visuais**: em **Configurações**, escolha **Reduzidos** para deixar chuva, neve e neblina leves. Quem pede menos movimento no aparelho já começa assim.
 
 ### Ajustar estações e clima
 
@@ -146,7 +146,7 @@ Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*,
 - **Estações e horas**: o amanhecer desperta os pássaros, a noite traz grilos, sapos e coruja, o verão tem cigarras, o outono, folhas caindo, e o inverno é quase silêncio.
 - **Tempo**: chuva leve, chuva forte e vento são diferentes, e a tempestade de verão troveja ao longe. Dentro de casa, tudo chega abafado, e a chuva bate no telhado. A chuva acalma a percussão, e a tempestade a anima.
 - **Passos e ações**: cada chão tem o seu passo, e cada ferramenta, o seu som. Uma ação que não deu certo não soa como sucesso.
-- **Volumes**: em **Menu → Som**, há um geral, um para a música, um para o ambiente e um para os efeitos, cada um com o seu botão de calar. A escolha fica neste aparelho e não muda o save.
+- **Volumes**: em **Configurações → Som**, há um geral, um para a música, um para o ambiente e um para os efeitos, cada um com o seu botão de calar. A escolha fica neste aparelho e não muda o save.
 - **Quando toca**: o navegador só libera o som depois do primeiro toque ou tecla. Com a aba escondida, tudo pausa e depois continua de onde parou. Sem áudio, o jogo funciona igual.
 
 **Créditos.** Trilha das estações: “As Quatro Estações”, de Antonio Vivaldi, lida na edição de Le Cène (Amsterdã, 1725; Source gallica.bnf.fr / Bibliothèque nationale de France). Arranjos em 8 bits, tema da abertura e sons: Cozy Valley.
@@ -473,7 +473,7 @@ O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes.
 
 Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil e regador, os livros e os conhecimentos ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
-Em **Menu → Salvar** dá para ver o último save, salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Se algo impedir o salvamento, o botão **Menu** avisa. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
+Em **Configurações → Salvar** dá para ver o último save, salvar em um slot, exportar e importar backups ou voltar ao menu inicial. Se algo impedir o salvamento, o botão **Configurações** avisa. Salvar em outro slot faz dele o slot ativo. Limpar os dados do navegador apaga a partida, então guarde um backup de vez em quando.
 
 - **Cópia anterior**: se o save atual estiver danificado, o jogo oferece continuar do anterior e guarda o original para você baixar.
 - **Partida inconsistente**: se algo der errado durante o jogo, ele avisa e não grava por cima do último save bom.
