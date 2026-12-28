@@ -52,6 +52,12 @@ Peça original deste projeto, em Ré menor, compasso 3/4, a 63 semínimas por mi
 
 De dia, cada peça toca duas vezes antes de recomeçar: uma cheia e outra sem percussão, com timbre mais macio.
 
+## Roda da festa de inverno
+
+Peça original deste projeto (`src/music/scores/communityDance.js`), em Ré maior, a 100 semínimas por minuto. Não usa nenhum trecho de Vivaldi, de cantiga tradicional nem de outra obra. As seções seguem os passos: chamada, roda, todo mundo para o meio, neve e um respiro.
+
+Ela só toca enquanto a dança está na tela e tem prioridade sobre a música da estação (`src/domain/soundscape/performance.js`). A troca é a mesma das regiões: uma some por inteiro antes de a outra começar. Ao sair, a da estação volta do começo. No resto da festa, em qualquer estação, a trilha da estação continua.
+
 ## Escolhas do arranjo
 
 - **Cortes.** A Primavera encurta os pássaros e liga as fontes ao tema. O Verão salta do compasso 31 para o solo e o tutti finais. O Inverno deixa de fora a terceira entrada do solo, muito aguda, e une o primeiro “bater dos pés” ao tutti final. Todos os cortes caem em fim de frase.

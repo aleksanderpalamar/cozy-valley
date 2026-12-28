@@ -74,4 +74,8 @@ export const MomentId = Object.freeze({
   FIRST_TOLL: 'first-toll',
   HILL_DAWN: 'hill-dawn',
   HILL_DUSK: 'hill-dusk',
+  FLOWERS_FEAST: 'flowers-feast',
+  SUN_FEAST: 'sun-feast',
+  HARVEST_FEAST: 'harvest-feast',
+  LIGHTS_FEAST: 'lights-feast',
 });

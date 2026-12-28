@@ -159,7 +159,7 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
       case ConversationAction.ASK:
         return showNode(resolveSmallTalk(store.state, speaker()), speaker());
       case ConversationAction.ASK_DAY:
-        return showNode(askAboutDay(speaker(), resolveScene(speaker()).doing), speaker());
+        return showNode(askAboutDay(store.state, speaker(), resolveScene(speaker()).doing), speaker());
       case ConversationAction.ASK_SUBJECT:
         return askSubject(factId);
       case ConversationAction.ASK_NEIGHBOR:

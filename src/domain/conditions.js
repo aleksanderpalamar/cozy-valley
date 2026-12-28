@@ -1,5 +1,8 @@
 import { weatherOf } from './climate/climate.js';
 import { mealTimeOf } from './dining/mealTimes.js';
+import { hasAttended, hasEverJoined } from './festival/editions.js';
+import { currentFestival } from './festival/festivalClock.js';
+import { isSheltered } from './festival/festivalVenue.js';
 import { countItem } from './inventory.js';
 import { hasLearned } from './library/learning.js';
 import { endingOf, isFinished, isReconciled, isStarted } from './inquiry/inquiry.js';
@@ -12,6 +15,11 @@ const hasAll = (known, required) => required.every((entry) => known.includes(ent
 
 const areQuests = (quests, required, status) =>
   required.every((questId) => quests[questId] === status);
+
+const isFestivalIn = (state, { id, phases }) => {
+  const current = currentFestival(state);
+  return current?.festivalId === id && phases.includes(current.phase);
+};
 
 const CHECKS = Object.freeze({
   facts: ({ exploration }, factIds) => hasAll(exploration.facts, factIds),
@@ -46,6 +54,15 @@ const CHECKS = Object.freeze({
   mealTimes: ({ clock }, mealTimes) => mealTimes.includes(mealTimeOf(clock)),
   seasons: (state, seasons) => seasons.includes(seasonOf(state)),
   weathers: (state, weathers) => weathers.includes(weatherOf(state)),
+  festival: isFestivalIn,
+  sheltered: (state, expected) => {
+    const current = currentFestival(state);
+    return current !== null && isSheltered(state, current) === expected;
+  },
+  attended: (state, festivalIds) =>
+    festivalIds.every((festivalId) => hasAttended(state, festivalId)),
+  joined: (state, activityIds) =>
+    activityIds.every((activityId) => hasEverJoined(state, activityId)),
   regionId: (_state, regionId, scene) => scene.regionId === regionId,
   dishes: (_state, itemIds, scene) => itemIds.includes(scene.itemId),
   near: (_state, npcId, scene) => Boolean(scene.companions?.includes(npcId)),

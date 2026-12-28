@@ -1,3 +1,4 @@
+import { FestiveProp } from './festival/festiveProps.js';
 import { Prop } from './props.js';
 import { LightColor } from './regionLights.js';
 import { TILE_SIZE } from './terrain.js';
@@ -25,6 +26,11 @@ const OUTDOOR = Object.freeze({
   [Prop.LILAC_COTTAGE]: COTTAGE,
   [Prop.SHED]: Object.freeze([pane(13, 32), pane(76, 32)]),
   [Prop.COOP]: Object.freeze([pane(11, 25), pane(52, 25)]),
+  [FestiveProp.LIGHT_STRING]: Object.freeze([lamp(2, 30, 26), lamp(16, 28, 30), lamp(30, 30, 26)]),
+  [FestiveProp.LANTERN_RACK]: Object.freeze([lamp(16, 20, 34)]),
+  [FestiveProp.LIT_RACK]: Object.freeze([lamp(16, 20, 70)]),
+  [FestiveProp.SNOW_LANTERN]: Object.freeze([lamp(8, 14, 44)]),
+  [FestiveProp.DANCE_FIRE]: Object.freeze([lamp(8, 10, 92)]),
 });
 
 const INDOOR = Object.freeze({

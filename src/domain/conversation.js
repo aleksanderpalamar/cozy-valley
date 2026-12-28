@@ -4,6 +4,7 @@ import { findNextChapter, findPendingChapter } from './chapters.js';
 import { isMet, resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversationOptions.js';
 import { NPC_LINES, QUEST_LINES } from './dialogueLines.js';
+import { findFestiveLine, isFestive, listFestiveLines } from './festival/festiveTalk.js';
 import { listInquiryOptions } from './inquiry/inquiryTalk.js';
 import { listAboutMe, resolveIntroduction } from './introductions.js';
 import { BOOK_LINES } from './lore/bookLines.js';
@@ -58,6 +59,8 @@ const resolveIdleText = (state, npcId, scene) => {
   if (karma === Karma.KNOT) return BOND_TALK[npcId].hurt;
   const lowNeed = findLowNeed(state.needs);
   if (lowNeed !== null) return CARE_LINES[npcId][lowNeed];
+  const gossip = findFestiveLine(state, npcId);
+  if (gossip !== null) return gossip;
   const lines = [
     resolvePage(state, NPC_LINES[npcId].idle, scene),
     ...STORY_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
@@ -67,6 +70,7 @@ const resolveIdleText = (state, npcId, scene) => {
     ...LEGEND_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...INQUIRY_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...VISIT_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
+    ...listFestiveLines(state, npcId),
     ...listBondLines(state, npcId, karma),
   ];
   const halfDays = 2 * state.clock.day + Math.floor(state.clock.minutes / HALF_DAY);
@@ -116,7 +120,7 @@ export const resolveConversation = (state, npcId, scene = {}) => {
     ? [createOption('Ver mercadorias', ConversationAction.OPEN_SHOP)]
     : [];
   const chat = [
-    createOption('E o seu dia?', ConversationAction.ASK_DAY),
+    createOption(isFestive(state, npcId) ? 'E a festa?' : 'E o seu dia?', ConversationAction.ASK_DAY),
     createOption('Conversar', ConversationAction.ASK),
   ];
   return {

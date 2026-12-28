@@ -79,4 +79,7 @@ export const NatureCall = Object.freeze({
   PAGE: 'page',
   STAMP: 'stamp',
   SHELF: 'shelf',
+  BUNTING: 'bunting',
+  SOFT_CLAPS: 'soft-claps',
+  CHAIR: 'chair',
 });

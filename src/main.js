@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { createAudioSettings } from './audio/audioSettings.js';
+import { createPerformance } from './audio/performance.js';
 import { createSoundEvents } from './audio/soundEvents.js';
 import { createValleySound } from './audio/valley/createValleySound.js';
 import { Mood } from './audio/valley/mood.js';
@@ -113,10 +114,12 @@ const timekeeper = createTimekeeper({
     !document.hidden &&
     !game.scene.isActive(SceneKey.REST),
 });
+const danceMusic = createPerformance();
 const readMood = () => {
   const isListening = saves.isPlaying() && isPrologueDone(store.state) && !prologue.isPlaying;
   if (!isListening) return Mood.SILENT;
   if (game.scene.isActive(SceneKey.REST)) return Mood.RESTING;
+  if (danceMusic.track !== null) return Mood.EXPLORING;
   return hud.panel.isOpen || hud.reader.isOpen || hud.journal.isOpen ? Mood.TELLING : Mood.EXPLORING;
 };
 const valleySound = createValleySound({
@@ -125,6 +128,7 @@ const valleySound = createValleySound({
   settings: sound,
   events: soundEvents,
   readMood,
+  readPerformance: () => danceMusic.track,
 });
 const services = {
   status,
@@ -136,6 +140,7 @@ const services = {
   timekeeper,
   createInput,
   soundEvents,
+  performance: danceMusic,
 };
 
 bindStatus(store, hud);

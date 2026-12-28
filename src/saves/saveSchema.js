@@ -21,6 +21,7 @@ import { areBonds } from './bondsSchema.js';
 import { areSeasonsCoherent, isCalendar, isClimate } from './climateSchema.js';
 import { areConfidences, areConfidencesCoherent } from './confidenceSchema.js';
 import { isDining } from './diningSchema.js';
+import { areFestivals } from './festivalSchema.js';
 import { isFolklore, isFolkloreCoherent } from './folkloreSchema.js';
 import { isHomestead, isLand } from './homesteadSchema.js';
 import { isInquiry, isInquiryCoherent } from './inquirySchema.js';
@@ -127,6 +128,7 @@ const SECTION_CHECKS = Object.freeze({
   inquiry: ({ inquiry }) => isInquiry(inquiry),
   journal: ({ journal }) => isJournal(journal),
   dining: ({ dining }) => isDining(dining),
+  festivals: ({ festivals }) => areFestivals(festivals),
   wilds: ({ wilds }) => areWilds(wilds),
   homestead: ({ homestead }) => isHomestead(homestead),
 });

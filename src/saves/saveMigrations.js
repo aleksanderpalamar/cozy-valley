@@ -1,7 +1,8 @@
+import { addFestivals } from './festivalMigration.js';
 import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
 
-export const SAVE_VERSION = 23;
+export const SAVE_VERSION = 24;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -195,4 +196,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   20: addInquiry,
   21: openNewPlaces,
   22: openNewPlaces,
+  23: addFestivals,
 });

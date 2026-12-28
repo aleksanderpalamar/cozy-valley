@@ -15,6 +15,7 @@ export const TextureKey = Object.freeze({
   CARE: HeroineSheet.CARE,
   WORK: HeroineSheet.WORK,
   WEATHER: 'weather',
+  FESTIVE: 'festive',
   FOG: 'fog',
   CLOUDS: 'clouds',
   SPRING_PROPS: 'props-spring',

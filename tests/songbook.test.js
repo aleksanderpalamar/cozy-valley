@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { EventTrack } from '../src/domain/soundscape/performance.js';
 import { Track } from '../src/domain/soundscape/seasonalTrack.js';
 import { Channel } from '../src/music/arrangement.js';
 import { SONGBOOK, openSong } from '../src/music/songbook.js';
 import { readBars, readLine } from '../src/music/notation.js';
 
-const TRACKS = Object.values(Track);
+const TRACKS = [...Object.values(Track), ...Object.values(EventTrack)];
 const RANGES = Object.freeze({
   [Channel.LEAD]: [53, 89],
   [Channel.HARMONY]: [53, 82],
@@ -15,7 +16,7 @@ const songOf = (track) => ({ track, ...openSong(track) });
 const secondsOf = ({ ticks, secondsPerTick }) => ticks * secondsPerTick;
 const channelOf = ({ notes }, channel) => notes.filter((note) => note.channel === channel);
 
-test('todo compasso das oito peças fecha a conta, em todas as vozes', () => {
+test('todo compasso das nove peças fecha a conta, em todas as vozes', () => {
   TRACKS.forEach((track) => {
     const { barTicks, sections, form } = SONGBOOK[track].score;
     assert.deepEqual(new Set(form), new Set(Object.keys(sections)), track);

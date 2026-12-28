@@ -1,4 +1,5 @@
 import { describeForecast } from '../domain/climate/forecast.js';
+import { describeFestivalNews } from '../festival/festivalNews.js';
 import { SEASON_DAYS, dateOf, describeDate, nameSeason, theSeason } from '../domain/time/calendar.js';
 
 const describeTurn = ({ calendar, clock }) => {
@@ -15,6 +16,7 @@ export const describeNoticeBoard = (state) => {
   return [
     `Hoje, ${describeDate(calendar, clock.day)}: ${describeForecast(climate.today)}.`,
     `Amanhã, ${describeDate(calendar, clock.day + 1)}: ${describeForecast(climate.tomorrow)}.`,
+    describeFestivalNews(state),
     describeTurn(state),
   ].join(' ');
 };

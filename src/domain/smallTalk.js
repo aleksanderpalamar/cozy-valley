@@ -1,5 +1,6 @@
 import { isMet, resolvePage } from './conditions.js';
 import { ConversationAction, createOption } from './conversationOptions.js';
+import { findFestiveLine } from './festival/festiveTalk.js';
 import { listTestimonies } from './inquiry/inquiryTalk.js';
 import { LEGENDS } from './legends/catalog.js';
 import { listAccounts, tellAccount } from './legends/legendTalk.js';
@@ -11,6 +12,7 @@ import { findRelations } from './lore/relations.js';
 import { NPCS } from './npcs.js';
 
 const NEIGHBORS_SECTION = 'Moradores';
+const NEXT_LINE = 1;
 export const LEGENDS_SECTION = 'Causos e lendas';
 
 const farewells = () => [
@@ -67,8 +69,8 @@ export const askAboutLegend = (state, accountId) => ({
   options: followUps(),
 });
 
-export const askAboutDay = (npcId, doing) => ({
-  text: DAY_LINES[npcId][doing],
+export const askAboutDay = (state, npcId, doing) => ({
+  text: findFestiveLine(state, npcId, NEXT_LINE) ?? DAY_LINES[npcId][doing],
   options: followUps(),
 });
 

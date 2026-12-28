@@ -1,10 +1,12 @@
 import { Prop } from '../domain/props.js';
+import { FESTIVE_LOOKS } from '../festival/art/festiveLooks.js';
 
 const DEFAULT_LOOK = Object.freeze({ variants: 1, columns: 1, flat: false, jitter: 0, lift: 0 });
 
 const look = (overrides) => Object.freeze({ ...DEFAULT_LOOK, ...overrides });
 
 const LOOKS = Object.freeze({
+  ...FESTIVE_LOOKS,
   [Prop.TREE]: look({ variants: 4, jitter: 2 }),
   [Prop.FOREST]: look({ variants: 4, jitter: 5 }),
   [Prop.ROCK]: look({ variants: 2 }),

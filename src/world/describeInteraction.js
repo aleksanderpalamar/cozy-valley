@@ -13,6 +13,7 @@ export const describeInteraction = (interaction) => {
     case InteractionKind.ANIMAL:
     case InteractionKind.BOOKS:
     case InteractionKind.MENU:
+    case InteractionKind.FESTIVAL:
       return interaction.label;
     case InteractionKind.SIGN:
       return `${interaction.isTakeable ? 'Pegar' : 'Observar'}: ${interaction.label}`;

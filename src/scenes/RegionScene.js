@@ -3,6 +3,7 @@ import { resolveTripArrival } from '../domain/doors.js';
 import { NO_INTENT } from '../domain/movement.js';
 import { resolvePace } from '../domain/pace.js';
 import { REGIONS, createRegionMap } from '../domain/regions.js';
+import { stepAside } from '../domain/stepAside.js';
 import { restUntil } from '../domain/rest.js';
 import { strainWalk } from '../domain/stamina.js';
 import { TILE_SIZE } from '../domain/terrain.js';
@@ -94,7 +95,7 @@ export class RegionScene extends Phaser.Scene {
   }
 
   setUpGameplay({ map, announcer, props }, trip) {
-    const { regionId, buildingId, landscape, store, hud, controls, attire, soundEvents, effects: visualEffects } = this;
+    const { regionId, buildingId, landscape, store, hud, controls, attire, soundEvents, effects: visualEffects, performance } = this;
     const input = this.createInput(this);
     const readIntent = () => (this.gameplay.isBusy() ? NO_INTENT : input.readIntent());
     const arrival = resolveTripArrival(regionId, landscape.current, trip);
@@ -107,7 +108,7 @@ export class RegionScene extends Phaser.Scene {
     const { player, gate } = this;
     const onRest = (rest) => gate.leaveTo({ regionId, rest });
     const world = { regionId, buildingId, map, landscape, attire };
-    const context = { ...world, player, gate, announcer, store, hud, controls, props, soundEvents, visualEffects, onRest };
+    const context = { ...world, player, gate, announcer, store, hud, controls, props, soundEvents, visualEffects, performance, onRest };
     this.gameplay = createGameplay(this, context);
     this.followFishing = createCueFollower(cueOfLine, this.soundEvents.announce);
     this.interactions = createInteractions({ player, gameplay: this.gameplay });
@@ -126,7 +127,13 @@ export class RegionScene extends Phaser.Scene {
       collision.sync(current);
       props.sync(current);
       this.gameplay.doors.sync(current);
+      this.makeRoom(current);
     });
+  }
+
+  makeRoom(current) {
+    const place = stepAside(current, this.player.location);
+    if (place !== null) this.player.moveTo(place);
   }
 
   leave(trip) {
@@ -157,7 +164,7 @@ export class RegionScene extends Phaser.Scene {
 
   update(_time, frameMs) {
     if (!this.player) return;
-    const { farming, village, exploration, fishing, building, homestead, doors, caveGuide, legends, fatigue } =
+    const { farming, village, exploration, fishing, building, homestead, doors, caveGuide, legends, festival, fatigue } =
       this.gameplay;
     const { elapsedMs } = this.timekeeper;
     this.player.update();
@@ -174,6 +181,7 @@ export class RegionScene extends Phaser.Scene {
     doors.update(interaction);
     exploration.update(interaction);
     legends.update(interaction);
+    festival.update();
     fatigue.update();
     caveGuide.update();
     this.attire.update();
