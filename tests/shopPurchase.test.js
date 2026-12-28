@@ -33,7 +33,7 @@ test('escolher um produto só pergunta: mostra o preço, Comprar e Cancelar', ()
   pick(/^Sementes de nabo/);
   assert.equal(store.state, before);
   assert.deepEqual(labels(panel()), ['Comprar', 'Cancelar']);
-  assert.match(panel().text, /Sementes de nabo custa 10 moedas, e você tem 100/);
+  assert.match(panel().text, /Sementes de nabo: 10 moedas\. Você tem 100\./);
   assert.equal(panel().options[0].price, 10);
 });
 
