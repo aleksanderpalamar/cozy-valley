@@ -64,6 +64,12 @@ export const TOOL_RECIPES = Object.freeze({
       }),
     ),
   ),
+  [SoundCue.CRYSTAL_BREAK]: composed(HIGH, (random) => [
+    noise({ from: 1500, to: 700, q: 1.5, gain: 0.2, seconds: 0.07, delay: 0.05 }),
+    ...[1, 1.25, 1.5].map((ratio, index) =>
+      tone({ from: between(random, 1150, 1350) * ratio, gain: 0.05 / (index + 1), seconds: 0.35, delay: 0.08 + index * 0.06 }),
+    ),
+  ]),
   [SoundCue.WEAR]: fixed(MEDIUM, [
     tone({ wave: 'triangle', from: 340, to: 290, gain: 0.08, seconds: 0.14, attack: 0.02, delay: 0.16 }),
     tone({ wave: 'triangle', from: 290, to: 240, gain: 0.07, seconds: 0.18, attack: 0.02, delay: 0.28 }),

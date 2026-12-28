@@ -11,6 +11,7 @@ Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diá
 | O que o vento emprestou | Para começar | Pano, cartão, tampa, fita ou a queixa do Bento | Bento |
 | A voz da ponte | Com várias fontes | Três notas, taquaras, livro da balsa ou a tela da Jasmim | Cora |
 | A escrita das pedras | Para ir aos poucos | Qualquer pedra riscada, os decalques ou o papel do avô | Celina |
+| A galeria que descansa | Para ir aos poucos | Qualquer sinal nos níveis da gruta, o caderno sem data ou uma conversa | Breu |
 
 ## Origem das informações
 
@@ -48,6 +49,17 @@ Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diá
 | As lanternas | Contas do vale | 5 | 24 ÷ 6 dá quatro espaços, e há uma lanterna em cada ponta |
 | O recado do avô | Exploração | Caminho, casa, espera, luz | A lasca fica na quinta pedra da fila, lida de baixo para cima |
 
+### A galeria que descansa
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| Quais dois sinais mostram que ninguém saiu correndo? | Observação | Picaretas limpas em fila e pedras arrumadas por tamanho | São os únicos gestos que pedem tempo. Pó só mostra que faz muito tempo |
+| Em que ordem as coisas aconteceram com a água? | Ambiente | Abriram a galeria, a água desceu, fecharam, a água voltou | A viga e a bacia têm as mesmas medidas; a avó da Dona Amora lembrava que chovia |
+| O que diz a laje? | Lógica | Galho espera, anéis água, gomos caminho | Só assim a laje combina com a viga e com a frase da família da Dona Amora |
+| Quais duas razões as pistas sustentam? | Interpretação | A água de quem morava em cima e a decisão conversada | O ouro ainda está na fresta, e a luz no céu não pode ser conferida |
+
+As pistas estão nos níveis 2, 3, 4 e 5, na biblioteca e em conversas com Bento, Nilo, Dona Amora e Breu. Ninguém precisa resolver nada para minerar, subir ou descer.
+
 ## Regras de escrita
 
 1. **Toda resposta sai do jogo.** Cada pergunta só abre quando as pistas que a justificam já estão no diário.
@@ -83,5 +95,5 @@ O texto das anotações entra na tela só como texto, nunca como HTML, e não sa
 2. Escreva as pistas com `seen`, `recorded`, `heardFrom`, `readInBook` ou `alreadySeen`, só em regiões que existem.
 3. Descreva as perguntas em `needs`, com uma frase que oriente sem dizer o lugar, e ligue as que dependem de outras com `after`.
 4. Dê três dicas, um texto de erro, três finais e uma fala para cada final em `inquiryLines.js`.
-5. Desenhe os objetos em `src/inquiry/art/evidenceSprites.js` e os símbolos em `src/library/art/signSketches.js`.
+5. Desenhe os objetos em `src/inquiry/art` e os símbolos em `src/library/art/signSketches.js`.
 6. Rode `npm test`. Os testes `inquiry*.test.js` e `journal*.test.js` conferem referências, lugares alcançáveis, ciclos, soluções únicas, saves e limites.

@@ -1,8 +1,9 @@
-import { EVERYDAY_ATTIRE } from '../assets.js';
+import { EVERYDAY_ATTIRE, TextureKey } from '../assets.js';
 import { Prop } from '../domain/props.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
 import { isWeed } from '../domain/wilds.js';
+import { isStonework } from '../mining/art/stoneSheet.js';
 import { Depth } from './depth.js';
 import { resolveLook } from './propLooks.js';
 
@@ -45,7 +46,10 @@ const createSprite = (scene, prop, textureKey, frame) => {
     .setDepth(flat ? Depth.GROUND_DECORATION : y);
 };
 
-const sheetOf = (prop, attire) => (isWeed(prop) ? attire.weeds : attire.props);
+const sheetOf = (prop, attire) => {
+  if (isStonework(prop)) return TextureKey.STONEWORK;
+  return isWeed(prop) ? attire.weeds : attire.props;
+};
 
 const isSameProp = (first, second) =>
   first.type === second.type && first.buildingId === second.buildingId;

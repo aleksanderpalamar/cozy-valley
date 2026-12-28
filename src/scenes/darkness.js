@@ -2,12 +2,10 @@ import Phaser from 'phaser';
 import { EffectFrame, TextureKey } from '../assets.js';
 import { Depth } from './depth.js';
 
-const DARK_COLOR = 0x141027;
-const DARK_ALPHA = 0.62;
 const GLOW_RADIUS = 64;
 const PLAYER_LIGHT_RADIUS = 76;
 
-export const createDarkness = (scene, { width, height }) => {
+export const createDarkness = (scene, { width, height }, shadeLook) => {
   const createTexture = (isShown) =>
     scene.make.renderTexture({ x: 0, y: 0, width, height }, isShown).setOrigin(0);
   const shade = createTexture(false);
@@ -26,7 +24,7 @@ export const createDarkness = (scene, { width, height }) => {
 
   return {
     setLights(lights) {
-      shade.clear().fill(DARK_COLOR, DARK_ALPHA);
+      shade.clear().fill(shadeLook.color, shadeLook.alpha);
       lights.forEach((light) => carve(shade, light, light.radius));
     },
     render(position) {

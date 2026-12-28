@@ -1,5 +1,7 @@
+import { RegionId } from '../regionIds.js';
 import { Season, seasonOf } from '../time/calendar.js';
 import { resolveDaylight } from '../time/daylight.js';
+import { biomeOf } from './ambientBeds.js';
 
 export const Track = Object.freeze({
   SPRING_DAY: 'spring-day',
@@ -13,6 +15,7 @@ export const Track = Object.freeze({
 });
 
 const LAMPS_TAKE_OVER = 0.5;
+const PLACES_WITH_MUSIC = Object.freeze([RegionId.FARM, RegionId.VILLAGE, RegionId.BEACH]);
 
 const SEASON_TRACKS = Object.freeze({
   [Season.SPRING]: Object.freeze({ day: Track.SPRING_DAY, night: Track.SPRING_NIGHT }),
@@ -21,7 +24,11 @@ const SEASON_TRACKS = Object.freeze({
   [Season.WINTER]: Object.freeze({ day: Track.WINTER_DAY, night: Track.WINTER_NIGHT }),
 });
 
+const hasMusic = ({ location }) =>
+  PLACES_WITH_MUSIC.includes(biomeOf(location?.regionId ?? RegionId.FARM));
+
 export const chooseTrack = (state) => {
+  if (!hasMusic(state)) return null;
   const { day, night } = SEASON_TRACKS[seasonOf(state)];
   return resolveDaylight(state.clock).lamps < LAMPS_TAKE_OVER ? day : night;
 };

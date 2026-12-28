@@ -34,4 +34,9 @@ export const PointId = Object.freeze({
   RUINS_STEP: 'ruins-step',
   CAVE_STOVE: 'cave-stove',
   BEACH_LOG: 'beach-log',
+  GALLERIES_CART: 'galleries-cart',
+  CRYSTALS_SHORE: 'crystals-shore',
+  DEPTHS_CURTAIN: 'depths-curtain',
+  ANCIENT_GAME: 'ancient-game',
+  ANCIENT_HALL: 'ancient-hall',
 });

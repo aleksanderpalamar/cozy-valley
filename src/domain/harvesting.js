@@ -1,6 +1,9 @@
+import { inDeepLevels } from './cave/caveLevels.js';
+import { DEEP_RENEWAL_MS, DEPOSITS } from './cave/deposits.js';
 import { FailureReason, failure } from './failureReason.js';
 import { toSpotId } from './gathering.js';
 import { ItemId } from './items.js';
+import { checkLesson } from './library/learning.js';
 import { pickUp } from './load.js';
 import { isOnProperty } from './property.js';
 import { Prop } from './props.js';
@@ -12,9 +15,11 @@ import { isWeed, tendTiles } from './wilds.js';
 
 const REGROWTH_MS = 6 * GAME_HOUR;
 const ANYWHERE = Object.freeze({ left: 0, top: 0, right: Infinity, bottom: Infinity });
+const place = (area, renewalMs) => Object.freeze({ area, renewalMs });
 const HARVEST_AREAS = Object.freeze({
-  [RegionId.ROAD]: Object.freeze({ left: 49, top: 3, right: 76, bottom: 13 }),
-  [RegionId.CAVE]: ANYWHERE,
+  [RegionId.ROAD]: place(Object.freeze({ left: 49, top: 3, right: 76, bottom: 13 }), REGROWTH_MS),
+  [RegionId.CAVE]: place(ANYWHERE, REGROWTH_MS),
+  ...inDeepLevels(place(ANYWHERE, DEEP_RENEWAL_MS)),
 });
 
 const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
@@ -33,6 +38,7 @@ export const HARVESTABLES = Object.freeze({
   [Prop.WEED_THICKET]: node(ItemId.AXE, 2, items(ItemId.FIBER, 1), items(ItemId.STICK, 1)),
   [Prop.ROCK]: node(ItemId.PICKAXE, 3, items(ItemId.STONE, 4)),
   [Prop.ORE]: node(ItemId.PICKAXE, 4, items(ItemId.COPPER_ORE, 2), items(ItemId.STONE, 1)),
+  ...DEPOSITS,
 });
 
 const PROTECTED_BY_TOOL = Object.freeze({ [Prop.FOREST]: ItemId.AXE });
@@ -44,7 +50,7 @@ const NEEDS = Object.freeze({
 
 const isInHarvestArea = (regionId, tile) =>
   isOnProperty(regionId, tile) ||
-  (regionId in HARVEST_AREAS && isWithin(HARVEST_AREAS[regionId], tile));
+  (regionId in HARVEST_AREAS && isWithin(HARVEST_AREAS[regionId].area, tile));
 
 export const parseSpotId = (spotId) => {
   const [regionId, position = ''] = spotId.split(':');
@@ -64,10 +70,16 @@ export const isHarvestNode = (spotId) => {
 const findStandingProp = (map, target) =>
   map.props.find((prop) => !prop.buildingId && isSameTile(prop, target)) ?? null;
 
+const renewalOf = (regionId, prop) => {
+  if (isOnProperty(regionId, prop)) return null;
+  const { renewalMs = HARVEST_AREAS[regionId].renewalMs } = HARVESTABLES[prop.type];
+  return renewalMs;
+};
+
 const removeProp = ({ land }, regionId, prop) => {
   if (isWeed(prop)) return land;
-  const regrowMs = isOnProperty(regionId, prop) ? null : REGROWTH_MS;
-  return { ...land, cleared: { ...land.cleared, [toSpotId(regionId, prop)]: regrowMs } };
+  const renewal = renewalOf(regionId, prop);
+  return { ...land, cleared: { ...land.cleared, [toSpotId(regionId, prop)]: renewal } };
 };
 
 const clear = (state, regionId, prop, yields) => {
@@ -82,12 +94,14 @@ const clear = (state, regionId, prop, yields) => {
 export const strikeNode = (state, { regionId, map, target, itemId, strikes }) => {
   const prop = findStandingProp(map, target);
   if (prop === null) return null;
-  const { tool, strikes: required, yields } = HARVESTABLES[prop.type] ?? {
+  const { tool, strikes: required, yields, lessonId = null } = HARVESTABLES[prop.type] ?? {
     tool: PROTECTED_BY_TOOL[prop.type],
   };
   const isHarvestable = yields !== undefined && isInHarvestArea(regionId, target);
   if (!isHarvestable) return tool && tool === itemId ? failure(FailureReason.PROTECTED) : null;
   if (itemId !== tool) return failure(NEEDS[tool]);
+  const lesson = checkLesson(state, lessonId);
+  if (!lesson.ok) return lesson;
 
   const remaining = Math.max(0, required - strikes - 1);
   const result = clear(state, regionId, prop, yields);

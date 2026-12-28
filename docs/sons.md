@@ -13,6 +13,10 @@ Todos os sons são originais e criados na hora por síntese (Web Audio): não h�
 
 `src/audio/valley/soundDirector.js` reúne os três e entrega os sons ao motor. As ferramentas não sabem que existe som: o efeito sai da mudança que a ação causou, então uma ação recusada, que não muda nada, não toca nada.
 
+## Gruta
+
+Cada nível tem os seus chamados em `src/domain/soundscape/caveSounds.js`: gotas, água funda, vento nas passagens e ecos discretos, em ritmos diferentes. A música das estações não toca ali (`seasonalTrack.js`).
+
 ## Grupos
 
 **Música**, **Ambiente** e **Efeitos** têm volume e botão de calar próprios, e o **Geral** vale para todos, inclusive para a música da abertura. As preferências ficam no aparelho (`localStorage`), fora do save.

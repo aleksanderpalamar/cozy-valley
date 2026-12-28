@@ -1,7 +1,7 @@
 import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
 
-export const SAVE_VERSION = 21;
+export const SAVE_VERSION = 22;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -173,6 +173,8 @@ const addInquiry = (data) => ({
   journal: { lastNoteId: 0, notes: [] },
 });
 
+const openDeepCave = (data) => data;
+
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -194,4 +196,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   18: addDining,
   19: addFolklore,
   20: addInquiry,
+  21: openDeepCave,
 });

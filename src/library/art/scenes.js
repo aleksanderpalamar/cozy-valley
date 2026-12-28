@@ -6,6 +6,7 @@ import * as nature from './natureSprites.js';
 import { LEGEND_SCENES } from './legendScenes.js';
 import { PATH_SCENES } from './pathScenes.js';
 import { SceneId } from './sceneIds.js';
+import { STONE_SCENES } from './stoneScenes.js';
 import * as thing from './thingSprites.js';
 
 export { SCENE_SIZE };
@@ -68,6 +69,7 @@ const SCENES = Object.freeze({
   [SceneId.FOUR_NOTES]: () => [...PAGE, ...lineUp(['a'.repeat(W - 16)], { x: 8, y: 12, columns: 1, lines: 5, stepX: 0, stepY: 5 }), put(thing.NOTE, 16, 14), put(thing.NOTE, 36, 9), put(thing.NOTE, 56, 19), put(thing.NOTE, 74, 12)],
   ...LEGEND_SCENES,
   ...PATH_SCENES,
+  ...STONE_SCENES,
 });
 
 export const drawScene = (sceneId) => compose(SCENE_SIZE, SCENES[sceneId]());

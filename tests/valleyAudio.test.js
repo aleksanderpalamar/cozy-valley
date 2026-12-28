@@ -1,45 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createAudioSettings } from '../src/audio/audioSettings.js';
 import { Mood } from '../src/audio/valley/mood.js';
-import { createValleyAudio } from '../src/audio/valley/valleyAudio.js';
 import { NatureCall, SoundCue } from '../src/domain/soundscape/soundCues.js';
 import { SILENT_SOUNDSCAPE } from '../src/domain/soundscape/soundscape.js';
 import { Track } from '../src/domain/soundscape/seasonalTrack.js';
 import { openSong } from '../src/music/songbook.js';
-import { createFakeContext, createFakeStorage } from './support/fakeAudio.js';
-
-const sceneOf = (track, changes = {}) => ({ track, mood: Mood.EXPLORING, soundscape: SILENT_SOUNDSCAPE, ...changes });
-const settle = () => new Promise((resolve) => setImmediate(resolve));
-
-const setUp = ({ open = createFakeContext } = {}) => {
-  const contexts = [];
-  const timers = [];
-  const opened = [];
-  const settings = createAudioSettings(createFakeStorage);
-  const audio = createValleyAudio({
-    settings,
-    openContext() {
-      const context = open();
-      contexts.push(context);
-      return context;
-    },
-    timer: { start: (action) => timers.push(action), stop: () => (timers.length = 0) },
-    openSong(track) {
-      opened.push(track);
-      return openSong(track);
-    },
-  });
-  const run = (seconds) => {
-    const [context] = contexts;
-    const end = context.currentTime + seconds;
-    for (let now = context.currentTime; now < end; now += 0.1) {
-      context.advanceTo(now);
-      timers.forEach((action) => action());
-    }
-  };
-  return { audio, settings, contexts, timers, opened, run };
-};
+import { createFakeContext } from './support/fakeAudio.js';
+import { sceneOf, setUp, settle } from './support/valleyAudioScenario.js';
 
 test('sem um gesto da pessoa nada é aberto, e depois dele há um contexto só', () => {
   const { audio, contexts, timers } = setUp();

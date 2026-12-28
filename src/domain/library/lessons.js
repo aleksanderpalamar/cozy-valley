@@ -25,6 +25,13 @@ const PRACTICAL_LESSONS = Object.freeze({
     requires: [LessonId.BUILDING_BASICS, LessonId.SIMPLE_STRUCTURES],
     structures: [StructureKind.SHED, StructureKind.COOP],
   }),
+  [LessonId.STONE_CRAFT]: lesson({
+    requires: [LessonId.BUILDING_BASICS],
+    structures: [StructureKind.IRON_LAMP, StructureKind.CRYSTAL_BED, StructureKind.SUNDIAL],
+  }),
+  [LessonId.MINERALS]: lesson(),
+  [LessonId.CRYSTALS]: lesson({ requires: [LessonId.MINERALS] }),
+  [LessonId.METAL_VEINS]: lesson({ requires: [LessonId.MINERALS] }),
 });
 
 const OPEN_LESSON = lesson();

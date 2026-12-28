@@ -11,10 +11,14 @@ export const RecipeId = Object.freeze({
   BRICK: 'brick',
   ROPE: 'rope',
   NAILS: 'nails',
+  IRON_NAILS: 'iron-nails',
   FEED: 'feed',
   CANTEEN: 'canteen',
   JAM: 'jam',
   WINTER_BROTH: 'winter-broth',
+  AMETHYST_PENDANT: 'amethyst-pendant',
+  TOURMALINE_BROOCH: 'tourmaline-brooch',
+  GOLD_FILIGREE: 'gold-filigree',
 });
 
 export const RecipeSection = Object.freeze({
@@ -22,6 +26,7 @@ export const RecipeSection = Object.freeze({
   MATERIALS: 'Materiais de construção',
   ANIMALS: 'Criação',
   KITCHEN: 'Cozinha',
+  JEWELRY: 'Ourivesaria',
 });
 
 const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
@@ -29,7 +34,7 @@ const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
 const recipe = (section, product, ...ingredients) =>
   Object.freeze({ section, product, ingredients: Object.freeze(ingredients) });
 
-const { TOOLS, MATERIALS, ANIMALS, KITCHEN } = RecipeSection;
+const { TOOLS, MATERIALS, ANIMALS, KITCHEN, JEWELRY } = RecipeSection;
 
 export const RECIPES = Object.freeze({
   [RecipeId.HOE]: recipe(
@@ -83,6 +88,7 @@ export const RECIPES = Object.freeze({
   [RecipeId.BRICK]: recipe(MATERIALS, items(ItemId.BRICK, 1), items(ItemId.STONE, 2)),
   [RecipeId.ROPE]: recipe(MATERIALS, items(ItemId.ROPE, 1), items(ItemId.FIBER, 3)),
   [RecipeId.NAILS]: recipe(MATERIALS, items(ItemId.NAILS, 4), items(ItemId.COPPER_ORE, 1)),
+  [RecipeId.IRON_NAILS]: recipe(MATERIALS, items(ItemId.NAILS, 8), items(ItemId.IRON_ORE, 1)),
   [RecipeId.FEED]: recipe(ANIMALS, items(ItemId.FEED, 4), items(ItemId.RADISH, 1)),
   [RecipeId.JAM]: recipe(
     KITCHEN,
@@ -96,5 +102,24 @@ export const RECIPES = Object.freeze({
     items(ItemId.KALE, 1),
     items(ItemId.TURNIP, 1),
     items(ItemId.PINE_NUT, 2),
+  ),
+  [RecipeId.AMETHYST_PENDANT]: recipe(
+    JEWELRY,
+    items(ItemId.AMETHYST_PENDANT, 1),
+    items(ItemId.AMETHYST, 1),
+    items(ItemId.COPPER_ORE, 1),
+    items(ItemId.FIBER, 1),
+  ),
+  [RecipeId.TOURMALINE_BROOCH]: recipe(
+    JEWELRY,
+    items(ItemId.TOURMALINE_BROOCH, 1),
+    items(ItemId.TOURMALINE, 1),
+    items(ItemId.SILVER_ORE, 1),
+  ),
+  [RecipeId.GOLD_FILIGREE]: recipe(
+    JEWELRY,
+    items(ItemId.GOLD_FILIGREE, 1),
+    items(ItemId.GOLD_ORE, 1),
+    items(ItemId.SILVER_ORE, 1),
   ),
 });

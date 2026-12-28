@@ -31,6 +31,7 @@ export const BookId = Object.freeze({
   ROAD_LEGENDS: 'road-legends',
   VALLEY_TALES: 'valley-tales',
   PATH_SIGNS: 'path-signs',
+  ROCKS: 'rocks-and-minerals',
 });
 
 export const LessonId = Object.freeze({
@@ -76,6 +77,12 @@ export const LessonId = Object.freeze({
   WIND_SIGNS: 'wind-signs',
   WATER_SOUNDS: 'water-sounds',
   DRAWN_WORDS: 'drawn-words',
+  STONE_CRAFT: 'stone-craft',
+  MINERALS: 'minerals',
+  CRYSTALS: 'crystals',
+  METAL_VEINS: 'metal-veins',
+  CAVE_CARE: 'cave-care',
+  MAE_DO_OURO_TALES: 'mae-do-ouro-tales',
 });
 
 export const Practice = Object.freeze({ FISHING: 'fishing' });

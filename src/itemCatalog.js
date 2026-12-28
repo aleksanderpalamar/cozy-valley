@@ -70,6 +70,17 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.HONEY_TEA]: entry('Chá de flor-de-mel', 70),
   [ItemId.BERRY_JUICE]: entry('Suco de mirtilo', 71),
   [ItemId.PINE_TEA]: entry('Chá de pinhão', 72),
+  [ItemId.IRON_ORE]: entry('Minério de ferro', 73),
+  [ItemId.QUARTZ]: entry('Quartzo', 74),
+  [ItemId.ROSE_QUARTZ]: entry('Quartzo-rosa', 75),
+  [ItemId.AMETHYST]: entry('Ametista', 76),
+  [ItemId.TOURMALINE]: entry('Turmalina', 77),
+  [ItemId.SILVER_ORE]: entry('Minério de prata', 78),
+  [ItemId.GOLD_ORE]: entry('Minério de ouro', 79),
+  [ItemId.IMPERIAL_TOPAZ]: entry('Topázio imperial', 80),
+  [ItemId.AMETHYST_PENDANT]: entry('Pingente de ametista', 81),
+  [ItemId.TOURMALINE_BROOCH]: entry('Broche de turmalina', 82),
+  [ItemId.GOLD_FILIGREE]: entry('Filigrana de ouro', 83),
 });
 
 export const SPECIES_ICONS = Object.freeze({ [SpeciesId.HEN]: 41 });

@@ -1,4 +1,5 @@
 import { SceneId } from '../art/sceneIds.js';
+import { GOLD_MOTHER_CHAPTER } from './goldMother.js';
 import { bookText, chapterText, page } from '../page.js';
 
 export const WHISTLES_BOOK = bookText({
@@ -102,5 +103,6 @@ export const ROAD_LEGENDS_BOOK = bookText({
         { scene: SceneId.NEGRINHO },
       ),
     ),
+    'mae-do-ouro': GOLD_MOTHER_CHAPTER,
   },
 });

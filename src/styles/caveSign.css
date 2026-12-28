@@ -1,0 +1,52 @@
+#cave-sign {
+  display: grid;
+  gap: 1px;
+  box-sizing: border-box;
+  max-width: 236px;
+  padding: 6px 12px;
+  border: 2px solid #686b86;
+  box-shadow:
+    0 0 0 2px #2d2740,
+    0 4px 0 2px rgb(30 48 62 / 35%);
+  background: rgb(45 39 64 / 88%);
+  color: #f3ead6;
+  font: 600 12px/1.35 ui-monospace, monospace;
+}
+
+#cave-sign[hidden] {
+  display: none;
+}
+
+.cave-sign-level {
+  color: #d5dbe2;
+  font-size: 11px;
+}
+
+.cave-sign-name {
+  color: #ffe2a3;
+  font-size: 13px;
+}
+
+.cave-sign-ahead {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed #959aab;
+  color: #fff8e2;
+}
+
+.cave-sign-hint {
+  color: #d5dbe2;
+  font-size: 11px;
+}
+
+[data-controls='touch'] #cave-sign {
+  max-width: min(210px, calc(100vw - 170px));
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+@media (max-height: 520px) {
+  #cave-sign:not([hidden]) ~ #quests {
+    display: none;
+  }
+}

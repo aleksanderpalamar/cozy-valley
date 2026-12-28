@@ -86,4 +86,13 @@ export const TRADITIONS = Object.freeze({
     valley: 'No vale, um tropeiro ensinou a história ao Bento, que vive perdendo coisas.',
     hint: 'É história dos campos do sul, longe daqui.',
   }),
+  [LegendId.MAE_DO_OURO]: tradition({
+    variants: [
+      variant('No Rio Grande do Sul, contam que as serras já foram vivas. Trovoada em certos cerros é a Mãe do Ouro pedindo sossego; quando ela se muda, uma luz corre à noite.', 'SOUTHERN_LEGENDS'),
+      variant('Em Goiás, a Madre de Ouro mora no fundo de um poço de rio, perto de minas velhas, e atravessa o céu como um risco de fogo.', 'GOLD_AND_WATER'),
+      variant('Em Mato Grosso, é uma mulher de cabelos de fogo que ajuda um homem escravizado a achar o ouro que exigiam dele, e pede segredo.', 'GOLD_AND_WATER'),
+    ],
+    valley: 'No vale, ela é um dos motivos que contam para a gruta ter parado de ser cavada. Ninguém diz que a viu.',
+    hint: 'História de mina velha e de morro. Pergunte a quem já trabalhou debaixo da terra.',
+  }),
 });

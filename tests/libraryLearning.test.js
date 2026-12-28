@@ -34,6 +34,9 @@ const rich = (state) => ({
     { itemId: ItemId.NAILS, quantity: 20 },
     { itemId: ItemId.ROPE, quantity: 9 },
     { itemId: ItemId.HAMMER, quantity: 1 },
+    ...[ItemId.IRON_ORE, ItemId.QUARTZ, ItemId.ROSE_QUARTZ, ItemId.STONE, ItemId.COPPER_ORE, ItemId.IMPERIAL_TOPAZ].map(
+      (itemId) => ({ itemId, quantity: 9 }),
+    ),
   ]).inventory,
   economy: { ...state.economy, balance: 900 },
 });

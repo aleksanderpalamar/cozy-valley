@@ -23,6 +23,15 @@ const COLLAPSE_CUES = Object.freeze({
   [Prop.TREE]: SoundCue.FELL,
   [Prop.ROCK]: SoundCue.CRUMBLE,
   [Prop.ORE]: SoundCue.CRUMBLE,
+  [Prop.IRON_VEIN]: SoundCue.CRUMBLE,
+  [Prop.SILVER_VEIN]: SoundCue.CRUMBLE,
+  [Prop.GOLD_VEIN]: SoundCue.CRUMBLE,
+  [Prop.RUBBLE]: SoundCue.CRUMBLE,
+  [Prop.QUARTZ_VEIN]: SoundCue.CRYSTAL_BREAK,
+  [Prop.ROSE_QUARTZ_VEIN]: SoundCue.CRYSTAL_BREAK,
+  [Prop.AMETHYST_VEIN]: SoundCue.CRYSTAL_BREAK,
+  [Prop.TOURMALINE_VEIN]: SoundCue.CRYSTAL_BREAK,
+  [Prop.TOPAZ_VEIN]: SoundCue.CRYSTAL_BREAK,
 });
 
 export const isSameMoment = (state, previous) =>

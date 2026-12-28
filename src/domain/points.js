@@ -1,3 +1,4 @@
+import { DEPTH_POINTS } from './lore/depthPoints.js';
 import { LEGACY_POINTS } from './lore/legacyPoints.js';
 import { RESTING_PLACES } from './lore/restingPlaces.js';
 import { VILLAGE_POINTS } from './lore/villagePoints.js';
@@ -12,6 +13,7 @@ export const POINTS = Object.freeze({
   ...WILDS_POINTS,
   ...LEGACY_POINTS,
   ...RESTING_PLACES,
+  ...DEPTH_POINTS,
 });
 
 const FRONT_ROW = 1.5;

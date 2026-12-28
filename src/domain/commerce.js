@@ -67,6 +67,17 @@ export const createEconomy = () => ({
     [ItemId.WINTER_BROTH]: 72,
     [ItemId.FROST_FISH]: 19,
     [ItemId.DRIZZLE_FISH]: 13,
+    [ItemId.IRON_ORE]: 13,
+    [ItemId.QUARTZ]: 10,
+    [ItemId.ROSE_QUARTZ]: 24,
+    [ItemId.AMETHYST]: 30,
+    [ItemId.TOURMALINE]: 46,
+    [ItemId.SILVER_ORE]: 42,
+    [ItemId.GOLD_ORE]: 60,
+    [ItemId.IMPERIAL_TOPAZ]: 68,
+    [ItemId.AMETHYST_PENDANT]: 46,
+    [ItemId.TOURMALINE_BROOCH]: 98,
+    [ItemId.GOLD_FILIGREE]: 114,
   },
 });
 

@@ -1,15 +1,16 @@
 import { EffectFrame, TextureKey } from '../assets.js';
 import { RegionId } from '../domain/regionIds.js';
+import { caveLookOf } from './cave/caveLook.js';
 import { Depth } from './depth.js';
 
-const MOTES = Object.freeze({
-  [RegionId.RUINS]: Object.freeze({ tint: 0xf6f0b8, frequency: 90 }),
-  [RegionId.CAVE]: Object.freeze({ tint: 0x9fe3ff, frequency: 140 }),
-});
+const RUINS_MOTES = Object.freeze({ tint: 0xf6f0b8, frequency: 90 });
+
+const motesOf = (regionId) =>
+  regionId === RegionId.RUINS ? RUINS_MOTES : (caveLookOf(regionId)?.motes ?? null);
 
 export const createMotes = (scene, regionId, { width, height }) => {
-  const motes = MOTES[regionId];
-  if (!motes) return;
+  const motes = motesOf(regionId);
+  if (motes === null) return;
   scene.add
     .particles(0, 0, TextureKey.PROPS, {
       frame: EffectFrame.GLINT,

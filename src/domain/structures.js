@@ -9,6 +9,9 @@ export const StructureKind = Object.freeze({
   CHEST: 'chest',
   SHED: 'shed',
   COOP: 'coop',
+  IRON_LAMP: 'iron-lamp',
+  CRYSTAL_BED: 'crystal-bed',
+  SUNDIAL: 'sundial',
 });
 
 const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
@@ -86,6 +89,21 @@ export const STRUCTURES = Object.freeze({
     doorColumn: 1,
     stalls: 4,
     troughSize: 12,
+  }),
+  [StructureKind.IRON_LAMP]: structure({
+    prop: Prop.IRON_LAMP,
+    materials: [items(ItemId.IRON_ORE, 3), items(ItemId.QUARTZ, 2)],
+    strikes: 2,
+  }),
+  [StructureKind.CRYSTAL_BED]: structure({
+    prop: Prop.CRYSTAL_BED,
+    materials: [items(ItemId.STONE, 6), items(ItemId.QUARTZ, 3), items(ItemId.ROSE_QUARTZ, 2)],
+    strikes: 2,
+  }),
+  [StructureKind.SUNDIAL]: structure({
+    prop: Prop.SUNDIAL,
+    materials: [items(ItemId.BRICK, 6), items(ItemId.COPPER_ORE, 4), items(ItemId.IMPERIAL_TOPAZ, 1)],
+    strikes: 3,
   }),
 });
 

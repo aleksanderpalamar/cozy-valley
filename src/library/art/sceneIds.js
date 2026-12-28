@@ -55,4 +55,10 @@ export const SceneId = Object.freeze({
   WIND_SIGNS: 'wind-signs',
   WATER_SOUND: 'water-sound',
   DRAWN_SIGNS: 'drawn-signs',
+  ROCK_KINDS: 'rock-kinds',
+  CRYSTAL_KINDS: 'crystal-kinds',
+  VEINS: 'veins',
+  CAVE_DRIPS: 'cave-drips',
+  STONE_GARDEN: 'stone-garden',
+  MAE_DO_OURO: 'mae-do-ouro',
 });
