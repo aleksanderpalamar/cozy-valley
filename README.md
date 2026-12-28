@@ -297,6 +297,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 ### Casa e móveis
 
 - São 24 móveis para fabricar, de banquinho e rede a guarda-roupa e filtro de barro. Eles vão para a mochila, têm peso e podem ser colocados, girados e guardados de novo.
+- Aponte para um móvel e aperte **R** ou **Girar**: cama, cadeiras, baú, estante, guarda-roupa, fogão e cômoda viram para os quatro lados, cada um com seu desenho.
 - Dá para sentar nas cadeiras, bancos e rede, guardar coisas em baús de casa, dormir em qualquer cama e consultar a estante. O que era do seu avô muda de lugar, mas fica na casa.
 - A casa tem três tamanhos. Cada ampliação aumenta a fachada e o chão de verdade, pede estudo, material e moedas, e mostra a planta antes de você confirmar.
 

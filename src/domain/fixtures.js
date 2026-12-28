@@ -23,8 +23,11 @@ const FIXTURES = Object.freeze({
   [Prop.NEST]: fixture(FixtureId.NEST, 2, 'Recolher o ovo'),
 });
 
-const describeWide = ({ column, row, furnitureId = null }, { fixtureId, width, height, label }) => {
-  const area = describeArea({ column, row }, { width, height });
+const describeWide = ({ column, row, size = null, furnitureId = null }, { fixtureId, width, height, label }) => {
+  const area = describeArea({ column, row }, {
+    width: size?.width ?? width,
+    height: size?.depth ?? height,
+  });
   const place = { fixtureId, label, column, row, x: area.left, y: area.bottom, area };
   return furnitureId === null ? place : { ...place, furnitureId };
 };

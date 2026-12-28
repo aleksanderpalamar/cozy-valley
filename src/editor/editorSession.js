@@ -1,12 +1,12 @@
 import { FailureReason, failure } from '../domain/failureReason.js';
 import { includesTile } from '../domain/tiles.js';
 import { createCheckOnce } from './checkOnce.js';
+import { findGrip } from './findGrip.js';
+import { keepInside } from './keepInside.js';
 import { EditRequest, EditorMode } from './editRequests.js';
 
 const CLOSED = null;
 const { BROWSE, CARRY, EXPAND } = EditorMode;
-
-const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
 export const createEditorSession = ({ store, yard, expansion, player, presenter }) => {
   let mode = CLOSED;
@@ -15,16 +15,13 @@ export const createEditorSession = ({ store, yard, expansion, player, presenter 
   let grip = null;
   const checkCarried = createCheckOnce({ store, player, check: yard.check });
 
-  const keepInside = ({ column, row }) => {
-    const { left, right, top, bottom } = yard.area;
-    return { column: clamp(column, left, right), row: clamp(row, top, bottom) };
-  };
-
-  const placeCarried = () => ({
+  const placeAt = ({ column, row }) => ({
     ...carried,
-    column: cursor.column - grip.column,
-    row: cursor.row - grip.row,
+    column: cursor.column - column,
+    row: cursor.row - row,
   });
+
+  const placeCarried = () => placeAt(grip);
 
   const describeCarry = () => {
     const item = placeCarried();
@@ -74,7 +71,7 @@ export const createEditorSession = ({ store, yard, expansion, player, presenter 
   };
 
   const moveTo = (tile) => {
-    cursor = keepInside(tile);
+    cursor = keepInside(yard.area, tile);
     render();
   };
 
@@ -109,8 +106,7 @@ export const createEditorSession = ({ store, yard, expansion, player, presenter 
     return item === null ? fail(failure(FailureReason.NOTHING_HERE)) : lift(item);
   };
 
-  const isGripping = (tile) =>
-    mode === CARRY && includesTile(yard.tilesOf(placeCarried()), tile);
+  const isGripping = (tile) => mode === CARRY && includesTile(yard.tilesOf(placeCarried()), tile);
 
   const confirm = () => {
     switch (mode) {
@@ -139,12 +135,17 @@ export const createEditorSession = ({ store, yard, expansion, player, presenter 
     render();
   };
 
-  const turn = () => {
-    if (mode !== CARRY || !yard.canTurn(carried)) return;
+  const turnCarried = () => {
+    if (!yard.canTurn(carried)) return;
     carried = yard.turn(carried);
-    const { width, depth } = yard.sizeOf(carried);
-    grip = { column: Math.min(grip.column, width - 1), row: Math.max(grip.row, 1 - depth) };
+    grip = findGrip(yard.sizeOf(carried), grip, (next) => yard.check(placeAt(next)).ok);
     render();
+  };
+
+  const turn = () => {
+    const found = mode === BROWSE ? yard.findAt(cursor) : null;
+    if (found !== null && yard.canTurn(found)) lift(found);
+    if (mode === CARRY) turnCarried();
   };
 
   const stow = () => {
@@ -167,8 +168,8 @@ export const createEditorSession = ({ store, yard, expansion, player, presenter 
     },
     open(request) {
       const [here] = player.tiles;
-      cursor = keepInside({ column: here.column, row: here.row + 1 });
-        browse();
+      cursor = keepInside(yard.area, { column: here.column, row: here.row + 1 });
+      browse();
       if (request.type === EditRequest.EXPAND) return openExpansion();
       if (request.type === EditRequest.MOVE) return liftKnown(request.id);
       return request.type === EditRequest.BROWSE ? undefined : add(request);

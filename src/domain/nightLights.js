@@ -49,10 +49,10 @@ const INDOOR = Object.freeze({
 const collect = (catalog, map) =>
   map.props
     .filter(({ type }) => type in catalog)
-    .flatMap(({ type, column, row }) =>
+    .flatMap(({ type, column, row, size }) =>
       catalog[type].map(({ x, lift, ...light }) => ({
         ...light,
-        x: column * TILE_SIZE + x,
+        x: column * TILE_SIZE + (size === undefined ? x : (size.width * TILE_SIZE) / 2),
         y: (row + 1) * TILE_SIZE - lift,
       })),
     );

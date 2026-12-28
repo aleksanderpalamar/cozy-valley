@@ -21,7 +21,8 @@ export const Use = Object.freeze({
 const { DOWN, LEFT, RIGHT, UP } = Direction;
 const FIXED = Object.freeze([DOWN]);
 const QUARTER = Object.freeze([DOWN, RIGHT]);
-const SIDEWAYS = Object.freeze([RIGHT, LEFT]);
+const FROM_THE_SIDE = Object.freeze([RIGHT, DOWN, LEFT, UP]);
+const FRONT_AND_BACK = Object.freeze([DOWN, UP]);
 const AROUND = Object.freeze([DOWN, LEFT, UP, RIGHT]);
 
 const furniture = (width, depth, weight, details = {}) =>
@@ -51,10 +52,12 @@ const { COVER, SURFACE, WALL } = Layer;
 export const FURNITURE = Object.freeze({
   [FurnitureKind.BED]: furniture(2, 3, 24_000, {
     use: Use.SLEEP,
+    turns: AROUND,
     materials: costs({ [PLANK]: 14, [NAILS]: 6, [ROPE]: 4 }),
   }),
   [FurnitureKind.HAMMOCK]: furniture(3, 1, 5_000, {
     use: Use.SIT,
+    turns: QUARTER,
     materials: costs({ [ROPE]: 6, [PLANK]: 4 }),
   }),
   [FurnitureKind.CHAIR]: furniture(1, 1, 4_000, {
@@ -73,7 +76,7 @@ export const FURNITURE = Object.freeze({
   }),
   [FurnitureKind.ROCKING_CHAIR]: furniture(1, 1, 6_000, {
     use: Use.SIT,
-    turns: SIDEWAYS,
+    turns: FROM_THE_SIDE,
     materials: costs({ [PLANK]: 7, [NAILS]: 4 }),
   }),
   [FurnitureKind.TABLE]: furniture(2, 1, 10_000, {
@@ -83,10 +86,12 @@ export const FURNITURE = Object.freeze({
   }),
   [FurnitureKind.SIDE_TABLE]: furniture(1, 1, 4_000, {
     holdsThings: true,
+    turns: FRONT_AND_BACK,
     materials: costs({ [PLANK]: 4, [NAILS]: 2 }),
   }),
   [FurnitureKind.CHEST]: furniture(1, 1, 8_000, {
     use: Use.STORE,
+    turns: AROUND,
     storageSlots: HOME_CHEST.slots,
     storageWeight: HOME_CHEST.capacity,
     limit: 8,
@@ -94,9 +99,11 @@ export const FURNITURE = Object.freeze({
   }),
   [FurnitureKind.BOOKSHELF]: furniture(2, 1, 14_000, {
     use: Use.STUDY,
+    turns: AROUND,
     materials: costs({ [PLANK]: 12, [NAILS]: 4 }),
   }),
   [FurnitureKind.WARDROBE]: furniture(2, 1, 20_000, {
+    turns: AROUND,
     materials: costs({ [PLANK]: 16, [NAILS]: 6 }),
   }),
   [FurnitureKind.WALL_SHELF]: furniture(2, 1, 2_500, {
@@ -112,6 +119,7 @@ export const FURNITURE = Object.freeze({
   }),
   [FurnitureKind.RUG]: furniture(4, 3, 5_000, {
     layer: COVER,
+    turns: QUARTER,
     materials: costs({ [ROPE]: 8, [FIBER]: 10 }),
   }),
   [FurnitureKind.PATCHWORK_RUG]: furniture(3, 2, 2_500, {
@@ -136,6 +144,7 @@ export const FURNITURE = Object.freeze({
     materials: costs({ [BRICK]: 1, [FIBER]: 3 }),
   }),
   [FurnitureKind.CLAY_FILTER]: furniture(1, 1, 5_000, {
+    turns: AROUND,
     materials: costs({ [BRICK]: 3, [PLANK]: 2 }),
   }),
   [FurnitureKind.CLAY_VASE]: furniture(1, 1, 900, {
@@ -149,8 +158,8 @@ export const FURNITURE = Object.freeze({
   [FurnitureKind.BASKET]: furniture(1, 1, 900, {
     materials: costs({ [STICK]: 4, [FIBER]: 8 }),
   }),
-  [HeirloomKind.STOVE]: furniture(2, 1, 40_000, { use: Use.COOK }),
-  [HeirloomKind.DRESSER]: furniture(2, 1, 22_000),
+  [HeirloomKind.STOVE]: furniture(2, 1, 40_000, { use: Use.COOK, turns: AROUND }),
+  [HeirloomKind.DRESSER]: furniture(2, 1, 22_000, { turns: AROUND }),
 });
 
 export const isFurniture = (kind) => Object.hasOwn(FURNITURE, kind);

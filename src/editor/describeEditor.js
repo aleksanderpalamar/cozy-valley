@@ -16,6 +16,11 @@ const HINTS = Object.freeze({
   [EditorMode.EXPAND]: 'Nada é gasto antes de confirmar. O que está dentro da casa fica como está.',
 });
 
+const describeFound = (found, yard) =>
+  yard.canTurn(found)
+    ? `${yard.nameOf(found)}: dá para mudar de lugar e girar.`
+    : `${yard.nameOf(found)}: dá para mudar de lugar. ${yard.turnNote(found)}`.trim();
+
 const describeBrowse = ({ found }, { yard }) => ({
   title: yard.title,
   notice: {
@@ -23,10 +28,11 @@ const describeBrowse = ({ found }, { yard }) => ({
     text:
       found === null
         ? 'Aponte para algo que já existe e pegue, ou traga uma peça nova.'
-        : `${yard.nameOf(found)}: dá para mudar de lugar.`,
+        : describeFound(found, yard),
   },
   buttons: [
     ...(found === null ? [] : [button(CONFIRM, 'Pegar', 'E')]),
+    ...(found !== null && yard.canTurn(found) ? [button(TURN, 'Girar', 'R')] : []),
     button(ADD, 'Novo', 'N'),
     button(EXPAND, 'Ampliar casa', 'X'),
     button(CANCEL, 'Sair', 'Esc'),

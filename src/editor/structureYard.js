@@ -68,6 +68,7 @@ export const createStructureYard = ({ store, map, player }) => {
       STRUCTURES[kind].storageSlots === 0 &&
       checkCosts(store.state, kind).ok,
     canTurn: () => false,
+    turnNote: () => '',
     canStow: () => false,
   };
 };
