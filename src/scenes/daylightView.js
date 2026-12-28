@@ -35,6 +35,10 @@ export const createDaylightView = (scene, { width, height }) => {
     );
 
   return {
+    setShown(isShown) {
+      shownKey = null;
+      if (!isShown) veil.setVisible(false);
+    },
     render(tint, lights) {
       const color = toColor(tint);
       const key = JSON.stringify([color, lights.map(({ strength }) => strength), lights.length]);

@@ -20,5 +20,5 @@ export const findSeatsAndShelves = ({ props }) =>
       const { column, row, furnitureId, type, size } = prop;
       const area = describeArea({ column, row }, { width: size.width, height: size.depth });
       const x = (area.left + area.right) / 2;
-      return { ...offerOf(prop), furnitureId, kind: type, column, row, x, y: area.bottom, area };
+      return { ...offerOf(prop), furnitureId, furnitureKind: type, column, row, x, y: area.bottom, area };
     });

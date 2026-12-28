@@ -7,12 +7,12 @@ import { SCOPE, createBuild, createFakeCaches, createServer } from './support/fa
 
 const CONTENTS = { '': 'html', 'assets/a.js': 'a' };
 
-const createScenario = ({ windows = 1 } = {}) => {
-  const server = createServer(CONTENTS);
+const createScenario = ({ windows = 1, contents = CONTENTS } = {}) => {
+  const server = createServer(contents);
   const caches = createFakeCaches(server);
   const calls = [];
   const runtime = createWorkerRuntime({
-    precache: createPrecache({ caches, build: createBuild('1', CONTENTS), scope: SCOPE }),
+    precache: createPrecache({ caches, build: createBuild('1', contents), scope: SCOPE }),
     scope: SCOPE,
     fetch: server.fetch,
     clients: {
@@ -38,6 +38,14 @@ test('com o cache pronto, o jogo inteiro abre sem servidor', async () => {
   }
   const script = get('assets/a.js');
   assert.equal((await runtime.respond(runtime.resolve(script), script)).body, 'a');
+});
+
+test('uma página guardada junto com o jogo abre sem servidor', async () => {
+  const { runtime, server } = createScenario({ contents: { ...CONTENTS, 'licencas.html': 'licenças' } });
+  await runtime.install();
+  server.isOnline = false;
+  const request = visit('licencas.html');
+  assert.equal((await runtime.respond(runtime.resolve(request), request)).body, 'licenças');
 });
 
 test('só responde pelo que é do jogo', () => {

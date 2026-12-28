@@ -111,6 +111,59 @@ const HAMMOCK = Object.freeze([
   'dd............................................dd',
 ]);
 
+const ROCKER_FRONT = Object.freeze([
+  '.jjjjjjjjjj.',
+  'bbbbbbbbbbbb',
+  'bdbdbbddbbdb',
+  'bdbdbbddbbdb',
+  'bdbdbbddbbdb',
+  'bdbdbbddbbdb',
+  'jj........jj',
+  'bbccccccccbb',
+  'bbccccccccbb',
+  'bbrrrrrrrrbb',
+  'bbbbbbbbbbbb',
+  'bd........bd',
+  'bd........bd',
+  'bbddddddddbb',
+  'dd........dd',
+  'dd........dd',
+]);
+
+const ROCKER_BACK = Object.freeze([
+  ...ROCKER_FRONT.slice(0, 6),
+  ...Array(3).fill('bdbdbbddbbdb'),
+  'bbbbbbbbbbbb',
+  'bbddddddddbb',
+  ...ROCKER_FRONT.slice(11),
+]);
+
+const HAMMOCK_END = Object.freeze([
+  'jjjjjjjjjjjjjj',
+  'bbbbbbbbbbbbbb',
+  '......bb......',
+  '.....p..p.....',
+  '....p.pp.p....',
+  '...pwwppwwp...',
+  '..wcwuwwuwcw..',
+  ...Array(5).fill('.wccwuwwuwccw.'),
+  ...Array(16).fill('wwccwuwwuwccww'),
+  ...Array(5).fill('.wccwuwwuwccw.'),
+  '..wcwuwwuwcw..',
+  '...pwwppwwp...',
+  '....p.pp.p....',
+  '.....p..p.....',
+  'jjjjjjbbjjjjjj',
+  'bbbbbbbbbbbbbb',
+  'dddddddddddddd',
+  'bb..........bb',
+  'bb..........bb',
+  'bd..........bd',
+  'bd..........bd',
+  'bd..........bd',
+  'dd..........dd',
+]);
+
 export const SEAT_SHAPES = Object.freeze({
   [FurnitureKind.CHAIR]: Object.freeze({
     [RIGHT]: [stand(CHAIR_SIDE)],
@@ -118,6 +171,11 @@ export const SEAT_SHAPES = Object.freeze({
     [UP]: [stand(CHAIR_BACK)],
   }),
   [FurnitureKind.BENCH]: Object.freeze({ [DOWN]: [stand(BENCH_FRONT)], [RIGHT]: [stand(BENCH_SIDE)] }),
-  [FurnitureKind.ROCKING_CHAIR]: Object.freeze({ [RIGHT]: [stand(ROCKER)], [LEFT]: [stand(flip(ROCKER))] }),
-  [FurnitureKind.HAMMOCK]: Object.freeze({ [DOWN]: [stand(HAMMOCK)] }),
+  [FurnitureKind.ROCKING_CHAIR]: Object.freeze({
+    [RIGHT]: [stand(ROCKER)],
+    [LEFT]: [stand(flip(ROCKER))],
+    [DOWN]: [stand(ROCKER_FRONT)],
+    [UP]: [stand(ROCKER_BACK)],
+  }),
+  [FurnitureKind.HAMMOCK]: Object.freeze({ [DOWN]: [stand(HAMMOCK)], [RIGHT]: [stand(HAMMOCK_END)] }),
 });

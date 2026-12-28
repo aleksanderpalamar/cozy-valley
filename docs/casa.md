@@ -16,13 +16,17 @@ A casa da fazenda pode ser arrumada, mobiliada e ampliada. Uma casa simples vale
 - Enquanto a edição está aberta, o relógio, as necessidades e a personagem ficam parados. Ferramentas, comida e conversas não respondem.
 - A grade mostra o limite do terreno ou do cômodo e risca o que está ocupado. A prévia usa cor, símbolo (✓ ou ✕) e texto.
 - Nada é gasto antes de confirmar. Cancelar devolve tudo ao que era.
-- **Teclado:** setas ou WASD movem, **E** ou **Enter** confirma, **R** gira, **G** guarda, **N** abre a lista de peças, **X** abre a ampliação e **Esc** volta.
+- **Teclado:** setas ou WASD movem, **E** ou **Enter** confirma, **R** gira a peça da mão ou a que está na mira, **G** guarda, **N** abre a lista de peças, **X** abre a ampliação e **Esc** volta.
 - **Mouse:** mova para mirar, clique para pegar e clique de novo para colocar.
 - **Toque:** toque em algo para pegar, toque ou arraste até o lugar e toque na prévia para confirmar. O direcional e os botões também servem.
 
 ## Regras de posição
 
 - Todo móvel ocupa espaços inteiros. A medida acompanha a orientação, e cada orientação tem o próprio desenho.
+- Cama, cadeiras, baú, estante, guarda-roupa, filtro de barro, fogão e cômoda viram para os quatro lados. Mesa, banco, rede, tapetes e esteira ficam deitados ou em pé, e a mesinha mostra frente ou costas.
+- Banquinho, lampião, planta, cesto e o que vai em cima da mesa são iguais de todos os lados. O que fica na parede olha sempre para a sala. Nesses, a barra explica por que não há **Girar**.
+- **Girar** funciona com a peça na mão ou direto em cima dela. Se ela não couber virada, a prévia procura um espaço encostado no mesmo lugar.
+- A frente de baús, estante, fogão e cômoda precisa ficar livre, para qualquer lado que olhem.
 - Tapetes ficam embaixo de tudo e dá para pisar neles. Dois tapetes não se sobrepõem.
 - Vasinho, moringa e lamparina ficam em cima de uma mesa. Tire o que está em cima antes de mover a mesa.
 - Quadro, bordado e prateleira ficam na parede, fora das janelas e do que já está pendurado.

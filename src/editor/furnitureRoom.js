@@ -1,12 +1,14 @@
 import { checkPiece } from '../domain/home/checkPiece.js';
 import { checkLifting, checkStowing, findPieceAt, movePiece, placePiece, stowPiece } from '../domain/home/arrange.js';
-import { FURNITURE, footprintOf, nextFacing, sizeOf } from '../domain/home/furniture.js';
+import { FURNITURE, Layer, footprintOf, nextFacing, sizeOf } from '../domain/home/furniture.js';
 import { homeShellOf } from '../domain/home/homeMap.js';
 import { findPiece } from '../domain/home/pieces.js';
 import { countItem } from '../domain/inventory.js';
 import { Terrain } from '../domain/terrain.js';
 import { nameFurniture } from '../home/furnitureNames.js';
 
+const SAME_AROUND = 'É igual de todos os lados.';
+const TURN_NOTES = Object.freeze({ [Layer.WALL]: 'Na parede, fica sempre de frente.' });
 const EDITABLE = Object.freeze([Terrain.FLOOR, Terrain.WALL_BASE]);
 
 const toItem = ({ furnitureId, kind, column, row, facing }) => ({ id: furnitureId, kind, column, row, facing });
@@ -70,6 +72,7 @@ export const createFurnitureRoom = ({ store, player }) => {
     },
     canRepeat: ({ id, kind }) => id === null && countItem(store.state.inventory, kind) > 0,
     canTurn: ({ kind }) => FURNITURE[kind].turns.length > 1,
+    turnNote: ({ kind }) => TURN_NOTES[FURNITURE[kind].layer] ?? SAME_AROUND,
     turn: (item) => ({ ...item, facing: nextFacing(item) }),
     canStow: ({ id }) => id !== null,
     checkStowing: ({ id }) => checkStowing(store.state, id),

@@ -8,7 +8,7 @@ const PATCH = 7;
 const PATCHES = Object.freeze(['c', 'p', 'u', 'y', 'l', 'i', 'v', 'f', 'x']);
 
 const cover = (width, height, inkAt) =>
-  raster((FURNITURE_FRAME.width - width) / 2, FURNITURE_FRAME.height - 1 - height, width, height, inkAt);
+  raster(Math.round((FURNITURE_FRAME.width - width) / 2), FURNITURE_FRAME.height - 1 - height, width, height, inkAt);
 
 const patchwork = (width, height) =>
   cover(width, height, (column, row) => {

@@ -1,0 +1,20 @@
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+  background: #f8e8c4;
+  color: #5f3b38;
+  font:
+    14px/1.5 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+a {
+  color: inherit;
+}

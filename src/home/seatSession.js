@@ -26,5 +26,5 @@ export const createSeatSession = ({ store, render }) => {
   });
 
   const { isOpen, close, choose, confirm, navigate } = dialog;
-  return { isOpen, close, choose, confirm, navigate, open: ({ kind }) => show(kind, 0) };
+  return { isOpen, close, choose, confirm, navigate, open: ({ furnitureKind }) => show(furnitureKind, 0) };
 };
