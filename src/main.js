@@ -7,6 +7,7 @@ import { Mood } from './audio/valley/mood.js';
 import { createControls } from './controls/createControls.js';
 import { createGameMenu } from './controls/gameMenu.js';
 import { watchInterruptions } from './controls/watchInterruptions.js';
+import { suggestQuality } from './domain/illumination/quality.js';
 import { isPrologueDone } from './domain/prologue/prologueStatus.js';
 import { createGameState } from './domain/gameState.js';
 import { RegionId } from './domain/regions.js';
@@ -22,6 +23,8 @@ import { createViewport } from './hud/viewport.js';
 import { combineInputs } from './input/combineInputs.js';
 import { createKeyboardInput } from './input/keyboardInput.js';
 import { createTouchInput } from './input/touchInput.js';
+import { chooseAppearance } from './illumination/appearanceMenu.js';
+import { createLighting } from './illumination/lightingPreference.js';
 import { createInstall } from './install/createInstall.js';
 import { createOffline } from './offline/createOffline.js';
 import { createPrologue } from './prologue/createPrologue.js';
@@ -84,6 +87,10 @@ createInstall({
 const effects = createVisualEffects(() => window.localStorage, {
   prefersCalm: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 });
+const lighting = createLighting(() => window.localStorage, {
+  isSupported: () => game.renderer?.type === Phaser.WEBGL,
+  suggestedQuality: suggestQuality({ isTouch: controls.isTouch, cores: navigator.hardwareConcurrency ?? 1 }),
+});
 const replayPrologue = () => {
   const { location } = store.state;
   const trip = { regionId: location?.regionId ?? RegionId.FARM, resumeAt: location, notice: '' };
@@ -93,6 +100,7 @@ const gameMenu = createGameMenu({
   dialog,
   controls,
   effects,
+  openAppearance: (closeChoice) => chooseAppearance({ dialog, lighting, closeChoice }),
   sound,
   openSaves: saves.openMenu,
   replayPrologue,
@@ -138,6 +146,7 @@ const services = {
   store,
   controls,
   effects,
+  lighting,
   viewport,
   timekeeper,
   createInput,

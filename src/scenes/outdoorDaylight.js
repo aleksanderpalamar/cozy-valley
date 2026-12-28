@@ -9,6 +9,8 @@ import { createDaylightView } from './daylightView.js';
 export const createOutdoorDaylight = (scene, { regionId, map, world, landscape, store }) => {
   const view = createDaylightView(scene, world);
 
+  let isShown = true;
+
   const listLights = (daylight) => [
     ...findOutdoorLights(landscape.current).map(({ source, ...light }) => ({
       ...light,
@@ -18,7 +20,12 @@ export const createOutdoorDaylight = (scene, { regionId, map, world, landscape, 
   ];
 
   return {
+    setShown(next) {
+      isShown = next;
+      view.setShown(next);
+    },
     render(clock) {
+      if (!isShown) return;
       const daylight = resolveDaylight(clock);
       const { cover } = airIn(regionId, store.state);
       const tint = shadeTint(daylight.tint, { cover, season: seasonOf(store.state) });

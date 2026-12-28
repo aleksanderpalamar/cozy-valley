@@ -23,13 +23,12 @@ import { bindWorldTaps } from '../world/worldTaps.js';
 import { createAmbience } from './ambience.js';
 import { createAnnouncer } from './announcer.js';
 import { createAttire } from './attire.js';
-import { createDaylight } from './daylight.js';
 import { createGameplay } from './createGameplay.js';
-import { createLightsView } from './lightsView.js';
 import { createMotes } from './motes.js';
 import { createPropSprites } from './propSprites.js';
 import { FADE_MS, setUpRegionCamera } from './regionCamera.js';
 import { createRegionGround } from './regionGround.js';
+import { createRegionLight } from './regionLight.js';
 import { createRegionHud } from './regionHud.js';
 import { SceneKey } from './sceneKeys.js';
 import { createCollisionLayer } from './terrainLayers.js';
@@ -55,8 +54,7 @@ export class RegionScene extends Phaser.Scene {
     this.interactions = null;
     this.regionHud = null;
     this.landscape = null;
-    this.lights = null;
-    this.daylight = null;
+    this.light = null;
     this.attire = null;
     this.weather = null;
     this.gate = null;
@@ -81,8 +79,8 @@ export class RegionScene extends Phaser.Scene {
     const announcer = createAnnouncer(this.time, this.status);
     const context = this.setUpGameplay({ map, announcer, props }, trip);
     const scenery = { ...context, world, isDark };
-    this.lights = createLightsView(this, scenery);
-    this.daylight = createDaylight(this, { ...scenery, interior: region.interior });
+    const { gameplay, lighting, effects } = this;
+    this.light = createRegionLight(this, { ...scenery, interior: region.interior, gameplay, lighting, effects });
     this.weather = createWeatherView(this, { ...scenery, effects: this.effects });
     this.setUpPhysics(world, props);
     setUpRegionCamera(this, { map, world, sprite: this.player.sprite, viewport: this.viewport });
@@ -188,8 +186,7 @@ export class RegionScene extends Phaser.Scene {
     caveGuide.update();
     this.attire.update();
     this.weather.update();
-    this.lights.update();
-    this.daylight.update();
+    this.light.update(frameMs);
     this.regionHud.render(interaction);
     this.gate.check(this.player.tile);
   }

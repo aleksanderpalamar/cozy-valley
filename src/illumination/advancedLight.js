@@ -1,0 +1,117 @@
+import Phaser from 'phaser';
+import { airIn } from '../domain/climate/atmosphere.js';
+import { frameView, screenArea } from '../domain/illumination/viewArea.js';
+import { createWaterFinder } from '../domain/illumination/waterArea.js';
+import { UNDERGROUND, readWaterMood, stepTime } from '../domain/illumination/waterMood.js';
+import { Depth } from '../scenes/depth.js';
+import { betweenPipelines } from './gl/betweenPipelines.js';
+import { createLightKit } from './lightKit.js';
+import { createLightModel } from './lightModel.js';
+import { drawGlows, drawHalos } from './passes/glowPass.js';
+import { drawLight, drawVeil } from './passes/lightPass.js';
+import { drawShadows } from './passes/shadowPass.js';
+import { drawReflections, drawWater } from './passes/waterPass.js';
+import { readWater } from './readWater.js';
+import { createSilhouettes } from './silhouettes.js';
+import { listStanding } from './standing.js';
+
+const WATER_DEPTH = (Depth.TERRAIN + Depth.WATER_EFFECTS) / 2;
+const CLEAR_BLUR = 0.4;
+const CLOUD_BLUR = 1.8;
+
+export const createAdvancedLight = (scene, context) => {
+  const { regionId, map, world, landscape, store, attire, effects, limits, place, onError } = context;
+  const { gl } = scene.renderer;
+  const model = createLightModel({ ...context, place });
+  const water = readWater(scene.textures, map, attire.terrain);
+  const settings = { bufferScale: limits.bufferScale, occlusion: model.occlusion, water };
+  const kit = betweenPipelines(scene.renderer, () => createLightKit(gl, settings));
+  const measure = createSilhouettes();
+  const isNearWater = createWaterFinder(map);
+  const worldSize = [world.width, world.height];
+  let shown = {};
+  let frame = null;
+
+  const guard = (paint) => (_renderer, camera, matrix) => {
+    try {
+      kit.painter.start();
+      paint(camera, matrix);
+      kit.painter.finish();
+    } catch (error) {
+      kit.painter.finish();
+      onError(error);
+    }
+  };
+
+  const readWaterState = (view) => {
+    const { clock } = store.state;
+    const middleX = view.rectangle.left + view.size.width / 2;
+    const mood = place.isDark ? UNDERGROUND : readWaterMood(clock, airIn(regionId, store.state), middleX);
+    return { ...mood, time: stepTime(scene.time.now, effects.isReduced) };
+  };
+
+  const compose = (camera) => {
+    const view = frameView(camera.worldView);
+    const { cover } = airIn(regionId, store.state);
+    const { mood, walls, beams } = model;
+    kit.fit(view.size);
+    frame = {
+      ...view,
+      figures: listStanding(scene, view.rectangle, measure),
+      walls,
+      beams,
+      lights: model.lightsIn(view.rectangle),
+      world: worldSize,
+      tint: mood.tint,
+      sky: mood.sky,
+      blur: CLEAR_BLUR + cover * CLOUD_BLUR,
+      isNearWater,
+      water: water === null ? null : readWaterState(view),
+    };
+    drawShadows(kit, frame);
+    drawGlows(kit, frame);
+    drawLight(kit, frame);
+    drawHalos(kit, frame);
+    if (water !== null) drawReflections(kit, frame);
+  };
+
+  const onScreen = (matrix) => {
+    const { width, height } = scene.renderer;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, width, height);
+    return { ...frame, screen: screenArea(matrix, { width, height }) };
+  };
+
+  const below = scene.add.extern().setDepth(WATER_DEPTH);
+  below.render = guard((camera, matrix) => {
+    compose(camera);
+    if (water !== null) drawWater(kit, onScreen(matrix));
+  });
+  const above = scene.add.extern().setDepth(Depth.DARKNESS);
+  above.render = guard((_camera, matrix) => {
+    if (frame !== null) drawVeil(kit, onScreen(matrix));
+  });
+
+  return {
+    update() {
+      const { clock, quests, exploration } = store.state;
+      const land = landscape.current;
+      const minute = Math.floor(clock.minutes);
+      const isReshaped = land !== shown.land && model.reshape(land);
+      if (isReshaped) betweenPipelines(scene.renderer, () => kit.writeOcclusion(model.occlusion.shades));
+      const isSame = shown.minute === minute && shown.quests === quests && shown.exploration === exploration;
+      if (land === shown.land && isSame) return;
+      model.refreshMood(store.state, land);
+      shown = { land, minute, quests, exploration };
+    },
+    get tracedLights() {
+      return model.tracedLights;
+    },
+    destroy() {
+      [below, above].forEach((layer) => layer.destroy());
+      betweenPipelines(scene.renderer, kit.destroy);
+    },
+  };
+};
+
+export const canUseAdvancedLight = (renderer) => renderer?.type === Phaser.WEBGL;

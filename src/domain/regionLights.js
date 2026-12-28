@@ -66,5 +66,6 @@ export const resolveLights = (map, state) =>
         halo,
         x: (column + width / 2) * TILE_SIZE,
         y: (row + 1) * TILE_SIZE - lift,
+        ground: (row + 1) * TILE_SIZE,
       };
     });

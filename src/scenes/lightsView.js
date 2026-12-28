@@ -1,9 +1,7 @@
 import Phaser from 'phaser';
 import { EffectFrame, TextureKey } from '../assets.js';
-import { isGathered } from '../domain/exploration.js';
-import { GATHERABLES, toSpotId } from '../domain/gathering.js';
 import { Prop } from '../domain/props.js';
-import { resolveLights } from '../domain/regionLights.js';
+import { findShiningLights } from '../domain/shiningLights.js';
 import { shadeOf } from './cave/caveLook.js';
 import { createDarkness } from './darkness.js';
 import { Depth } from './depth.js';
@@ -30,14 +28,12 @@ export const createLightsView = (scene, { regionId, map, world, props, player, s
   const { alpha, pulse, size } = isDark ? NIGHT_GLOW : DAY_GLOW;
   let glows = [];
   let shownKey = null;
-
-  const isShining = ({ type, ...position }) =>
-    !(type in GATHERABLES) || !isGathered(store.state, toSpotId(regionId, position));
+  let isShown = true;
 
   const rebuild = () => {
-    const lights = resolveLights(map, store.state).filter(isShining);
+    const lights = findShiningLights(regionId, map, store.state);
     glows.forEach((glow) => glow.destroy());
-    glows = lights.map((light) => createGlow(scene, light, size));
+    glows = lights.map((light) => createGlow(scene, light, size).setVisible(isShown));
     lights
       .filter(({ type }) => type in LIT_FRAMES)
       .forEach((light) => props.find(light).setFrame(LIT_FRAMES[light.type]));
@@ -45,6 +41,11 @@ export const createLightsView = (scene, { regionId, map, world, props, player, s
   };
 
   return {
+    setShown(next) {
+      isShown = next;
+      glows.forEach((glow) => glow.setVisible(next));
+      darkness?.setShown(next);
+    },
     update() {
       const { quests, exploration } = store.state;
       const key = JSON.stringify([quests, exploration.facts.length, Object.keys(exploration.gathered)]);
@@ -52,6 +53,7 @@ export const createLightsView = (scene, { regionId, map, world, props, player, s
         shownKey = key;
         rebuild();
       }
+      if (!isShown) return;
       const glowAlpha = alpha + Math.sin(scene.time.now / PULSE_MS) * pulse;
       glows.forEach((glow) => glow.setAlpha(glowAlpha));
       darkness?.render(player.position);

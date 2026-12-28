@@ -133,6 +133,7 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 - **No corpo**: o calor do verão dá um pouco mais de sede, e o frio, um pouco mais de fome. Só isso: ninguém se machuca, desmaia ou perde itens.
 - **Moradores**: com chuva ou neve, quase todos procuram um teto. As rotinas e as conversas também mudam com a estação.
 - **Efeitos visuais**: em **Configurações**, escolha **Reduzidos** para deixar chuva, neve e neblina leves. Quem pede menos movimento no aparelho já começa assim.
+- **Iluminação avançada (Ray Tracing 2D)**: em **Configurações → Aparência**, ative para ver luz, sombras, oclusão e reflexos mais detalhados. Vem desativada e pode gastar mais placa de vídeo e bateria. Como funciona, limites e medições: [docs/iluminacao.md](docs/iluminacao.md).
 
 ### Ajustar estações e clima
 
