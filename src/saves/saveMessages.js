@@ -35,7 +35,7 @@ export const Notice = Object.freeze({
 
 export const formatDate = (time) => new Date(time).toLocaleString('pt-BR');
 
-const MENU_LABEL = 'Menu';
+const MENU_LABEL = 'Configurações';
 
 const PROBLEM_LABELS = Object.freeze({
   [SaveStatus.OFF]: 'Sem salvar',

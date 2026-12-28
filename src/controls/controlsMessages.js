@@ -24,7 +24,7 @@ export const adaptNotice = (notice, isTouch) =>
   isTouch && notice === Notice.CONTROLS ? TOUCH_NOTICE : notice;
 
 export const GAME_MENU = Object.freeze({
-  title: 'Menu',
+  title: 'Configurações',
   text: 'O vale espera por você.',
   options: [
     { choice: MenuChoice.CLOSE, label: 'Voltar ao jogo' },
