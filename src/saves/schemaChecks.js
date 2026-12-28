@@ -1,5 +1,6 @@
 import { stackLimitOf } from '../domain/inventory.js';
 import { ItemId } from '../domain/items.js';
+import { SHELF_HOURS, isPerishable } from '../domain/shelfLife.js';
 import { waterCapacityOf } from '../domain/waterLevel.js';
 import { isToolRecord } from './toolsSchema.js';
 
@@ -18,6 +19,10 @@ const isWater = ({ itemId, water }) => {
   return capacity !== null && isCount(water) && water <= capacity;
 };
 
+const isAge = ({ itemId, age }) =>
+  age === undefined ||
+  (isPerishable(itemId) && Number.isInteger(age) && age > 0 && age < SHELF_HOURS[itemId]);
+
 const isSlot = (slot) =>
   slot === null ||
   (isRecord(slot) &&
@@ -26,6 +31,7 @@ const isSlot = (slot) =>
     slot.quantity > 0 &&
     slot.quantity <= stackLimitOf(slot.itemId) &&
     isWater(slot) &&
+    isAge(slot) &&
     isToolRecord(slot));
 
 export const isSlotList = (slots, capacity) =>

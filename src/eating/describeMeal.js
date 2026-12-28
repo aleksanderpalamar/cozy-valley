@@ -8,7 +8,9 @@ const GAIN_NAMES = Object.freeze({
   hydration: 'hidratação',
   stamina: 'energia',
 });
-const USE_VERBS = Object.freeze({ [UseKind.EAT]: 'Comer', [UseKind.DRINK]: 'Beber' });
+const USE_VERBS = Object.freeze({ [UseKind.EAT]: 'Comer', [UseKind.DRINK]: 'Beber', [UseKind.DISCARD]: 'Devolver à terra' });
+
+const DISCARDED = 'A comida estragada voltou para a terra. Na próxima, guarde no baú para conservar.';
 
 export const describeGains = (gains) =>
   Object.entries(GAIN_NAMES)
@@ -33,6 +35,7 @@ export const describeFill = ({ itemId, water, capacity }) =>
   `${ITEM_CATALOG[itemId].name} com ${water} de ${capacity} goles. Um pouco do vale para levar.`;
 
 export const describeMeal = ({ kind, itemId, gains, isUpset = false }) => {
+  if (kind === UseKind.DISCARD) return DISCARDED;
   if (isUpset) return describeUpset(itemId);
   if (kind === UseKind.DRINK && !isBeverage(itemId)) return describeDrink({ gains });
   return `${ITEM_CATALOG[itemId].name}, ${needsCooking(itemId) ? 'mesmo sem cozinhar' : 'que delícia'}! ${describeGains(gains)}.`;

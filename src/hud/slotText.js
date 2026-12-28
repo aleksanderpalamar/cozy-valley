@@ -1,5 +1,6 @@
 import { CONTAINERS, isContainer, waterIn } from '../domain/waterContainers.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
+import { describeFreshness } from '../pantry/freshnessText.js';
 import { describeCanWater, describeCondition } from '../tools/toolMessages.js';
 
 const describeAmount = (slot) =>
@@ -8,5 +9,8 @@ const describeAmount = (slot) =>
     : ([describeCanWater(slot), describeCondition(slot)].filter(Boolean).join(' · ') ||
       String(slot.quantity));
 
-export const describeSlot = (slot) =>
-  slot ? `${ITEM_CATALOG[slot.itemId].name}: ${describeAmount(slot)}` : 'Espaço vazio';
+const describeDetails = (slot, place) =>
+  [describeAmount(slot), describeFreshness(slot, place)].filter(Boolean).join(' · ');
+
+export const describeSlot = (slot, place) =>
+  slot ? `${ITEM_CATALOG[slot.itemId].name}: ${describeDetails(slot, place)}` : 'Espaço vazio';

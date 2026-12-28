@@ -1,5 +1,5 @@
 import { FailureReason, failure } from './failureReason.js';
-import { removeItem } from './inventory.js';
+import { removeAt } from './inventory.js';
 import { ItemId } from './items.js';
 import { isWorthwhile, nourish } from './nourishment.js';
 
@@ -70,10 +70,13 @@ export const tasteFood = (state, itemId, { isServed = false } = {}) => {
   return { ok: true, itemId, gains, state: fed };
 };
 
-export const eat = (state, itemId) => {
+const findSlot = ({ inventory }, itemId) =>
+  inventory.findIndex((slot) => slot?.itemId === itemId);
+
+export const eat = (state, itemId, index = findSlot(state, itemId)) => {
   const taste = tasteFood(state, itemId);
   if (!taste.ok) return taste;
-  const removal = removeItem(state.inventory, itemId, 1);
+  const removal = removeAt(state.inventory, index, 1);
   if (!removal.ok) return removal;
   return { ...taste, state: { ...taste.state, inventory: removal.inventory } };
 };

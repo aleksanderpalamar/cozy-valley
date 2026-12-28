@@ -24,6 +24,7 @@ export const createEating = (scene, context) => {
   };
 
   const celebrate = ({ kind, itemId }) => {
+    if (kind === UseKind.DISCARD) return;
     if (kind === UseKind.DRINK) {
       effects.showDrink();
       return;

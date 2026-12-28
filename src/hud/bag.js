@@ -3,6 +3,7 @@ import { BagPage, GRID_COLUMNS } from '../bag/bagSession.js';
 import { HOTBAR_SIZE } from '../domain/gameState.js';
 import { weighStack } from '../domain/load.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
+import { describeFreshness } from '../pantry/freshnessText.js';
 import { createButton, createElement } from './elements.js';
 import { SLOT_LABELS } from './hotbar.js';
 import { createLoadMeter } from './loadMeter.js';
@@ -21,10 +22,11 @@ const TABS = Object.freeze([
 const HINT = 'Setas ou WASD: escolher · E: confirmar · C: comer ou beber · Q: trocar de página · I ou Esc: fechar';
 const CLOSE_LABEL = 'Fechar';
 
-const createSlot = (slot, index, { selected, held }, choose) => {
+const createSlot = (slot, index, { slots, selected, held }, choose) => {
+  const description = describeSlot(slot, { isStored: index >= slots.length });
   const button = createButton('bag-slot', () => choose(index));
-  button.title = describeSlot(slot);
-  button.setAttribute('aria-label', describeSlot(slot));
+  button.title = description;
+  button.setAttribute('aria-label', description);
   button.setAttribute('aria-pressed', String(index === selected));
   button.dataset.held = String(index === held);
   const label = SLOT_LABELS[index];
@@ -57,7 +59,9 @@ const createGrids = (view, choose) => {
 
 const describeSelection = ({ slots, storage, selected }) => {
   const slot = [...(slots ?? []), ...(storage ?? [])][selected];
-  return slot ? `${ITEM_CATALOG[slot.itemId].name} · ${describeWeight(slot)}` : '';
+  if (!slot) return '';
+  const freshness = describeFreshness(slot, { isStored: selected >= slots.length });
+  return [ITEM_CATALOG[slot.itemId].name, describeWeight(slot), freshness].filter(Boolean).join(' · ');
 };
 
 export const createBag = (container, button) => {

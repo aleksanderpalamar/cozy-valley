@@ -219,7 +219,7 @@ Uma rega dura 6 horas do vale: um pouco menos no sol do verão e mais nos dias f
 | Tomate | 9 h | Verão | Primavera e outono | Inverno |
 | Couve-da-geada | 7,5 h | Inverno | Primavera e outono | Verão |
 
-Uma planta que dorme fica azulada e volta a crescer quando a época dela chega. Mudar de estação nunca estraga plantas, colheitas nem o que está guardado, e nenhum alimento apodrece. Fora de época, a colheita guardada em baús vale um pouco mais na loja.
+Uma planta que dorme fica azulada e volta a crescer quando a época dela chega. Mudar de estação nunca estraga plantas nem o que está guardado no baú. Fora de época, a colheita guardada em baús vale um pouco mais na loja.
 
 ### A natureza volta aos poucos
 
@@ -352,6 +352,13 @@ Use **E** no fogão da sua casa para cozinhar.
 - Cada receita mostra o que rende, o que recupera e o que falta. “Qualquer peixe” usa primeiro o de menor valor.
 - Peixe, ovo, abóbora, cogumelo e pinhão pedem preparo. Dá para comer sem cozinhar, mas o jogo avisa antes e só come se você usar de novo. Eles alimentam menos e, em metade das vezes, fazem mal: você perde 20 de energia e 15 de hidratação. O mal-estar nunca leva nenhuma das duas abaixo de 10.
 - Frutas, verduras, nabo e rabanete podem ser comidos na hora.
+
+### Validade dos alimentos
+
+- Na mochila, a comida envelhece com as horas do vale: peixe dura 2 dias; frutas, cogumelos e a maioria dos pratos, 3; pão, tomate e couve, 4; ovo, 5; nabo e rabanete, 7; abóbora e pinhão, 14. A geleia é uma conserva e não estraga.
+- **Qualquer baú conserva**: lá dentro o tempo não passa para a comida.
+- A mochila mostra quanto cada alimento ainda dura. Perto do fim, o ícone ganha um `!` e o jogo avisa.
+- O que passa do prazo vira **comida estragada**, que não alimenta nem se vende. Use para devolver à terra e liberar o espaço.
 
 Receitas, níveis e valores: [docs/cozinha.md](docs/cozinha.md).
 

@@ -83,4 +83,5 @@ export const ITEM_WEIGHTS = Object.freeze({
   [ItemId.SAUTEED_MUSHROOMS]: 100,
   [ItemId.BOILED_PINE_NUTS]: 120,
   [ItemId.ROASTED_PUMPKIN]: 700,
+  [ItemId.SPOILED_FOOD]: 60,
 });

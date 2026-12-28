@@ -10,7 +10,7 @@ export const TouchAction = Object.freeze({
 });
 
 const DEFAULT_VERB = 'Usar';
-const USE_VERBS = Object.freeze({ [UseKind.EAT]: 'Comer', [UseKind.DRINK]: 'Beber' });
+const USE_VERBS = Object.freeze({ [UseKind.EAT]: 'Comer', [UseKind.DRINK]: 'Beber', [UseKind.DISCARD]: 'Descartar' });
 const ITEM_VERBS = Object.freeze({
   [ItemId.HOE]: 'Arar',
   [ItemId.WATERING_CAN]: 'Regar',
