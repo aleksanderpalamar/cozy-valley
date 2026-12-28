@@ -1,6 +1,7 @@
 import { FailureReason, failure } from './failureReason.js';
 import { MAX_STACK, addItem, countRoom, isStackable } from './inventory.js';
 import { ITEM_WEIGHTS } from './itemWeights.js';
+import { ageOf, blendAges, withAge } from './shelfLife.js';
 import { weighSlots, weighStack } from './load.js';
 
 const leftover = (slot, moved) =>
@@ -11,7 +12,8 @@ const replaceSlots = (slots, changes) =>
 
 const mergeStacks = (from, to) => {
   const moved = Math.min(from.quantity, MAX_STACK - to.quantity);
-  return [leftover(from, moved), { ...to, quantity: to.quantity + moved }];
+  const age = blendAges({ ...from, quantity: moved }, to);
+  return [leftover(from, moved), withAge({ ...to, quantity: to.quantity + moved }, age)];
 };
 
 export const swapSlots = (slots, from, to) => {
@@ -54,6 +56,6 @@ export const moveStack = (from, to, index, capacity = Infinity) => {
     ok: true,
     moved,
     from: replaceSlots(from, { [index]: leftover(slot, moved) }),
-    to: addItem(to, slot.itemId, moved).inventory,
+    to: addItem(to, slot.itemId, moved, ageOf(slot)).inventory,
   };
 };

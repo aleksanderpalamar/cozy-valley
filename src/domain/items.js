@@ -81,4 +81,5 @@ export const ItemId = Object.freeze({
   SAUTEED_MUSHROOMS: 'sauteed-mushrooms',
   BOILED_PINE_NUTS: 'boiled-pine-nuts',
   ROASTED_PUMPKIN: 'roasted-pumpkin',
+  SPOILED_FOOD: 'spoiled-food',
 });

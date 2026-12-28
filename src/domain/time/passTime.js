@@ -5,6 +5,7 @@ import { advanceGathered } from '../exploration.js';
 import { toSpotId } from '../gathering.js';
 import { advanceAnimals } from '../husbandry.js';
 import { advanceLand } from '../land.js';
+import { ageFood } from '../shelfLife.js';
 import { tilesUnderFeet } from '../location.js';
 import { drainNeeds } from '../needs.js';
 import { advancePlots } from '../plots.js';
@@ -14,7 +15,9 @@ import { settleGround } from '../ground.js';
 import { drainStamina } from '../stamina.js';
 import { advanceWilds } from '../wilds.js';
 import { advanceClock, timeUntil } from './clock.js';
-import { HOUR_MINUTES, WAKE_UP_AT } from './timeConfig.js';
+import { DAY_MINUTES, HOUR_MINUTES, WAKE_UP_AT } from './timeConfig.js';
+
+const DAY_HOURS = DAY_MINUTES / HOUR_MINUTES;
 
 const findOccupiedSpots = (location) =>
   location === null
@@ -26,12 +29,14 @@ const settleClimate = (state) => ({
   climate: advanceClimate(state.climate, state.calendar, state.clock.day),
 });
 
-const hourOf = ({ day, minutes }) => `${day}:${Math.floor(minutes / HOUR_MINUTES)}`;
+const hourOf = ({ day, minutes }) => day * DAY_HOURS + Math.floor(minutes / HOUR_MINUTES);
 
-const settleEachHour = (state, previous) =>
-  hourOf(state.clock) === hourOf(previous.clock)
-    ? state
-    : settleGround(state, regionMapOf(PROPERTY_ID));
+const settleEachHour = (state, previous) => {
+  const hours = hourOf(state.clock) - hourOf(previous.clock);
+  if (hours === 0) return state;
+  const inventory = ageFood(state.inventory, hours);
+  return settleGround({ ...state, inventory }, regionMapOf(PROPERTY_ID));
+};
 
 const passStretch = (state, gameTime) =>
   settleClimate({

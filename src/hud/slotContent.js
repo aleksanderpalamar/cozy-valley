@@ -1,4 +1,5 @@
 import { isTool } from '../domain/durability.js';
+import { isSpoilingSoon } from '../domain/shelfLife.js';
 import { waterCapacityOf } from '../domain/waterLevel.js';
 import { isContainer, waterIn } from '../domain/waterContainers.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
@@ -18,6 +19,7 @@ export const createSlotContent = (slot) => {
     createItemIcon(ITEM_CATALOG[slot.itemId].icon),
     waterCapacityOf(slot.itemId) !== null && createWaterBar(slot),
     isTool(slot.itemId) && createDurabilityBar(slot),
+    isSpoilingSoon(slot) && createElement('span', 'freshness-mark', '!'),
     amount !== null && createElement('span', 'hotbar-quantity', amount),
   ].filter(Boolean);
 };

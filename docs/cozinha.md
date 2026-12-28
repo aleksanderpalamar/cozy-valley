@@ -53,7 +53,24 @@ Cada preparo conta um prato, não importa quantas porções renda. A contagem va
 - O primeiro uso só avisa. O segundo come, com 50% de chance de mal-estar: −20 de energia e −15 de hidratação, sem baixar nenhuma das duas além de 10.
 - Um teste garante que todo alimento que pede fogo entra em alguma receita do nível 1.
 
+## Validade
+
+| Dias na mochila | Alimentos |
+|---|---|
+| 2 | Peixes crus |
+| 3 | Cogumelos, morango, mirtilo, flor-de-mel e os demais pratos e bebidas |
+| 4 | Tomate, couve, pão, bolinho, abóbora assada, pinhão cozido e caldo de inverno |
+| 5 | Ovo |
+| 7 | Rabanete e nabo |
+| 14 | Abóbora e pinhão |
+| Não estraga | Geleia |
+
+- Prazos em `src/domain/shelfLife.js`; textos e avisos em `src/pantry`.
+- Cada pilha guarda a idade em horas (`age`, no save desde a versão 27). Pilhas que se juntam ficam com a média. Em partidas antigas, tudo começa fresco.
+- Só a mochila envelhece, na virada de cada hora, inclusive dormindo. Nos baús a idade para.
+- Vender, entregar e cozinhar gastam primeiro o mais antigo. Comer usa o espaço escolhido.
+
 ## Acrescentar uma receita
 
 1. Se o prato ainda não existe, crie o item em `items.js`, `itemWeights.js`, `foods.js` e `itemCatalog.js`, com um ícone de 16×16 no fim de `public/assets/items.png`.
-2. Declare nível, porções e ingredientes em `cookbook.js`. Use `anyOf` quando qualquer item de um grupo servir.
+2. Declare nível, porções e ingredientes em `cookbook.js`, e o prazo em `shelfLife.js`. Use `anyOf` quando qualquer item de um grupo servir.

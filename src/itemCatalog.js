@@ -86,6 +86,7 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.SAUTEED_MUSHROOMS]: entry('Cogumelos salteados', 89),
   [ItemId.BOILED_PINE_NUTS]: entry('Pinhão cozido', 90),
   [ItemId.ROASTED_PUMPKIN]: entry('Abóbora assada', 91),
+  [ItemId.SPOILED_FOOD]: entry('Comida estragada', 92),
 });
 
 export const SPECIES_ICONS = Object.freeze({ [SpeciesId.HEN]: 41 });

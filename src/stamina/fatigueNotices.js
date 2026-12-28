@@ -1,6 +1,7 @@
 import { LoadLevel, capacityOf, describeLoad } from '../domain/load.js';
 import { NeedLevel, needLevelOf } from '../domain/needs.js';
 import { Need } from '../domain/needsConfig.js';
+import { PANTRY_NOTICES, createSpoilWatch, readPantry } from '../pantry/freshnessWatch.js';
 import { StaminaLevel, staminaLevelOf } from '../domain/stamina.js';
 
 const NOTICE_DURATION_MS = 4200;
@@ -43,10 +44,12 @@ const createWatch = (read, notices) => {
 export const createFatigueNotices = ({ store, announcer, isBusy }) => {
   const readLoad = () => describeLoad(store.state.inventory, capacityOf(store.state)).level;
   const watches = [
+    createSpoilWatch(store),
     createWatch(readLoad, LOAD_NOTICES),
     createWatch(() => staminaLevelOf(store.state.stamina), STAMINA_NOTICES),
     createWatch(() => needLevelOf(store.state.needs[Need.SATIETY]), SATIETY_NOTICES),
     createWatch(() => needLevelOf(store.state.needs[Need.HYDRATION]), HYDRATION_NOTICES),
+    createWatch(() => readPantry(store.state), PANTRY_NOTICES),
   ];
 
   return {

@@ -5,3 +5,5 @@ export const addDining = (data) => ({ ...data, dining: { order: null } });
 export const addLighthouse = (data) => ({ ...data, lighthouse: { repaired: [] } });
 
 export const addCooking = (data) => ({ ...data, cooking: { dishes: 0 } });
+
+export const openNewPlaces = (data) => data;
