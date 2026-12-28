@@ -65,7 +65,7 @@ test('sentar é só ficar: o texto muda, a partida não', () => {
   const before = store.state;
   const seen = [];
   const session = createSeatSession({ store, render: (panel) => seen.push(panel) });
-  session.open({ kind: ROCKING_CHAIR });
+  session.open({ furnitureKind: ROCKING_CHAIR });
   session.choose(0);
   session.choose(0);
   assert.equal(new Set(seen.map(({ text }) => text)).size, 3);
