@@ -40,7 +40,14 @@ export const createSurface = (gl, { width, height }, isSmooth = false) => {
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
   const isReady = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  if (!isReady && !gl.isContextLost()) throw new Error('A placa de vídeo recusou um buffer de iluminação.');
+  const destroy = () => {
+    gl.deleteFramebuffer(frame);
+    gl.deleteTexture(texture);
+  };
+  if (!isReady && !gl.isContextLost()) {
+    destroy();
+    throw new Error('A placa de vídeo recusou um buffer de iluminação.');
+  }
   return {
     texture,
     open() {
@@ -49,9 +56,6 @@ export const createSurface = (gl, { width, height }, isSmooth = false) => {
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
     },
-    destroy() {
-      gl.deleteFramebuffer(frame);
-      gl.deleteTexture(texture);
-    },
+    destroy,
   };
 };

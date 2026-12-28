@@ -1,11 +1,19 @@
+const UNSETTLED = Symbol('unsettled');
+const ORIGINAL = null;
+
 export const createLightSwitch = ({ readWanted, turnOn, onOriginal, onFailure }) => {
-  let level = null;
+  let level = ORIGINAL;
   let current = null;
 
   const stop = () => {
     current?.destroy();
     current = null;
-    level = null;
+    level = UNSETTLED;
+  };
+
+  const showOriginal = () => {
+    onOriginal();
+    level = ORIGINAL;
   };
 
   const start = (wanted) => {
@@ -14,7 +22,7 @@ export const createLightSwitch = ({ readWanted, turnOn, onOriginal, onFailure })
       level = wanted;
     } catch {
       onFailure();
-      onOriginal();
+      showOriginal();
     }
   };
 
@@ -27,7 +35,7 @@ export const createLightSwitch = ({ readWanted, turnOn, onOriginal, onFailure })
       const wanted = readWanted();
       if (wanted === level) return;
       stop();
-      if (wanted === null) onOriginal();
+      if (wanted === ORIGINAL) showOriginal();
       else start(wanted);
     },
   };
