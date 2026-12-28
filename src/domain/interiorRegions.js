@@ -1,3 +1,4 @@
+import { indoor } from './describeRegion.js';
 import {
   CANTINA_ROWS,
   COOP_ROWS,
@@ -8,21 +9,8 @@ import {
   POST_OFFICE_ROWS,
   SHED_ROWS,
 } from './interiorRows.js';
-import { INTERIOR_LEGEND } from './interiorLegend.js';
+import { LIGHTHOUSE_REGIONS } from './lighthouse/lighthouseRegions.js';
 import { InteriorTheme, RegionId } from './regionIds.js';
-
-const indoor = (name, rows, outsideId, theme) =>
-  Object.freeze({
-    name,
-    rows,
-    legend: INTERIOR_LEGEND,
-    welcome: '',
-    ground: null,
-    isDark: false,
-    buildings: Object.freeze({}),
-    connections: Object.freeze({}),
-    interior: Object.freeze({ outsideId, theme }),
-  });
 
 export const INTERIOR_REGIONS = Object.freeze({
   [RegionId.HOME]: indoor('Casa da fazenda', HOME_ROWS, RegionId.FARM, InteriorTheme.HOME),
@@ -58,4 +46,5 @@ export const INTERIOR_REGIONS = Object.freeze({
   ),
   [RegionId.SHED]: indoor('Galpão', SHED_ROWS, RegionId.FARM, InteriorTheme.SHED),
   [RegionId.COOP]: indoor('Galinheiro', COOP_ROWS, RegionId.FARM, InteriorTheme.COOP),
+  ...LIGHTHOUSE_REGIONS,
 });

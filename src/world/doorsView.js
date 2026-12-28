@@ -3,6 +3,7 @@ import { findDoors } from '../domain/doors.js';
 import { InteractionKind } from '../domain/interaction.js';
 import { findHabits } from '../domain/habits.js';
 import { locateNpc } from '../domain/npcDay.js';
+import { describeObstacle } from '../domain/lighthouse/stairway.js';
 import { describeClosure, isOpenAt } from '../domain/openingHours.js';
 import { NpcId } from '../domain/npcs.js';
 import { REGIONS } from '../domain/regions.js';
@@ -45,6 +46,8 @@ export const createDoorsView = (scene, { regionId, buildingId, landscape, store,
   const describeAccess = (door) => {
     const { regionId: placeId } = door.destination;
     const { clock } = store.state;
+    const obstacle = describeObstacle(store.state, regionId, placeId);
+    if (obstacle !== null) return { ...door, isClosed: true, label: obstacle };
     if (isOpenAt(placeId, clock)) return { ...door, isClosed: false };
     const label = `Fechado: ${REGIONS[placeId].name}, ${describeClosure(placeId, clock)}`;
     return { ...door, isClosed: true, label };

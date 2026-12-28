@@ -82,6 +82,10 @@ export const VILLAGE_KNOWLEDGE = Object.freeze({
     ),
   }),
   [NpcId.CELINA]: Object.freeze({
+    [FactId.GENTLE_LIGHT]: knows(
+      BELIEVES,
+      'Farol aceso, com óleo, pavio e testemunhas. Enfim uma luz que cabe num relatório. A azul eu deixei numa nota de rodapé.',
+    ),
     [FactId.LUMEIROS]: volunteers(
       BELIEVES,
       'Há um registro, um só: “os do Alto-Lume guardam a luz em pedra de orvalho”. Era um povo organizado: acendiam as lanternas todos os dias, ao toque de um sino.',

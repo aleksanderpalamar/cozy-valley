@@ -28,6 +28,8 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.PROTECTED]: 'Esta parte do vale é de todos. Melhor deixar como está.',
   [FailureReason.ALREADY_OWNED]: 'Isso você já leva na mochila.',
   [FailureReason.MISSING_INGREDIENTS]: 'Faltam materiais para isso.',
+  [FailureReason.ALREADY_REPAIRED]: 'Isso já está consertado.',
+  [FailureReason.NOT_RESTORED]: 'O farol ainda precisa de mais algum conserto.',
   [FailureReason.UNKNOWN_RECIPE]: 'Não conheço essa receita.',
   [FailureReason.OUTSIDE_PROPERTY]: 'Isso fica fora da sua propriedade.',
   [FailureReason.OCCUPIED]: 'Tem alguma coisa no caminho.',

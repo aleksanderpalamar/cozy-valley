@@ -9,6 +9,7 @@ import { FactId } from './factIds.js';
 const said = (text, when = {}) => Object.freeze({ text, when });
 const after = (...completed) => ({ completed });
 const afterBell = Object.freeze({ facts: [FactId.BELL_VOICE] });
+const afterLight = Object.freeze({ facts: [FactId.GENTLE_LIGHT] });
 const during = (...periods) => ({ periods });
 const afterDark = during(DayPeriod.NIGHT, DayPeriod.LATE_NIGHT);
 
@@ -128,6 +129,10 @@ export const VILLAGER_LINES = Object.freeze({
       said('Maré vazante, bom dia para conchas. Maré cheia, bom dia para histórias. Pode escolher.'),
       said('O farol e o sino conversam a noite toda. Parecem dois velhos amigos que se encontraram. Nem consigo reclamar do barulho.', afterBell),
       said('Noite boa é a que não pede nada. Sente aí, o mar faz a conversa.', afterDark),
+      said('Ontem subi, acendi e fiquei um tempo. Hoje talvez não. O farol não faz cara feia, e eu também não.', afterLight),
+      said('Esta sala é a mais alta da praia. Trinta anos aqui, e eu só olhava para a lamparina. Venha ver o resto, {nome}.', {
+        regionId: RegionId.LANTERN_ROOM,
+      }),
       said('Este menino traz metade da praia para dentro de casa, um bolso por vez. Não é, Pingo?', {
         near: NpcId.PINGO,
       }),
@@ -140,6 +145,7 @@ export const VILLAGER_LINES = Object.freeze({
       said('Se você encostar a concha no ouvido, dá para ouvir o mar. Se encostar no mar, dá para ouvir a concha. Eu testei.'),
       said('O colar ficou pronto! A vovó Cora disse que é o mais bonito que já viu, e ela já viu dois!', after(QuestId.NECKLACE)),
       said('Eu não estou com sono! As conchas é que estão.', afterDark),
+      said('A luz passa na minha rede e faz cócegas! Contei vinte e sete voltas e dormi. Hoje eu chego em trinta!', afterLight),
       said('Vim à vila em missão oficial! Vovó Cora mandou voltar antes da maré. Faltam muitas ondas ainda.', {
         regionId: RegionId.VILLAGE,
       }),

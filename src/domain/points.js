@@ -1,6 +1,7 @@
 import { MEMORY_POINTS } from './lore/cemetery/memoryPoints.js';
 import { DEPTH_POINTS } from './lore/depthPoints.js';
 import { LEGACY_POINTS } from './lore/legacyPoints.js';
+import { LIGHTHOUSE_POINTS } from './lore/lighthousePoints.js';
 import { RESTING_PLACES } from './lore/restingPlaces.js';
 import { VILLAGE_POINTS } from './lore/villagePoints.js';
 import { WILDS_POINTS } from './lore/wildsPoints.js';
@@ -16,6 +17,7 @@ export const POINTS = Object.freeze({
   ...RESTING_PLACES,
   ...DEPTH_POINTS,
   ...MEMORY_POINTS,
+  ...LIGHTHOUSE_POINTS,
 });
 
 const FRONT_ROW = 1.5;

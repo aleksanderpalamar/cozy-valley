@@ -41,6 +41,7 @@ export const SoundCue = Object.freeze({
   RIVER_VOICE: 'river-voice',
   FAR_HOOVES: 'far-hooves',
   HUSH: 'hush',
+  KINDLE: 'kindle',
   COIN: 'coin',
   DOOR: 'door',
   GATE: 'gate',
@@ -82,4 +83,8 @@ export const NatureCall = Object.freeze({
   BUNTING: 'bunting',
   SOFT_CLAPS: 'soft-claps',
   CHAIR: 'chair',
+  TIMBER_CREAK: 'timber-creak',
+  FAR_SURF: 'far-surf',
+  GLASS_WIND: 'glass-wind',
+  GEAR_TICK: 'gear-tick',
 });

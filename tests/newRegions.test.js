@@ -74,7 +74,8 @@ test('cada região nova tem mapa amplo, apresentação e identidade próprias', 
     assert.ok(columns >= 56 && rows >= 40);
     assert.ok(new Set(props.map(({ type }) => type)).size >= 10);
     assert.ok(REGIONS[regionId].welcome.length > 0);
-    assert.deepEqual(findDoors(regionId, mapOf(regionId)), []);
+    const doors = findDoors(regionId, mapOf(regionId)).map(({ doorId }) => doorId);
+    assert.deepEqual(doors, regionId === BEACH ? [RegionId.LIGHTHOUSE] : []);
     return [...new Set(terrain.flat())].sort().join();
   });
   assert.equal(new Set(grounds).size, newRegions.length);

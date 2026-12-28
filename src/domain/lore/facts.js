@@ -47,6 +47,10 @@ export const FACTS = Object.freeze({
     'O farol que acende só',
     'Em algumas noites, o farol da praia se acende sem óleo e sem ninguém.',
   ),
+  [FactId.GENTLE_LIGHT]: place(
+    'A luz da Maré Mansa',
+    'O farol voltou a acender: escada, engrenagens, lente e óleo. O cristal azul ficou, ao lado da lamparina.',
+  ),
   [FactId.DEW_SPRING]: place(
     'A nascente do orvalho',
     'A água que nasce na gruta corre por baixo da terra até a sua fazenda.',

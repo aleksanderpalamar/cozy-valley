@@ -6,6 +6,7 @@ import { isSameTile } from '../domain/tiles.js';
 import { RegionId } from '../domain/regionIds.js';
 import { REGIONS } from '../domain/regions.js';
 import { seasonOf } from '../domain/time/calendar.js';
+import { createLighthouseView } from '../lighthouse/createLighthouseView.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
 import { describeFind, describeItem, describeMoment } from './describeFind.js';
 import { createBellView } from './bellView.js';
@@ -26,6 +27,7 @@ export const createExploration = (scene, context) => {
   const spots = findGatherSpots(regionId, map);
   const view = createDiscoveriesView(scene, { points, spots, props, store });
   const bell = regionId === RegionId.RUINS ? createBellView(scene, context) : null;
+  const lighthouse = createLighthouseView(scene, context);
   const announce = (text) => announcer.announce(text, MESSAGE_DURATION_MS);
   const session = createExplorationSession({
     store,
@@ -34,6 +36,8 @@ export const createExploration = (scene, context) => {
       showFind: (find) => announce(describeFind(find)),
       showMoment: (momentId) => announce(describeMoment(momentId)),
       ringBell: (toll) => bell?.ring(toll),
+      showRepair: (pointId) => lighthouse.showRepair(POINTS[pointId].prop),
+      showFirstLight: () => lighthouse.showFirstLight(),
       showFailure: (reason) => announce(FAILURE_MESSAGES[reason]),
       showGathered(itemId, spot) {
         view.celebrate(spot);
@@ -63,6 +67,7 @@ export const createExploration = (scene, context) => {
     update(interaction) {
       view.render(interaction);
       bell?.render();
+      lighthouse.render();
     },
   };
 };

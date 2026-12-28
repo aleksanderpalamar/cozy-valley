@@ -105,6 +105,7 @@ test('todo mistério pode ser descoberto explorando ou conversando', () => {
     ...Object.values(POINTS).flatMap(({ facts }) => facts),
     ...Object.values(QUESTS).flatMap(({ reward }) => reward.facts),
     FactId.BELL_VOICE,
+    FactId.GENTLE_LIGHT,
     ...Object.values(CHAPTERS).flatMap(({ facts }) => facts),
     ...npcIds.flatMap((npcId) =>
       Object.keys(KNOWLEDGE[npcId]).filter((factId) => KNOWLEDGE[npcId][factId].isVolunteered),

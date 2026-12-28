@@ -64,4 +64,14 @@ export const BOND_LINES = Object.freeze({
     delivered:
       'Ela esperou todo mundo passar. Seu avô esperou você. E você, {nome}… veio no seu tempo. Acho que é assim que se guarda a luz. Passando.',
   }),
+  [QuestId.LIGHTHOUSE]: lines({
+    offer:
+      'Segredo sério, {nome}. Eu queria ver o farol aceso DE VERDADE! A vovó Cora disse que não sobe mais, mas que quem quiser consertar pode entrar. A escada quebrou, as rodas perderam os dentes e a lente tem um risco. Você conserta? Eu ajudo mandando!',
+    accepted: 'OBA! A porta fica encostada, é só entrar. A lista está no caderno da vovó, na mesinha. Começa pela escada: tábua, prego e corda. Eu seguro daqui, com o pensamento.',
+    waiting: 'Ferro, cobre e quartzo moram na gruta. A sardinha do óleo mora aqui na frente, e ela já vem brilhando! A vovó mandou dizer para não correr, que farol não sai do lugar.',
+    ready: 'EU VI! EU VI! A luz passou na areia, passou no mar e passou NA MINHA CARA! Foi você, {nome}?',
+    deliver: 'Contar do farol',
+    delivered:
+      'A vovó viu também. Ficou quieta um tempão e depois me deixou dormir tarde! Toma, são as moedas do óleo que ela nunca comprou. Foi ela que mandou dar. E tem uma regra nova: noite em que ninguém quiser subir, o farol descansa. Farol também tem folga!',
+  }),
 });

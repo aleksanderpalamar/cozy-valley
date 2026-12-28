@@ -27,7 +27,7 @@ O tema da abertura é uma composição original do projeto e continua como era (
 | Outono, RV 293 | *Allegro*, Fá maior: dança dos camponeses, compassos 1 a 32 | *Adagio molto*: os que adormecem, completo |
 | Inverno, RV 297 | *Allegro non molto*, fá menor: o gelo, o vento e o bater dos pés | *Largo*, Mi bemol maior: a chuva vista de dentro, completo |
 
-As peças tocam na fazenda, na estrada, na vila e na praia, dentro e fora das casas.
+As peças tocam na fazenda, na estrada, na vila e na praia, dentro e fora das casas. O farol por dentro é a exceção.
 
 ## Que música toca em cada lugar
 
@@ -37,7 +37,7 @@ As peças tocam na fazenda, na estrada, na vila e na praia, dentro e fora das ca
 | --- | --- |
 | Fazenda, estrada, vila, praia e casas | A da estação e da hora (`seasonalTrack.js`) |
 | Alto da Saudade | *Alto da Saudade*, em qualquer hora, estação ou clima |
-| Ruínas e gruta | Nenhuma: só os sons do lugar |
+| Ruínas, gruta e farol por dentro | Nenhuma: só os sons do lugar |
 
 Ao trocar de lugar, a música que toca some por inteiro antes de a próxima começar. Pedir a mesma música não recomeça nada. A abertura tem a trilha dela e não passa por aqui. Para dar música a uma região, crie a peça, registre em `songbook.js` e troque a linha da região.
 

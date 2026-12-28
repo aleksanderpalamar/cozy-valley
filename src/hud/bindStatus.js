@@ -1,6 +1,6 @@
 import { summarizeActiveQuests } from '../village/questSummaries.js';
 
-const QUEST_SOURCES = Object.freeze(['quests', 'inventory', 'story', 'exploration']);
+const QUEST_SOURCES = Object.freeze(['quests', 'inventory', 'story', 'exploration', 'lighthouse']);
 
 export const bindStatus = (store, { wallet, questTracker, clock, stamina, needs }) => {
   const renderWallet = ({ economy }) => wallet.render(economy.balance);

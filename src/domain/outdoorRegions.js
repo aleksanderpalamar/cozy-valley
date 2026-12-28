@@ -117,6 +117,7 @@ export const OUTDOOR_REGIONS = Object.freeze({
     name: 'Praia da Maré Mansa',
     rows: BEACH_ROWS,
     legend: BEACH_LEGEND,
+    buildings: { [Prop.LIGHTHOUSE]: RegionId.LIGHTHOUSE },
     welcome: 'Praia da Maré Mansa: sal no rosto, areia nos pés e um farol listrado.',
     connections: {
       [ExitId.WEST]: longWay(

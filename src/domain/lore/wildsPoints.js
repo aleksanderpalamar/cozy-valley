@@ -103,15 +103,19 @@ export const WILDS_POINTS = Object.freeze({
     { facts: [FactId.GRANDFATHER_LETTER], gives: ItemId.BELL_TONGUE },
   ),
   [PointId.BEACH_LIGHTHOUSE]: point(
-    'Farol',
-    at(RegionId.BEACH, Prop.LIGHTHOUSE, 45, 15, 4),
+    'Bilhete do farol',
+    at(RegionId.BEACH, Prop.SIGN, 44, 16),
     [
       {
-        text: 'Um bilhete na porta: “O óleo acabou faz anos. Se ele acender hoje, não fui eu. — Cora”. Lá em cima, um cristal azul no lugar da lâmpada.',
+        text: 'Um bilhete na placa: “O óleo acabou faz anos. Se ele acender hoje, não fui eu. — Cora”. Lá em cima, um cristal azul no lugar da lâmpada.',
       },
       {
         when: afterBell,
         text: 'Desde que o sino voltou, o cristal do farol pulsa no mesmo ritmo do toque. No bilhete, uma linha nova: “Continua não sendo eu.”',
+      },
+      {
+        when: { facts: [FactId.GENTLE_LIGHT] },
+        text: 'O bilhete é novo: “Se ele acender hoje, fomos nós. Se não acender, está de folga. Pode entrar, a porta fica encostada. — Cora”.',
       },
     ],
     { facts: [FactId.SEA_LANTERN] },

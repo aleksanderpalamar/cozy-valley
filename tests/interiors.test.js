@@ -4,6 +4,7 @@ import { Direction } from '../src/domain/direction.js';
 import { findDoors, resolveTripArrival } from '../src/domain/doors.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { resolveLand } from '../src/domain/land.js';
+import { Prop } from '../src/domain/props.js';
 import { REGIONS, RegionId, createRegionMap } from '../src/domain/regions.js';
 import { StructureKind } from '../src/domain/structures.js';
 import { Terrain } from '../src/domain/terrain.js';
@@ -22,18 +23,20 @@ const builtState = {
     ],
   },
 };
+const isUpstairs = (id) => REGIONS[id].interior.stairs[Prop.FLOOR_HATCH] !== undefined;
+const entered = interiors.filter((id) => !isUpstairs(id));
 const mapOf = (regionId) => resolveLand(createRegionMap(regionId).map, regionId, builtState);
 const doorsOf = (regionId) => findDoors(regionId, mapOf(regionId), buildingFor[regionId]);
 const destinationsOf = (regionId) =>
   doorsOf(regionId).map(({ destination }) => destination.regionId);
 
-test('a casa, as construções da fazenda e as cinco casas da vila têm interiores próprios', () => {
+test('a casa, as construções da fazenda, as casas da vila e o farol têm interiores próprios', () => {
   assert.deepEqual(destinationsOf(RegionId.FARM), [RegionId.HOME, RegionId.SHED, RegionId.COOP]);
   assert.deepEqual(destinationsOf(RegionId.ROAD), []);
   assert.equal(new Set(destinationsOf(RegionId.VILLAGE)).size, 5);
   assert.deepEqual(
-    [...destinationsOf(RegionId.FARM), ...destinationsOf(RegionId.VILLAGE)].sort(),
-    [...interiors].sort(),
+    [RegionId.FARM, RegionId.VILLAGE, RegionId.BEACH].flatMap(destinationsOf).sort(),
+    [...entered].sort(),
   );
   assert.equal(new Set(interiors.map((id) => REGIONS[id].rows.join())).size, interiors.length);
 });
@@ -55,9 +58,11 @@ for (const regionId of interiors) {
     assert.ok(map.props.length >= 10);
   });
 
+  if (isUpstairs(regionId)) continue;
+
   test(`${name}: entra virado para dentro e sai diante da mesma porta`, () => {
-    const [exit, ...others] = doorsOf(regionId);
-    assert.equal(others.length, 0);
+    const [exit, ...flights] = doorsOf(regionId);
+    assert.equal(flights.length, Object.keys(REGIONS[regionId].interior.stairs).length);
     const outside = exit.destination.regionId;
     const entrance = doorsOf(outside).find(({ doorId }) => doorId === exit.destination.doorId);
     assert.equal(entrance.destination.regionId, regionId);

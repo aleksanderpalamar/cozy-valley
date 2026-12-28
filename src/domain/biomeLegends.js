@@ -57,6 +57,7 @@ export const BEACH_LEGEND = new Map([
   ['4', blocked(SAND, Prop.NET_RACK)],
   ['5', blocked(SAND, Prop.BOTTLE)],
   ['6', blocked(SAND, Prop.SPYGLASS)],
+  ['n', blocked(SAND, Prop.SIGN)],
   ['7', blocked(SAND, Prop.DRIFTWOOD)],
   ['0', blocked(SAND, Prop.PARASOL)],
   ['8', open(SAND, Prop.BEACH_GRASS)],

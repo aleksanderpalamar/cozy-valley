@@ -19,15 +19,17 @@ export const createDaylightView = (scene, { width, height }) => {
   veil.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
   const brush = scene.make
     .image({ key: TextureKey.PROPS, frame: EffectFrame.GLOW }, false)
-    .setOrigin(0.5)
-    .setTint(LAMP_TINT);
+    .setOrigin(0.5);
   let shownKey = null;
 
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => brush.destroy());
 
   const paint = (light) =>
     veil.draw(
-      brush.setScale(light.radius / GLOW_RADIUS / SHRINK).setAlpha(light.strength),
+      brush
+        .setScale(light.radius / GLOW_RADIUS / SHRINK)
+        .setTint(light.halo ?? LAMP_TINT)
+        .setAlpha(light.strength),
       light.x / SHRINK,
       light.y / SHRINK,
     );

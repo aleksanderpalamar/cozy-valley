@@ -7,6 +7,8 @@ import { narratorVoice } from '../domain/protagonist/voice.js';
 import { POINTS, PointId } from '../domain/points.js';
 import { isDecided, keepMoment, makeChoice } from '../domain/story.js';
 import { createPanelSession } from '../hud/panelSession.js';
+import { createRepairDesk } from '../lighthouse/repairDesk.js';
+import { describeWork } from '../lighthouse/repairTalk.js';
 import { describeBell, describeFirstToll, describeHanging, describeToll, isLastEcho } from './bellTalk.js';
 import { offerLeaves, readLeaf } from './ledgerReading.js';
 import {
@@ -35,10 +37,13 @@ export const createExplorationSession = ({ store, presenter }) => {
     dialog.open({ ...page, text: composeLine(text, narratorVoice(store.state.protagonist)) });
   const showPage = (page) => open({ pointId: PointId.HOME_NOTEBOOK, ...page });
 
+  const repairs = createRepairDesk({ store, open, presenter });
+
   const describePoint = (pointId, { text, choiceId }) => {
-    const { isNotebook, isForecast, isBell, lingering, leaves } = POINTS[pointId];
+    const { isNotebook, isForecast, isBell, lingering, leaves, repairId } = POINTS[pointId];
     if (isNotebook) return listNotes(text, store.state);
     if (isBell) return describeBell(text, store.state);
+    if (repairId) return describeWork(text, store.state, POINTS[pointId]);
     if (leaves) return offerLeaves(text, pointId);
     if (isForecast) {
       return { text: `${describeNoticeBoard(store.state)} ${text}`, options: [closeOption()] };
@@ -149,6 +154,10 @@ export const createExplorationSession = ({ store, presenter }) => {
         return ring();
       case PointAction.LISTEN:
         return listen(action.page);
+      case PointAction.MEND:
+      case PointAction.KINDLE:
+      case PointAction.WATCH:
+        return repairs.perform(action, dialog.panel.pointId);
       case PointAction.ANSWER:
         return answer(action);
       default:

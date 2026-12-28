@@ -27,6 +27,7 @@ import { isHomestead, isLand } from './homesteadSchema.js';
 import { isInquiry, isInquiryCoherent } from './inquirySchema.js';
 import { isJournal, isJournalCoherent } from './journalSchema.js';
 import { isLibrary, isLibraryCoherent } from './librarySchema.js';
+import { isLighthouse, isLighthouseCoherent } from './lighthouseSchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
 import { isStory } from './storySchema.js';
 import { isCount, isDuration, isInside, isKnown, isRecord, isSlotList } from './schemaChecks.js';
@@ -129,6 +130,7 @@ const SECTION_CHECKS = Object.freeze({
   journal: ({ journal }) => isJournal(journal),
   dining: ({ dining }) => isDining(dining),
   festivals: ({ festivals }) => areFestivals(festivals),
+  lighthouse: ({ lighthouse }) => isLighthouse(lighthouse),
   wilds: ({ wilds }) => areWilds(wilds),
   homestead: ({ homestead }) => isHomestead(homestead),
 });
@@ -143,6 +145,7 @@ const COHERENCE_CHECKS = Object.freeze({
   investigation: isInquiryCoherent,
   notes: isJournalCoherent,
   privacy: areConfidencesCoherent,
+  beacon: isLighthouseCoherent,
 });
 const NOT_A_SAVE = Object.freeze(['format']);
 

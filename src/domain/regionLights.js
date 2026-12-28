@@ -10,12 +10,16 @@ export const LightColor = Object.freeze({
   LILAC: 0xc9a5ff,
 });
 
+const MOONLIT_HALO = 0x9cc4ff;
+
 const always = Object.freeze({});
 const afterTunnel = Object.freeze({ completed: [QuestId.TUNNEL] });
 const afterBell = Object.freeze({ facts: [FactId.BELL_VOICE] });
 
-const light = (radius, color, { width = 1, lift = 8, when = always } = {}) =>
-  Object.freeze({ radius, color, width, lift, when });
+const afterLight = Object.freeze({ facts: [FactId.GENTLE_LIGHT] });
+
+const light = (radius, color, { width = 1, lift = 8, when = always, halo = null } = {}) =>
+  Object.freeze({ radius, color, width, lift, when, halo });
 
 const LIGHTS = Object.freeze({
   [Prop.CRYSTAL]: light(44, LightColor.DEW, { lift: 14 }),
@@ -28,20 +32,38 @@ const LIGHTS = Object.freeze({
   [Prop.GIANT_CRYSTAL]: light(72, LightColor.DEW, { lift: 18 }),
   [Prop.GEODE]: light(40, LightColor.LILAC),
   [Prop.BRAZIER]: light(44, LightColor.DEW, { lift: 28, when: afterBell }),
-  [Prop.LIGHTHOUSE]: light(70, LightColor.DEW, { width: 4, lift: 98, when: afterBell }),
 });
+
+const STAGED_LIGHTS = Object.freeze({
+  [Prop.LIGHTHOUSE]: Object.freeze([
+    light(40, LightColor.DEW, { width: 4, lift: 98, halo: MOONLIT_HALO }),
+    light(70, LightColor.DEW, { width: 4, lift: 98, when: afterBell, halo: MOONLIT_HALO }),
+    light(104, LightColor.FIRE, { width: 4, lift: 98, when: afterLight }),
+  ]),
+  [Prop.GREAT_LENS]: Object.freeze([
+    light(46, LightColor.DEW, { width: 4, lift: 36 }),
+    light(150, LightColor.FIRE, { width: 4, lift: 40, when: afterLight }),
+  ]),
+});
+
+const lightOf = (state, type) => {
+  const stages = STAGED_LIGHTS[type] ?? [LIGHTS[type]];
+  return stages.findLast((stage) => stage !== undefined && isMet(state, stage.when)) ?? null;
+};
 
 export const resolveLights = (map, state) =>
   map.props
-    .filter(({ type }) => type in LIGHTS && isMet(state, LIGHTS[type].when))
-    .map(({ type, column, row }) => {
-      const { radius, color, width, lift } = LIGHTS[type];
+    .map((prop) => ({ ...prop, shown: lightOf(state, prop.type) }))
+    .filter(({ shown }) => shown !== null)
+    .map(({ type, column, row, shown }) => {
+      const { radius, color, width, lift, halo } = shown;
       return {
         type,
         column,
         row,
         radius,
         color,
+        halo,
         x: (column + width / 2) * TILE_SIZE,
         y: (row + 1) * TILE_SIZE - lift,
       };

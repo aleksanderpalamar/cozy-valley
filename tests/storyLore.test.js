@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Doing } from '../src/domain/agendaBlocks.js';
-import { ringBell } from '../src/domain/bell.js';
 import { findNextChapter, listChapters } from '../src/domain/chapters.js';
 import { CONDITIONS, isMet, resolvePage } from '../src/domain/conditions.js';
 import { QUEST_LINES } from '../src/domain/dialogueLines.js';
@@ -39,6 +38,7 @@ import { QUESTS, QuestId, QuestStatus, canDeliver, resolveQuestStatus } from '..
 import { hearChapter, isDecided, keepMoment, makeChoice } from '../src/domain/story.js';
 import { DayPeriod } from '../src/domain/time/dayPeriod.js';
 import { EVERYDAY_MOMENTS } from './support/everydayMoments.js';
+import { lightUp, ringWithClapper } from './support/turningPoints.js';
 
 const npcIds = Object.values(NpcId);
 const chapters = Object.values(CHAPTERS);
@@ -235,17 +235,12 @@ test('dá para viver toda a história no próprio ritmo, sem missão impossível
       state = learnFacts(state, QUESTS[questId].reward.facts);
     });
 
-  const ringWithClapper = () => {
-    const inventory = [{ itemId: ItemId.BELL_TONGUE, quantity: 1 }, ...state.inventory.slice(1)];
-    state = { ...ringBell({ ...state, inventory }).state, inventory: state.inventory };
-  };
-
   for (let halfDay = 0; halfDay < 60; halfDay += 1) {
     const hour = [6, 18, 21][halfDay % 3];
     state = { ...state, clock: { day: 1 + Math.floor(halfDay / 3), minutes: hour * 60 } };
     exploreEverything();
     followSigns();
-    if (halfDay === 0) ringWithClapper();
+    if (halfDay === 0) state = lightUp(ringWithClapper(state));
     npcIds.forEach((npcId) => {
       askEverything(npcId);
       listenTo(npcId);

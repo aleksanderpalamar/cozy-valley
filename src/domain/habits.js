@@ -5,6 +5,7 @@ import { Direction } from './direction.js';
 import { currentFestival } from './festival/festivalClock.js';
 import { FESTIVAL_GATHERINGS } from './festival/gatherings.js';
 import { habit } from './habit.js';
+import { FactId } from './lore/factIds.js';
 import { ChoiceId } from './lore/storyIds.js';
 import { NpcId } from './npcs.js';
 import { QuestId } from './questIds.js';
@@ -14,13 +15,28 @@ import { WEATHER_HABITS } from './weatherHabits.js';
 const { UP, LEFT, RIGHT } = Direction;
 const cantina = placesIn(RegionId.CANTINA);
 const road = placesIn(RegionId.ROAD);
+const beach = placesIn(RegionId.BEACH);
+const lanternRoom = placesIn(RegionId.LANTERN_ROOM);
 const LUNCH_BLOCK = 1;
+const SUNSET_BLOCK = 3;
 const EVENING_BLOCK = 5;
 
+const someEvenings = Object.freeze({
+  facts: [FactId.GENTLE_LIGHT],
+  dayCycle: Object.freeze({ every: 3, on: 1 }),
+});
 const afterInvitation = Object.freeze({ completed: [QuestId.TABLE] });
 
 export const HABITS = Object.freeze([
   ...WEATHER_HABITS,
+  habit(
+    NpcId.CORA,
+    SUNSET_BLOCK,
+    someEvenings,
+    beach(42, 22, 14, UP),
+    lanternRoom(14, 11, 40, UP),
+    lanternRoom(21, 14, 24, RIGHT),
+  ),
   ...CEMETERY_VISITS,
   habit(NpcId.CORA, LUNCH_BLOCK, afterInvitation, cantina(17, 13, 24, LEFT)),
   habit(NpcId.PINGO, LUNCH_BLOCK, afterInvitation, cantina(20, 13, 24, LEFT)),

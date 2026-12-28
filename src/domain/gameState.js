@@ -15,6 +15,7 @@ import { createFolklore } from './legends/folklore.js';
 import { createLibrary } from './library/reading.js';
 import { createLand } from './land.js';
 import { HOME_CHEST } from './loadConfig.js';
+import { createLighthouse } from './lighthouse/repairs.js';
 import { createNeeds } from './needs.js';
 import { PrologueStatus } from './prologue/prologueStatus.js';
 import { createProtagonist } from './protagonist/protagonist.js';
@@ -72,6 +73,7 @@ export const createGameState = ({
   journal: createJournal(),
   dining: createDining(),
   festivals: createFestivals(),
+  lighthouse: createLighthouse(),
   wilds: createWilds(),
   homestead: createHomestead(),
   location: null,

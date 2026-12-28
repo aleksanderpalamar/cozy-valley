@@ -63,6 +63,8 @@ export const FailureReason = Object.freeze({
   SERVED_IN_SEASON: 'served-in-season',
   ORDER_WAITING: 'order-waiting',
   NO_ORDER: 'no-order',
+  ALREADY_REPAIRED: 'already-repaired',
+  NOT_RESTORED: 'not-restored',
 });
 
 export const failure = (reason) => ({ ok: false, reason });
