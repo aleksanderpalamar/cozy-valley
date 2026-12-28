@@ -21,6 +21,13 @@ export const RegionId = Object.freeze({
   LIGHTHOUSE: 'lighthouse',
   LIGHTHOUSE_WORKS: 'lighthouse-works',
   LANTERN_ROOM: 'lantern-room',
+  CANTINA_BEDROOM: 'cantina-bedroom',
+  EMPORIUM_BEDROOM: 'emporium-bedroom',
+  POST_BEDROOM: 'post-bedroom',
+  LIBRARY_BEDROOM: 'library-bedroom',
+  FLOWER_BEDROOM: 'flower-bedroom',
+  RUINS_TENT: 'ruins-tent',
+  CAVE_TENT: 'cave-tent',
 });
 
 export const InteriorTheme = Object.freeze({
@@ -34,6 +41,7 @@ export const InteriorTheme = Object.freeze({
   COOP: 'coop',
   LIGHTHOUSE: 'lighthouse',
   LANTERN_ROOM: 'lantern-room',
+  TENT: 'tent',
 });
 
 export const Ground = Object.freeze({

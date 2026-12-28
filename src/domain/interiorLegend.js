@@ -50,4 +50,6 @@ export const INTERIOR_LEGEND = new Map([
   ['5', furniture(Prop.HAY)],
   ['6', furniture(Prop.TROUGH)],
   ['7', furniture(Prop.NEST)],
+  ['Z', furniture(Prop.HOUSE_STAIRS)],
+  ['J', furniture(Prop.FLOOR_HATCH)],
 ]);

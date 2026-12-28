@@ -25,6 +25,10 @@ Vento leve nas árvores, folhas, pássaros de dia, coruja e grilos à noite. De 
 
 O mar de longe, o vento no vidro da sala da lanterna e a madeira que range, em `src/domain/soundscape/lighthouseSounds.js`. Com a luz acesa, somam-se as engrenagens. A trilha das estações não entra ali.
 
+## Quartos e tendas
+
+Os quartos da vila são parte das casas e seguem com a trilha das estações. Nas tendas do Nilo e do Breu ficam só os sons das ruínas e da gruta, sem trilha.
+
 ## Festas
 
 Enquanto uma festa está aberta, somam-se bandeirinhas ao vento, palmas abafadas e cadeiras se ajeitando (`src/domain/soundscape/festivalSounds.js`), com pausas longas. Não há vozes. Tudo para quando a festa termina.

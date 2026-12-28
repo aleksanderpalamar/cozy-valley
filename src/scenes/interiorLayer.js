@@ -20,7 +20,11 @@ const THEMES = Object.freeze([
   InteriorTheme.SHED,
   InteriorTheme.COOP,
 ]);
-const LIGHTHOUSE_THEMES = Object.freeze([InteriorTheme.LIGHTHOUSE, InteriorTheme.LANTERN_ROOM]);
+const PAINTED_THEMES = Object.freeze([
+  InteriorTheme.LIGHTHOUSE,
+  InteriorTheme.LANTERN_ROOM,
+  InteriorTheme.TENT,
+]);
 const SIDES = Object.freeze([[0, -1], [1, 0], [0, 1], [-1, 0]]);
 const CORNERS = Object.freeze([[1, -1], [1, 1], [-1, 1], [-1, -1]]);
 
@@ -46,8 +50,8 @@ const resolveTile = (map, terrain, column, row) => {
 };
 
 const findSheet = (theme) =>
-  LIGHTHOUSE_THEMES.includes(theme)
-    ? { textureKey: TextureKey.LIGHTHOUSE_ROOMS, themes: LIGHTHOUSE_THEMES }
+  PAINTED_THEMES.includes(theme)
+    ? { textureKey: TextureKey.LIGHTHOUSE_ROOMS, themes: PAINTED_THEMES }
     : { textureKey: TextureKey.INTERIORS, themes: THEMES };
 
 export const createInteriorLayer = (scene, map, theme) => {

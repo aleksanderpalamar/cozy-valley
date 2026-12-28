@@ -6,7 +6,7 @@ O farol da praia pode ser visitado, consertado e aceso de novo. Nada tem prazo, 
 
 | Andar | O que tem |
 | --- | --- |
-| Térreo: **Farol da Maré Mansa** | A casa da Cora e do Pingo, os degraus soltos, o diário do faroleiro e a escada |
+| Térreo: **Farol da Maré Mansa** | A casa da Cora e do Pingo, com as duas camas, os degraus soltos, o diário do faroleiro e a escada |
 | Meio: **Casa das máquinas** | As engrenagens que giram a lente, a forja do canto e a escada para o topo |
 | Topo: **Sala da lanterna** | A lente, o tanque de óleo, as janelas para o mar e um banco para ficar um pouco |
 

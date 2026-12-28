@@ -30,12 +30,12 @@ const doorsOf = (regionId) => findDoors(regionId, mapOf(regionId), buildingFor[r
 const destinationsOf = (regionId) =>
   doorsOf(regionId).map(({ destination }) => destination.regionId);
 
-test('a casa, as construções da fazenda, as casas da vila e o farol têm interiores próprios', () => {
+test('a casa, as construções da fazenda, as casas da vila, o farol e as tendas têm interiores próprios', () => {
   assert.deepEqual(destinationsOf(RegionId.FARM), [RegionId.HOME, RegionId.SHED, RegionId.COOP]);
   assert.deepEqual(destinationsOf(RegionId.ROAD), []);
   assert.equal(new Set(destinationsOf(RegionId.VILLAGE)).size, 5);
   assert.deepEqual(
-    [RegionId.FARM, RegionId.VILLAGE, RegionId.BEACH].flatMap(destinationsOf).sort(),
+    [RegionId.FARM, RegionId.VILLAGE, RegionId.BEACH, RegionId.RUINS, RegionId.CAVE].flatMap(destinationsOf).sort(),
     [...entered].sort(),
   );
   assert.equal(new Set(interiors.map((id) => REGIONS[id].rows.join())).size, interiors.length);

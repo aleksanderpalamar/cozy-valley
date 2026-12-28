@@ -143,6 +143,7 @@ export const Prop = Object.freeze({
   WINDOW_SEAT: 'window-seat',
   SHELL_SHELF: 'shell-shelf',
   HAMMOCK: 'hammock',
+  HOUSE_STAIRS: 'house-stairs',
   WEED_SPROUTS: 'weed-sprouts',
   WEED_GRASS: 'weed-grass',
   WEED_DENSE: 'weed-dense',

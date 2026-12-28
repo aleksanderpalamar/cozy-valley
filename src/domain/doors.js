@@ -6,8 +6,12 @@ import { STRUCTURES } from './structures.js';
 import { TILE_SIZE } from './terrain.js';
 
 const HOUSE_DOOR_COLUMN = 2;
-const DOOR_COLUMNS = Object.freeze({ [Prop.LIGHTHOUSE]: 1 });
-const FLIGHT_VERBS = Object.freeze({ [Prop.SPIRAL_STAIRS]: 'Subir', [Prop.FLOOR_HATCH]: 'Descer' });
+const DOOR_COLUMNS = Object.freeze({ [Prop.LIGHTHOUSE]: 1, [Prop.TENT]: 0.5 });
+const FLIGHT_VERBS = Object.freeze({
+  [Prop.SPIRAL_STAIRS]: 'Subir',
+  [Prop.HOUSE_STAIRS]: 'Subir',
+  [Prop.FLOOR_HATCH]: 'Descer',
+});
 
 const resolveDoorColumn = (type) =>
   Object.values(STRUCTURES).find(({ prop }) => prop === type)?.doorColumn ??

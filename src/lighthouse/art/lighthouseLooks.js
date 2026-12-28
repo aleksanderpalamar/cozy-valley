@@ -5,6 +5,7 @@ const look = (columns, { flat = false, lift = 0 } = {}) =>
 
 export const LIGHTHOUSE_LOOKS = Object.freeze({
   [Prop.SPIRAL_STAIRS]: look(2),
+  [Prop.HOUSE_STAIRS]: look(2),
   [Prop.FLOOR_HATCH]: look(2),
   [Prop.LOOSE_STEPS]: look(1),
   [Prop.GEAR_WORKS]: look(4),

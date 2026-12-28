@@ -307,7 +307,9 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda. O farol tem três andares e pode ser consertado e aceso: [docs/farol.md](docs/farol.md).
 7. **Alto da Saudade**: ao norte da vila, o antigo cemitério, com as pedras das primeiras famílias, o mural, um ipê e bancos para ficar um pouco. Histórias e mapa: [docs/cemiterio.md](docs/cemiterio.md).
 
-A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta, use **E** para entrar ou sair.
+A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta ou escada, use **E** para passar.
+
+Cada morador tem uma cama só sua: nas casas da vila, o quarto fica no andar de cima; Cora e Pingo dormem no farol, e Nilo e Breu, nas tendas das ruínas e da gruta. Na hora de dormir, a pessoa anda até a cama e aparece dormindo até acordar. Dá para espiar, mas a conversa fica para depois. À noite, as casas da vila continuam fechadas para quem está do lado de fora.
 
 As regiões se ligam pelas saídas nas bordas do mapa, sempre nos dois sentidos, e formam uma volta: estrada, ruínas, gruta, praia e vila. O Alto da Saudade fica no fim da ladeira da vila. Inventário, plantas, moedas e missões são mantidos nas viagens, e a plantação continua crescendo em qualquer região.
 
@@ -538,6 +540,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/domain/minigames` e `src/minigames`: regras puras dos minijogos e suas telas.
 - `src/festival`: atividades, dança, avisos e desenho dos objetos das festas.
 - `src/domain/lighthouse` e `src/lighthouse`: consertos, andares, facho e desenho do farol.
+- `src/domain/sleep` e `src/sleep`: quartos, camas e moradores dormindo.
 - `src/legends`: tela, desenho e movimento dos sinais e páginas de lendas do caderno.
 - `src/library`: textos e ilustrações do acervo, caderno e sessão de leitura.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.

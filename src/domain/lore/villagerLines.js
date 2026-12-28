@@ -145,7 +145,7 @@ export const VILLAGER_LINES = Object.freeze({
       said('Se você encostar a concha no ouvido, dá para ouvir o mar. Se encostar no mar, dá para ouvir a concha. Eu testei.'),
       said('O colar ficou pronto! A vovó Cora disse que é o mais bonito que já viu, e ela já viu dois!', after(QuestId.NECKLACE)),
       said('Eu não estou com sono! As conchas é que estão.', afterDark),
-      said('A luz passa na minha rede e faz cócegas! Contei vinte e sete voltas e dormi. Hoje eu chego em trinta!', afterLight),
+      said('A luz passa na minha cama e faz cócegas! Contei vinte e sete voltas e dormi. Hoje eu chego em trinta!', afterLight),
       said('Vim à vila em missão oficial! Vovó Cora mandou voltar antes da maré. Faltam muitas ondas ainda.', {
         regionId: RegionId.VILLAGE,
       }),
