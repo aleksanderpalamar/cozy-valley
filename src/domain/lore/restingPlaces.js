@@ -26,7 +26,7 @@ export const RESTING_PLACES = Object.freeze({
     seen('Grilos. Muitos. Nenhum com pressa de terminar a música.', during(NIGHT, LATE_NIGHT)),
     seen('A chuva bate no telhado e escorre pela calha. A horta bebe sozinha. Hoje o regador fica de folga, e você também.', under(Weather.RAIN), MomentId.RAIN_PORCH),
   ], ['Uma formiga passa com uma folha. Você torce por ela.', 'O vento muda de lado. Seu cabelo também.', 'Você não pensou em nada por um tempo. Foi bom.']),
-  [PointId.HOME_HEARTH]: restingPlace('Lareira', at(RegionId.HOME, Prop.FIREPLACE, 15, 11, 3), [
+  [PointId.HOME_HEARTH]: restingPlace('Lareira', at(RegionId.HOME, Prop.FIREPLACE, 20, 11, 3), [
     seen('As brasas dormem. Mesmo assim, o tapete em frente é o lugar mais quente da casa.', {}),
     seen('O fogo estala baixinho. As sombras dos móveis parecem uma família grande, sentada em volta.', during(NIGHT, LATE_NIGHT), MomentId.HEARTH_NIGHT),
     seen('Neva lá fora. O pote de geleia na prateleira ainda guarda um pedaço da primavera, e o fogo faz o resto.', under(Weather.SNOW), MomentId.WINTER_HEARTH),

@@ -45,8 +45,8 @@ for (const regionId of interiors) {
   const { name } = REGIONS[regionId];
 
   test(`${name}: mapa válido, fechado e todo alcançável`, () => {
-    const { ok, map } = createRegionMap(regionId);
-    assert.equal(ok, true);
+    assert.equal(createRegionMap(regionId).ok, true);
+    const map = mapOf(regionId);
     const reachable = reachableTiles(map);
     map.terrain.forEach((tiles, row) =>
       tiles.forEach((terrain, column) => {

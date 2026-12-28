@@ -1,4 +1,5 @@
 import { listEntrances } from './entrances.js';
+import { annexTiles, listAnnexes } from './home/residences.js';
 import { isWet, parsePlotKey, plotKey } from './plots.js';
 import { coveredTiles } from './structures.js';
 import { tileKey } from './tiles.js';
@@ -13,8 +14,14 @@ export const GroundState = Object.freeze({
   REGROWING: 'regrowing',
 });
 
-const listSheltered = (map, { homestead: { buildings } }) =>
-  new Set([...buildings.flatMap(coveredTiles), ...listEntrances(map, buildings)].map(tileKey));
+const listSheltered = (map, { homestead: { buildings }, home }) =>
+  new Set(
+    [
+      ...buildings.flatMap(coveredTiles),
+      ...listAnnexes(home).flatMap(annexTiles),
+      ...listEntrances(map, buildings),
+    ].map(tileKey),
+  );
 
 const plotStateOf = (plot) => (isWet(plot) ? GroundState.WATERED : GroundState.TILLED);
 

@@ -6,9 +6,10 @@ import { RECIPES } from '../domain/recipes.js';
 import { STRUCTURES } from '../domain/structures.js';
 import { describeToolLesson, describeMissingLesson } from '../library/lessonGuide.js';
 import { checkStructureLesson } from '../domain/library/learning.js';
+import { EditRequest } from '../editor/editRequests.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 
-export const BagAction = Object.freeze({ CRAFT: 'craft', BUILD: 'build', MOVE: 'move', COOK: 'cook' });
+export const BagAction = Object.freeze({ CRAFT: 'craft', COOK: 'cook', FURNISH: 'furnish' });
 
 const BUILD_SECTION = 'Construir';
 const MOVE_SECTION = 'Suas construções';
@@ -41,21 +42,21 @@ const listPlans = (state, regionId) =>
     detail: describeMissingLesson(state, checkStructureLesson(state, kind).lessonId),
     ...(coins > 0 && { price: coins }),
     isAvailable: regionId === PROPERTY_ID && checkCosts(state, kind).ok,
-    action: { type: BagAction.BUILD, kind, buildingId: null },
+    action: { type: EditRequest.BUILD, kind },
   }));
 
-const isMovable = ({ kind }) =>
+const hasOwnContents = ({ kind }) =>
   STRUCTURES[kind].interiorId !== null || STRUCTURES[kind].storageSlots > 0;
 
 const listMoves = ({ homestead }, regionId) =>
   homestead.buildings
-    .filter(isMovable)
+    .filter(hasOwnContents)
     .map(({ buildingId, kind }, index) => ({
       label: `Mudar de lugar: ${STRUCTURE_CATALOG[kind].name} ${index + 1}`,
       icon: STRUCTURE_CATALOG[kind].icon,
       section: MOVE_SECTION,
       isAvailable: regionId === PROPERTY_ID,
-      action: { type: BagAction.MOVE, kind, buildingId },
+      action: { type: EditRequest.MOVE, id: buildingId },
     }));
 
 export const listStructures = (state, regionId) => [

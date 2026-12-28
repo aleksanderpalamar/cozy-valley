@@ -1,5 +1,5 @@
 import { FailureReason, failure } from '../failureReason.js';
-import { LESSONS, lessonForPractice, lessonForStructure } from './lessons.js';
+import { LESSONS, lessonForFurniture, lessonForPractice, lessonForStructure } from './lessons.js';
 
 const NOTHING_NEEDED = Object.freeze({ ok: true });
 
@@ -11,6 +11,8 @@ export const checkLesson = (state, lessonId) =>
     : { ...failure(FailureReason.NEEDS_LESSON), lessonId };
 
 export const checkStructureLesson = (state, kind) => checkLesson(state, lessonForStructure(kind));
+
+export const checkFurnitureLesson = (state, kind) => checkLesson(state, lessonForFurniture(kind));
 
 export const checkPractice = (state, practice) => checkLesson(state, lessonForPractice(practice));
 

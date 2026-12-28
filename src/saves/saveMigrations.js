@@ -2,8 +2,10 @@ import { addCooking, addDining, addFestivals, addLighthouse, markPrologueDone, o
 import { redressProtagonist } from './lookMigration.js';
 import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
+import { addHome } from './homeMigration.js';
+import { addFolklore, addInquiry } from './legendMigrations.js';
 
-export const SAVE_VERSION = 28;
+export const SAVE_VERSION = 29;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -160,14 +162,6 @@ const fillWateringCans = (data) => ({
   },
 });
 
-const addFolklore = (data) => ({ ...data, folklore: { accounts: [], clues: [], encounters: {} } });
-
-const addInquiry = (data) => ({
-  ...data,
-  inquiry: { evidence: {}, started: {}, attempts: {}, hints: {}, solved: {}, endings: {}, reconciled: [] },
-  journal: { lastNoteId: 0, notes: [] },
-});
-
 export const SAVE_MIGRATIONS = Object.freeze({
   1: addExploration,
   2: addHomestead,
@@ -196,4 +190,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   25: addCooking,
   26: openNewPlaces,
   27: redressProtagonist,
+  28: addHome,
 });

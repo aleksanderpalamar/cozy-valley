@@ -18,6 +18,7 @@ import { POINTS, PointId, findPoints, resolvePage } from '../src/domain/points.j
 import { RegionId, createRegionMap } from '../src/domain/regions.js';
 import { TILE_SIZE } from '../src/domain/terrain.js';
 import { reachableTiles, tileKey } from './support/reachableTiles.js';
+import { mapAsItStarts } from './support/homeScenario.js';
 
 const fill = (state) => ({
   ...state,
@@ -29,7 +30,7 @@ const spot = findGatherSpots(RegionId.BEACH, createRegionMap(RegionId.BEACH).map
 
 test('cada ponto de interesse está sobre o objeto que descreve e ao alcance do jogador', () => {
   Object.entries(POINTS).forEach(([pointId, { regionId, prop, column, row }]) => {
-    const { map } = createRegionMap(regionId);
+    const map = mapAsItStarts(regionId);
     const placed = map.props.find((item) => item.column === column && item.row === row);
     assert.equal(placed?.type, prop, pointId);
     const { x, y } = findPoints(regionId).find((point) => point.pointId === pointId);

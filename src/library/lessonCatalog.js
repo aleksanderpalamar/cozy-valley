@@ -2,6 +2,7 @@ import { STRUCTURE_CATALOG } from '../building/structureCatalog.js';
 import { LESSONS } from '../domain/library/lessons.js';
 import { LessonId } from '../domain/library/libraryIds.js';
 import { joinWords } from './wording.js';
+import { ITEM_CATALOG } from '../itemCatalog.js';
 
 const entry = (title, learned, use) => Object.freeze({ title, learned, use });
 
@@ -9,6 +10,11 @@ const listStructures = (lessonId) =>
   joinWords(LESSONS[lessonId].structures.map((kind) => STRUCTURE_CATALOG[kind].name.toLowerCase()));
 
 const projects = (lessonId) => `Liberado em Mochila → Construir: ${listStructures(lessonId)}.`;
+
+const listFurniture = (lessonId) =>
+  joinWords(LESSONS[lessonId].furniture.map((kind) => ITEM_CATALOG[kind].name.toLowerCase()));
+
+const furnishings = (lessonId) => `Liberado em Mochila → Construir: ${listFurniture(lessonId)}.`;
 
 const LEGEND_USE = 'Abre a página da lenda no caderno do seu avô e pode render novas conversas.';
 
@@ -20,6 +26,9 @@ export const LESSON_CATALOG = Object.freeze({
   [LessonId.STORAGE]: entry('Armazenamento', 'Você aprendeu a fazer baús.', projects(LessonId.STORAGE)),
   [LessonId.RURAL_BUILDINGS]: entry('Edificações rurais', 'Você aprendeu a erguer construções rurais.', projects(LessonId.RURAL_BUILDINGS)),
   [LessonId.STONE_CRAFT]: entry('Pedra, luz e enfeite', 'Você aprendeu a construir com ferro e cristal.', projects(LessonId.STONE_CRAFT)),
+  [LessonId.CARPENTRY]: entry('Marcenaria', 'Você aprendeu a marcenaria de quintal.', furnishings(LessonId.CARPENTRY)),
+  [LessonId.FURNITURE_MAKING]: entry('Móveis da casa', 'Você aprendeu a fazer móveis maiores.', furnishings(LessonId.FURNITURE_MAKING)),
+  [LessonId.HOME_PLANNING]: entry('Planejamento de espaços', 'Você aprendeu a planejar os espaços da casa.', 'Agora dá para ampliar a casa em Mochila → Construir → Ampliar casa.'),
   [LessonId.MINERALS]: entry('Rochas e minerais', 'Você aprendeu a reconhecer rochas e minerais.', 'Agora dá para reconhecer e extrair ferro e quartzo na gruta.'),
   [LessonId.CRYSTALS]: entry('Cristais', 'Você aprendeu a reconhecer cristais.', 'Agora dá para extrair quartzo-rosa, ametista, turmalina e topázio imperial.'),
   [LessonId.METAL_VEINS]: entry('Veios de metal', 'Você aprendeu a reconhecer veios de metal.', 'Agora dá para extrair prata e ouro na gruta.'),

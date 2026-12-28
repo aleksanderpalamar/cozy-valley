@@ -1,3 +1,4 @@
+import { EditorAction } from '../editor/editRequests.js';
 import { createSilentInput } from './inputEvents.js';
 
 const MOVEMENT_KEYS = Object.freeze({
@@ -31,6 +32,12 @@ const BAG_KEYS = Object.freeze(['I', 'B']);
 const JOURNAL_KEY = 'J';
 const NEXT_PAGE_KEY = 'Q';
 const EAT_KEY = 'C';
+const EDIT_KEYS = Object.freeze({
+  R: EditorAction.TURN,
+  G: EditorAction.STOW,
+  N: EditorAction.ADD,
+  X: EditorAction.EXPAND,
+});
 
 const createOnceHandler = (listener) => {
   const handledEvents = new WeakSet();
@@ -72,6 +79,8 @@ export const createKeyboardInput = (scene) => {
     onJournal: (listener) => onPress([JOURNAL_KEY], listener),
     onNextPage: (listener) => onPress([NEXT_PAGE_KEY], listener),
     onEat: (listener) => onPress([EAT_KEY], listener),
+    onEdit: (listener) =>
+      Object.entries(EDIT_KEYS).forEach(([code, action]) => onPress([code], () => listener(action))),
     onSelectSlot: (listener) =>
       SLOT_KEYS.forEach((codes, slot) => onPress([codes].flat(), () => listener(slot))),
     readIntent: () =>

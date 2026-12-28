@@ -7,7 +7,7 @@ import { performInteraction } from '../src/world/performInteraction.js';
 const setUp = ({
   isTalking = false,
   isLeaving = false,
-  isBuilding = false,
+  isEditing = false,
   interaction = null,
 } = {}) => {
   const calls = [];
@@ -27,6 +27,7 @@ const setUp = ({
       onJournal: listenTo('journal'),
       onNextPage: listenTo('page'),
       onEat: listenTo('eat'),
+      onEdit: listenTo('edit'),
     },
     {
       farming: { selectSlot: record('slot') },
@@ -41,7 +42,7 @@ const setUp = ({
       gate: { isLeaving: () => isLeaving },
       bag: { toggle: record('bag') },
       journal: { toggle: record('journal') },
-      building: { cancel: record('cancel'), isActive: () => isBuilding },
+      editor: { perform: record('edit'), isOpen: () => isEditing },
       tools: { use: record('tool') },
       interact: () =>
         performInteraction(interaction, {
@@ -96,14 +97,14 @@ test('os números não trocam de item durante a conversa', () => {
   assert.deepEqual(free.calls, [['slot', 2]]);
 });
 
-test('Esc fecha o painel aberto ou desiste da construção', () => {
+test('Esc fecha o painel aberto ou volta um passo na edição', () => {
   const talking = setUp({ isTalking: true });
-  const building = setUp();
+  const building = setUp({ isEditing: true });
   talking.handlers.cancel();
   building.handlers.cancel();
 
   assert.deepEqual(talking.calls, [['close']]);
-  assert.deepEqual(building.calls, [['cancel']]);
+  assert.deepEqual(building.calls, [['edit', 'cancel']]);
 });
 
 test('a mochila não abre durante uma viagem', () => {
@@ -122,7 +123,7 @@ test('o botão de ferramenta usa o item mesmo perto de alguém, mas não com um 
     { interaction: talk },
     { isTalking: true },
     { isLeaving: true },
-    { isBuilding: true },
+    { isEditing: true },
   ].map((situation) => {
     const context = setUp(situation);
     context.handlers.tool();
@@ -130,4 +131,12 @@ test('o botão de ferramenta usa o item mesmo perto de alguém, mas não com um 
   });
 
   assert.deepEqual(calls, [[['tool']], [], [], []]);
+});
+
+test('durante a edição, as teclas só mexem na edição', () => {
+  const { calls, handlers } = setUp({ isEditing: true });
+  ['use', 'confirm', 'tool', 'bag', 'journal'].forEach((name) => handlers[name]());
+  handlers.slot(3);
+  handlers.edit('turn');
+  assert.deepEqual(calls, [['edit', 'confirm'], ['edit', 'confirm'], ['edit', 'turn']]);
 });

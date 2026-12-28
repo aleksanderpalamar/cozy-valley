@@ -85,12 +85,13 @@ const hearSurf = ({ location }) => {
   return sea > 0 ? { [Bed.SEA]: everywhere(sea) } : {};
 };
 
-const hearWaters = ({ location }) => {
+const hearWaters = (state) => {
+  const { location } = state;
   const listener = feetOf(location);
   return Object.fromEntries(
     Object.entries(RANGES).map(([bed, { kind, tiles }]) => [
       bed,
-      hearNearest(listener, sourcesIn(location.regionId, kind), tiles),
+      hearNearest(listener, sourcesIn(state, location.regionId, kind), tiles),
     ]),
   );
 };

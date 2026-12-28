@@ -1,6 +1,6 @@
+import { livingMapOf } from '../home/homeMap.js';
 import { Prop } from '../props.js';
 import { RegionId } from '../regionIds.js';
-import { regionMapOf } from '../regionMaps.js';
 import { Terrain } from '../terrain.js';
 
 export const SourceKind = Object.freeze({
@@ -69,9 +69,8 @@ const listProps = ({ props }) =>
       return { kind, column: column + center, row };
     });
 
-const findSources = (regionId) => {
-  const map = regionMapOf(regionId);
-  const sources = map === null ? [] : [...listWaters(regionId, map), ...listProps(map)];
+const findSources = (regionId, map) => {
+  const sources = [...listWaters(regionId, map), ...listProps(map)];
   return Object.fromEntries(
     Object.values(SourceKind).map((wanted) => [
       wanted,
@@ -80,9 +79,12 @@ const findSources = (regionId) => {
   );
 };
 
-const known = new Map();
+const NO_SOURCES = Object.freeze([]);
+const known = new WeakMap();
 
-export const sourcesIn = (regionId, kind) => {
-  if (!known.has(regionId)) known.set(regionId, findSources(regionId));
-  return known.get(regionId)[kind];
+export const sourcesIn = (state, regionId, kind) => {
+  const map = livingMapOf(state, regionId);
+  if (map === null) return NO_SOURCES;
+  if (!known.has(map)) known.set(map, findSources(regionId, map));
+  return known.get(map)[kind];
 };

@@ -1,13 +1,15 @@
+import { FurnitureKind } from '../home/furnitureKinds.js';
 import { StructureKind } from '../structures.js';
 import { LessonId, Practice } from './libraryIds.js';
 
 const NONE = Object.freeze([]);
 
-const lesson = ({ requires = NONE, practices = NONE, structures = NONE } = {}) =>
+const lesson = ({ requires = NONE, practices = NONE, structures = NONE, furniture = NONE } = {}) =>
   Object.freeze({
     requires: Object.freeze(requires),
     practices: Object.freeze(practices),
     structures: Object.freeze(structures),
+    furniture: Object.freeze(furniture),
   });
 
 const PRACTICAL_LESSONS = Object.freeze({
@@ -29,6 +31,41 @@ const PRACTICAL_LESSONS = Object.freeze({
     requires: [LessonId.BUILDING_BASICS],
     structures: [StructureKind.IRON_LAMP, StructureKind.CRYSTAL_BED, StructureKind.SUNDIAL],
   }),
+  [LessonId.CARPENTRY]: lesson({
+    requires: [LessonId.BUILDING_BASICS],
+    furniture: [
+      FurnitureKind.STOOL,
+      FurnitureKind.CHAIR,
+      FurnitureKind.BENCH,
+      FurnitureKind.SIDE_TABLE,
+      FurnitureKind.WALL_SHELF,
+      FurnitureKind.HAMMOCK,
+      FurnitureKind.STRAW_MAT,
+      FurnitureKind.PATCHWORK_RUG,
+      FurnitureKind.BASKET,
+      FurnitureKind.EMBROIDERY,
+      FurnitureKind.HOUSE_PLANT,
+      FurnitureKind.CLAY_VASE,
+      FurnitureKind.CLAY_JUG,
+    ],
+  }),
+  [LessonId.FURNITURE_MAKING]: lesson({
+    requires: [LessonId.BUILDING_BASICS, LessonId.CARPENTRY],
+    furniture: [
+      FurnitureKind.BED,
+      FurnitureKind.ROCKING_CHAIR,
+      FurnitureKind.TABLE,
+      FurnitureKind.CHEST,
+      FurnitureKind.BOOKSHELF,
+      FurnitureKind.WARDROBE,
+      FurnitureKind.FLOOR_LAMP,
+      FurnitureKind.TABLE_LAMP,
+      FurnitureKind.RUG,
+      FurnitureKind.PAINTING,
+      FurnitureKind.CLAY_FILTER,
+    ],
+  }),
+  [LessonId.HOME_PLANNING]: lesson({ requires: [LessonId.BUILDING_BASICS, LessonId.CARPENTRY] }),
   [LessonId.MINERALS]: lesson(),
   [LessonId.CRYSTALS]: lesson({ requires: [LessonId.MINERALS] }),
   [LessonId.METAL_VEINS]: lesson({ requires: [LessonId.MINERALS] }),
@@ -48,6 +85,9 @@ const findLesson = (matches) =>
 
 export const lessonForStructure = (kind) =>
   findLesson(({ structures }) => structures.includes(kind));
+
+export const lessonForFurniture = (kind) =>
+  findLesson(({ furniture }) => furniture.includes(kind));
 
 export const lessonForPractice = (practice) =>
   findLesson(({ practices }) => practices.includes(practice));

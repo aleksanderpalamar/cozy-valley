@@ -1,3 +1,5 @@
+import { FixtureId } from './fixtureIds.js';
+import { findSeatsAndShelves } from './home/homeFixtures.js';
 import { ItemId } from './items.js';
 import { describeArea } from './placeArea.js';
 import { Prop } from './props.js';
@@ -6,14 +8,7 @@ import { selectedItemOf } from './selection.js';
 import { StructureKind } from './structures.js';
 import { TILE_SIZE } from './terrain.js';
 
-export const FixtureId = Object.freeze({
-  CHEST: 'chest',
-  WORKBENCH: 'workbench',
-  TROUGH: 'trough',
-  NEST: 'nest',
-  BED: 'bed',
-  STOVE: 'stove',
-});
+export { FixtureId };
 
 const fixture = (fixtureId, width, label) => Object.freeze({ fixtureId, width, label });
 
@@ -28,9 +23,10 @@ const FIXTURES = Object.freeze({
   [Prop.NEST]: fixture(FixtureId.NEST, 2, 'Recolher o ovo'),
 });
 
-const describeWide = ({ column, row }, { fixtureId, width, height, label }) => {
+const describeWide = ({ column, row, furnitureId = null }, { fixtureId, width, height, label }) => {
   const area = describeArea({ column, row }, { width, height });
-  return { fixtureId, label, column, row, x: area.left, y: area.bottom, area };
+  const place = { fixtureId, label, column, row, x: area.left, y: area.bottom, area };
+  return furnitureId === null ? place : { ...place, furnitureId };
 };
 
 const findWide = (map, wanted, details) =>
@@ -55,7 +51,11 @@ export const findFixtures = (map, regionId) => [
   ...findFurniture(map),
   ...(CHEST_REGIONS.includes(regionId) ? findWide(map, Prop.CHEST, CHEST) : []),
   ...(regionId === RegionId.HOME
-    ? [...findWide(map, Prop.BED, BED), ...findWide(map, Prop.STOVE, STOVE)]
+    ? [
+        ...findWide(map, Prop.BED, BED),
+        ...findWide(map, Prop.STOVE, STOVE),
+        ...findSeatsAndShelves(map),
+      ]
     : []),
 ];
 

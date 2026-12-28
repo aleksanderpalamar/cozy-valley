@@ -1,4 +1,6 @@
 import { isOpenAir } from '../climate/shelter.js';
+import { livingMapOf } from '../home/homeMap.js';
+import { Layer } from '../home/furniture.js';
 import { FEET_CENTER_OFFSET_Y } from '../location.js';
 import { plotKey } from '../plots.js';
 import { PROPERTY_ID } from '../property.js';
@@ -13,7 +15,7 @@ const { STEP_GRASS, STEP_DIRT, STEP_TILLED, STEP_STONE, STEP_WOOD, STEP_SAND, ST
   SoundCue;
 
 const HALF_TILE = 0.5;
-const RUG_SIZE = Object.freeze({ width: 4, height: 3 });
+const RUG_SIZE = Object.freeze({ width: 4, depth: 3 });
 
 const TERRAIN_STEPS = Object.freeze({
   [Terrain.GRASS]: STEP_GRASS,
@@ -38,15 +40,17 @@ export const tileOf = ({ column, row }) => ({
   row: Math.floor(row + HALF_TILE),
 });
 
-const rugAreaOf = ({ column, row }) => ({
+const rugAreaOf = ({ column, row, size = RUG_SIZE }) => ({
   left: column,
-  right: column + RUG_SIZE.width - 1,
-  top: row - RUG_SIZE.height + 1,
+  right: column + size.width - 1,
+  top: row - size.depth + 1,
   bottom: row,
 });
 
+const isRug = ({ type, layer }) => type === Prop.RUG || layer === Layer.COVER;
+
 const isOnRug = ({ props }, tile) =>
-  props.some((prop) => prop.type === Prop.RUG && isWithin(rugAreaOf(prop), tile));
+  props.some((prop) => isRug(prop) && isWithin(rugAreaOf(prop), tile));
 
 const isTilled = ({ plots }, regionId, tile) =>
   regionId === PROPERTY_ID && plots.has(plotKey(tile));
@@ -55,7 +59,7 @@ const isSnowy = (state, regionId, terrain) =>
   SNOWY.includes(terrain) && isOpenAir(regionId) && seasonOf(state) === Season.WINTER;
 
 export const stepCueAt = (state, regionId, feet) => {
-  const map = regionMapOf(regionId);
+  const map = livingMapOf(state, regionId);
   const tile = tileOf(feet);
   const terrain = map?.terrain[tile.row]?.[tile.column];
   if (terrain === undefined) return STEP_DIRT;

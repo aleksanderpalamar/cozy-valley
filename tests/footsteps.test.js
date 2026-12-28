@@ -56,12 +56,12 @@ test('cada chão tem o seu passo', () => {
   assert.equal(stepOn('beach', 55, 30), SoundCue.STEP_WOOD);
   assert.equal(stepOn('road', 37, 14), SoundCue.STEP_WOOD);
   assert.equal(stepOn('cave', 28, 39), SoundCue.STEP_STONE);
-  assert.equal(stepOn('home', 13, 18), SoundCue.STEP_WOOD);
+  assert.equal(stepOn('home', 18, 18), SoundCue.STEP_WOOD);
   const tilled = { ...spring, plots: new Map([['25,8', { moistureMs: 0, crop: null }]]) };
   assert.equal(stepOn('farm', 25, 8, tilled), SoundCue.STEP_TILLED);
   const winter = { ...spring, clock: { day: spring.calendar.firstDay + 3 * SEASON_DAYS, minutes: 600 } };
   assert.equal(stepOn('farm', 14, 14, winter), SoundCue.STEP_SNOW);
-  assert.equal(stepOn('home', 13, 18, winter), SoundCue.STEP_WOOD);
+  assert.equal(stepOn('home', 18, 18, winter), SoundCue.STEP_WOOD);
 });
 
 test('o tapete da casa abafa o passo', () => {

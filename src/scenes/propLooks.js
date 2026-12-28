@@ -1,8 +1,9 @@
+import { AnnexProp } from '../domain/home/residences.js';
 import { Prop } from '../domain/props.js';
 import { FESTIVE_LOOKS } from '../festival/art/festiveLooks.js';
 import { LIGHTHOUSE_LOOKS } from '../lighthouse/art/lighthouseLooks.js';
 
-const DEFAULT_LOOK = Object.freeze({ variants: 1, columns: 1, flat: false, jitter: 0, lift: 0 });
+const DEFAULT_LOOK = Object.freeze({ variants: 1, columns: 1, flat: false, jitter: 0, lift: 0, behind: 0 });
 
 const look = (overrides) => Object.freeze({ ...DEFAULT_LOOK, ...overrides });
 
@@ -14,6 +15,8 @@ const LOOKS = Object.freeze({
   [Prop.ROCK]: look({ variants: 2 }),
   [Prop.BUSH]: look({ variants: 2, jitter: 1 }),
   [Prop.HOUSE]: look({ columns: 6 }),
+  [AnnexProp.KITCHEN]: look({ columns: 3, behind: 0.2 }),
+  [AnnexProp.BEDROOM]: look({ columns: 3, behind: 0.1 }),
   [Prop.SHOP]: look({ columns: 6 }),
   [Prop.ROSE_COTTAGE]: look({ columns: 6 }),
   [Prop.TEAL_COTTAGE]: look({ columns: 6 }),

@@ -1,4 +1,6 @@
 import { FestiveProp } from './festival/festiveProps.js';
+import { FurnitureKind } from './home/furnitureKinds.js';
+import { AnnexProp } from './home/residences.js';
 import { Prop } from './props.js';
 import { LightColor } from './regionLights.js';
 import { TILE_SIZE } from './terrain.js';
@@ -13,12 +15,16 @@ const pane = (x, lift, radius = 30) =>
 
 const COTTAGE = Object.freeze([pane(20, 30), pane(77, 30), pane(48, 54, 24), pane(48, 34, 24)]);
 
+const ANNEX = Object.freeze([pane(17, 26, 24), pane(36, 26, 24)]);
+
 const OUTDOOR = Object.freeze({
   [Prop.LAMP]: Object.freeze([lamp(8, 34, 62)]),
   [Prop.IRON_LAMP]: Object.freeze([lamp(8, 28, 56)]),
   [Prop.GARDEN_LANTERN]: Object.freeze([lamp(8, 10, 40)]),
   [Prop.LIGHTHOUSE]: Object.freeze([pane(32, 50, 20)]),
   [Prop.HOUSE]: COTTAGE,
+  [AnnexProp.KITCHEN]: ANNEX,
+  [AnnexProp.BEDROOM]: ANNEX,
   [Prop.SHOP]: COTTAGE,
   [Prop.ROSE_COTTAGE]: COTTAGE,
   [Prop.TEAL_COTTAGE]: COTTAGE,
@@ -37,6 +43,7 @@ const INDOOR = Object.freeze({
   [Prop.FIREPLACE]: Object.freeze([lamp(24, 14, 60)]),
   [Prop.STOVE]: Object.freeze([lamp(16, 14, 34)]),
   [Prop.FLOOR_LAMP]: Object.freeze([lamp(8, 28, 52)]),
+  [FurnitureKind.TABLE_LAMP]: Object.freeze([lamp(8, 20, 40)]),
 });
 
 const collect = (catalog, map) =>

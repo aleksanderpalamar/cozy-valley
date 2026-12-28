@@ -15,7 +15,7 @@ const changeLayer = (scene, layer, from, to) => {
   if (tileset?.image?.key === from.terrain) tileset.setImage(scene.textures.get(to.terrain));
 };
 
-const SPRITE_SHEETS = Object.freeze(['props', 'weeds', 'stonework']);
+const SPRITE_SHEETS = Object.freeze(['props', 'weeds', 'stonework', 'annexes']);
 
 const changeSprite = (sprite, from, to) => {
   const sheet = SPRITE_SHEETS.find((name) => sprite.texture?.key === from[name]);
@@ -47,6 +47,9 @@ export const createAttire = (scene, { regionId, store }) => {
     },
     get stonework() {
       return worn.stonework;
+    },
+    get annexes() {
+      return worn.annexes;
     },
     update() {
       const next = resolveAttire(store.state);

@@ -1,3 +1,4 @@
+import { FurnitureKind } from './domain/home/furnitureKinds.js';
 import { ItemId } from './domain/items.js';
 import { SpeciesId } from './domain/livestock.js';
 
@@ -87,6 +88,30 @@ export const ITEM_CATALOG = Object.freeze({
   [ItemId.BOILED_PINE_NUTS]: entry('Pinhão cozido', 90),
   [ItemId.ROASTED_PUMPKIN]: entry('Abóbora assada', 91),
   [ItemId.SPOILED_FOOD]: entry('Comida estragada', 92),
+  [FurnitureKind.BED]: entry('Cama', 93),
+  [FurnitureKind.HAMMOCK]: entry('Rede', 94),
+  [FurnitureKind.CHAIR]: entry('Cadeira', 95),
+  [FurnitureKind.STOOL]: entry('Banquinho', 96),
+  [FurnitureKind.BENCH]: entry('Banco de madeira', 97),
+  [FurnitureKind.ROCKING_CHAIR]: entry('Cadeira de balanço', 98),
+  [FurnitureKind.TABLE]: entry('Mesa', 99),
+  [FurnitureKind.SIDE_TABLE]: entry('Mesinha', 100),
+  [FurnitureKind.CHEST]: entry('Baú de casa', 101),
+  [FurnitureKind.BOOKSHELF]: entry('Estante de livros', 102),
+  [FurnitureKind.WARDROBE]: entry('Guarda-roupa', 103),
+  [FurnitureKind.WALL_SHELF]: entry('Prateleira', 104),
+  [FurnitureKind.FLOOR_LAMP]: entry('Luminária', 105),
+  [FurnitureKind.TABLE_LAMP]: entry('Lamparina', 106),
+  [FurnitureKind.RUG]: entry('Tapete grande', 107),
+  [FurnitureKind.PATCHWORK_RUG]: entry('Tapete de retalhos', 108),
+  [FurnitureKind.STRAW_MAT]: entry('Esteira de palha', 109),
+  [FurnitureKind.PAINTING]: entry('Quadro do vale', 110),
+  [FurnitureKind.EMBROIDERY]: entry('Pano bordado', 111),
+  [FurnitureKind.HOUSE_PLANT]: entry('Vaso com folhagem', 112),
+  [FurnitureKind.CLAY_FILTER]: entry('Filtro de barro', 113),
+  [FurnitureKind.CLAY_VASE]: entry('Vasinho de flores', 114),
+  [FurnitureKind.CLAY_JUG]: entry('Moringa', 115),
+  [FurnitureKind.BASKET]: entry('Cesto de vime', 116),
 });
 
 export const SPECIES_ICONS = Object.freeze({ [SpeciesId.HEN]: 41 });

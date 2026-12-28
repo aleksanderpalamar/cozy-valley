@@ -4,6 +4,8 @@ import { TILE_SIZE } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
 import { isWeed } from '../domain/wilds.js';
 import { isFestive } from '../festival/art/festiveSheet.js';
+import { isAnnex } from '../home/art/annexSheet.js';
+import { describeFurniture } from '../home/furnitureLook.js';
 import { isLighthouseProp } from '../lighthouse/art/lighthouseSheet.js';
 import { isStonework } from '../mining/art/stoneSheet.js';
 import { Depth } from './depth.js';
@@ -19,6 +21,8 @@ const FENCE_LINKS = Object.freeze([
 const FENCE_TYPES = Object.freeze([Prop.FENCE, Prop.GATE]);
 
 const positionKey = (column, row) => `${column},${row}`;
+
+const keyOf = ({ furnitureId, column, row }) => furnitureId ?? positionKey(column, row);
 
 const createFenceFrame = (props) => {
   const fences = new Set(
@@ -39,30 +43,37 @@ const isHiddenForest = ({ type, column, row }) =>
 
 const createSprite = (scene, prop, textureKey, frame) => {
   const { type, column, row } = prop;
-  const { columns, flat, jitter, lift } = resolveLook(type);
+  const { columns, flat, jitter, lift, behind } = resolveLook(type);
   const x = (column + columns / 2) * TILE_SIZE + resolveJitter(column, row, jitter);
   const y = (row + 1) * TILE_SIZE;
   return scene.add
     .image(x, y - lift, textureKey, frame)
     .setOrigin(0.5, 1)
-    .setDepth(flat ? Depth.GROUND_DECORATION : y);
+    .setDepth(flat ? Depth.GROUND_DECORATION : y - behind);
+};
+
+const createFurniture = (scene, prop, attire) => {
+  const { x, y, depth, textureKey, frame } = describeFurniture(prop, attire.props);
+  return scene.add.image(x, y, textureKey, frame).setOrigin(0.5, 1).setDepth(depth);
 };
 
 const sheetOf = (prop, attire) => {
   if (isFestive(prop)) return TextureKey.FESTIVE;
   if (isLighthouseProp(prop)) return TextureKey.LIGHTHOUSE;
+  if (isAnnex(prop)) return attire.annexes;
   if (isStonework(prop)) return attire.stonework;
   return isWeed(prop) ? attire.weeds : attire.props;
 };
 
-const isSameProp = (first, second) =>
-  first.type === second.type && first.buildingId === second.buildingId;
+const MARKS = Object.freeze(['type', 'buildingId', 'facing', 'column', 'row', 'lift', 'baseRow']);
+
+const isSameProp = (first, second) => MARKS.every((mark) => first[mark] === second[mark]);
 
 export const createPropSprites = (scene, map, attire = EVERYDAY_ATTIRE) => {
   const figures = new Map();
 
   const removeMissing = (visible) => {
-    const wanted = new Map(visible.map((prop) => [positionKey(prop.column, prop.row), prop]));
+    const wanted = new Map(visible.map((prop) => [keyOf(prop), prop]));
     figures.forEach(({ prop, sprite }, key) => {
       if (wanted.has(key) && isSameProp(wanted.get(key), prop)) return;
       sprite.destroy();
@@ -70,31 +81,34 @@ export const createPropSprites = (scene, map, attire = EVERYDAY_ATTIRE) => {
     });
   };
 
+  const dress = (prop, fenceFrame) => {
+    if (prop.furnitureId !== undefined) return createFurniture(scene, prop, attire);
+    const { type, column, row } = prop;
+    const frame =
+      type === Prop.FENCE
+        ? fenceFrame(prop)
+        : `${type}-${pickVariant(column, row, resolveLook(type).variants)}`;
+    return createSprite(scene, prop, sheetOf(prop, attire), frame);
+  };
+
   const sync = ({ props }) => {
     const visible = props.filter((prop) => !isHiddenForest(prop));
     const fenceFrame = createFenceFrame(props);
     removeMissing(visible);
     visible.forEach((prop) => {
-      const { type, column, row } = prop;
-      const key = positionKey(column, row);
-      const isFence = type === Prop.FENCE;
-      const known = figures.get(key);
-      if (known && !isFence) return;
-      const frame = isFence
-        ? fenceFrame(prop)
-        : `${type}-${pickVariant(column, row, resolveLook(type).variants)}`;
-      if (known) known.sprite.setFrame(frame);
-      else figures.set(key, { prop, sprite: createSprite(scene, prop, sheetOf(prop, attire), frame) });
+      const known = figures.get(keyOf(prop));
+      if (!known) figures.set(keyOf(prop), { prop, sprite: dress(prop, fenceFrame) });
+      else if (prop.type === Prop.FENCE) known.sprite.setFrame(fenceFrame(prop));
     });
   };
 
   sync(map);
   return {
     sync,
-    findOf(type, { column, row }) {
-      const figure = figures.get(positionKey(column, row));
+    findOf(type, place) {
+      const figure = figures.get(keyOf(place));
       return figure?.prop.type === type ? figure.sprite : null;
     },
-    find: ({ column, row }) => figures.get(positionKey(column, row))?.sprite ?? null,
+    find: (place) => figures.get(keyOf(place))?.sprite ?? null,
   };
 };

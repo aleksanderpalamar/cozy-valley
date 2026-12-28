@@ -1,6 +1,9 @@
 import { GATHERABLES, toSpotId } from './gathering.js';
 import { listWeeds } from './ground.js';
+import { homeMapOf } from './home/homeMap.js';
+import { annexTiles, listAnnexes } from './home/residences.js';
 import { PROPERTY_ID, isDecoration } from './property.js';
+import { RegionId } from './regionIds.js';
 import { STRUCTURES, coveredTiles } from './structures.js';
 import { tileKey } from './tiles.js';
 import { isTended } from './wilds.js';
@@ -16,6 +19,8 @@ const describeBuilding = ({ buildingId, kind, column, row }) => ({
   buildingId,
 });
 
+const describeAnnex = ({ prop, column, row }) => ({ type: prop, column, row });
+
 const describeWeed = ({ stage, column, row }) => ({ type: stage.prop, column, row });
 
 const createYielding = (state, weeds) => {
@@ -28,8 +33,10 @@ const createYielding = (state, weeds) => {
 };
 
 export const resolveLand = (map, regionId, state) => {
+  if (regionId === RegionId.HOME) return homeMapOf(state.home);
   const isHome = regionId === PROPERTY_ID;
   const buildings = isHome ? state.homestead.buildings : [];
+  const annexes = isHome ? listAnnexes(state.home) : [];
   const weeds = isHome ? listWeeds(state, map) : [];
   const hasGivenWay = isHome ? createYielding(state, weeds) : () => false;
   const solidity = new Map();
@@ -41,7 +48,10 @@ export const resolveLand = (map, regionId, state) => {
       solidity.set(tileKey(tile), STRUCTURES[building.kind].isSolid),
     ),
   );
-  const covered = new Set(buildings.flatMap(coveredTiles).map(tileKey));
+  annexes.flatMap(annexTiles).forEach((tile) => solidity.set(tileKey(tile), true));
+  const covered = new Set(
+    [...buildings.flatMap(coveredTiles), ...annexes.flatMap(annexTiles)].map(tileKey),
+  );
   const isHidden = (prop) =>
     isGone(prop) || covered.has(tileKey(prop)) || hasGivenWay(prop);
 
@@ -52,6 +62,7 @@ export const resolveLand = (map, regionId, state) => {
     ),
     props: [
       ...map.props.filter((prop) => !isHidden(prop)),
+      ...annexes.map(describeAnnex),
       ...buildings.map(describeBuilding),
       ...weeds.map(describeWeed),
     ],

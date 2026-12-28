@@ -43,10 +43,7 @@ const describeFishing = (phase) => ({
   secondary: button(TouchAction.CANCEL, 'Recolher'),
 });
 
-const describeBuilding = (preview) => ({
-  primary: button(TouchAction.USE, 'Construir', { isReady: preview?.ok ?? false }),
-  secondary: button(TouchAction.CANCEL, 'Desistir'),
-});
+const HANDS_OFF = Object.freeze({ primary: null, secondary: null });
 
 const nameUse = ({ itemId, isRipe, isOvergrown }) => {
   if (isRipe) return 'Colher';
@@ -83,9 +80,9 @@ const labelInteraction = ({ kind, label, isRestful, isRefill, isTakeable }) => {
 };
 
 export const describeTouchActions = (context) => {
-  const { fishingPhase, isBuilding, preview, interaction, itemId } = context;
+  const { fishingPhase, isEditing, interaction, itemId } = context;
   if (fishingPhase !== null) return describeFishing(fishingPhase);
-  if (isBuilding) return describeBuilding(preview);
+  if (isEditing) return HANDS_OFF;
   if (interaction === null) {
     return { primary: describeTool(TouchAction.USE, context), secondary: null };
   }

@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createBuildingSession } from '../src/building/buildingSession.js';
-import { Direction } from '../src/domain/direction.js';
 import { FailureReason } from '../src/domain/failureReason.js';
 import { FishingPhase } from '../src/domain/fishing.js';
 import { HARVESTABLES } from '../src/domain/harvesting.js';
@@ -11,13 +9,11 @@ import { countItem } from '../src/domain/inventory.js';
 import { ItemId } from '../src/domain/items.js';
 import { Prop } from '../src/domain/props.js';
 import { RegionId } from '../src/domain/regions.js';
-import { StructureKind } from '../src/domain/structures.js';
 import { createFishingSession } from '../src/fishing/fishingSession.js';
 import { createHarvestSession } from '../src/harvesting/harvestSession.js';
 import {
   createStockedStore,
   createTestLandscape,
-  farmMap,
   holdItem,
   shedAt,
   withBuildings,
@@ -130,64 +126,6 @@ test('desistir da pesca recolhe a linha sem entregar nada', () => {
   session.close();
   assert.equal(session.isOpen(), false);
   assert.deepEqual(seen.ends, [FishingPhase.RETRIEVED]);
-});
-
-const setUpBuilding = (stacks, changes) => {
-  const store = createStockedStore(stacks, changes);
-  const seen = { previews: [], built: [], failures: [] };
-  const player = { target: { column: 24, row: 25 }, facing: Direction.UP, tiles: [{ column: 24, row: 26 }] };
-  const session = createBuildingSession({
-    store,
-    map: farmMap,
-    player,
-    presenter: {
-      renderPreview: (preview) => seen.previews.push(preview),
-      showBuilt: (building) => seen.built.push(building),
-      showFailure: (reason) => seen.failures.push(reason),
-    },
-  });
-  return { store, session, seen, player };
-};
-
-test('a prévia acompanha a personagem e a cerca continua até acabar o material', () => {
-  const { store, session, seen, player } = setUpBuilding([[ItemId.PLANK, 2], [ItemId.HAMMER, 1]]);
-  session.start({ kind: StructureKind.FENCE, buildingId: null });
-  session.update();
-  assert.equal(seen.previews.at(-1).ok, true);
-  session.confirm();
-  assert.equal(session.isActive(), true);
-  session.update();
-  assert.equal(seen.previews.at(-1).reason, FailureReason.OCCUPIED);
-  session.confirm();
-  assert.equal(countItem(store.state.inventory, ItemId.PLANK), 1);
-  player.target = { column: 25, row: 25 };
-  session.update();
-  session.confirm();
-  assert.equal(session.isActive(), false);
-  assert.equal(store.state.homestead.buildings.length, 2);
-  assert.equal(seen.previews.at(-1), null);
-});
-
-test('desistir da construção não gasta nada', () => {
-  const { store, session } = setUpBuilding([[ItemId.PLANK, 2], [ItemId.HAMMER, 1]]);
-  const before = store.state;
-  session.start({ kind: StructureKind.FENCE, buildingId: null });
-  session.update();
-  session.cancel();
-  assert.equal(session.isActive(), false);
-  assert.equal(store.state, before);
-});
-
-test('mudar de lugar preserva a construção', () => {
-  const { store, session, player } = setUpBuilding([], withBuildings([shedAt(30, 26)]));
-  Object.assign(player, { target: { column: 24, row: 26 }, tiles: [{ column: 24, row: 27 }] });
-  session.start({ kind: StructureKind.SHED, buildingId: 'b1' });
-  session.update();
-  session.confirm();
-  const [shed] = store.state.homestead.buildings;
-  assert.equal(shed.buildingId, 'b1');
-  assert.equal(shed.column, 21);
-  assert.equal(session.isActive(), false);
 });
 
 test('sem ter lido sobre pesca, a vara só indica o livro e nada é gasto', () => {

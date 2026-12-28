@@ -2,17 +2,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Direction } from '../src/domain/direction.js';
 import { InteractionKind } from '../src/domain/interaction.js';
-import { StructureKind } from '../src/domain/structures.js';
 import { createMapPress, isMapPress } from '../src/world/mapPress.js';
 
 const center = (column, row) => ({ x: column * 16 + 8, y: row * 16 + 8 });
 
-const setUp = ({ preview = null, isFishing = false, isDialogOpen = false, water = null, places = {} } = {}) => {
+const setUp = ({ isFishing = false, isDialogOpen = false, water = null, places = {} } = {}) => {
   const log = [];
   const press = createMapPress({
     player: { position: center(10, 10), tile: { column: 10, row: 10 }, face: (direction) => log.push(`vira ${direction}`) },
     gameplay: {
-      building: { isActive: () => preview !== null, preview, confirm: () => log.push('constrói') },
       fishing: { session: { isOpen: () => isFishing, confirm: () => log.push('puxa') } },
       tools: { use: () => log.push('ferramenta') },
       isBusy: () => isFishing || isDialogOpen,
@@ -60,15 +58,6 @@ test('o que está no caminho do clique responde antes da ferramenta', () => {
   const far = setUp({ places: { spots: [{ spotId: 'a', ...center(20, 10) }] } });
   far.click(center(20, 10));
   assert.deepEqual(far.log, ['longe']);
-});
-
-test('na construção, o clique ao lado move a prévia e o clique nela constrói', () => {
-  const { log, click, tap } = setUp({ preview: { ok: true, kind: StructureKind.FENCE, column: 10, row: 9 } });
-  click(center(9, 10));
-  click(center(10, 9));
-  assert.deepEqual(log, [`vira ${Direction.LEFT}`, 'constrói']);
-  tap(center(10, 9));
-  assert.equal(log.at(-1), `vira ${Direction.UP}`);
 });
 
 test('na pesca, o clique puxa a linha; com uma janela aberta, não faz nada', () => {

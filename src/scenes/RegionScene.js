@@ -2,7 +2,9 @@ import Phaser from 'phaser';
 import { resolveTripArrival } from '../domain/doors.js';
 import { NO_INTENT } from '../domain/movement.js';
 import { resolvePace } from '../domain/pace.js';
-import { REGIONS, createRegionMap } from '../domain/regions.js';
+import { livingMapOf } from '../domain/home/homeMap.js';
+import { REGIONS } from '../domain/regions.js';
+import { RegionId } from '../domain/regionIds.js';
 import { stepAside } from '../domain/stepAside.js';
 import { restUntil } from '../domain/rest.js';
 import { strainWalk } from '../domain/stamina.js';
@@ -35,9 +37,9 @@ import { createWeatherView } from './weather/weatherView.js';
 
 const NOTICE_DURATION_MS = 9000;
 
-const chooseScene = ({ regionId, doorId, rest }) => {
+const chooseScene = ({ regionId, doorId, resumeAt, rest }) => {
   if (rest) return SceneKey.REST;
-  return doorId ? regionId : SceneKey.TRAVEL;
+  return doorId || resumeAt ? regionId : SceneKey.TRAVEL;
 };
 
 export class RegionScene extends Phaser.Scene {
@@ -59,17 +61,13 @@ export class RegionScene extends Phaser.Scene {
     this.weather = null;
     this.gate = null;
     this.followFishing = null;
+    this.readCursorIntent = null;
   }
 
   create(plan) {
     const trip = plan.rest ? this.wakeUp(plan.rest) : plan;
-    const result = createRegionMap(this.regionId);
-    if (!result.ok) {
-      this.status.show(result.error);
-      return;
-    }
-    const { map } = result;
     const { regionId, store } = this;
+    const map = livingMapOf(store.state, regionId);
     const world = { width: map.columns * TILE_SIZE, height: map.rows * TILE_SIZE };
     const { welcome, isDark, ...region } = REGIONS[regionId];
     this.buildingId = trip.buildingId ?? trip.resumeAt?.buildingId ?? null;
@@ -98,6 +96,7 @@ export class RegionScene extends Phaser.Scene {
     const { regionId, buildingId, landscape, store, hud, controls, attire, soundEvents, effects: visualEffects, performance } = this;
     const input = this.createInput(this);
     const readIntent = () => (this.gameplay.isBusy() ? NO_INTENT : input.readIntent());
+    this.readCursorIntent = input.readIntent;
     const arrival = resolveTripArrival(regionId, landscape.current, trip);
 
     this.gate = createTravelGate({ regionId, map, onLeave: (next) => this.leave(next) });
@@ -107,8 +106,11 @@ export class RegionScene extends Phaser.Scene {
     });
     const { player, gate } = this;
     const onRest = (rest) => gate.leaveTo({ regionId, rest });
+    const onHomeGrown = () => {
+      if (regionId === RegionId.HOME) gate.leaveTo({ regionId, resumeAt: store.state.location });
+    };
     const world = { regionId, buildingId, map, landscape, attire };
-    const context = { ...world, player, gate, announcer, store, hud, controls, props, soundEvents, visualEffects, performance, onRest };
+    const context = { ...world, player, gate, announcer, store, hud, controls, props, soundEvents, visualEffects, performance, onRest, onHomeGrown };
     this.gameplay = createGameplay(this, context);
     this.followFishing = createCueFollower(cueOfLine, this.soundEvents.announce);
     this.interactions = createInteractions({ player, gameplay: this.gameplay });
@@ -164,7 +166,7 @@ export class RegionScene extends Phaser.Scene {
 
   update(_time, frameMs) {
     if (!this.player) return;
-    const { farming, village, exploration, fishing, building, homestead, doors, caveGuide, legends, festival, fatigue } =
+    const { farming, village, exploration, fishing, editor, homestead, doors, caveGuide, legends, festival, fatigue } =
       this.gameplay;
     const { elapsedMs } = this.timekeeper;
     this.player.update();
@@ -174,7 +176,7 @@ export class RegionScene extends Phaser.Scene {
     farming.update();
     fishing.update(frameMs);
     this.followFishing(fishing.session.line);
-    building.update();
+    editor.update(this.readCursorIntent(), frameMs);
     homestead.update();
     const interaction = this.interactions.find();
     village.update(elapsedMs, village.talkingTo ?? interaction?.npcId ?? null);

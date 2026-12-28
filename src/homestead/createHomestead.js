@@ -7,6 +7,7 @@ import { PROPERTY_ID } from '../domain/property.js';
 import { isNightAt } from '../domain/time/dayPeriod.js';
 import { STRUCTURES } from '../domain/structures.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
+import { createLastRead } from '../world/lastRead.js';
 import { liftProduce } from '../farming/actionEffects.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createAnimalsView } from './animalsView.js';
@@ -25,8 +26,9 @@ const resolveTroughFrame = ({ kind, feed }) => {
 };
 
 export const createHomestead = (scene, context) => {
-  const { regionId, map, buildingId, store, announcer, props, bag, rest } = context;
-  const fixtures = findFixtures(map, regionId);
+  const { regionId, map, landscape, buildingId, store, announcer, props, bag, rest, seats } = context;
+  const readFixtures = createLastRead((current) => findFixtures(current, regionId));
+  const fixtures = readFixtures(map);
   const nests = fixtures.filter(({ fixtureId }) => fixtureId === FixtureId.NEST);
   const troughs = fixtures.filter(({ fixtureId }) => fixtureId === FixtureId.TROUGH);
   const view = createAnimalsView(scene, map, {
@@ -78,7 +80,7 @@ export const createHomestead = (scene, context) => {
 
   return {
     get fixtures() {
-      return [...fixtures.filter(isUsable), ...listReadyNests(), ...listPlacedChests()];
+      return [...readFixtures(landscape.current).filter(isUsable), ...listReadyNests(), ...listPlacedChests()];
     },
     get animals() {
       return residents().map(({ animalId, name }) => ({
@@ -90,13 +92,17 @@ export const createHomestead = (scene, context) => {
     useFixture(fixture) {
       switch (fixture.fixtureId) {
         case FixtureId.CHEST:
-          return bag.openChest(fixture.buildingId ?? buildingId ?? HOME_CHEST_ID);
+          return bag.openChest(fixture.furnitureId ?? fixture.buildingId ?? buildingId ?? HOME_CHEST_ID);
         case FixtureId.WORKBENCH:
           return bag.open(BagPage.CRAFT);
         case FixtureId.STOVE:
           return bag.open(BagPage.COOK);
         case FixtureId.BED:
           return rest.open();
+        case FixtureId.SEAT:
+          return seats.open(fixture);
+        case FixtureId.STUDY:
+          return bag.open(BagPage.ALMANAC);
         case FixtureId.TROUGH:
           return feed();
         default:

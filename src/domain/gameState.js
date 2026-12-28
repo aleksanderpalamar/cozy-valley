@@ -6,6 +6,7 @@ import { createDining } from './dining/orders.js';
 import { createTool, issueTools } from './durability.js';
 import { createExploration } from './exploration.js';
 import { createFestivals } from './festival/editions.js';
+import { createHome } from './home/heirlooms.js';
 import { createHomestead } from './homestead.js';
 import { createInquiry } from './inquiry/inquiry.js';
 import { createInventory } from './inventory.js';
@@ -76,5 +77,6 @@ export const createGameState = ({
   lighthouse: createLighthouse(),
   wilds: createWilds(),
   homestead: createHomestead(),
+  home: createHome(),
   location: null,
 });

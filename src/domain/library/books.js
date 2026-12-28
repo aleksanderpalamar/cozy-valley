@@ -21,6 +21,9 @@ export const BOOKS = Object.freeze({
     chapter('chests', 3, LessonId.STORAGE),
     chapter('shed-and-coop', 4, LessonId.RURAL_BUILDINGS),
     chapter('stone-and-light', 4, LessonId.STONE_CRAFT),
+    chapter('carpentry', 4, LessonId.CARPENTRY),
+    chapter('furniture', 4, LessonId.FURNITURE_MAKING),
+    chapter('planning-spaces', 4, LessonId.HOME_PLANNING),
   ),
   [BookId.SOIL]: book(
     FARMING,

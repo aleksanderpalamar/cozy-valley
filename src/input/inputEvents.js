@@ -11,6 +11,7 @@ export const INPUT_EVENTS = Object.freeze([
   'onJournal',
   'onNextPage',
   'onEat',
+  'onEdit',
   'onSelectSlot',
 ]);
 

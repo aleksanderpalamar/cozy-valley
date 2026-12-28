@@ -1,6 +1,12 @@
+import { FURNITURE } from './home/furniture.js';
+import { FurnitureKind } from './home/furnitureKinds.js';
 import { ItemId } from './items.js';
 
+const weighFurniture = () =>
+  Object.fromEntries(Object.values(FurnitureKind).map((kind) => [kind, FURNITURE[kind].weight]));
+
 export const ITEM_WEIGHTS = Object.freeze({
+  ...weighFurniture(),
   [ItemId.HOE]: 2_000,
   [ItemId.WATERING_CAN]: 2_500,
   [ItemId.AXE]: 2_500,
