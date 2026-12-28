@@ -56,15 +56,20 @@ const paintPanes = ({ night, rain, snow }, darkness, air) => {
 export const createIndoorDaylight = (scene, { map, landscape, props, store }) => {
   const room = createRoomMask(scene, map);
   let hearths = [];
+  let isShown = true;
   const relight = createLastRead((current) => {
     hearths.forEach((hearth) => hearth.destroy());
-    hearths = findIndoorLights(current).map((light) => createHearth(scene, light).setMask(room));
+    hearths = findIndoorLights(current).map((light) => createHearth(scene, light).setMask(room).setVisible(isShown));
   });
   const panes = map.props
     .filter(({ type }) => type === Prop.WINDOW)
     .map((prop) => createPanes(scene, props.find(prop)));
 
   return {
+    setShown(next) {
+      isShown = next;
+      hearths.forEach((hearth) => hearth.setVisible(next));
+    },
     render(clock) {
       relight(landscape.current);
       const { lamps } = resolveDaylight(clock);

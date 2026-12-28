@@ -54,6 +54,7 @@ const collect = (catalog, map) =>
         ...light,
         x: column * TILE_SIZE + (size === undefined ? x : (size.width * TILE_SIZE) / 2),
         y: (row + 1) * TILE_SIZE - lift,
+        ground: (row + 1) * TILE_SIZE,
       })),
     );
 

@@ -7,6 +7,7 @@ export const createGameMenu = ({
   dialog,
   controls,
   effects,
+  openAppearance,
   sound,
   openSaves,
   replayPrologue,
@@ -30,6 +31,9 @@ export const createGameMenu = ({
         return false;
       case MenuChoice.CONTROLS:
         await chooseControls();
+        return true;
+      case MenuChoice.APPEARANCE:
+        await openAppearance(MenuChoice.CLOSE);
         return true;
       case MenuChoice.EFFECTS:
         await chooseEffects();

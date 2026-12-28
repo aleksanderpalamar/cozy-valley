@@ -54,6 +54,12 @@ const shapedTiles = (map, { terrains, sheetRow }) => {
   );
 };
 
+export const findShapedTiles = (map, terrain) => {
+  const sheet = SHEET_ROWS.find(({ terrains }) => terrains.length === 1 && terrains[0] === terrain);
+  const whole = sheet.sheetRow * SHAPE_COUNT + resolveShape(() => true, 0, 0);
+  return { tiles: shapedTiles(map, sheet), whole };
+};
+
 export const createEmptyLayer = (scene, map, textureKey) =>
   createLayer(
     scene,

@@ -2,7 +2,7 @@ import { isSameMinute } from '../domain/time/clock.js';
 import { createIndoorDaylight } from './indoorDaylight.js';
 import { createOutdoorDaylight } from './outdoorDaylight.js';
 
-const SUNLESS = Object.freeze({ render: () => {} });
+const SUNLESS = Object.freeze({ render: () => {}, setShown: () => {} });
 
 const createLight = (scene, context) => {
   if (context.isDark) return SUNLESS;
@@ -23,6 +23,10 @@ export const createDaylight = (scene, context) => {
     shown.map === landscape.current;
 
   return {
+    setShown(isShown) {
+      light.setShown(isShown);
+      shown = null;
+    },
     update() {
       const { clock, quests } = store.state;
       if (isCurrent({ clock, quests })) return;

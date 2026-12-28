@@ -27,6 +27,7 @@ export const createDarkness = (scene, { width, height }, shadeLook) => {
       shade.clear().fill(shadeLook.color, shadeLook.alpha);
       lights.forEach((light) => carve(shade, light, light.radius));
     },
+    setShown: (isShown) => veil.setVisible(isShown),
     render(position) {
       veil.clear();
       veil.draw(shade);
