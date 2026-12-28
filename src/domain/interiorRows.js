@@ -27,8 +27,8 @@ export const HOME_ROWS = surround([
 
 export const CANTINA_ROWS = surround([
   'AAAAAAAAAAAAAAAAAA',
-  'ahaaaanawahaaaawaa',
-  'oXuKX.......fXX..l',
+  'ahaaaanawahaaaaaaa',
+  'oXuKX.......fXX.ZX',
   '..................',
   'CXXCXX............',
   '..................',
@@ -42,8 +42,8 @@ export const CANTINA_ROWS = surround([
 
 export const EMPORIUM_ROWS = surround([
   'AAAAAAAAAAAAAA',
-  'aaaaawanaaaawa',
-  'KXKX....KXKX.l',
+  'aaaaawanaaaaaa',
+  'KXKX....KXKXZX',
   '..............',
   'EE..CXXCXX..SS',
   '..............',
@@ -55,32 +55,32 @@ export const EMPORIUM_ROWS = surround([
 export const POST_OFFICE_ROWS = surround([
   'AAAAAAAAAAAAAA',
   'aaaaavaaaaawaa',
-  'PXPX.....qX..l',
-  '............XX',
-  '..dX........XX',
-  '..c...r.....bX',
+  'PXPX.....PXlZX',
   '..............',
-  'G.....@......G',
+  '..dX.........G',
+  '..c...r.....GG',
+  '..............',
+  'G.....@......B',
   '......D.......',
 ]);
 
 export const LIBRARY_ROWS = surround([
-  'AAAAAAAAAAAAAAAA',
-  'aaaawaaaaaawaaaa',
-  'kXkX.kXkXkX.kXkX',
-  '................',
-  '................',
-  '..ctXc....ctXc..',
-  '......r.........',
-  'kX...........g.l',
-  '.......@........',
-  '.......D........',
+  '##AAAAAAAAAAAAAAAAAA',
+  '##aaaawaaaaaawaaaaaa',
+  '##kXkX.kXkXkX.kXkXZX',
+  '##..................',
+  '##..................',
+  '##..ctXc....ctXc....',
+  '##......r..........l',
+  '##kX...........g.l..',
+  '##.......@..........',
+  '##.......D..........',
 ]);
 
 export const FLOWER_SHOP_ROWS = surround([
   'AAAAAAAAAAAAAA',
-  'aahawaaahawaah',
-  'FXFX..KX..FXll',
+  'aahawaaahawaaa',
+  'FXFX..KX..FXZX',
   '..............',
   '..............',
   '..FX......FX..',

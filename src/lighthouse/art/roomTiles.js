@@ -13,7 +13,14 @@ const LANTERN_COLORS = Object.freeze({
   base: ['#83543f', '#a9744a', '#6b4636', '#6b4636', '#3a2a3d'],
 });
 
-export const ROOM_PALETTES = Object.freeze([LIGHTHOUSE_COLORS, LANTERN_COLORS]);
+const TENT_COLORS = Object.freeze({
+  floor: ['#b99068', '#a87f5a', '#94694a', '#7c553f'],
+  top: ['#d9a55c', '#efc682', '#b07a41'],
+  base: ['#f0d6a0', '#fbe9c0', '#d6b078', '#d6b078', '#8a5f3c'],
+  isCanvas: true,
+});
+
+export const ROOM_PALETTES = Object.freeze([LIGHTHOUSE_COLORS, LANTERN_COLORS, TENT_COLORS]);
 
 const floorInk = ([light, body, shade, joint], variant) => (x, y) => {
   const board = Math.floor(y / 8);
@@ -39,11 +46,18 @@ const baseInk = ([body, light, joint, band, dark]) => (x, y) => {
   return y % 5 === 0 ? light : body;
 };
 
-export const drawRoomTiles = ({ floor, top, base }) => {
+const canvasInk = ([body, light, fold, hem, dark]) => (x, y) => {
+  if (y === 15) return dark;
+  if (y > 12) return hem;
+  if (x % 8 === 0) return fold;
+  return x % 8 === 1 ? light : body;
+};
+
+export const drawRoomTiles = ({ floor, top, base, isCanvas = false }) => {
   const inks = [
     ...Array.from({ length: FLOORS }, (_, variant) => floorInk(floor, variant)),
-    topInk(top),
-    baseInk(base),
+    isCanvas ? canvasInk([...top.slice(0, 2), top[2], top[2], top[2]]) : topInk(top),
+    isCanvas ? canvasInk(base) : baseInk(base),
   ];
   return inks.flatMap((inkAt, tile) =>
     Array.from({ length: TILE * TILE }, (_, index) => {

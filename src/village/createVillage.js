@@ -7,10 +7,12 @@ import { describeNotes } from '../exploration/describeFind.js';
 import { describeConclusion, describeEvidence } from '../inquiry/describeInquiries.js';
 import { describeAccount } from '../legends/describeLegends.js';
 import { describeBondChange, describeHearts } from './describeBond.js';
+import { describeSleep, listBedsides } from '../sleep/bedsides.js';
 import { createVillagerCrowd } from './villagerCrowd.js';
 import { createQuestNotice } from './questNotice.js';
 import { resolveQuestMarkFrame } from './questMarks.js';
 import { createVillageSession } from './villageSession.js';
+import { createSleepersView } from '../sleep/createSleepersView.js';
 import { createVillagersView } from './villagersView.js';
 
 const MESSAGE_DURATION_MS = 3500;
@@ -26,7 +28,7 @@ const describePanel = (state, panel) =>
   panel && { ...panel, speaker: describeSpeaker(state, panel.npcId) };
 
 export const createVillage = (scene, context) => {
-  const { regionId, player, hud, announcer, store, isBusy, openDining } = context;
+  const { regionId, player, hud, announcer, store, isBusy, openDining, props, visualEffects } = context;
   const crowd = createVillagerCrowd({
     regionId,
     clock: store.state.clock,
@@ -81,6 +83,8 @@ export const createVillage = (scene, context) => {
     onPress: greet,
   });
 
+  const sleepersView = createSleepersView(scene, { props, visualEffects });
+
   const saveRoutines = () =>
     store.update({ routines: { ...store.state.routines, ...crowd.routines } });
 
@@ -105,11 +109,16 @@ export const createVillage = (scene, context) => {
     get villagers() {
       return crowd.villagers;
     },
+    get sleepers() {
+      return listBedsides(crowd.sleepers);
+    },
     greet,
+    tiptoe: (npcId) => announcer.announce(describeSleep(npcId), MESSAGE_DURATION_MS),
     update(elapsedMs, nearbyNpcId) {
       crowd.advance(store.state.clock, elapsedMs, player.position, session.speaker());
       saveRoutines();
       view.render(crowd.villagers, resolveMarkFrame(nearbyNpcId));
+      sleepersView.render(crowd.sleepers);
     },
   };
 };

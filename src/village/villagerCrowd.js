@@ -3,6 +3,7 @@ import { doingOf } from '../domain/npcAgenda.js';
 import { advanceNpc, isAtHome, isHandingLetter, resumeNpc } from '../domain/npcDay.js';
 import { NpcId } from '../domain/npcs.js';
 import { regionMapOf } from '../domain/regionMaps.js';
+import { listSleepers } from '../domain/sleep/sleepers.js';
 
 const isSolidIn = (regionId) => {
   const { solid } = regionMapOf(regionId);
@@ -30,6 +31,7 @@ export const createVillagerCrowd = ({
     return present.map((npc) => keepCompany(npc, present));
   };
   let villagers = listVillagers();
+  let sleepers = listSleepers(everyone, regionId);
   const find = (npcId) => villagers.find((villager) => villager.npcId === npcId) ?? null;
 
   const observe = (npc, visitor, partnerId) => ({
@@ -42,6 +44,9 @@ export const createVillagerCrowd = ({
     find,
     get villagers() {
       return villagers;
+    },
+    get sleepers() {
+      return sleepers;
     },
     get routines() {
       return Object.fromEntries(everyone.map((npc) => [npc.npcId, npc]));
@@ -68,6 +73,7 @@ export const createVillagerCrowd = ({
         advanceNpc(npc, now, elapsedMs, observe(npc, visitor, partnerId), current),
       );
       villagers = listVillagers();
+      sleepers = listSleepers(everyone, regionId);
     },
   };
 };

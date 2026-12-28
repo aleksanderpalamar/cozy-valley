@@ -46,6 +46,7 @@ test('a trilha das estações toca na fazenda, na estrada, na vila e na praia, c
   assert.deepEqual(quiet.toSorted(), [
     RegionId.CAVE, RegionId.CAVE_ANCIENT, RegionId.CAVE_CRYSTALS, RegionId.CAVE_DEPTHS, RegionId.CAVE_GALLERIES,
     RegionId.RUINS, RegionId.LIGHTHOUSE, RegionId.LIGHTHOUSE_WORKS, RegionId.LANTERN_ROOM,
+    RegionId.RUINS_TENT, RegionId.CAVE_TENT,
   ].toSorted());
   assert.equal(trackIn(RegionId.ROAD), Track.SPRING_DAY);
   assert.equal(trackIn(RegionId.HOME), Track.SPRING_DAY);

@@ -25,6 +25,8 @@ export const performInteraction = (interaction, context) => {
       return legends.observe(interaction);
     case InteractionKind.FESTIVAL:
       return festival.open(interaction);
+    case InteractionKind.SLEEPER:
+      return village.tiptoe(interaction.npcId);
     default:
       return tools.use();
   }

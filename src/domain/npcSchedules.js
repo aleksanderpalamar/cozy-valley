@@ -26,7 +26,7 @@ const REGION_AGENDAS = Object.freeze({
     block(13, LEISURE, library(19, 13, 26, RIGHT)),
     block(16.5, WORK, ruins(25, 23, 16, RIGHT), ruins(47, 14, 9, UP)),
     block(19, LEISURE, ruins(31, 23, 24, LEFT)),
-    home(21.5, ruins, 10, 31),
+    home(21.5, placesIn(RegionId.RUINS_TENT), 15, 13),
   ]),
   [NpcId.CORA]: Object.freeze([
     block(6.5, WORK, beach(56, 30, 12, RIGHT), beach(48, 17, 14, DOWN), beach(44, 19, 8, RIGHT)),
@@ -41,10 +41,10 @@ const REGION_AGENDAS = Object.freeze({
     block(14, LEISURE, village(34, 27, 14, LEFT), village(45, 17, 12, RIGHT)),
     block(16.5, LEISURE, village(45, 17, 26, RIGHT)),
     block(18.5, LEISURE, beach(44, 23, 26, LEFT)),
-    home(20.5, lighthouse, 12, 15),
+    home(20.5, lighthouse, 13, 14),
   ]),
   [NpcId.BREU]: Object.freeze([
-    home(6, cave, 48, 34),
+    home(6, placesIn(RegionId.CAVE_TENT), 20, 13),
     block(12, WORK, cave(44, 34, 14, DOWN), cave(32, 27, 9, LEFT)),
     block(18.5, LEISURE, ruins(29, 23, 24, RIGHT)),
     block(

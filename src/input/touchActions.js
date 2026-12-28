@@ -61,6 +61,8 @@ const labelInteraction = ({ kind, label, isRestful, isRefill, isTakeable }) => {
   switch (kind) {
     case InteractionKind.TALK:
       return 'Conversar';
+    case InteractionKind.SLEEPER:
+      return 'Espiar';
     case InteractionKind.INSPECT:
       return isRestful ? 'Sentar' : 'Examinar';
     case InteractionKind.GATHER:

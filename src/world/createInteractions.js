@@ -15,6 +15,7 @@ export const createInteractions = ({ player, gameplay }) => {
     menus: dining.places,
     signs: legends.signs,
     stations: festival.places,
+    sleepers: village.sleepers,
   });
 
   const asWater = (source) => source && { kind: InteractionKind.WATER, ...source };

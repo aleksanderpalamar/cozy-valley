@@ -5,7 +5,6 @@ import { Terrain } from '../terrain.js';
 export const LIGHTHOUSE_LEGEND = new Map([
   ...INTERIOR_LEGEND,
   ['Z', furniture(Prop.SPIRAL_STAIRS)],
-  ['J', furniture(Prop.FLOOR_HATCH)],
   ['H', furniture(Prop.LOOSE_STEPS)],
   ['M', furniture(Prop.GEAR_WORKS)],
   ['O', furniture(Prop.GREAT_LENS)],

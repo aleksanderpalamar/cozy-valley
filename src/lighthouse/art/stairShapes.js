@@ -1,7 +1,8 @@
 import { block, put } from '../../library/art/brushes.js';
 import { CENTER, GROUND } from './canvasSize.js';
 
-const STEPS = 9;
+const TOWER_STEPS = 9;
+const HOUSE_STEPS = 6;
 const RISE = 5;
 const WIDTH = 27;
 const NARROWING = 0.9;
@@ -9,7 +10,7 @@ const BEND = 5;
 const MISSING = Object.freeze([1, 2, 4, 6]);
 
 const stepAt = (index) => {
-  const progress = index / STEPS;
+  const progress = index / TOWER_STEPS;
   const width = Math.round(WIDTH - index * NARROWING);
   const bend = Math.round(BEND * Math.sin(progress * Math.PI) - progress * 2);
   return { x: CENTER - Math.floor(width / 2) + bend, y: GROUND - 6 - index * RISE, width };
@@ -35,18 +36,23 @@ const drawRails = ({ x, y, width }) => [
   block(x + width, y - 10, 2, 2, 'h'),
 ];
 
-const spiralStairs = (state) => {
-  const steps = Array.from({ length: STEPS }, (_, index) => stepAt(index));
-  const isGap = (index) => state === 0 && MISSING.includes(index);
+const climb = (count, isBroken) => {
+  const doorway = GROUND - count * RISE - 17;
+  const steps = Array.from({ length: count }, (_, index) => stepAt(index));
+  const isGap = (index) => isBroken && MISSING.includes(index);
   return [
-    block(CENTER - 12, GROUND - 62, 23, 18, 'd'),
-    block(CENTER - 10, GROUND - 60, 19, 18, 'm'),
+    block(CENTER - 12, doorway, 23, 18, 'd'),
+    block(CENTER - 10, doorway + 2, 19, 18, 'm'),
     ...steps.toReversed().flatMap((step, order) => {
-      const index = STEPS - 1 - order;
+      const index = count - 1 - order;
       return [...drawRails(step), ...(isGap(index) ? drawGap(step, index) : drawStep(step))];
     }),
   ];
 };
+
+const spiralStairs = (state) => climb(TOWER_STEPS, state === 0);
+
+const houseStairs = () => climb(HOUSE_STEPS, false);
 
 const floorHatch = () => [
   block(CENTER - 15, GROUND - 24, 30, 24, 'd'),
@@ -82,6 +88,7 @@ const looseSteps = (state) =>
 
 export const STAIR_SHAPES = Object.freeze({
   'spiral-stairs': spiralStairs,
+  'house-stairs': houseStairs,
   'floor-hatch': floorHatch,
   'loose-steps': looseSteps,
 });

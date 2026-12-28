@@ -49,13 +49,13 @@ export const VILLAGE_AGENDAS = Object.freeze({
     ),
     block(18, WORK, ...SHOPKEEPING),
     block(20, MEAL, cantina(15, 14, 20, LEFT)),
-    home(21.5, emporium, 23, 11),
+    home(21.5, placesIn(RegionId.EMPORIUM_BEDROOM), 21, 14),
   ]),
   [NpcId.AMORA]: Object.freeze([
     block(6, WORK, ...COOKING),
     block(15, LEISURE, village(28, 27, 16, UP), village(35, 27, 14, LEFT)),
     block(16, WORK, ...COOKING),
-    home(22, cantina, 25, 11),
+    home(22, placesIn(RegionId.CANTINA_BEDROOM), 14, 14),
   ]),
   [NpcId.TICO]: Object.freeze([
     block(7, WORK, postOffice(13, 12, 7, UP), postOffice(18, 12, 5, DOWN), postOffice(14, 15, 6, UP)),
@@ -64,7 +64,7 @@ export const VILLAGE_AGENDAS = Object.freeze({
     errand(14, WORK, DELIVERY_ROUTE),
     block(17, LEISURE, village(46, 18, 20, LEFT)),
     block(19, LEISURE, village(9, 5, 16, UP), village(14, 7, 10, RIGHT)),
-    home(21, postOffice, 22, 13),
+    home(21, placesIn(RegionId.POST_BEDROOM), 21, 13),
   ]),
   [NpcId.CELINA]: Object.freeze([
     block(8, WORK, ...LIBRARIANSHIP),
@@ -72,7 +72,7 @@ export const VILLAGE_AGENDAS = Object.freeze({
     block(13.5, WORK, ...LIBRARIANSHIP),
     block(18.5, MEAL, cantina(24, 14, 22, LEFT)),
     block(20, LEISURE, library(16, 15, 22, DOWN), library(18, 12, 8, UP)),
-    home(22, library, 25, 12),
+    home(22, placesIn(RegionId.LIBRARY_BEDROOM), 14, 14),
   ]),
   [NpcId.JASMIM]: Object.freeze([
     block(6, WORK, beach(8, 31, 12, LEFT), beach(39, 21, 14, RIGHT)),
@@ -81,6 +81,6 @@ export const VILLAGE_AGENDAS = Object.freeze({
     block(14, WORK, ...GARDENING),
     block(17.5, LEISURE, village(25, 29, 12, UP), village(35, 28, 12, LEFT)),
     block(19.5, LEISURE, atelier(21, 12, 16, UP), atelier(14, 15, 12, DOWN)),
-    home(21.5, atelier, 22, 12),
+    home(21.5, placesIn(RegionId.FLOWER_BEDROOM), 21, 13),
   ]),
 });

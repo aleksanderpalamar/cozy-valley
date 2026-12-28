@@ -78,6 +78,7 @@ export const OUTDOOR_REGIONS = Object.freeze({
     rows: RUINS_ROWS,
     legend: RUINS_LEGEND,
     welcome: 'Ruínas de Alto-Lume: colunas caídas, musgo e um silêncio de quem espera.',
+    buildings: { [Prop.TENT]: RegionId.RUINS_TENT },
     connections: {
       [ExitId.SOUTH]: longWay(
         RegionId.ROAD,
@@ -98,6 +99,7 @@ export const OUTDOOR_REGIONS = Object.freeze({
     ground: Ground.ROCK,
     isDark: true,
     welcome: 'Gruta dos Ecos: os cristais respiram uma luz azul, bem devagar.',
+    buildings: { [Prop.TENT]: RegionId.CAVE_TENT },
     connections: {
       [ExitId.SOUTH]: longWay(
         RegionId.RUINS,

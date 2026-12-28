@@ -12,7 +12,7 @@ export const LIGHTHOUSE_REGIONS = Object.freeze({
     'Farol da Maré Mansa',
     GROUND_FLOOR_ROWS,
     { [Prop.SPIRAL_STAIRS]: RegionId.LIGHTHOUSE_WORKS },
-    'O farol por dentro: cheiro de sal, uma rede pequena e uma chaleira ainda morna.',
+    'O farol por dentro: cheiro de sal, duas camas arrumadas e uma chaleira ainda morna.',
   ),
   [RegionId.LIGHTHOUSE_WORKS]: floor(
     'Casa das máquinas',

@@ -16,6 +16,7 @@ const MARK_BOB_MS = 300;
 const MESSAGE_DURATION_MS = 3000;
 
 export const createDoorsView = (scene, { regionId, buildingId, landscape, store, controls, gate, announcer }) => {
+  const isInside = REGIONS[regionId].interior !== null;
   let doors = [];
   let marks = new Map();
 
@@ -48,7 +49,7 @@ export const createDoorsView = (scene, { regionId, buildingId, landscape, store,
     const { clock } = store.state;
     const obstacle = describeObstacle(store.state, regionId, placeId);
     if (obstacle !== null) return { ...door, isClosed: true, label: obstacle };
-    if (isOpenAt(placeId, clock)) return { ...door, isClosed: false };
+    if (isInside || isOpenAt(placeId, clock)) return { ...door, isClosed: false };
     const label = `Fechado: ${REGIONS[placeId].name}, ${describeClosure(placeId, clock)}`;
     return { ...door, isClosed: true, label };
   };

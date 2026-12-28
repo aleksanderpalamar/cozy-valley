@@ -17,6 +17,12 @@ const newRegions = [RUINS, CAVE, BEACH];
 const mapOf = (regionId) => createRegionMap(regionId).map;
 const exitIdsOf = (map) => [...new Set(map.exits.map(({ exitId }) => exitId))].sort();
 
+const OWN_DOORS = Object.freeze({
+  [RegionId.RUINS]: [RegionId.RUINS_TENT],
+  [RegionId.CAVE]: [RegionId.CAVE_TENT],
+  [RegionId.BEACH]: [RegionId.LIGHTHOUSE],
+});
+
 test('ruínas, gruta e praia formam um circuito entre a estrada e a vila', () => {
   const steps = [
     [ROAD, ExitId.NORTH, RUINS, ExitId.SOUTH],
@@ -75,7 +81,7 @@ test('cada região nova tem mapa amplo, apresentação e identidade próprias', 
     assert.ok(new Set(props.map(({ type }) => type)).size >= 10);
     assert.ok(REGIONS[regionId].welcome.length > 0);
     const doors = findDoors(regionId, mapOf(regionId)).map(({ doorId }) => doorId);
-    assert.deepEqual(doors, regionId === BEACH ? [RegionId.LIGHTHOUSE] : []);
+    assert.deepEqual(doors, OWN_DOORS[regionId] ?? []);
     return [...new Set(terrain.flat())].sort().join();
   });
   assert.equal(new Set(grounds).size, newRegions.length);

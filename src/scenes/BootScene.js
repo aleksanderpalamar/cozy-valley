@@ -7,6 +7,7 @@ import {
   SEASON_ATTIRE,
   TextureKey,
 } from '../assets.js';
+import { paintSleepers } from '../sleep/sleeperTextures.js';
 import { paintFestive } from '../festival/art/festiveTextures.js';
 import { paintLighthouse } from '../lighthouse/art/lighthouseTextures.js';
 import { paintWeeds } from '../flora/weedTextures.js';
@@ -47,6 +48,7 @@ export class BootScene extends Phaser.Scene {
   create() {
     dressHeroine(this.textures, this.store);
     paintVillagers(this.textures, TextureKey.VILLAGERS);
+    paintSleepers(this.textures, TextureKey.SLEEPERS);
     paintGrandfather(this.textures, TextureKey.GRANDFATHER);
     paintWeeds(this.textures);
     paintStonework(this.textures);
