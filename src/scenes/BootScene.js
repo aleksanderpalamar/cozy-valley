@@ -16,6 +16,7 @@ import { paintGrandfather } from '../people/grandfatherTexture.js';
 import { paintStonework } from '../mining/art/stoneTextures.js';
 import { dressHeroine } from '../people/heroineTextures.js';
 import { paintVillagers } from '../people/villagerTextures.js';
+import { enableMultiply } from './canvasBlending.js';
 import { SceneKey } from './sceneKeys.js';
 
 export class BootScene extends Phaser.Scene {
@@ -47,6 +48,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
+    enableMultiply(this.game.renderer, Phaser.BlendModes.MULTIPLY);
     dressHeroine(this.textures, this.store);
     paintVillagers(this.textures, TextureKey.VILLAGERS);
     paintSleepers(this.textures, TextureKey.SLEEPERS);
