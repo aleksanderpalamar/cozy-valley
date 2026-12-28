@@ -7,6 +7,7 @@ import { isNightAt } from '../time/dayPeriod.js';
 import { biomeOf } from './ambientBeds.js';
 import { listCaveCalls } from './caveSounds.js';
 import { listFestivalCalls } from './festivalSounds.js';
+import { listLighthouseCalls } from './lighthouseSounds.js';
 import { HABITS, SPOT_SOURCES, Spot } from './natureHabits.js';
 import { NatureCall } from './soundCues.js';
 import { SourceKind, sourcesIn } from './soundSources.js';
@@ -99,5 +100,5 @@ export const listNatureCalls = (state, weather, shelter) => [
   ...listWeather(weather, shelter),
   ...listHens(state),
   ...listRooms(state),
-  ...listFestivalCalls(state).map(({ call, every }) => around(call, every)),
+  ...[...listFestivalCalls(state), ...listLighthouseCalls(state)].map(({ call, every }) => around(call, every)),
 ];

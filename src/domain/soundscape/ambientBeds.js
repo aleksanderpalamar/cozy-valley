@@ -3,6 +3,7 @@ import { REGIONS } from '../regions.js';
 import { Season, seasonOf } from '../time/calendar.js';
 import { feetOf } from './footing.js';
 import { NOWHERE, hearNearest } from './hearing.js';
+import { airInside } from './lighthouseSounds.js';
 import { SourceKind, sourcesIn } from './soundSources.js';
 import { Shelter } from './surroundings.js';
 
@@ -74,9 +75,14 @@ const hearAir = (state, { gale, rain, snow }) => {
   const season = SEASONS[seasonOf(state)];
   const hush = 1 - SNOW_HUSH * snow;
   return {
-    [Bed.WIND]: everywhere(wind * season.wind + (wind > 0 ? gale : 0) * 0.5),
+    [Bed.WIND]: everywhere(Math.max(wind * season.wind, airInside(state.location.regionId).wind) + (wind > 0 ? gale : 0) * 0.5),
     [Bed.LEAVES]: everywhere((leaves * season.leaves + leaves * gale) * hush * (1 - RAIN_COVER * rain)),
   };
+};
+
+const hearSurf = ({ location }) => {
+  const { sea } = airInside(location.regionId);
+  return sea > 0 ? { [Bed.SEA]: everywhere(sea) } : {};
 };
 
 const hearWaters = ({ location }) => {
@@ -94,5 +100,6 @@ export const listAmbientBeds = (state, weather, shelter) => ({
   ...hearRain(weather, shelter),
   ...hearAir(state, weather),
   ...hearWaters(state),
+  ...hearSurf(state),
   [Bed.GROTTO]: everywhere(shelter === Shelter.UNDERGROUND ? 1 : 0),
 });

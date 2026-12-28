@@ -4,6 +4,7 @@ import { learnFacts } from './exploration.js';
 import { FailureReason, failure } from './failureReason.js';
 import { countItem, removeItem } from './inventory.js';
 import { ItemId } from './items.js';
+import { REPAIR_STEPS } from './lighthouse/repairSteps.js';
 import { ClueId } from './legends/legendIds.js';
 import { SpeciesId } from './livestock.js';
 import { pickUp } from './load.js';
@@ -31,7 +32,7 @@ const quest = ({ title, giver, delivery = null, goal = null, coins = 0, requires
     }),
   });
 
-const goal = (text, when) => Object.freeze({ text, when: Object.freeze(when) });
+const goal = (text, when, steps = []) => Object.freeze({ text, when: Object.freeze(when), steps });
 
 export const QUESTS = Object.freeze({
   [QuestId.SOUP]: quest({
@@ -124,6 +125,13 @@ export const QUESTS = Object.freeze({
     giver: NpcId.TICO,
     requires: { clues: [ClueId.FIRST_PAGE] },
     goal: goal('Ache três folhas do caderno de causos', { pages: 3 }),
+  }),
+  [QuestId.LIGHTHOUSE]: quest({
+    title: 'Uma luz para a Maré Mansa',
+    giver: NpcId.PINGO,
+    requires: { facts: [FactId.SEA_LANTERN] },
+    goal: goal('Acenda a luz, no alto do farol', { facts: [FactId.GENTLE_LIGHT] }, REPAIR_STEPS),
+    coins: 180,
   }),
 });
 

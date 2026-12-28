@@ -17,7 +17,7 @@ const OUTDOOR = Object.freeze({
   [Prop.LAMP]: Object.freeze([lamp(8, 34, 62)]),
   [Prop.IRON_LAMP]: Object.freeze([lamp(8, 28, 56)]),
   [Prop.GARDEN_LANTERN]: Object.freeze([lamp(8, 10, 40)]),
-  [Prop.LIGHTHOUSE]: Object.freeze([lamp(32, 98, 78)]),
+  [Prop.LIGHTHOUSE]: Object.freeze([pane(32, 50, 20)]),
   [Prop.HOUSE]: COTTAGE,
   [Prop.SHOP]: COTTAGE,
   [Prop.ROSE_COTTAGE]: COTTAGE,

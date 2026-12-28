@@ -59,6 +59,7 @@ const PLAIN_FIELDS = Object.freeze([
   'journal',
   'dining',
   'festivals',
+  'lighthouse',
   'wilds',
   'homestead',
 ]);

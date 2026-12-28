@@ -5,8 +5,8 @@ import { Terrain } from './terrain.js';
 export const VOID_SYMBOL = '#';
 
 const open = (prop = null) => Object.freeze({ terrain: Terrain.FLOOR, prop, solid: false });
-const furniture = (prop = null) => Object.freeze({ terrain: Terrain.FLOOR, prop, solid: true });
-const wall = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: true });
+export const furniture = (prop = null) => Object.freeze({ terrain: Terrain.FLOOR, prop, solid: true });
+export const wall = (terrain, prop = null) => Object.freeze({ terrain, prop, solid: true });
 
 export const INTERIOR_LEGEND = new Map([
   [VOID_SYMBOL, wall(Terrain.VOID)],

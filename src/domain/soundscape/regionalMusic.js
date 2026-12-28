@@ -1,6 +1,7 @@
 import { inDeepLevels } from '../cave/caveLevels.js';
 import { RegionId } from '../regionIds.js';
 import { biomeOf } from './ambientBeds.js';
+import { LIGHTHOUSE_FLOORS } from './lighthouseSounds.js';
 import { chooseSeasonalTrack } from './seasonalTrack.js';
 
 export const PlaceTrack = Object.freeze({
@@ -20,9 +21,10 @@ const REGION_MUSIC = Object.freeze({
   [RegionId.RUINS]: silentMusic,
   [RegionId.CAVE]: silentMusic,
   ...inDeepLevels(silentMusic),
+  ...Object.fromEntries(LIGHTHOUSE_FLOORS.map((regionId) => [regionId, silentMusic])),
 });
 
-export const musicOf = (regionId) => REGION_MUSIC[biomeOf(regionId)];
+export const musicOf = (regionId) => REGION_MUSIC[regionId] ?? REGION_MUSIC[biomeOf(regionId)];
 
 export const chooseTrack = (state) => {
   const choose = musicOf(state.location?.regionId ?? RegionId.FARM) ?? silentMusic;

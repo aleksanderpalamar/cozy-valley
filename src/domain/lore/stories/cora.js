@@ -48,6 +48,16 @@ export const CORA_STORY = Object.freeze([
       'Com setenta anos, não preciso provar nada para o mar. Mas também não quero ficar na areia só porque me chamam de velha. Vou ou fico? Pode falar, eu não obedeço a ninguém mesmo.',
     ],
   }),
+  chapter({
+    id: ChapterId.CORA_OTHER_LIGHT,
+    title: 'Outra luz',
+    summary: 'O farol acendeu sem ser obrigação, e Cora viu a luz de baixo pela primeira vez.',
+    when: { facts: [FactId.GENTLE_LIGHT] },
+    pages: [
+      'Vi da areia. Uma volta de luz, depois outra. O Pingo gritava, e eu não achei nada para dizer. Fiquei com raiva um minuto, sabia? Trinta anos subindo, e a luz não tinha sentido a minha falta.',
+      'Depois passou. Trinta anos eu acendi porque precisavam. Desta vez alguém acendeu porque quis, e eu olhei daqui de baixo, com chá. É outra luz, {nome}. Essa eu acho que subo para ver, qualquer noite.',
+    ],
+  }),
   aside({
     id: ChapterId.CORA_INVITE,
     title: 'Entregar o convite da Amora',

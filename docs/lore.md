@@ -62,6 +62,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 | Gruta dos Ecos | A nascente limpa pedra a pedra e a parede dos nomes |
 | Níveis de baixo da gruta | As galerias de quem parou de cavar para a água voltar a quem morava em cima |
 | Praia da Maré Mansa | O farol, o barco dos três bancos e as cartas da outra margem |
+| Farol da Maré Mansa | O diário do faroleiro, a lente rachada e o cristal azul que ninguém sabe quem deixou ([farol.md](farol.md)) |
 
 ## Descobertas
 
@@ -74,6 +75,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 - **A carta do avô**: Seu avô achou o badalo e o deixou na gruta, para você. “Não foi medo. Foi cuidado.”
 - **A luz da mata**: O que pisca na mata é um marco de pedra morno, no começo da trilha das ruínas.
 - **O farol que acende só**: Em algumas noites, o farol da praia se acende sem óleo e sem ninguém.
+- **A luz da Maré Mansa**: O farol voltou a acender: escada, engrenagens, lente e óleo. O cristal azul ficou, ao lado da lamparina.
 - **A nascente do orvalho**: A água que nasce na gruta corre por baixo da terra até a sua fazenda.
 - **A parede dos nomes**: Na gruta há uma lista de nomes. Ao lado de cada um, uma lanterna riscada com calma.
 - **A carta da garrafa**: Uma carta sem assinatura diz que, do outro lado do mar, ainda esperam ouvir o sino.
@@ -188,7 +190,7 @@ Histórias:
 - **Cinco minutos**: Os “cinco minutos” da Celina são o jeito dela de não ler sozinha.
 - **Entregar o prato do Nilo** (recado): O prato do Nilo e uma lista da Celina contaram juntos o que nenhum dos dois sabia.
 
-- **Acredita ou ouviu contar:** Os lumeiros; A Noite sem Lume; A pedra da fonte; A parede dos nomes; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho.
+- **Acredita ou ouviu contar:** Os lumeiros; A Noite sem Lume; A pedra da fonte; A luz da Maré Mansa; A parede dos nomes; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho.
 - **Duvida:** O farol que acende só; Os nichos do “um dia”; Os três combinados.
 - **Não sabe:** O sino mudo; A estátua da lanterna; As caminhadas do avô; A carta do avô; A luz da mata; A nascente do orvalho; A carta da garrafa; A voz do sino; O livro das horas; O Ano Seco; A viagem de três; O terceiro prato; A última caminhada; A outra margem; O quarto combinado.
 
@@ -247,9 +249,10 @@ Histórias:
 - **Três bancos**: Seu avô, Amora e Cora prometeram atravessar o mar juntos, e a lua certa nunca chegou.
 - **A última caminhada**: Na última madrugada, seu avô sentou na areia e disse que estava cheio, não cansado.
 - **Um remo pequeno**: Com a resposta do mar, o barco voltou a olhar torto para a Cora.
+- **Outra luz**: O farol acendeu sem ser obrigação, e Cora viu a luz de baixo pela primeira vez.
 - **Entregar o convite da Amora** (recado): Cora devolvia a vasilha da sopa com uma concha dentro. A concha era um convite.
 
-- **Viu ou viveu:** O farol que acende só; As caminhadas do avô; O Ano Seco; A viagem de três; A última caminhada.
+- **Viu ou viveu:** O farol que acende só; A luz da Maré Mansa; As caminhadas do avô; O Ano Seco; A viagem de três; A última caminhada.
 - **Acredita ou ouviu contar:** A Noite sem Lume; A carta da garrafa; O terceiro prato; A outra margem; Os três combinados; O quarto combinado.
 - **Não sabe:** Os lumeiros; O sino mudo; A pedra da fonte; A estátua da lanterna; A carta do avô; A luz da mata; A nascente do orvalho; A parede dos nomes; A voz do sino; O livro das horas; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho.
 
@@ -269,7 +272,7 @@ Histórias:
 - **O caranguejo que dançou**: Pingo perdeu a dança de um caranguejo porque estava contando conchas.
 - **Um mar pequeno**: Breu ouviu um mar inteiro numa concha, e Pingo aprendeu a escutar parado.
 
-- **Viu ou viveu:** O farol que acende só; A carta da garrafa; A voz do sino.
+- **Viu ou viveu:** O farol que acende só; A luz da Maré Mansa; A carta da garrafa; A voz do sino.
 - **Acredita ou ouviu contar:** A luz da mata; A viagem de três; A outra margem; Os três combinados.
 - **Não sabe:** Os lumeiros; A Noite sem Lume; O sino mudo; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A carta do avô; A nascente do orvalho; A parede dos nomes; O livro das horas; O Ano Seco; O terceiro prato; A última caminhada; Os nichos do “um dia”; O jantar das lanternas; Vésper, a sineira; A primeira casa do orvalho; O quarto combinado.
 
@@ -290,7 +293,7 @@ Histórias:
 - **O último nome da parede**: O nome sem lanterna é Vésper, a sineira. Seu avô deixava uma flor embaixo dele.
 - **Entregar a caixinha do Bento** (recado): Breu só pensava nos três dias em que o cristal apagou, nunca nas três noites em que brilhou.
 
-- **Viu ou viveu:** A nascente do orvalho; A parede dos nomes; A carta do avô; A voz do sino; O Ano Seco; Vésper, a sineira; A última caminhada.
+- **Viu ou viveu:** A nascente do orvalho; A luz da Maré Mansa; A parede dos nomes; A carta do avô; A voz do sino; O Ano Seco; Vésper, a sineira; A última caminhada.
 - **Acredita ou ouviu contar:** A Noite sem Lume; O sino mudo; Os nichos do “um dia”; Os três combinados; O quarto combinado.
 - **Não sabe:** Os lumeiros; A pedra da fonte; A estátua da lanterna; As caminhadas do avô; A luz da mata; O farol que acende só; A carta da garrafa; O livro das horas; A viagem de três; O terceiro prato; O jantar das lanternas; A primeira casa do orvalho; A outra margem.
 
@@ -340,6 +343,7 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Resposta para o mar** (Pingo): escreva a resposta na garrafa da praia. Sem pagamento.
 - **O caderno número quinze** (Tico): encontre três folhas do caderno de causos do avô. Começa depois da folha presa na cerca da fazenda. Sem pagamento.
 - **A lanterna que falta** (Breu): visite a parede dos nomes, na gruta. Sem pagamento.
+- **Uma luz para a Maré Mansa** (Pingo): conserte a escada, as engrenagens, a lente e a lamparina do farol e acenda a luz. Dá para acender antes de o Pingo pedir.
 
 ## Momentos
 
@@ -363,6 +367,7 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Festa da Colheita**: Os pratos deram a volta na mesa e voltaram misturados. Você comeu um pouco da horta de cada pessoa.
 - **Festa das Luzes e do Aconchego**: Uma lanterna acendeu a outra e continuou do mesmo tamanho. Você guardou isso para um dia comprido.
 - **O sino, por nós dois**: A corda era áspera, e o bronze, morno. Quando o eco voltou, parecia que vinha com mais alguém.
+- **A primeira volta da luz**: Ninguém estava esperando por ela no escuro. Ela veio assim mesmo, porque alguém quis.
 
 ## O sino de Alto-Lume
 

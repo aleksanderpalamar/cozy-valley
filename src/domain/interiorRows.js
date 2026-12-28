@@ -3,7 +3,7 @@ import { VOID_SYMBOL } from './interiorLegend.js';
 const COLUMNS = 36;
 const ROWS = 28;
 
-const surround = (room) => {
+export const surround = (room) => {
   const left = Math.floor((COLUMNS - room[0].length) / 2);
   const top = Math.floor((ROWS - room.length) / 2);
   const empty = VOID_SYMBOL.repeat(COLUMNS);

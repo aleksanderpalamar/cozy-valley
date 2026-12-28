@@ -304,7 +304,7 @@ São onze espécies: lagos, riacho, mar e a nascente da gruta têm peixes própr
 3. **Vila de Flora-Lume**: praça, casas e moradores.
 4. **Ruínas de Alto-Lume**: ao norte da estrada, com a praça antiga, o mural e o sino. Quem encontrar o badalo pode prendê-lo e tocar o sino a qualquer hora.
 5. **Gruta dos Ecos**: ao norte das ruínas, escura, com cristais, cogumelos-lume e a nascente. Quatro níveis descem a partir dela: **Galerias Rochosas**, **Salão dos Cristais**, **Cavernas Profundas** e **Galerias Antigas**.
-6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda.
+6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda. O farol tem três andares e pode ser consertado e aceso: [docs/farol.md](docs/farol.md).
 7. **Alto da Saudade**: ao norte da vila, o antigo cemitério, com as pedras das primeiras famílias, o mural, um ipê e bancos para ficar um pouco. Histórias e mapa: [docs/cemiterio.md](docs/cemiterio.md).
 
 A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta, use **E** para entrar ou sair.
@@ -537,6 +537,7 @@ Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um 
 - `src/domain/festival` e `src/domain/lore/festivals`: catálogo das festas, calendário, disposição, convidados, registro por edição e falas.
 - `src/domain/minigames` e `src/minigames`: regras puras dos minijogos e suas telas.
 - `src/festival`: atividades, dança, avisos e desenho dos objetos das festas.
+- `src/domain/lighthouse` e `src/lighthouse`: consertos, andares, facho e desenho do farol.
 - `src/legends`: tela, desenho e movimento dos sinais e páginas de lendas do caderno.
 - `src/library`: textos e ilustrações do acervo, caderno e sessão de leitura.
 - `src/hud`: relógio, inventário, carteira, missões e painel de conversa.

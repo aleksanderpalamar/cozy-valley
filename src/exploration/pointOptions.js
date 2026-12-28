@@ -7,6 +7,9 @@ export const PointAction = Object.freeze({
   RING: 'ring',
   LISTEN: 'listen',
   LEAF: 'leaf',
+  MEND: 'mend',
+  KINDLE: 'kindle',
+  WATCH: 'watch',
   CLOSE: 'close',
 });
 

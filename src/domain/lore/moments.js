@@ -59,6 +59,10 @@ export const MOMENTS = Object.freeze({
     'O sino, por nós dois',
     'A corda era áspera, e o bronze, morno. Quando o eco voltou, parecia que vinha com mais alguém.',
   ),
+  [MomentId.FIRST_LIGHT]: moment(
+    'A primeira volta da luz',
+    'Ninguém estava esperando por ela no escuro. Ela veio assim mesmo, porque alguém quis.',
+  ),
   [MomentId.HILL_DAWN]: moment(
     'Orvalho no Alto da Saudade',
     'Cada nome tinha uma gota na última letra. Quando o sol chegou, elas foram embora sem fazer barulho.',

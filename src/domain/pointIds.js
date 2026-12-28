@@ -61,4 +61,11 @@ export const PointId = Object.freeze({
   GRAVE_LEOPOLDINA: 'grave-leopoldina',
   GRAVE_OTILIA: 'grave-otilia',
   GRAVE_TRAVELER: 'grave-traveler',
+  LIGHTHOUSE_STEPS: 'lighthouse-steps',
+  LIGHTHOUSE_LOGBOOK: 'lighthouse-logbook',
+  LIGHTHOUSE_PORTRAIT: 'lighthouse-portrait',
+  LIGHTHOUSE_GEARS: 'lighthouse-gears',
+  LIGHTHOUSE_LENS: 'lighthouse-lens',
+  LIGHTHOUSE_OIL: 'lighthouse-oil',
+  LIGHTHOUSE_WINDOW: 'lighthouse-window',
 });

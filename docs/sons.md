@@ -21,6 +21,10 @@ Cada nível tem os seus chamados em `src/domain/soundscape/caveSounds.js`: gotas
 
 Vento leve nas árvores, folhas, pássaros de dia, coruja e grilos à noite. De vez em quando, um galho range ou a sineta do portão balança (`GATE_CHIME`). Não há sustos nem som de caverna, e nenhuma pista depende de som.
 
+## Farol da Maré Mansa
+
+O mar de longe, o vento no vidro da sala da lanterna e a madeira que range, em `src/domain/soundscape/lighthouseSounds.js`. Com a luz acesa, somam-se as engrenagens. A trilha das estações não entra ali.
+
 ## Festas
 
 Enquanto uma festa está aberta, somam-se bandeirinhas ao vento, palmas abafadas e cadeiras se ajeitando (`src/domain/soundscape/festivalSounds.js`), com pausas longas. Não há vozes. Tudo para quando a festa termina.
