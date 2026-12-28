@@ -1,5 +1,8 @@
 import { FailureReason } from './domain/failureReason.js';
 
+export const describeShortage = (coins) =>
+  coins === 1 ? 'Falta 1 moeda.' : `Faltam ${coins} moedas.`;
+
 export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.INVENTORY_FULL]: 'A mochila está cheia.',
   [FailureReason.NOT_ENOUGH_ITEMS]: 'Você não tem mais desse item.',
@@ -11,7 +14,7 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.STILL_GROWING]: 'Já tem uma planta crescendo aqui.',
   [FailureReason.NOT_USABLE]: 'Este item não serve para isso.',
   [FailureReason.NOTHING_SELECTED]: 'Escolha um item da mochila.',
-  [FailureReason.NOT_ENOUGH_COINS]: 'Faltam moedas para isso.',
+  [FailureReason.NOT_ENOUGH_COINS]: 'Você não possui dinheiro suficiente.',
   [FailureReason.NOT_FOR_SALE]: 'Este item não está à venda.',
   [FailureReason.OUT_OF_SEASON]: 'Esta semente volta à barraca na estação dela.',
   [FailureReason.NOT_BOUGHT_HERE]: 'Ninguém compra este item aqui.',

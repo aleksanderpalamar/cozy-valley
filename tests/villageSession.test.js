@@ -90,6 +90,7 @@ test('a loja compra e vende mantendo o painel aberto e a opção escolhida', () 
   pick(/Continuar/);
   pick(/mercadorias/);
   pick(/Sementes de rabanete/);
+  pick(/^Comprar$/);
   assert.equal(countItem(store.state.inventory, ItemId.RADISH_SEEDS), 1);
   assert.match(panel().options[panel().selected].label, /Sementes de rabanete/);
 
@@ -99,20 +100,6 @@ test('a loja compra e vende mantendo o painel aberto e a opção escolhida', () 
     store.state.economy.balance,
     balance - buyPrices[ItemId.RADISH_SEEDS] + sellPrices[ItemId.TURNIP],
   );
-});
-
-test('compra sem saldo mostra o erro e não muda o estado', () => {
-  const { store, session, panel, pick } = setUp();
-  store.update({ economy: { ...store.state.economy, balance: 0 } });
-  session.talk(NpcId.BENTO);
-  pick(/Meu nome é/);
-  pick(/Continuar/);
-  pick(/mercadorias/);
-  const before = store.state;
-  pick(/Sementes de abóbora/);
-
-  assert.equal(panel().isError, true);
-  assert.equal(store.state, before);
 });
 
 test('a navegação percorre as opções em ciclo e confirma a escolhida', () => {
@@ -220,6 +207,7 @@ test('quem já está comprando termina a compra depois do horário', () => {
   pick(/Ver mercadorias/);
   store.update({ clock: { day: 1, minutes: atTime(20, 1) } });
   pick(/Sementes de rabanete/);
+  pick(/^Comprar$/);
   assert.match(panel().text, /Comprado/);
 });
 

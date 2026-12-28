@@ -1,5 +1,4 @@
 import { villagerVoice } from '../domain/acquaintance.js';
-import { buyItem, sellItem } from '../domain/commerce.js';
 import { apologize, respondToScene, shareScene } from '../domain/bonding.js';
 import { ConversationAction, createOption, resolveConversation } from '../domain/conversation.js';
 import { QUEST_LINES } from '../domain/dialogueLines.js';
@@ -11,14 +10,10 @@ import { RegionId } from '../domain/regionIds.js';
 import { askAboutDay, askAboutLegend, askAboutNeighbor, askAboutSubject, resolveSmallTalk } from '../domain/smallTalk.js';
 import { answerChoice, tellChapter } from '../domain/storytelling.js';
 import { FAILURE_MESSAGES } from '../failureMessages.js';
-import { adoptAnimal } from '../domain/husbandry.js';
 import { DiningPage } from '../dining/diningActions.js';
 import { createPanelSession } from '../hud/panelSession.js';
-import { ITEM_CATALOG } from '../itemCatalog.js';
 import { createInquiryConversation } from './inquiryConversation.js';
-import { createShopOptions } from './shopPanel.js';
-
-const SHOP_GREETING = 'Fique à vontade! Tudo fresquinho, menos eu.';
+import { createShopConversation } from './shopConversation.js';
 
 export const createVillageSession = ({ store, presenter, resolveScene = () => ({}) }) => {
   const dialog = createPanelSession({
@@ -48,22 +43,14 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
       details,
     );
 
-  const findSelected = (options, action) => {
-    const isSame = (option) =>
-      option.action.type === action?.type &&
-      option.action.itemId === action.itemId &&
-      option.action.speciesId === action.speciesId;
-    return Math.max(0, options.findIndex(isSame));
-  };
-
-  const showShop = (text, { action = null, isError = false } = {}) => {
-    const options = createShopOptions(store.state, action?.itemId);
-    showNode({ text, options }, speaker(), { selected: findSelected(options, action), isError });
-  };
+  const shop = createShopConversation({
+    store,
+    showNode: (node, details) => showNode(node, speaker(), details),
+  });
 
   const openShop = () => {
     const { clock } = store.state;
-    if (isOpenAt(RegionId.EMPORIUM, clock)) return showShop(SHOP_GREETING);
+    if (isOpenAt(RegionId.EMPORIUM, clock)) return shop.open();
     return showReply(`Agora o caixa está dormindo. A loja ${describeClosure(RegionId.EMPORIUM, clock)}!`);
   };
 
@@ -109,36 +96,6 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
     showReply(reply);
     presenter.showQuestChange(questId, status);
   };
-
-  const settle = (result, action, describe) => {
-    if (!result.ok) {
-      showShop(FAILURE_MESSAGES[result.reason], { action, isError: true });
-      return;
-    }
-    store.update(result.state);
-    showShop(describe(result), { action });
-  };
-
-  const buy = (action) =>
-    settle(
-      buyItem(store.state, action.itemId),
-      action,
-      ({ price }) => `Comprado: ${ITEM_CATALOG[action.itemId].name} (−${price} moedas).`,
-    );
-
-  const sell = (action) =>
-    settle(
-      sellItem(store.state, action.itemId),
-      action,
-      ({ price }) => `Vendido: ${ITEM_CATALOG[action.itemId].name} (+${price} moedas).`,
-    );
-
-  const adopt = (action) =>
-    settle(
-      adoptAnimal(store.state, action.speciesId),
-      action,
-      ({ animal, price }) => `${animal.name} já está a caminho do galinheiro! (−${price} moedas)`,
-    );
 
   const openDining = (page) => {
     dialog.close();
@@ -197,11 +154,11 @@ export const createVillageSession = ({ store, presenter, resolveScene = () => ({
       case ConversationAction.ORDER_MEAL:
         return openDining(DiningPage.ORDER);
       case ConversationAction.BUY:
-        return buy(action);
       case ConversationAction.SELL:
-        return sell(action);
       case ConversationAction.ADOPT:
-        return adopt(action);
+      case ConversationAction.CONFIRM_PURCHASE:
+      case ConversationAction.CANCEL_PURCHASE:
+        return shop.perform(action);
       default:
         return dialog.close();
     }

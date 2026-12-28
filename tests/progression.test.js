@@ -63,6 +63,11 @@ test('comprar para revender ou fabricar para revender nunca gera moedas do nada'
   });
 });
 
+const buy = (shop, pattern) => {
+  shop.pick(pattern);
+  shop.pick(/^Comprar$/);
+};
+
 test('o Bento só entrega a galinha quando há vaga no galinheiro', () => {
   const store = createStockedStore([], { clock: { day: 1, minutes: atTime(10) } });
   const shop = openShop(store);
@@ -71,7 +76,7 @@ test('o Bento só entrega a galinha quando há vaga no galinheiro', () => {
   assert.equal(store.state.economy.balance, 200);
 
   store.update(withBuildings([coop]));
-  shop.pick(/^Galinha/);
+  buy(shop, /^Galinha/);
   assert.equal(store.state.homestead.animals.length, 1);
   assert.equal(store.state.homestead.animals[0].homeId, 'b2');
   assert.equal(store.state.economy.balance, 110);
@@ -81,11 +86,11 @@ test('o Bento só entrega a galinha quando há vaga no galinheiro', () => {
 test('dá para comprar uma ferramenta reserva, e o cantil só uma vez', () => {
   const store = createStockedStore([], { clock: { day: 1, minutes: atTime(10) } });
   const shop = openShop(store);
-  shop.pick(/^Enxada/);
-  shop.pick(/^Enxada/);
+  buy(shop, /^Enxada/);
+  buy(shop, /^Enxada/);
   assert.equal(countItem(store.state.inventory, ItemId.HOE), 3);
   assert.equal(store.state.economy.balance, 100);
-  shop.pick(/^Cantil/);
+  buy(shop, /^Cantil/);
   shop.pick(/^Cantil/);
   assert.equal(countItem(store.state.inventory, ItemId.CANTEEN), 1);
   assert.equal(store.state.economy.balance, 55);

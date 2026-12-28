@@ -10,6 +10,8 @@ export const ConversationAction = Object.freeze({
   BUY: 'buy',
   SELL: 'sell',
   ADOPT: 'adopt',
+  CONFIRM_PURCHASE: 'confirm-purchase',
+  CANCEL_PURCHASE: 'cancel-purchase',
   ASK: 'ask',
   ASK_DAY: 'ask-day',
   ASK_SUBJECT: 'ask-subject',

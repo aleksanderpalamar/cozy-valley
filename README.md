@@ -330,6 +330,8 @@ Níveis, prazos e receitas: [docs/gruta.md](docs/gruta.md).
 
 Cada morador tem o próprio dia: trabalha, come, passeia, visita os amigos e volta para casa à noite, andando entre as regiões. O Bento alterna a barraca e o empório, a Dona Amora cuida da cantina e o Tico entrega cartas de porta em porta. Todos param quando você chega perto.
 
+Na loja, escolher um produto ou um animal mostra o preço e pergunta: **Comprar** ou **Cancelar**. Sem moedas suficientes, a loja avisa quanto falta e nada é cobrado.
+
 - **Bento**, comerciante: vende sementes e compra a colheita.
 - **Dona Amora**, cozinheira: pede rabanetes para a sopa.
 - **Tico**, carteiro e explorador: precisa de uma abóbora, depois da sopa pronta.
