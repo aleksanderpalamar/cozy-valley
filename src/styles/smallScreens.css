@@ -56,6 +56,10 @@
 }
 
 @media (max-width: 359px) {
+  [data-controls='touch'] #bag {
+    --bag-header-height: 112px;
+  }
+
   [data-controls='touch'] .bag-header {
     display: grid;
     grid-template-columns: 1fr 1fr 44px;

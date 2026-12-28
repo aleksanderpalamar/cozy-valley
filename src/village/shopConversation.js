@@ -60,7 +60,7 @@ export const createShopConversation = ({ store, showNode }) => {
     if (!result.ok) return settle(result, offer);
     const { price } = result;
     return showNode({
-      text: `${nameOf(offer)} custa ${price} moedas, e você tem ${store.state.economy.balance}.\nConfirma a compra?`,
+      text: `${nameOf(offer)}: ${price} moedas. Você tem ${store.state.economy.balance}.\nConfirma a compra?`,
       options: [
         { ...createOption('Comprar', ConversationAction.CONFIRM_PURCHASE, { offer }), price },
         createOption('Cancelar', ConversationAction.CANCEL_PURCHASE, { offer }),

@@ -1,0 +1,62 @@
+#panel {
+  scroll-padding-block: 124px 14px;
+}
+
+:is(.panel-portrait, .panel-speech) {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+}
+
+.panel-speech {
+  background: #f8e8c4;
+  box-shadow:
+    0 -14px 0 #f8e8c4,
+    0 8px 0 #f8e8c4;
+}
+
+.panel-portrait ~ .panel-speech {
+  box-shadow:
+    0 -14px 0 #f8e8c4,
+    0 8px 0 #f8e8c4,
+    -104px 0 0 #f8e8c4,
+    -104px -14px 0 #f8e8c4,
+    -104px 8px 0 #f8e8c4;
+}
+
+.panel-portrait {
+  z-index: 2;
+}
+
+#bag[data-page='cook'] {
+  scroll-padding-block: 90px 12px;
+}
+
+#bag[data-page='cook'] .panel-text {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: #f8e8c4;
+  box-shadow:
+    0 -12px 0 #f8e8c4,
+    0 6px 0 #f8e8c4;
+}
+
+[data-controls='touch'] #bag {
+  --bag-header-height: 64px;
+}
+
+[data-controls='touch'] #bag[data-page='cook'] {
+  scroll-padding-top: calc(var(--bag-header-height) + 86px);
+}
+
+[data-controls='touch'] #bag[data-page='cook'] .panel-text {
+  top: calc(var(--bag-header-height) - 10px);
+  box-shadow:
+    0 -20px 0 #f8e8c4,
+    0 6px 0 #f8e8c4;
+}
+
+[data-controls='touch'] #bag[data-page='cook'] .bag-header {
+  z-index: 2;
+}
