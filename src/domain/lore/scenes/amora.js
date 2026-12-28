@@ -34,7 +34,7 @@ export const AMORA_SCENES = Object.freeze([
       ),
       [RESPECT]: reply(
         'Então fica no avental. Ninguém precisa saber.',
-        'Fica. Você guarda bem um segredo, dá para ver nos olhos. Se um dia eu quiser mostrar, mostro. Se não, também está mostrada: está na sopa.',
+        'Fica. Você guarda bem um segredo, dá para ver nos olhos. Se um dia eu quiser mostrar, mostro. Se não quiser, tudo bem: quem prova a sopa já conhece um pouco da minha avó.',
       ),
       [HASTE]: reply(
         'É só copiar e pendurar a cópia.',

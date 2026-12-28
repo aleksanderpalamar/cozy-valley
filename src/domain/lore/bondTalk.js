@@ -25,13 +25,13 @@ export const BOND_TALK = Object.freeze({
   }),
   [NpcId.JASMIM]: talk({
     hurt: 'Oi… As flores estão ali. Eu estou meio de lado hoje.',
-    friend: 'Mudei a vitrine, {nome}! Pode dizer a verdade, que é por isso que eu gosto de mostrar a você.',
+    friend: 'Mudei a vitrine, {nome}! Pode dizer o que achou de verdade. É por isso que eu gosto de mostrar para você.',
     dear: 'Misturei uma cor nova e não achava o nome. Aí você entrou na sala. Ela se chama “chegou”.',
   }),
   [NpcId.NILO]: talk({
     hurt: 'Hm? Ah. É você. Cuidado com o degrau. …É só isso mesmo.',
     friend: '{nome} subiu o morro! Sente na sua pedra. Já tirei o pó, o musgo e metade da minha conversa.',
-    dear: 'Já construí para muita gente. Com você é a primeira vez que eu só fico sentado, e parece que alguma coisa está sendo levantada.',
+    dear: 'Já construí para muita gente. Com você é a primeira vez que eu só fico sentado, e mesmo assim parece que estou construindo alguma coisa.',
   }),
   [NpcId.CORA]: talk({
     hurt: 'A maré está virada hoje. Eu também.',
@@ -45,7 +45,7 @@ export const BOND_TALK = Object.freeze({
   }),
   [NpcId.BREU]: talk({
     hurt: '…Boa tarde. Cuidado com o chão. Só isso.',
-    friend: 'Oi, {nome}. Ouvi os seus passos lá da entrada. As lâmpadas também. Olhe como estão retas.',
+    friend: 'Oi, {nome}. Ouvi os seus passos lá da entrada. As lâmpadas também. Olhe como estão brilhando.',
     dear: 'Quando você vem, eu deixo o capacete no gancho. Não por causa da luz. É que com você eu não preciso me esconder.',
   }),
 });

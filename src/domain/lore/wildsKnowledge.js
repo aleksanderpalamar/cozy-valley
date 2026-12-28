@@ -49,7 +49,7 @@ export const WILDS_KNOWLEDGE = Object.freeze({
       'O farol? O óleo acabou faz anos, e eu nunca mais subi para acender. Mesmo assim, tem noite que ele acende. Eu dou boa-noite e vou dormir. Boa educação não faz mal.',
       {
         when: afterLight,
-        text: 'Você viu o cristal azul lá em cima? Não fui eu que pus, nem meu pai. Deixei onde estava. Quem segurou a luz todos esses anos merece um lugar perto da lamparina.',
+        text: 'Você viu o cristal azul lá em cima? Não fui eu que coloquei, nem meu pai. Deixei onde estava. Quem segurou a luz todos esses anos merece um lugar perto da lamparina.',
       },
     ),
     [FactId.LAMPLESS_NIGHT]: knows(
@@ -114,7 +114,7 @@ export const WILDS_KNOWLEDGE = Object.freeze({
     ),
     [FactId.SILENT_BELL]: knows(
       BELIEVES,
-      'Um dia o eco trouxe um som de bronze, do lado oeste da gruta. Seu avô estava lá, com um baú. Ele pôs o dedo na boca. Eu guardei segredo. Até agora.',
+      'Um dia o eco trouxe um som de bronze, do lado oeste da gruta. Seu avô estava lá, com um baú. Ele fez sinal de silêncio. Eu guardei segredo. Até agora.',
     ),
     [FactId.GRANDFATHER_LETTER]: knows(
       WITNESS,

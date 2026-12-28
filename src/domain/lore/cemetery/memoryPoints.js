@@ -61,7 +61,7 @@ export const MEMORY_POINTS = Object.freeze({
   [PointId.MEMORY_WALL_BENCH]: restingPlace('Banco do mural', place(Prop.STONE_BENCH, 16, 12), [
     seen('Daqui se veem os nomes todos e, mais embaixo, os telhados. A vila parece caber na palma da mão. Os nomes, não.'),
     seen('As folhas caem em cima das pedras antigas e das novas, sem escolher.', { seasons: [AUTUMN] }),
-    seen('Entre duas pedras nasceu uma flor que ninguém plantou. Alguém pôs três gravetos em volta, para ninguém pisar.', { seasons: [SPRING] }),
+    seen('Entre duas pedras nasceu uma flor que ninguém plantou. Alguém colocou três gravetos em volta, para ninguém pisar.', { seasons: [SPRING] }),
     seen('A luz baixa entra de lado e acende as letras, uma fileira por vez. Por alguns minutos dá para ler até as mais gastas.', { periods: [DUSK] }, MomentId.HILL_DUSK),
     seen('As lanternas do chão fazem rodinhas de luz. Entre uma e outra, os grilos cuidam do resto.', { periods: [NIGHT, LATE_NIGHT] }),
   ], ['Um passarinho pousa numa pedra, canta duas notas e vai contar para outro.', 'Você lê um nome em voz baixa. Não custou nada.', 'O vento vira uma folha, como quem procura a página.']),

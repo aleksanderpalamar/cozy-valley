@@ -11,7 +11,7 @@ export const DEPTH_CASE = inquiry({
   puzzles: DEPTH_PUZZLES,
   report: 'Você desceu até o fim. E subiu. A segunda parte é a que me interessa, {nome}. Senta. Eles pararam por quê?',
   epilogue:
-    'Cada galeria nova baixava a água do vale. Treze pessoas puseram uma pedra na roda, doze para parar e uma para seguir. Fecharam a última galeria juntas, com o ouro dentro, e a água achou o caminho de volta. O seu avô desceu três vezes para entender essa parte.',
+    'Cada galeria nova baixava a água do vale. Treze pessoas colocaram uma pedra na roda, doze para parar e uma para seguir. Fecharam a última galeria juntas, com o ouro dentro, e a água achou o caminho de volta. O seu avô desceu três vezes para entender essa parte.',
   traceLabel: 'Degrau ao pé da laje',
   tracePlace: { regionId: RegionId.CAVE_ANCIENT, column: 32, row: 21 },
   endings: {

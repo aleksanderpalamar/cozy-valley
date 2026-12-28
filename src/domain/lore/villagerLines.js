@@ -24,14 +24,14 @@ export const VILLAGER_LINES = Object.freeze({
         after(QuestId.SOUP),
       ),
       said(
-        'Vi a lanterna do Tico brilhando ontem à noite. Quase vendi os óculos escuros que eu nem tenho!',
+        'Vi a lanterna do Tico brilhando ontem à noite. Brilhava tanto que quase comecei a vender óculos escuros!',
         after(QuestId.SOUP, QuestId.LANTERN),
       ),
       said(
         'Desde que o sino voltou, aparece gente na praça no fim da tarde. Movimento! Se achar coisa da praia ou da gruta, eu compro.',
         afterBell,
       ),
-      said('De noite o vale vende silêncio, e esse eu não consigo pôr na prateleira.', afterDark),
+      said('De noite o vale fica num silêncio tão bom! Se desse para vender silêncio, eu ficava rico.', afterDark),
       said(
         'Como vão as galinhas? Ovo da fazenda some da prateleira antes do meio-dia. Se faltar ração, rabanete picado resolve.',
         { raises: SpeciesId.HEN },
@@ -108,7 +108,7 @@ export const VILLAGER_LINES = Object.freeze({
   }),
   [NpcId.NILO]: Object.freeze({
     intro:
-      'Epa, olhe onde pisa! Brincadeira, pode pisar, essa pedra eu já catalogei. Nilo, restaurador! Boas-vindas a Alto-Lume. Seu avô falava tanto de você que quase pus uma coluna em sua homenagem. Diga o seu nome, para eu não errar a placa.',
+      'Epa, olhe onde pisa! Brincadeira, pode pisar, essa pedra eu já catalogei. Nilo, restaurador! Boas-vindas a Alto-Lume. Seu avô falava tanto de você que quase levantei uma coluna em sua homenagem. Diga o seu nome, para eu não errar a placa.',
     idle: Object.freeze([
       said('Cada pedra caída tem um lugar de onde sente falta. Eu só ajudo a voltar.'),
       said(
@@ -116,7 +116,7 @@ export const VILLAGER_LINES = Object.freeze({
         afterBell,
       ),
       said('De noite as colunas parecem de pé outra vez. Eu venho só para acreditar um pouco.', afterDark),
-      said('Vim pôr os pontos nos is com a Celina. Trouxe provas! Bom, trouxe uma. É pesada.', {
+      said('Vim resolver uma discussão com a Celina. Trouxe provas! Bom, trouxe uma. É pesada.', {
         regionId: RegionId.LIBRARY,
       }),
       said('Fale baixinho, o Breu veio até a luz do dia. É quase um feriado.', { near: NpcId.BREU }),

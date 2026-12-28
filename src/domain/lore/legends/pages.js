@@ -36,7 +36,7 @@ export const PAGES = Object.freeze({
   [ClueId.STONE_PAGE]: page({
     label: 'Folha da terra seca',
     legendIds: [LegendId.CORPO_SECO],
-    text: '“Quem contou: o Breu, depois de muito silêncio. Onde: no canto em que nada nasce. Prometi voltar e plantar alguma coisa. Se você achou esta folha antes, é que eu me atrasei. Não entendi: quem fica esperando sabe que é esperado?”',
+    text: '“Quem contou: o Breu, depois de muito silêncio. Onde: no canto em que nada nasce. Prometi voltar e plantar alguma coisa. Se você achou esta folha antes, é que eu me atrasei. Não entendi: quem fica esperando sabe que alguém pretende voltar?”',
   }),
 });
 

@@ -11,7 +11,7 @@ export const TICO_SCENES = Object.freeze([
     answers: {
       [EMPATHY]: reply(
         'Folha que se mexe no escuro assusta mesmo.',
-        'NÃO É? Ela fez “frsssh”! Todo mundo ia rir, e você não riu. Vou pôr você no mapa como “lugar seguro”.',
+        'NÃO É? Ela fez “frsssh”! Todo mundo ia rir, e você não riu. Vou marcar você no mapa como “lugar seguro”.',
       ),
       [LOVE]: reply(
         'Da próxima vez, a gente passa por lá junto.',
@@ -41,7 +41,7 @@ export const TICO_SCENES = Object.freeze([
         'Eu presto. Eu presto muita. Foi UMA. …Agora ela vai passar na minha cabeça com a sua voz.',
       ),
     },
-    forgiveness: 'Sabe o que é engraçado? Você errou comigo e consertou. Igualzinho eu com a carta! Então a gente está quite com o mundo.',
+    forgiveness: 'Sabe o que é engraçado? Você errou comigo e consertou. Igualzinho eu com a carta! Então a gente está quite.',
   }),
   scene('mothers-card', {
     text: 'Chegou um cartão da minha mãe. Desenho de montanha, dois beijos. Ela vem “qualquer dia desses”. Eu sou carteiro e não sei em que dia cai isso.',

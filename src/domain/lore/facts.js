@@ -121,7 +121,7 @@ export const FACTS = Object.freeze({
   ),
   [FactId.FIRST_HOUSES]: story(
     'As casas do começo',
-    'As primeiras famílias punham um sinal na porta: corda, panela, remo. O mural do cemitério guarda os sinais e deixa espaço para quem faltou.',
+    'As primeiras famílias colocavam um sinal na porta: corda, panela, remo. O mural do cemitério guarda os sinais e deixa espaço para quem faltou.',
   ),
   [FactId.ROPE_HOUSE]: story(
     'A casa da corda',
@@ -145,7 +145,7 @@ export const FACTS = Object.freeze({
   ),
   [FactId.STANDING_STONE]: place(
     'A pedra que já estava',
-    'No Alto da Saudade há uma pedra em pé mais velha que a vila. A placa só diz: “Já estava.” Ninguém sabe quem a pôs ali.',
+    'No Alto da Saudade há uma pedra em pé mais velha que a vila. A placa só diz: “Já estava.” Ninguém sabe quem a colocou ali.',
   ),
   [FactId.MIDWIFE]: story(
     'A parteira Rosalina',

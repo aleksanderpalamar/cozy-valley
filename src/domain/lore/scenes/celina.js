@@ -14,7 +14,7 @@ export const CELINA_SCENES = Object.freeze([
         '“Doer” é impreciso. “Incomodar no peito” seria… Está bem. Doeu. Um pouco. Registre-se.',
       ),
       [LOVE]: reply(
-        'Posso ficar lendo aqui, quietinha, até você fechar?',
+        'Posso ficar lendo aqui, em silêncio, até você fechar?',
         'Pode. Cadeira da janela, luz da esquerda. …É a primeira vez que o silêncio de alguém me parece companhia. Vou lhe emprestar o marcador bom.',
       ),
       [HASTE]: reply(

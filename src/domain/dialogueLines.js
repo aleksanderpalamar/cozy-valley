@@ -48,7 +48,7 @@ export const QUEST_LINES = Object.freeze({
     ready: 'Eu ouvi com os pés! A pedra tremeu inteirinha! Foi você, {nome}? Diga que foi você!',
     deliver: 'Contar do sino',
     delivered:
-      'O seu avô achou? E guardou para você? Me dê um minuto, entrou pó no meu olho. Tome, eu juntava isto para encomendar um badalo novo. Um novo! Ainda bem que eu demoro.',
+      'O seu avô achou? E guardou para você? Me dê um minuto, entrou pó no meu olho. Tome, eu juntava isto para encomendar um badalo novo. Ainda bem que eu demorei!',
   }),
   [QuestId.CAKE]: Object.freeze({
     offer:

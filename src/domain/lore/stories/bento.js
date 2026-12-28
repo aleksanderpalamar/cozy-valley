@@ -30,7 +30,7 @@ export const BENTO_STORY = Object.freeze([
     summary: 'Do alto do toldo, Bento viu a vila passear e quis saber se abria também aos domingos.',
     choiceId: ChoiceId.SUNDAY,
     pages: [
-      'Ontem subi para consertar o toldo e vi a praça de cima. Gente andando devagar, conversando, sem comprar nada. Fiquei com inveja. E depois com vergonha da inveja, que nem é minha mercadoria.',
+      'Ontem subi para consertar o toldo e vi a praça de cima. Gente andando devagar, conversando, sem comprar nada. Fiquei com inveja. E depois fiquei com vergonha de ter inveja.',
       'Estão me pedindo para abrir também no domingo. Dá dinheiro. E eu gosto daqui, esse é que é o problema! Se fosse ruim, era fácil. O que você faria no meu lugar?',
     ],
   }),

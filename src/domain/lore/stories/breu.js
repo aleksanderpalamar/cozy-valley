@@ -44,7 +44,7 @@ export const BREU_STORY = Object.freeze([
     facts: [FactId.LAST_NAME],
     pages: [
       'O último nome da parede quase não se lê. Eu li com o dedo: Vésper. Era quem tocava o sino. Ela conferiu todo mundo que passava, um por um. E aí… não sobrou ninguém para conferir ela.',
-      'Seu avô deixava uma flor ali embaixo, toda vez. Quando secava, ele trocava. Nunca perguntei quem era. Ele também nunca escondeu. Pergunte ao carteiro, ele me disse um dia. Achei que era brincadeira.',
+      'Seu avô deixava uma flor ali embaixo, toda vez. Quando secava, ele trocava. Nunca perguntei quem era. Ele também nunca escondeu. Um dia ele me disse que a resposta estava com o carteiro. Achei que era brincadeira.',
     ],
   }),
   aside({

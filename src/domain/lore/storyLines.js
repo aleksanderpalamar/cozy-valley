@@ -9,7 +9,7 @@ const after = (questId) => ({ completed: [questId] });
 export const STORY_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze([
     said('Fechei um domingo. Fui até a fonte, dei a volta e voltei. O mundo não acabou, {nome}! Estou um pouco decepcionado e muito descansado.', chose(ChoiceId.SUNDAY, 'close')),
-    said('Pus a cadeira do lado da barraca. No domingo sentaram três pessoas e ninguém comprou nada. Foi o melhor movimento do mês!', chose(ChoiceId.SUNDAY, 'open')),
+    said('Coloquei a cadeira do lado da barraca. No domingo sentaram três pessoas e ninguém comprou nada. Foi o melhor movimento do mês!', chose(ChoiceId.SUNDAY, 'open')),
     said('Voltei à gruta, {nome}! O Breu me mostrou onde pisar e onde não respirar muito forte. Não vendi nada, não comprei nada. Que lugar!', after(QuestId.BOX)),
     said('A Dona Amora dobrou a encomenda de rabanete, porque agora tem visita no almoço. Amizade é ótima para o comércio!', after(QuestId.TABLE)),
   ]),
@@ -17,14 +17,14 @@ export const STORY_LINES = Object.freeze({
     said('Hoje almocei sentada, {nome}. O Tico achou que eu estava doente. Mandei ele sentar também.', { heard: [ChapterId.AMORA_STANDING] }),
     said('A Cora vem ao meio-dia e traz o neto. Discordamos do sal, do seu avô e do tempo. Não há tempero melhor.', after(QuestId.TABLE)),
     said('Lembrei de mais um domingo em que eu chamei. Já são nove. Vou escrever junto com as receitas.', chose(ChoiceId.LAST_BOWL, 'invited')),
-    said('Achei um par de botas velhas no armário. Subi só até a primeira curva do morro. Que vista, {querida|querido|meu bem}! Que teimoso com razão.', chose(ChoiceId.LAST_BOWL, 'happy')),
-    said('Hoje fiquei zangada com seu avô enquanto cortava cebola. Depois ri. Depois pus mais água na sopa. Foi um dia bem completo.', chose(ChoiceId.LAST_BOWL, 'both')),
+    said('Achei um par de botas velhas no armário. Subi só até a primeira curva do morro. Que vista, {querida|querido|meu bem}! Aquele teimoso tinha razão.', chose(ChoiceId.LAST_BOWL, 'happy')),
+    said('Hoje fiquei zangada com seu avô enquanto cortava cebola. Depois ri. Depois coloquei mais água na sopa. Foi um dia bem completo.', chose(ChoiceId.LAST_BOWL, 'both')),
   ]),
   [NpcId.TICO]: Object.freeze([
     said('Fui até a pedra que pisca, {nome}! Encostei a mão e tudo! Risquei o “em breve” do mapa e escrevi “pedra morna, muito simpática”.', chose(ChoiceId.FIRST_STEP, 'go')),
     said('Continuo olhando a mata daqui. Já sei a hora em que cada coruja sai. Nenhum mapa tem isso!', chose(ChoiceId.FIRST_STEP, 'wait')),
     said('Colei um cartão novo na parede. Este não tem carimbo: é um desenho da nossa praça. Vou mandar para a minha mãe.', { heard: [ChapterId.TICO_POSTCARDS] }),
-    said('Guardei aquela carta por tanto tempo que a mochila ficou leve demais sem ela. Pus um bolinho no lugar.', { heard: [ChapterId.TICO_LETTER] }),
+    said('Guardei aquela carta por tanto tempo que a mochila ficou leve demais sem ela. Agora levo um bolinho no lugar.', { heard: [ChapterId.TICO_LETTER] }),
   ]),
   [NpcId.CELINA]: Object.freeze([
     said('Escrevi a primeira página, {nome}. Tem duas rasuras e um lugar em branco. Mostrei à Jasmim antes de poder me arrepender.', chose(ChoiceId.FIRST_PAGE, 'write')),
@@ -39,9 +39,9 @@ export const STORY_LINES = Object.freeze({
     said('Plantei uma flor numa fenda das ruínas. O Nilo catalogou: “uma flor, viva”. Fiquei toda boba.', { heard: [ChapterId.JASMIM_COLOR] }),
   ]),
   [NpcId.NILO]: Object.freeze([
-    said('Levantei a coluna, {nome}! No dia seguinte varri a praça. No outro, sentei. Ninguém veio me dizer que eu tinha acabado de existir.', chose(ChoiceId.LAST_COLUMN, 'raise')),
-    said('A coluna doze continua em repouso. O passarinho do ninho aprendeu a voar ontem. Se eu tivesse levantado, quem perdia o equilíbrio era eu.', chose(ChoiceId.LAST_COLUMN, 'rest')),
-    said('Um jantar! Duzentos pratos e uma mesa só! Eu e a Celina estamos felizes de estar os dois errados. Isso quase nunca acontece junto.', after(QuestId.VERSIONS)),
+    said('Levantei a coluna, {nome}! No dia seguinte varri a praça. No outro, sentei. A obra acabou, e eu continuo aqui, com vontade de começar outra coisa.', chose(ChoiceId.LAST_COLUMN, 'raise')),
+    said('A coluna doze continua em repouso. O passarinho do ninho aprendeu a voar ontem. Se eu tivesse levantado a coluna, ele teria perdido a casa.', chose(ChoiceId.LAST_COLUMN, 'rest')),
+    said('Um jantar! Duzentos pratos e uma mesa só! Eu e a Celina estávamos errados, e estamos muito felizes com isso!', after(QuestId.VERSIONS)),
     said('O Breu viu o sol nascer! Ficou de costas metade do tempo, disse que era barulhento e perguntou se amanhã tem de novo.', chose(ChoiceId.DAYLIGHT, 'morning')),
   ]),
   [NpcId.CORA]: Object.freeze([
@@ -57,9 +57,9 @@ export const STORY_LINES = Object.freeze({
     said('Na cantina tem um banco da minha altura agora. A vovó Cora e a dona da sopa riem alto e eu ganho duas sobremesas!', after(QuestId.TABLE)),
   ]),
   [NpcId.BREU]: Object.freeze([
-    said('Vi uma manhã, {nome}. Fez… muito barulho para uma coisa que não toca em nada. Nenhuma lâmpada apagou. Elas nem perguntaram.', chose(ChoiceId.DAYLIGHT, 'morning')),
+    said('Vi o sol nascer, {nome}. Era… passarinho cantando por todo lado. Quando voltei, nenhuma lâmpada tinha apagado. Elas me esperaram.', chose(ChoiceId.DAYLIGHT, 'morning')),
     said('Contei ao Nilo como amanhece aqui embaixo. Ele veio cheirar a pedra. Ficou um tempão. Disse que era parecido com pão.', chose(ChoiceId.DAYLIGHT, 'dark')),
-    said('O Bento veio. Falou baixo. Quase. O musgo da caixinha já deu uma folha.', after(QuestId.BOX)),
+    said('O Bento veio. Falou baixo. Quase. O musgo da caixinha já cresceu um pouco.', after(QuestId.BOX)),
     said('Passei a mão na parede hoje. A lanterna nova ainda solta pó. Ficou bonita, ao lado do nome dela.', chose(ChoiceId.LAST_LANTERN, 'carve')),
     said('Troquei a água da sua flor. Seu avô trocava também. A parede gosta de visita.', chose(ChoiceId.LAST_LANTERN, 'flower')),
   ]),

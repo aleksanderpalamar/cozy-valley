@@ -93,13 +93,13 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 - **Os três combinados**: No jantar de despedida, Alto-Lume levou só três combinados: escutar antes de responder, pedir licença antes de ajudar e ficar quando não houver mais o que fazer.
 - **O quarto combinado**: Embaixo da mesa da Amora, seu avô riscou um combinado a mais: “Se falhar, volte.” Foi no domingo em que ele finalmente veio almoçar.
 - **O Alto da Saudade**: Em cima da vila fica o antigo cemitério de Flora-Lume. Lá os anos se contam pela fonte: o Ano 1 é o da chegada.
-- **As casas do começo**: As primeiras famílias punham um sinal na porta: corda, panela, remo. O mural do cemitério guarda os sinais e deixa espaço para quem faltou.
+- **As casas do começo**: As primeiras famílias colocavam um sinal na porta: corda, panela, remo. O mural do cemitério guarda os sinais e deixa espaço para quem faltou.
 - **A casa da corda**: Zeferino, Eulália e Firmino cuidaram da barraca antes do pai do Bento. Firmino contava as histórias da família, até as que não viu.
 - **A casa da panela**: Quitéria cozinhou para a vila inteira, e a filha, Celestina, remendou as roupas. São a avó e a mãe da Dona Amora.
 - **A casa do remo**: Damiana levava a vila de uma margem à outra. O filho, Tomé, ficou com o barco. São a avó e o pai da Cora.
 - **A jardineira Otília**: Otília plantou as árvores do Alto da Saudade sabendo que a sombra seria dos outros. Alguém ainda rega as flores dela.
 - **O viajante das sementes**: Alguém passou por Flora-Lume no Ano 19 com sementes de ipê no bolso. Ninguém soube o nome.
-- **A pedra que já estava**: No Alto da Saudade há uma pedra em pé mais velha que a vila. A placa só diz: “Já estava.” Ninguém sabe quem a pôs ali.
+- **A pedra que já estava**: No Alto da Saudade há uma pedra em pé mais velha que a vila. A placa só diz: “Já estava.” Ninguém sabe quem a colocou ali.
 - **A parteira Rosalina**: Rosalina chegou com 17 anos e andou de porta em porta, de noite, até o Ano 44. A pedra dela tem uma cadeira gravada.
 - **A cadeira de pedra**: No Alto da Saudade há uma cadeira de pedra vazia, com sete portas no encosto e a marca do Ano 41.
 - **O marceneiro Anacleto**: A pedra do Anacleto diz que ele fez “a primeira” no Ano 41 e não cobrou.
@@ -400,14 +400,14 @@ Os quatro combinados viram gestos. Em cada cena (“Passar um tempo junto”), q
 
 | Morador | Cenas e o que está por trás delas |
 | --- | --- |
-| Bento | Ele não quer vender. Quer que alguém tenha vindo.<br>Ele tem carinho pelo pai e vontade de ser outra pessoa.<br>Ele tem medo de que gostem só da barraca. |
+| Bento | Ele não quer vender. Só queria que alguém tivesse vindo.<br>Ele tem carinho pelo pai e vontade de ser outra pessoa.<br>Ele tem medo de que gostem só da barraca. |
 | Dona Amora | Não é pela sopa. Ela está cansada e não quer dar trabalho.<br>Ela não quer convencimento. Quer que a letra fique perto.<br>Saudade em festa pesa mais. Ela não quer que passe, só não quer carregar sozinha. |
 | Tico | Ele já riu de si mesmo antes que alguém risse. Está esperando a sua cara.<br>O erro já foi consertado. Falta ele se perdoar.<br>Ele tem orgulho dela e saudade ao mesmo tempo. Não quer que falem mal de ninguém. |
 | Celina | Ela não está brava. Sentiu-se invisível.<br>Ela já decidiu perdoar. Procura um jeito de fazer isso sem humilhar ninguém.<br>Ela não quer ser arrancada dali. Quer que o convite exista. |
 | Jasmim | Ela não quer elogio. Quer que alguém olhe junto.<br>Quem diz “é só” duas vezes está pedindo licença para ficar triste.<br>Uma quarta opinião seria demais. Ela quer respirar. |
 | Nilo | Quanto mais alto ele ri, mais precisa que alguém escute o resto.<br>Ele fala muito para não reparar no silêncio. Hoje reparou.<br>Ele tem vergonha de quem foi. Aquele rapaz também merece gentileza. |
 | Cora | Ela não está triste. Está cansada de que decidam isso por ela.<br>O nó não segura nada. Ela é que se segura nele.<br>Ela brinca para testar se você aguenta a parte séria. |
-| Pingo | Ele não quer outra concha. Quer que a número quatro tenha importado.<br>Ele está vendo se você sabe esperar.<br>É uma pergunta séria. Merece uma resposta do tamanho dela. |
+| Pingo | Ele não quer outra concha. Quer que alguém entenda que a número quatro era importante.<br>Ele está vendo se você sabe esperar.<br>É uma pergunta séria. Merece uma resposta do tamanho dela. |
 | Breu | Ele se culpa por ter ficado calado. Um puxão de orelha pesaria demais.<br>Um passo pequeno também é um passo. Ele não quer aplauso.<br>Ele não pergunta das lâmpadas. |
 
 ## Nome, pronomes e confiança

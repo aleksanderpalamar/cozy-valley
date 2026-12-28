@@ -42,7 +42,7 @@ export const BOND_LINES = Object.freeze({
     ready: 'Você voltou da gruta! Ele… jogou a caixinha longe? Pode falar. Eu sou forte. Mais ou menos.',
     deliver: 'Contar o que o Breu disse',
     delivered:
-      'Eu posso voltar, {nome}? E ele vai me mostrar onde pisar? Ora! Aquelas moedas separadas, já sei para que servem: vou comprar pão para levar. Pão não se leva em caixinha.',
+      'Eu posso voltar, {nome}? E ele vai me mostrar onde pisar? Ora! Aquelas moedas separadas, já sei para que servem: vou comprar pão para comer com ele. Desta vez, sem caixinha nenhuma.',
   }),
   [QuestId.REPLY]: lines({
     offer:
@@ -62,7 +62,7 @@ export const BOND_LINES = Object.freeze({
     ready: 'Eu ouvi você lá. Não o que fez. Só que ficou um tempo.',
     deliver: 'Contar o que fez',
     delivered:
-      'Ela esperou todo mundo passar. Seu avô esperou você. E você, {nome}… veio no seu tempo. Acho que é assim que se guarda a luz. Passando.',
+      'Ela esperou todo mundo passar. Seu avô esperou você. E você, {nome}… veio no seu tempo. Acho que é assim que se guarda a luz: passando adiante.',
   }),
   [QuestId.LIGHTHOUSE]: lines({
     offer:

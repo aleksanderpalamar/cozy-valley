@@ -21,7 +21,7 @@ export const BOOK_LINES = Object.freeze({
   ]),
   [NpcId.CELINA]: Object.freeze([
     said('Quer pescar? A estante de pesca fica no canto esquerdo. O primeiro capítulo de “A linha e a água” basta para começar.', before(LessonId.FISHING_BASICS)),
-    said('Antes do martelo, o papel. “Manual de quem constrói”, na estante de construção. Leia no seu ritmo: ele guarda a página.', before(LessonId.BUILDING_BASICS)),
+    said('Antes do martelo, o papel. “Manual de quem constrói”, na estante de construção. Leia no seu ritmo: o livro não vai fugir.', before(LessonId.BUILDING_BASICS)),
     said('Você achou a ficha da fazenda. Eu nunca corrigi o bilhete dele. Bibliotecária também sabe quando não carimbar.', knowing(LessonId.LOAN_CARD)),
     said('Então leu sobre o tempo. Não me conte se concordou. Conte em que linha você parou para olhar pela janela.', knowing(LessonId.ATTENTION)),
   ]),
@@ -30,11 +30,11 @@ export const BOOK_LINES = Object.freeze({
     said('Vivaldi pintava com violino, {nome}. Ando tentando o contrário: tocar com tinta. Por enquanto só respinguei.', knowing(LessonId.SEASON_MUSIC)),
   ]),
   [NpcId.NILO]: Object.freeze([
-    said('Área e perímetro! Enfim alguém com quem conversar sobre praças. Sente-se. Ou não: uma volta completa também serve.', knowing(LessonId.SPACES)),
-    said('A Celina deixou uma página em branco sobre Alto-Lume. Uma página! Eu ofereci quarenta. Ela disse que era por isso.', knowing(LessonId.VILLAGE_ROOTS)),
+    said('Área e perímetro! Enfim alguém com quem conversar sobre praças. Venha, vamos dar uma volta na praça contando os passos!', knowing(LessonId.SPACES)),
+    said('A Celina deixou uma página em branco sobre Alto-Lume. Uma página! Eu ofereci quarenta. Ela disse que é justamente por isso que deixou em branco.', knowing(LessonId.VILLAGE_ROOTS)),
   ]),
   [NpcId.CORA]: Object.freeze([
-    said('Vara na mão e olho no nada? O mar não ensina quem não pergunta. A Celina tem um livro sobre isso, e ele não molha.', before(LessonId.FISHING_BASICS)),
+    said('Vara na mão e cara de dúvida? Todo mundo começa assim. A Celina tem um livro sobre pesca que explica direitinho.', before(LessonId.FISHING_BASICS)),
     said('Livro de pesca acerta quase tudo. Só não explica o silêncio. Esse você aprende aqui.', knowing(LessonId.FISHING_BASICS)),
   ]),
   [NpcId.PINGO]: Object.freeze([

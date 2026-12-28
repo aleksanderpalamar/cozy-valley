@@ -37,13 +37,13 @@ export const STORY_KNOWLEDGE = Object.freeze({
   }),
   [NpcId.JASMIM]: Object.freeze({
     [FactId.FARM_ROOTS]: knows(BELIEVES, 'Então era para ela a flor que ele levava! Eu escolhia uma que durasse a viagem sem saber que a viagem tinha cem anos.'),
-    [FactId.THREE_SEATS]: knows(BELIEVES, 'A Cora me contou, olhando para o barco. Fiquei pensando nos meus dois envelopes. Acho que vou resolver isso antes de virar enfeite.'),
-    [FactId.THREE_AGREEMENTS]: knows(BELIEVES, 'A tia Amora me criou com o terceiro. Quando eu chorava, ela não dizia nada, só descascava batatas do meu lado. Demorei para perceber que aquilo tinha nome.'),
+    [FactId.THREE_SEATS]: knows(BELIEVES, 'A Cora me contou, olhando para o barco. Fiquei pensando nos meus dois envelopes. Acho que vou resolver isso antes que eles virem enfeite, como aquele barco.'),
+    [FactId.THREE_AGREEMENTS]: knows(BELIEVES, 'O terceiro combinado, o de ficar, eu aprendi com a tia Amora. Quando eu chorava, ela não dizia nada, só descascava batatas do meu lado. Demorei para perceber que aquilo tinha nome.'),
   }),
   [NpcId.NILO]: Object.freeze({
     [FactId.STORED_LIGHT]: knows(WITNESS, 'Medi os nichos: cabiam mil cristais! Luz para uma vida, encostada na parede, e as pessoas jantando no escuro para economizar. Eu também guardo martelo novo, não vou falar nada.'),
     [FactId.LAST_SUPPER]: knows(WITNESS, 'A mesa ia da fonte até a torre, achei as marcas dos pés! Uma mesa torta, emendada, de porta e tábua. É a melhor obra de Alto-Lume, e durou uma noite.'),
-    [FactId.LAST_WALK]: knows(WITNESS, 'Ele passou por aqui naquela noite. Pôs a mão na coluna que levantamos juntos e disse: “ficou boa”. Eu respondi que ainda faltava o acabamento. Queria ter respondido só “ficou”.'),
+    [FactId.LAST_WALK]: knows(WITNESS, 'Ele passou por aqui naquela noite. Apoiou a mão na coluna que levantamos juntos e disse: “ficou boa”. Eu respondi que ainda faltava o acabamento. Queria ter respondido só “ficou”.'),
     [FactId.LAST_NAME]: knows(BELIEVES, 'A sineira! Então quem soltou o badalo foi ela, com aquele cuidado todo. Achei a marca de um banquinho embaixo da torre. Ela era baixinha!'),
     [FactId.THREE_AGREEMENTS]: knows(BELIEVES, 'Em obra é igual! Você escuta a pedra, pede licença ao terreno e fica até a argamassa secar. Quem pula uma das três constrói rachadura.'),
     [FactId.FOURTH_AGREEMENT]: knows(BELIEVES, 'Toda obra boa tem remendo! O segredo é não esconder. Remendo à vista quer dizer que alguém se importou o bastante para voltar.'),
@@ -51,7 +51,7 @@ export const STORY_KNOWLEDGE = Object.freeze({
   [NpcId.CORA]: Object.freeze({
     [FactId.DRY_YEAR]: knows(WITNESS, 'No Ano Seco seu avô apareceu na praia sem enxada. Nunca tinha visto as mãos dele vazias. Ele também não. Ficou olhando para elas como quem acha dinheiro no bolso.'),
     [FactId.THREE_SEATS]: knows(WITNESS, 'Quarenta anos de “próxima lua”. A gente ria tanto planejando… Se somar as noites de plano, acho que deu para ir e voltar umas três vezes.'),
-    [FactId.THIRD_PLATE]: knows(BELIEVES, 'Ele batizou o barco com esse nome no ano em que aprendeu a ficar sentado. Eu achava que era gula. Era agradecimento.'),
+    [FactId.THIRD_PLATE]: knows(BELIEVES, 'Ele batizou o barco de “Terceiro Prato” no ano em que aprendeu a ficar sentado. Eu achava que era gula. Era agradecimento.'),
     [FactId.LAST_WALK]: knows(WITNESS, 'Vimos o sol nascer. Ele comeu metade do meu pão, disse “que noite comprida e boa” e foi para casa pela estrada, sem pressa. Eu não vi ninguém cansado. Mas eu também não perguntei.'),
     [FactId.FAR_SHORE]: knows(BELIEVES, 'A mesma letra por cem anos… Sempre achei que era uma pessoa só, muito velha e muito teimosa. É uma família. Dá na mesma.'),
     [FactId.THREE_AGREEMENTS]: knows(BELIEVES, 'Pedir licença, sim. Muita gente quis me consolar de morar sozinha, e eu nem estava triste. Gosto de quem pergunta antes de ter pena.'),
