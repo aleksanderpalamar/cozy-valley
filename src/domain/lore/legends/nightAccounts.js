@@ -29,7 +29,7 @@ export const NIGHT_ACCOUNTS = Object.freeze([
   ),
   account(NpcId.AMORA, CUCA, BELIEVES, {},
     told('Minha avó cantava para eu dormir, e na cantiga morava a Cuca. Ninguém nunca me disse como ela era. Velhinha? Sombra? Eu achava que era o cansaço, vindo buscar quem não queria deitar. Ainda acho.'),
-    intimate('Quando a Jasmim veio morar comigo, ela não dormia. Cantei a cantiga inteira, e no lugar da Cuca eu punha a sopa. “Dorme, que a sopa vem.” Não é a letra certa. Funcionou.'),
+    intimate('Quando a Jasmim veio morar comigo, ela não dormia. Cantei a cantiga inteira, e no lugar da Cuca eu colocava a sopa. “Dorme, que a sopa vem.” Não é a letra certa. Funcionou.'),
   ),
   account(NpcId.PINGO, CUCA, WITNESS, knowing(CUCA),
     told('A Cuca foi lá em casa! Eu estava de olho fechado, então não vi, mas ouvi: ela ronca igualzinho à vovó. Deixei uma concha para ela. De manhã a concha estava na mesa da vovó. As duas devem ser amigas.'),

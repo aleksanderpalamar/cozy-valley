@@ -7,7 +7,7 @@ const scene = createScenes(NpcId.BENTO);
 export const BENTO_SCENES = Object.freeze([
   scene('empty-day', {
     text: 'Hoje não vendi nada. Nem uma sementinha! Arrumei a prateleira três vezes para parecer que eu estava ocupado. …Você precisa de alguma coisa? Pode ser pequena.',
-    hint: 'Ele não quer vender. Quer que alguém tenha vindo.',
+    hint: 'Ele não quer vender. Só queria que alguém tivesse vindo.',
     answers: {
       [EMPATHY]: reply(
         'Deve ter sido um dia comprido.',

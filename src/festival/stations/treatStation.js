@@ -16,7 +16,7 @@ const TEXTS = Object.freeze({
   [ActivityId.CAULDRON]: Object.freeze({
     title: 'Caldeirão da vila',
     introduction:
-      'O caldeirão está no fogo desde cedo, e cada casa pôs um pouco do que tinha guardado. Da sua despensa não precisa vir nada. Precisa vir você.',
+      'O caldeirão está no fogo desde cedo, e cada casa trouxe um pouco do que tinha guardado. Da sua despensa não precisa vir nada. Precisa vir você.',
     done: 'A sua tigela já está na pilha das vazias. O calor dela ainda está nas suas mãos.',
   }),
 });

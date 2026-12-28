@@ -23,7 +23,7 @@ export const MEMORY_BOOK = bookText({
     'first-houses': chapterText(
       'Corda, panela e remo',
       page(
-        'No começo pouca gente lia. Cada casa punha um sinal na porta.\n\nNa casa da corda moravam Zeferino e Eulália, da feira. Na casa da panela, Quitéria. Na casa do remo, Damiana, que tinha 16 anos e já atravessava o rio.',
+        'No começo pouca gente lia. Cada casa colocava um sinal na porta.\n\nNa casa da corda moravam Zeferino e Eulália, da feira. Na casa da panela, Quitéria. Na casa do remo, Damiana, que tinha 16 anos e já atravessava o rio.',
         { scene: SceneId.HOUSE_SIGNS },
       ),
       page(

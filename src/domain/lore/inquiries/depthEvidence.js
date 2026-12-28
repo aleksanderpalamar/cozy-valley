@@ -65,7 +65,7 @@ export const DEPTH_EVIDENCE = Object.freeze({
   [EvidenceId.UNDATED_NOTEBOOK]: recorded(DEPTHS, RegionId.LIBRARY, [17, 17], {
     title: 'Caderno sem data',
     caption: 'Um caderninho escuro ficou fora da estante.',
-    text: 'Um caderno copiado de outro mais velho: “Cada pessoa pôs uma pedra na roda. Clara para parar, escura para seguir. Quem pôs a escura ajudou a fechar, e carregou as pedras maiores.” Não diz o ano, nem o assunto da conversa.',
+    text: 'Um caderno copiado de outro mais velho: “Cada pessoa colocou uma pedra na roda. Clara para parar, escura para seguir. Quem colocou a escura ajudou a fechar, e carregou as pedras maiores.” Não diz o ano, nem o assunto da conversa.',
     context: 'Biblioteca, caderno sem etiqueta',
     relatedIds: [EvidenceId.PEBBLE_NICHE, EvidenceId.STACKED_WALL],
   }),

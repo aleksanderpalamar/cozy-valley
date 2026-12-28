@@ -8,15 +8,15 @@ const { WIND, RIVER, STONES, DEPTHS, CHAIR, BANKS } = CaseId;
 export const INQUIRY_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze([
     said('O fiscal passou hoje. Achou uma meia e quis saber de quem era. Fez três perguntas para cada freguês. Vendi em dobro!', ended(WIND, 'together')),
-    said('O amendoim do caixote some toda tarde. Eu não olho quem leva. Olhar estraga.', ended(WIND, 'wonder')),
+    said('O amendoim do caixote some toda tarde. Eu não olho quem leva. Se eu olhar, perde a graça.', ended(WIND, 'wonder')),
     said('Li o quadro de novo, {nome}. “Pegou” é uma palavra curta para uma história comprida, não acha?', ended(WIND, 'board')),
-    said('Treze pessoas largaram ouro no chão, e o meu avô estava certo. Pus uma jarra de água aqui na barraca. De graça! Não espalhe.', { finished: [DEPTHS] }),
-    said('Banco, caixote, balde virado. Pus uma cadeira também. Com preço embaixo, por costume. Tirei o preço hoje cedo.', ended(CHAIR, 'invite')),
+    said('Treze pessoas largaram ouro no chão, e o meu avô estava certo. Coloquei uma jarra de água aqui na barraca. De graça! Não espalhe.', { finished: [DEPTHS] }),
+    said('Banco, caixote, balde virado. Coloquei uma cadeira também, com o preço embaixo, por costume. Hoje cedo eu tirei o preço.', ended(CHAIR, 'invite')),
     said('A Cora passou aqui e deixou uma garrafa de sopa. “Para a próxima travessia”, disse. Eu nem tenho barco!', ended(BANKS, 'together')),
     said('Contei a história do meu bisavô hoje, e desta vez ela terminou no banco. O freguês ficou até o fim. Levou duas abóboras.', ended(BANKS, 'bench')),
   ]),
   [NpcId.AMORA]: Object.freeze([
-    said('Agora, quando eu digo a frase da minha avó na porta, eu olho para o batente. A vida toda falando com uma parede que respondia.', { finished: [STONES] }),
+    said('Agora, quando eu digo a frase da minha avó na porta, eu olho para o batente. A vida toda repetindo a frase, e ela estava escrita ali.', { finished: [STONES] }),
     said('Fui ao poço hoje e disse obrigada para baixo. O Tico achou que eu tinha derrubado o balde.', { finished: [DEPTHS] }),
     said('Tem uma cadeira na minha porta. Se eu não estiver, sente. Se eu estiver, sente também.', ended(CHAIR, 'sit')),
   ]),
@@ -34,14 +34,14 @@ export const INQUIRY_LINES = Object.freeze({
     said('Fiz uma ficha nova: “Costume sem autor”. A primeira entrada é uma cadeira. Já tenho outras três suspeitas.', { finished: [CHAIR] }),
   ]),
   [NpcId.JASMIM]: Object.freeze([
-    said('Pintei a ponte de novo. Desta vez pus as taquaras. E deixei um pedaço sem tinta, para a noite do Tico.', { finished: [RIVER] }),
+    said('Pintei a ponte de novo. Desta vez pintei as taquaras também. E deixei um pedaço em branco, para a voz que só o Tico ouviu.', { finished: [RIVER] }),
   ]),
   [NpcId.NILO]: Object.freeze([
     said('Três gomos, caminho! Eu passei sete anos chamando de “três pãezinhos”. Não conte para a Celina. Ela já sabe, mas não conte.', { finished: [STONES] }),
     said('Continuo sem prova da luz no céu. Mas repare: a lenda também manda parar. Há mais de um jeito de guardar um aviso!', { finished: [DEPTHS] }),
   ]),
   [NpcId.CORA]: Object.freeze([
-    said('Passei na ponte ontem. O nó está bom. O meu lado, digo. O seu também serve.', ended(RIVER, 'renew')),
+    said('Passei na ponte ontem. O nó está firme. O meu lado, quero dizer. O seu até que ficou bom também.', ended(RIVER, 'renew')),
     said('A corda velha ainda está lá. Todo dia eu digo que é hoje que ela cai. Todo dia ela me desmente.', ended(RIVER, 'keep')),
     said('Meu lado do rio, seu lado do rio. Agora, quando marco encontro, eu digo o nome da árvore.', { finished: [BANKS] }),
     said('Riram da minha avó na praça, ouvi dizer. Ela riria também. Depois ia querer saber quem começou.', ended(BANKS, 'blame')),
@@ -52,7 +52,7 @@ export const INQUIRY_LINES = Object.freeze({
     said('Agora está escrito “guardou”. Eu li sozinho! Demorei, mas li.', { ...ended(WIND, 'board'), reconciled: [WIND] }),
   ]),
   [NpcId.BREU]: Object.freeze([
-    said('Fui ver a pedra de sentar. De dia. Com óculos. Espera, luz. Fiquei um pouco nas duas.', { finished: [STONES] }),
+    said('Fui ver a pedra de sentar. De dia. Com óculos. Sentei, esperei e olhei a luz. Igual está escrito nela.', { finished: [STONES] }),
     said('Tirei o pó das picaretas. Treze. A menor cabe na minha mão. Coloquei de volta no lugar dela.', ended(DEPTHS, 'rest')),
     said('Vieram umas crianças ver a plaquinha. Leram em voz alta. O eco leu junto.', ended(DEPTHS, 'tell')),
     said('O cristal que quebrou não volta. Mas do lado tem outro, começando. Desse tamanhinho. Daqui a mil anos vai estar bonito.', ended(DEPTHS, 'hurry')),

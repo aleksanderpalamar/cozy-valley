@@ -35,7 +35,7 @@ export const LEGEND_LINES = Object.freeze({
   [NpcId.NILO]: Object.freeze([
     said('Você cobriu a minha brasa! Eu ia dizer que tinha tudo sob controle, mas o capim inteiro está de testemunha. Obrigado. Agora apago duas vezes.', answered(LOW_LIGHT, 'cover')),
     said('Achei um anel de capim deitado em volta das minhas pedras. Você ficou olhando até apagar, foi? Eu teria corrido. É por isso que eu nunca vejo o final.', answered(LOW_LIGHT, 'watch')),
-    said('Três pedras em fila! Entendi o recado na hora. Bem, na segunda hora. Já pus um balde de areia do lado. Avisar também é apagar fogo.', answered(LOW_LIGHT, 'warn')),
+    said('Três pedras em fila! Entendi o recado na hora. Bem, quase na hora. Já coloquei um balde de areia do lado. Avisar também é apagar fogo.', answered(LOW_LIGHT, 'warn')),
   ]),
   [NpcId.CORA]: Object.freeze([
     said('O Pingo disse que o rio respondeu com três notas. Só conheço uma pessoa capaz de cantarolar para um rio. Desafinou? Ótimo. O rio também desafina.', answered(RIVER_SONG, 'hum')),
@@ -48,7 +48,7 @@ export const LEGEND_LINES = Object.freeze({
   ]),
   [NpcId.BREU]: Object.freeze([
     said('Nasceu um broto lá. Um. Eu olhei bastante tempo. Não vou dizer que foi a água. Também não vou dizer que não foi.', answered(BARE_GROUND, 'water')),
-    said('Pus uma pedra a mais na roda. Maior. Para quem quiser sentar. Você mostrou onde.', answered(BARE_GROUND, 'sit')),
-    said('Prometer volta é coisa séria. Você prometeu lá, e o lugar ouviu. Eu também, de longe. Não precisa ter pressa. Precisa ir.', answered(BARE_GROUND, 'promise')),
+    said('Coloquei uma pedra a mais na roda. Maior. Para quem quiser sentar. Você mostrou onde.', answered(BARE_GROUND, 'sit')),
+    said('Prometer volta é coisa séria. Você prometeu lá, e o lugar ouviu. Eu também, de longe. Não precisa ter pressa. Só não pode esquecer.', answered(BARE_GROUND, 'promise')),
   ]),
 });

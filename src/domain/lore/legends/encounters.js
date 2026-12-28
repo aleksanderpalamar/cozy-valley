@@ -68,7 +68,7 @@ export const ENCOUNTERS = Object.freeze({
       warn: answer(
         'Marcar o lugar para avisar o Nilo',
         'Você põe três pedras em fila para mostrar o caminho. A luz espera você terminar, passa por cima da terceira e some. A brasa apagou sozinha. Embaixo da pedra do meio há uma folha de caderno.',
-        'As suas três pedras continuam em fila. Alguém pôs um balde de areia ao lado, com um bilhete: “Obrigado. N.”',
+        'As suas três pedras continuam em fila. Alguém deixou um balde de areia ao lado, com um bilhete: “Obrigado. N.”',
       ),
     },
     traceLabel: 'Pedras frias',
@@ -150,7 +150,7 @@ export const ENCOUNTERS = Object.freeze({
       sit: answer(
         'Fazer companhia um pouco',
         'Você se senta do lado de fora das pedras e conta como foi o seu dia. O vento para, como quem presta atenção. Quando você se levanta, encontra uma folha de caderno perto da mão.',
-        'Alguém pôs uma pedra maior na roda, bem onde você se sentou. Serve direitinho de banco.',
+        'Alguém colocou uma pedra maior na roda, bem onde você se sentou. Serve direitinho de banco.',
       ),
       promise: answer(
         'Prometer que volta',

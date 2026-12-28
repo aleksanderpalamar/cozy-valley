@@ -11,7 +11,7 @@ export const NILO_SCENES = Object.freeze([
     answers: {
       [EMPATHY]: reply(
         'E como você ficou, depois da piada?',
-        'Depois? …Fiquei sentado embaixo dele até anoitecer. Você é a primeira a perguntar da parte de depois. Obrigado. Já não preciso contar a piada amanhã.',
+        'Depois? …Fiquei sentado embaixo dele até anoitecer. Ninguém tinha perguntado dessa parte. Obrigado. Já não preciso contar a piada amanhã.',
       ),
       [LOVE]: reply(
         'Eu seguro a escada enquanto você remenda.',
@@ -19,7 +19,7 @@ export const NILO_SCENES = Object.freeze([
       ),
       [HASTE]: reply(
         'Talvez você tenha feito rápido demais.',
-        'Rápido. É. Logo eu. Ha. …Essa entrou na rachadura certinha.',
+        'Rápido. É. Logo eu. Ha. …Essa doeu.',
       ),
     },
     forgiveness: 'Olhei com calma, e a pedra já veio trincada. Não foi a pressa. Mas eu fiquei bravo com você porque, no fundo, também tinha pensado aquilo. Estamos bem!',
@@ -49,7 +49,7 @@ export const NILO_SCENES = Object.freeze([
     answers: {
       [EMPATHY]: reply(
         'O que aquele Nilo queria com a torre?',
-        'Que olhassem para ela. Para ele, vá. Queria ser visto de longe. …Coitado do rapaz. Bastava alguém chegar perto. Vou guardar o desenho.',
+        'Que olhassem para ela. Quer dizer, para ele. Queria ser visto de longe. …Coitado do rapaz. Bastava alguém chegar perto. Vou guardar o desenho.',
       ),
       [RESPECT]: reply(
         'Não precisa decidir hoje.',
@@ -60,6 +60,6 @@ export const NILO_SCENES = Object.freeze([
         'Hm. Eu era, sim. Era eu quem estava ali. Acho que vou descer sozinho hoje.',
       ),
     },
-    forgiveness: 'Emoldurei! Está torto na parede, de propósito. E pus o seu nome atrás, embaixo da data em que você voltou. Todo mundo pode melhorar o projeto.',
+    forgiveness: 'Emoldurei! Está torto na parede, de propósito. E escrevi o seu nome atrás, com a data em que você voltou. Todo projeto pode melhorar. A gente também!',
   }),
 ]);

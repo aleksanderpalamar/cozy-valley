@@ -43,7 +43,7 @@ export const TICO_STORY = Object.freeze([
     when: { facts: [FactId.GRANDFATHER_LETTER, FactId.LAST_NAME] },
     facts: [FactId.FARM_ROOTS],
     pages: [
-      'Agora é sério, até tirei o chapéu. Seu avô deixou uma carta comigo e disse: “não entregue quando ela chegar. Entregue quando ela perguntar por Vésper”. Eu não sabia quem era. Você perguntou.',
+      'Agora é sério, até tirei o chapéu. Seu avô deixou uma carta comigo e disse: “não entregue logo na chegada. Espere até a pergunta certa: quem foi Vésper”. Eu não sabia quem era. Você perguntou.',
       '“Vésper era a minha avó. Ela tocou o sino pela última vez, viu todos partirem e desceu sozinha, seguindo a água. Onde a água saía da terra, ela fez uma casa. É a nossa.”',
       '“Todo fim de tarde ela largava o serviço e sentava na varanda. Eu perguntava o que estava esperando. ‘Nada’, ela dizia. ‘Já chegou.’ Levei cinquenta anos para entender. Então não se preocupe, você não veio tarde. — Vovô”',
     ],

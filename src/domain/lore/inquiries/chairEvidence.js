@@ -67,7 +67,7 @@ export const CHAIR_EVIDENCE = Object.freeze({
   [EvidenceId.AMORA_CHAIR]: heardFrom(CHAIR, NpcId.AMORA, RegionId.VILLAGE, {
     title: 'De quem vem andando',
     when: DURING,
-    text: 'Minha mãe punha a cadeira na porta quando a luz baixava. Eu perguntava de quem era. “De quem vem andando.” E quem vem andando, mãe? Ela só alisava o assento. Hoje eu ponho a minha e aliso também. Nem sei por quê.',
+    text: 'Minha mãe colocava a cadeira na porta quando a luz baixava. Eu perguntava de quem era. “De quem vem andando.” E quem vem andando, mãe? Ela só alisava o assento. Hoje eu ponho a minha e aliso também. Nem sei por quê.',
     context: 'Dona Amora, sobre a mãe',
     relatedIds: [EvidenceId.FAREWELL_PAGE, EvidenceId.BIRTH_NOTEBOOK],
   }),

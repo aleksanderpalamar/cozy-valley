@@ -7,7 +7,7 @@ const NONE = Object.freeze([]);
 
 export const VISIT_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze([
-    here('Hoje eu não trouxe nada para vender. Trouxe só o amendoim. E a notícia da semana, que eles gostam.'),
+    here('Hoje eu não trouxe nada para vender. Trouxe só o amendoim. E as notícias da semana, que eles sempre gostaram de ouvir.'),
     here('Eu sento deste lado, ela senta daquele. A gente nem conversa tanto. É o combinado do banco.', { finished: [CaseId.BANKS] }),
   ]),
   [NpcId.AMORA]: Object.freeze([
@@ -31,6 +31,6 @@ export const VISIT_LINES = Object.freeze({
   ]),
   [NpcId.PINGO]: NONE,
   [NpcId.BREU]: Object.freeze([
-    here('Três estavam apagadas. Agora não estão. De longe, da estrada, parece que a vila tem um pedaço a mais.'),
+    here('Três lanternas estavam apagadas. Agora não estão. De longe, da estrada, parece que a vila tem um pedaço a mais.'),
   ]),
 });

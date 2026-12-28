@@ -18,7 +18,7 @@ export const VILLAGE_KNOWLEDGE = Object.freeze({
     ),
     [FactId.FOUNTAIN_STONE]: knows(
       BELIEVES,
-      'Meu bisavô contava que ajudou a rolar uma pedra enorme até a praça. Achei que era história de velho contador. Aposto que era a fonte!',
+      'Meu bisavô contava que ajudou a rolar uma pedra enorme até a praça. Achei que era só história de avô. Aposto que era a fonte!',
     ),
     [FactId.DEW_SPRING]: knows(
       BELIEVES,
@@ -52,7 +52,7 @@ export const VILLAGE_KNOWLEDGE = Object.freeze({
     ),
     [FactId.BELL_VOICE]: knows(
       WITNESS,
-      'Quando o sino tocou, desliguei o fogo e fiquei ouvindo. Pus três pratos na mesa sem perceber.',
+      'Quando o sino tocou, desliguei o fogo e fiquei ouvindo. Coloquei três pratos na mesa sem perceber.',
     ),
   }),
   [NpcId.TICO]: Object.freeze({

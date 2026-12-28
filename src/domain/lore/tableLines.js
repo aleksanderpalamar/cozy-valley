@@ -18,8 +18,8 @@ export const HOST_GREETINGS = Object.freeze([
   said('“Sente perto da lareira. O dia já fez o que podia, e você também.”', at(MealTime.DINNER)),
   said('“Hoje a janela está aberta. Prove o que nasceu esta semana.”', { seasons: [Season.SPRING] }),
   said('“No verão eu cozinho pouco e corto muito. O fogo também merece folga.”', { seasons: [Season.SUMMER] }),
-  said('“Outono é tempo de abóbora. Tem de todo jeito, e um jeito novo.”', { seasons: [Season.AUTUMN] }),
-  said('“Tire a neve das botas e venha. O caldo já sabe o seu lugar.”', { seasons: [Season.WINTER] }),
+  said('“Outono é tempo de abóbora. Tem dos jeitos de sempre e de um jeito novo.”', { seasons: [Season.AUTUMN] }),
+  said('“Tire a neve das botas e venha. O caldo está quente, e o seu lugar está guardado.”', { seasons: [Season.WINTER] }),
 ]);
 
 export const HONOR_GREETINGS = Object.freeze([
@@ -42,7 +42,7 @@ export const TABLE_LINES = Object.freeze([
   said('Rabanete da horta, nabo da feira. Dá para sentir as mãos que trouxeram cada um.', dish(ItemId.SOUP)),
   said('É a receita que você também sabe fazer. Comer a de outra pessoa é um jeito de conversar.', dish(ItemId.JAM, ItemId.WINTER_BROTH)),
   said('O chá esfria no tempo dele. Você espera junto, e já é descanso.', dish(ItemId.HERB_TEA, ItemId.HONEY_TEA, ItemId.PINE_TEA)),
-  said('Um gole azul. No reflexo da colher, a língua também ficou.', dish(ItemId.BERRY_JUICE)),
+  said('Um gole azul. No reflexo da colher, a sua língua ficou azul também.', dish(ItemId.BERRY_JUICE)),
   said('O Bento conta as moedas do dia, para e empurra o pão na sua direção. “Este não entra na conta.”', { near: NpcId.BENTO }),
   said('O Tico mostra no mapa o caminho da colher até a boca. “Trecho curto, vista ótima.”', { near: NpcId.TICO }),
   said('A Celina lê com o prato ao lado. Vira a página só depois de engolir: respeito pelos dois.', { near: NpcId.CELINA }),

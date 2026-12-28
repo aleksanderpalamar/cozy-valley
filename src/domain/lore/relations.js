@@ -30,7 +30,7 @@ export const RELATIONS = Object.freeze([
   ),
   relation(
     KINSHIP,
-    [CORA, 'O Pingo é meu neto. Nada como um peixe e guarda areia no bolso como se fosse ouro.'],
+    [CORA, 'O Pingo é meu neto. Ele nada feito um peixe e guarda areia no bolso como se fosse ouro.'],
     [PINGO, 'A vovó Cora sabe a maré pelo cheiro! E sabe quando eu não lavei os pés, também pelo cheiro.'],
   ),
   relation(
@@ -94,7 +94,7 @@ export const RELATIONS = Object.freeze([
   relation(
     WORK,
     [JASMIM, 'A Cora me avisa quando a lavanda-do-mar abre. Ela diz que as flores e as marés obedecem à mesma lua.'],
-    [CORA, 'A Jasmim desce até a praia atrás de lavanda. Leva três flores e deixa trinta. Gosto de quem sabe a conta.'],
+    [CORA, 'A Jasmim desce até a praia atrás de lavanda. Leva três flores e deixa trinta. Gosto de quem pensa em quem vem depois.'],
   ),
   relation(
     WORK,

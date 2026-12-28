@@ -22,15 +22,15 @@ export const BREU_SCENES = Object.freeze([
         '…Todos dizem. Vou ver a lâmpada do fundo.',
       ),
     },
-    forgiveness: 'Pus uma plaquinha na entrada: “Fale baixo, por favor.” É a minha voz, só que de madeira. A ideia veio depois que você voltou para pedir desculpas. Baixinho.',
+    forgiveness: 'Coloquei uma plaquinha na entrada: “Fale baixo, por favor.” É a minha voz, só que de madeira. A ideia veio depois que você voltou para pedir desculpas. Baixinho.',
   }),
   scene('hat-off', {
-    text: 'Hoje tirei o capacete perto da saída. A luz era clara demais. Pus de novo. Fiquei com vergonha das lâmpadas. Elas viram.',
+    text: 'Hoje tirei o capacete perto da saída. A luz era clara demais. Coloquei de novo. Fiquei com vergonha das lâmpadas. Elas viram.',
     hint: 'Um passo pequeno também é um passo. Ele não quer aplauso.',
     answers: {
       [EMPATHY]: reply(
         'Foi muita luz de uma vez.',
-        'Foi. Parecia barulho. Você entende as coisas que não têm som. …Talvez amanhã eu tire só a aba.',
+        'Foi. Era como barulho, só que nos olhos. Você entende. …Talvez amanhã eu tire só a aba.',
       ),
       [RESPECT]: reply(
         'No seu ritmo. Ou em ritmo nenhum.',
@@ -41,7 +41,7 @@ export const BREU_SCENES = Object.freeze([
         'Com a mina também me acostumei. Não era bom. …Desculpe. Preciso ficar quieto.',
       ),
     },
-    forgiveness: 'Você falou baixo desta vez. E ficou longe da lâmpada, para não fazer sombra. Eu reparo nessas coisas. Está tudo bem. Já estava, desde a sua tosse na entrada.',
+    forgiveness: 'Você falou baixo desta vez. E ficou longe da lâmpada, para não fazer sombra. Eu reparo nessas coisas. Está tudo bem. Já estava, desde que ouvi você chegar.',
   }),
   scene('missed', {
     text: 'Se eu ficasse três dias sem acender as lâmpadas, alguém ia notar o escuro. Fico pensando se iam notar que era eu.',

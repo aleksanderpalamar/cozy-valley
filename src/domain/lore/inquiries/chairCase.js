@@ -11,7 +11,7 @@ export const CHAIR_CASE = inquiry({
   puzzles: CHAIR_PUZZLES,
   report: 'Você subiu lá em cima e voltou com cara de quem sabe uma coisa minha, {nome}. Pode dizer. De quem é a cadeira que eu aliso toda tarde?',
   epilogue:
-    'Rosalina andava de casa em casa, de noite, para receber quem nascia. No Ano 41, o Anacleto pôs a primeira cadeira para ela descansar. No Ano 44, na volta da despedida, cada casa pôs a sua. O costume ficou, e o motivo quase se perdeu.',
+    'Rosalina andava de casa em casa, de noite, para receber quem nascia. No Ano 41, o Anacleto colocou a primeira cadeira para ela descansar. No Ano 44, na volta da despedida, cada casa colocou a sua. O costume ficou, e o motivo quase se perdeu.',
   traceLabel: 'Cadeirinha nova',
   tracePlace: { regionId: RegionId.CEMETERY, column: 12, row: 17 },
   endings: {
@@ -22,7 +22,7 @@ export const CHAIR_CASE = inquiry({
     ),
     invite: ending(
       'Convidar a vila a pôr as cadeiras de novo, para quem quiser',
-      'Para quem quiser. Gostei dessa parte. Falei com a rua inteira, e teve quem pôs banco, caixote, até um balde virado. Jeito de lembrar é igual a sopa: cada casa tempera a sua.',
+      'Para quem quiser. Gostei dessa parte. Falei com a rua inteira, e teve quem colocou banco, caixote, até um balde virado. Jeito de lembrar é igual a sopa: cada casa tempera a sua.',
       'Há várias cadeirinhas novas na grama, um banquinho e um balde minúsculo, virado de boca para baixo.',
     ),
     claim: ending(

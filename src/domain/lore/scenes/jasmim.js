@@ -33,8 +33,8 @@ export const JASMIM_SCENES = Object.freeze([
         'Não era. Ela abriu no dia em que eu cheguei nesta casa. …Obrigada. Agora eu posso chorar por uma begônia sem me sentir boba.',
       ),
       [LOVE]: reply(
-        'Vamos pôr na terra juntas?',
-        'Vamos. Embaixo do canteiro, que aí ela vira as próximas. Segura a pazinha? Pronto. Ficou um lugar bonito. Ela ia gostar da vista.',
+        'Quer enterrar a begônia no canteiro? Eu ajudo.',
+        'Quero. Aí ela ajuda as próximas flores a crescer. Segura a pazinha? Pronto. Ficou um lugar bonito. Ela ia gostar da vista.',
       ),
       [HASTE]: reply(
         'Compre outra, tem igual na feira.',

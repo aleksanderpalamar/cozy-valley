@@ -22,7 +22,7 @@ export const AMORA_STORY = Object.freeze([
     summary: 'Seu avô recusou anos de almoços de domingo, e Amora e Cora pararam de se convidar.',
     pages: [
       'Quando éramos novos, seu avô não parava. Eu o chamava para o almoço de domingo, e ele: “semana que vem, Amora, que hoje a terra está boa”. {Querida|Querido|Meu bem}, a terra estava sempre boa.',
-      'Eu punha o prato dele assim mesmo. Um dia parei, para não ter que guardar limpo. Disso eu me arrependo, sabe? Não dele. Do prato.',
+      'Eu colocava o prato dele na mesa assim mesmo. Um dia cansei de guardar o prato limpo e parei de colocar. Disso eu me arrependo, sabe?',
       'E a boba aqui fez igual com a Cora. Mando sopa toda semana e não pergunto se ela quer vir. Ficou cada uma com a sua saudade: a dela na areia, a minha na panela.',
     ],
   }),

@@ -24,7 +24,7 @@ export const DAY_LINES = Object.freeze({
   }),
   [NpcId.TICO]: day({
     work: 'Dia de carteiro! Separo tudo no correio, entrego de porta em porta e ainda sobra um pouco de tarde.',
-    meal: 'Pausa para o salário! Hoje ele veio com recheio.',
+    meal: 'Pausa para o salário! Eu recebo em bolinho, e o de hoje veio com recheio.',
     leisure: 'Agora eu não sou carteiro, sou explorador. É o mesmo chapéu, mas a cara é outra.',
     home: 'Explorador também dorme. Com uma luzinha acesa. Para os mapas, claro.',
   }),
@@ -32,7 +32,7 @@ export const DAY_LINES = Object.freeze({
     work: 'Das nove às seis e meia a biblioteca é de todos. Os livros não têm pressa, e eu tento aprender com eles.',
     meal: 'Jantar é o único assunto que aceito sem fonte escrita.',
     leisure: 'Horário livre. Leio o que quero, na ordem errada, e não anoto nada. Não conte a ninguém.',
-    home: 'Fechei a última página de hoje. As outras esperam, é o que páginas fazem.',
+    home: 'Fechei a última página de hoje. As outras esperam até amanhã.',
   }),
   [NpcId.JASMIM]: day({
     work: 'De manhã cedo eu desço à praia, e das dez às cinco e meia cuido do ateliê. As flores é que marcaram o horário.',
@@ -42,7 +42,7 @@ export const DAY_LINES = Object.freeze({
   }),
   [NpcId.NILO]: day({
     work: 'Uma pedra de manhã, outra à tarde. Alto-Lume levou anos para cair, não vou levantar tudo numa tarde só.',
-    meal: 'Pão na mochila, vista para as colunas. Restaurante nenhum tem uma parede destas.',
+    meal: 'Pão na mochila, vista para as colunas. Nenhum restaurante tem um salão deste.',
     leisure: 'Ferramenta guardada! Agora é hora de boa companhia e teoria sem prova.',
     home: 'Vou para a barraca. Durmo ouvindo as pedras não dizerem nada.',
   }),
@@ -50,7 +50,7 @@ export const DAY_LINES = Object.freeze({
     work: 'Ando a praia de ponta a ponta. A maré tem o horário dela, e eu só acompanho.',
     meal: 'Hora de comer com o Pingo. Ele conta as conchas, eu conto as garfadas.',
     leisure: 'O sol vai, o farol fica. É a parte do dia de que eu mais gosto.',
-    home: 'Vou subir para o farol. Se precisar de mim, é só seguir a luz amanhã cedo.',
+    home: 'Vou para o farol dormir. Se precisar de mim, me procure amanhã cedo.',
   }),
   [NpcId.PINGO]: day({
     work: 'Estou trabalhando! Catar concha é trabalho sério. De tarde eu vou à vila.',

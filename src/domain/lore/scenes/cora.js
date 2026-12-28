@@ -11,7 +11,7 @@ export const CORA_SCENES = Object.freeze([
     answers: {
       [EMPATHY]: reply(
         'E qual é a resposta de verdade?',
-        'Terça, não. Quinta, um pouco, quando o vento muda. No resto, tem tanta coisa no mar que falta é cadeira. Obrigada por perguntar até o fim.',
+        'Terça, não. Quinta, um pouco, quando o vento muda. Nos outros dias, o mar me faz companhia. Obrigada por perguntar até o fim.',
       ),
       [RESPECT]: reply(
         'Você sabe da sua vida melhor que ninguém.',
@@ -34,7 +34,7 @@ export const CORA_SCENES = Object.freeze([
       ),
       [LOVE]: reply(
         'Você me ensina esse nó?',
-        'Ensino. Passe por baixo, volte, não puxe com raiva. Assim. Ficou frouxo, e não faz mal. Agora são duas que sabem. Ele ia gostar de saber.',
+        'Ensino. Passe por baixo, volte, não puxe com raiva. Assim. Ficou frouxo, e não faz mal. Agora não sou só eu que sei. Ele ia gostar de saber.',
       ),
       [HASTE]: reply(
         'Uma corda nova seguraria melhor.',
@@ -53,7 +53,7 @@ export const CORA_SCENES = Object.freeze([
       ),
       [LOVE]: reply(
         'Eu lembro do seu nome por aquela pedra.',
-        'Lembra, é? Então o sal que se canse. …Já me disseram coisa bonita, {menina|menino|criança}, mas na maré baixa foi a primeira vez.',
+        'Lembra, é? Então o sal perdeu. …Fazia tempo que ninguém me dizia uma coisa tão bonita, {menina|menino|criança}.',
       ),
       [HASTE]: reply(
         'É só gravar de novo.',

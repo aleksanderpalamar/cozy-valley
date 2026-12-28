@@ -7,7 +7,7 @@ const scene = createScenes(NpcId.PINGO);
 export const PINGO_SCENES = Object.freeze([
   scene('broken-shell', {
     text: 'A concha número quatro quebrou! Eu derrubei! Era a que fazia barulho de chuva! …Agora são duas conchas pequenas, mas não é a mesma coisa.',
-    hint: 'Ele não quer outra concha. Quer que a número quatro tenha importado.',
+    hint: 'Ele não quer outra concha. Quer que alguém entenda que a número quatro era importante.',
     answers: {
       [EMPATHY]: reply(
         'Você gostava muito dela, né?',
@@ -49,7 +49,7 @@ export const PINGO_SCENES = Object.freeze([
     answers: {
       [EMPATHY]: reply(
         'Você pensa muito nisso, não é?',
-        'Só de noite. E quando chove. E quando perde um dente. Você ficou {séria igual a mim|sério igual a mim|com a cara igual à minha}! Aí parece que a pergunta fica menor.',
+        'Só de noite. E quando chove. E quando cai um dente. Você ficou {séria igual a mim|sério igual a mim|com a cara igual à minha}! Aí parece que a pergunta fica menor.',
       ),
       [LOVE]: reply(
         'Quem ama a gente reconhece até crescido.',

@@ -28,7 +28,7 @@ export const HARVEST_LINES = Object.freeze({
   [NpcId.CELINA]: Object.freeze([
     before('Dia 5 é a Festa da Colheita. Fecho a biblioteca à tarde e deixo um bilhete na porta: “fomos ler a terra”. O Nilo achou poético. Era literal.'),
     during('Ano após ano, a lista da mesa comprida diz o que cada casa trouxe. Há uma linha que se repete: “veio, e bastou”.'),
-    after('Anotei a festa. Escrevi quantos pratos, quantas casas e que ventou. O riso eu não soube em que coluna pôr.'),
+    after('Anotei a festa. Escrevi quantos pratos, quantas casas e que ventou. Só não soube em que coluna anotar as risadas.'),
   ]),
   [NpcId.JASMIM]: Object.freeze([
     before('Estou juntando folha seca para a festa do dia 5. Só as que já caíram. As outras ainda estão decidindo.'),
@@ -38,7 +38,7 @@ export const HARVEST_LINES = Object.freeze({
   [NpcId.NILO]: Object.freeze([
     before('Dia 5, colheita! Eu não planto nada. Levo a minha fome, que é muito bem cultivada!'),
     during('Em Alto-Lume há uma mesa de pedra com doze lugares gastos e um novo. Um novo! Estavam sempre esperando mais alguém. Que gente!'),
-    after('Comi tanto na festa que tirei um cochilo no degrau que ia consertar. Ele ficou melhor assim. Morno.'),
+    after('Comi tanto na festa que tirei um cochilo no degrau que ia consertar. Não consertei nada, e foi um ótimo dia de trabalho!'),
   ]),
   [NpcId.CORA]: Object.freeze([
     before('Vou à vila no dia 5. Levo peixe seco. A Amora vai dizer que está salgado. Está. É para isso que serve o sal.'),

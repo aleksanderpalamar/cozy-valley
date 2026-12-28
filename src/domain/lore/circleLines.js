@@ -10,7 +10,7 @@ export const CIRCLE_LINES = Object.freeze({
     'Perguntaram de quem era aquele nabo bonito. Eu disse: “é {dela}!”, e apontei para o lado da fazenda. Vendi dois só no orgulho.',
   ),
   [NpcId.AMORA]: lines(
-    'Hoje pus um prato a mais e pensei: {nome} vem. Seu avô fazia assim comigo. Carinho também é arrumar o lugar antes.',
+    'Hoje coloquei um prato a mais na mesa e pensei: {nome} vem. Seu avô fazia assim comigo. Carinho também é arrumar o lugar antes.',
     'A quem chega eu pergunto duas coisas: o nome e se come coentro. O resto a pessoa conta quando quiser.',
   ),
   [NpcId.TICO]: lines(
@@ -20,10 +20,10 @@ export const CIRCLE_LINES = Object.freeze({
     'No livro de registro do vale, cada pessoa escreve o próprio nome. Já voltaram três para mudar o que tinham escrito. Por isso eu deixo a margem larga.',
   ),
   [NpcId.JASMIM]: lines(
-    'Pintei a praça ontem e pus uma mochila no meio. Perguntaram de quem era. “É {dela}”, eu disse, e todo mundo reconheceu.',
+    'Pintei a praça ontem e coloquei uma mochila no meio. Perguntaram de quem era. “É {dela}”, eu disse, e todo mundo reconheceu.',
   ),
   [NpcId.NILO]: lines(
-    'Achei uma lista de nomes na pedra, {nome}. Um deles foi alisado e gravado de novo, diferente, com mais capricho. Alguém pediu, e alguém parou o que fazia para atender. Isso é uma cidade.',
+    'Achei uma lista de nomes na pedra, {nome}. Um deles foi alisado e gravado de novo, diferente, com mais capricho. Alguém pediu, e alguém parou o que fazia para atender. É assim que se faz uma cidade.',
   ),
   [NpcId.CORA]: lines(
     'Conheci um barco que mudou de nome duas vezes. Navegava igual, só que mais contente. O mar nunca reclamou, {nome}.',

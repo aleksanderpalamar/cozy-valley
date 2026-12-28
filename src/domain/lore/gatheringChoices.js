@@ -33,7 +33,7 @@ export const GATHERING_CHOICES = Object.freeze({
     ),
     flower: answer(
       'Deixar a parede como está e pôr uma flor.',
-      'Você ajeita a flor embaixo do nome, no lugar onde seu avô punha a dele. O espaço vazio continua ali. Talvez Vésper tenha gostado de ser quem fechou a porta.',
+      'Você ajeita a flor embaixo do nome, no lugar onde seu avô deixava a dele. O espaço vazio continua ali. Talvez Vésper tenha gostado de ser quem fechou a porta.',
     ),
   }),
   [ChoiceId.TODAY_PAGE]: choice({

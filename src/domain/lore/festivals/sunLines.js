@@ -7,9 +7,9 @@ const { before, during, after } = linesOf(FestivalId.SUN_ARRIVAL);
 
 export const SUN_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze([
-    before('Dia 5 a vila inteira desce para a praia! Eu fecho a barraca mais cedo e digo que é estratégia comercial. É melancia.'),
+    before('Dia 5 a vila inteira desce para a praia! Eu fecho a barraca mais cedo e digo que é estratégia comercial. Mentira. É por causa da melancia.'),
     during('Eu vim só pela sombra. E pela melancia. E pelo pôr do sol. Está bem: eu vim por tudo.'),
-    after('Achei areia na gaveta do troco. Dei de troco. O freguês riu e devolveu a areia.'),
+    after('Achei areia na gaveta do troco. Dei um pouco junto com as moedas, sem querer. O freguês riu e devolveu a areia.'),
   ]),
   [NpcId.AMORA]: Object.freeze([
     before('Vou levar tapioca e melancia para a praia no dia 5. Comida gelada, conversa quente. E um guarda-sol, que eu não sou lagarto.'),
@@ -24,7 +24,7 @@ export const SUN_LINES = Object.freeze({
   ]),
   [NpcId.CELINA]: Object.freeze([
     before('Na praia, dia 5, eu chego no fim da tarde, depois de fechar a biblioteca. Levo um chapéu, um livro e nenhuma intenção de ler.'),
-    during('Abri o livro na página dez faz meia hora. O sol também parou para ler. Estamos os dois na mesma linha.'),
+    during('Abri o livro na página dez faz meia hora. Ainda não virei a página. A culpa é desta vista.'),
     after('Caiu areia de dentro do meu livro. Vou deixar. Marca o lugar melhor do que fita.'),
   ]),
   [NpcId.JASMIM]: Object.freeze([
@@ -34,7 +34,7 @@ export const SUN_LINES = Object.freeze({
   ]),
   [NpcId.NILO]: Object.freeze([
     before('Dia 5, praia! Vou ver o mosaico de areia. Uma obra que a maré leva na mesma noite! Para quem restaura pedra, é quase um desaforo. Adoro!'),
-    during('Estudei o mosaico. Um lado repete o outro! Em Alto-Lume há um piso assim. Alguém dobrou o desenho no meio, só com a cabeça.'),
+    during('Estudei o mosaico. Um lado repete o outro! Em Alto-Lume há um piso assim. É como se alguém tivesse dobrado o desenho no meio.'),
     after('A maré levou o mosaico. Fiquei esperando ficar triste. Não fiquei! Preciso contar isso às pedras.'),
   ]),
   [NpcId.CORA]: Object.freeze([
@@ -52,6 +52,6 @@ export const SUN_LINES = Object.freeze({
   [NpcId.BREU]: Object.freeze([
     before('Festa do sol… Eu e o sol combinamos de não nos encontrar muito. Mas ele tem direito à festa dele.'),
     during('Hoje, com todos na praia, a gruta ouviu o mar. De longe. As gotas pararam para escutar.'),
-    after('A Cora mandou areia num vidro. É luz que ficou grossa. Pus na prateleira.'),
+    after('A Cora mandou areia num vidro. Brilha perto da lâmpada, parece sol moído. Coloquei na prateleira.'),
   ]),
 });
