@@ -44,7 +44,7 @@ export const FACTS = Object.freeze({
     'O que pisca na mata é um marco de pedra morno, no começo da trilha das ruínas.',
   ),
   [FactId.SEA_LANTERN]: place(
-    'O farol que acende só',
+    'O farol que acende sozinho',
     'Em algumas noites, o farol da praia se acende sem óleo e sem ninguém.',
   ),
   [FactId.GENTLE_LIGHT]: place(

@@ -28,7 +28,7 @@ export const GRID_COLUMNS = 6;
 const CYCLE = Object.freeze([BagPage.ITEMS, BagPage.CRAFT, BagPage.BUILD, BagPage.ALMANAC]);
 const PAGE_TEXTS = Object.freeze({
   [BagPage.ITEMS]: 'Escolha um item e depois o lugar dele. A primeira parte é a barra rápida.',
-  [BagPage.CRAFT]: 'O que vamos fazer com as mãos hoje?',
+  [BagPage.CRAFT]: 'O que vamos fabricar hoje?',
   [BagPage.BUILD]:
     'Com um martelo na mochila, escolha uma construção e veja a prévia no terreno. O machado desmonta e devolve o material.',
   [BagPage.CHEST]: 'Escolha uma pilha para guardar no baú ou trazer para a mochila.',
@@ -147,8 +147,8 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
     if (step === TransferStep.NONE || left === 0) return PAGE_TEXTS[BagPage.CHEST];
     const { name } = ITEM_CATALOG[itemId];
     return step === TransferStep.STORE
-      ? `Guardei ${moved} de ${name}. O resto não coube no baú.`
-      : `Peguei ${moved} de ${name}. O resto ficou no baú, à sua espera.`;
+      ? `Você guardou ${moved} de ${name}. O resto não coube no baú.`
+      : `Você pegou ${moved} de ${name}. O resto ficou no baú, à sua espera.`;
   };
 
   const transfer = (index) => {

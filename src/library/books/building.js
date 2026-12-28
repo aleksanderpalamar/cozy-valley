@@ -72,7 +72,7 @@ export const BUILDING_BOOK = bookText({
         { scene: SceneId.CHEST, valley: `Um baú pede ${materialsOf(CHEST)}.` },
       ),
       page(
-        `Um baú tem ${STRUCTURES[CHEST].storageSlots} espaços e aguenta até ${STRUCTURES[CHEST].storageWeight / CAPACITY_UNIT} kg. Coisas iguais dividem o mesmo espaço; ferramentas, não.\n\nQuando a mochila pesar, ele é um bom ouvinte.`,
+        `Um baú tem ${STRUCTURES[CHEST].storageSlots} espaços e aguenta até ${STRUCTURES[CHEST].storageWeight / CAPACITY_UNIT} kg. Coisas iguais dividem o mesmo espaço; ferramentas, não.\n\nQuando a mochila pesar, é só passar por ele.`,
         { scene: SceneId.CHEST, valley: 'Nada estraga dentro do baú, nem no verão.', life: 'Na cozinha de verdade, verduras, ovos e peixe estragam: guarde na geladeira.' },
       ),
       page(
@@ -95,7 +95,7 @@ export const BUILDING_BOOK = bookText({
         { scene: SceneId.COOP, valley: `Pede ${materialsOf(COOP)}, mais ${STRUCTURES[COOP].coins} moedas. Abriga ${STRUCTURES[COOP].stalls} galinhas.` },
       ),
       page(
-        'Você não precisa juntar tudo em um dia. Uma pilha de tábuas hoje, outra amanhã.\n\nGrandes construções são pequenas tarefas que ficaram amigas.',
+        'Você não precisa juntar tudo em um dia. Uma pilha de tábuas hoje, outra amanhã.\n\nToda construção grande é feita de tarefas pequenas.',
         { scene: SceneId.MATERIALS, valley: `Erguer uma delas usa ${EFFORTS[Effort.RAISE].cost} de energia. Dá para mudar de lugar sem gastar nada.` },
       ),
     ),

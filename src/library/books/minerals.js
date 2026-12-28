@@ -116,13 +116,13 @@ export const ROCKS_BOOK = bookText({
       ),
     ),
     'cave-manners': chapterText(
-      'Modos de visita',
+      'Como visitar uma gruta',
       page(
         'Uma gota cai do teto. Antes de cair, deixa um grãozinho de mineral. Outra gota, outro grãozinho.\n\nAssim cresce uma estalactite, tão devagar que pode levar séculos para ganhar a largura de uma mão. Quem encosta deixa gordura da pele, e ali a pedra pode parar de crescer.',
         { scene: SceneId.CAVE_DRIPS },
       ),
       page(
-        'As que descem são estalactites. As que sobem do chão são estalagmites. Quando as duas se encontram, viram coluna. Se você tem pressa, não é nesta fila que deve entrar.',
+        'As que descem são estalactites. As que sobem do chão são estalagmites. Quando as duas se encontram, viram coluna. Só que esse encontro leva milhares de anos.',
         { scene: SceneId.CAVE_DRIPS, valley: 'Estalactites, colunas e os cristais grandes da gruta não se quebram. A picareta só serve nos veios e nas pedras.' },
       ),
       page(

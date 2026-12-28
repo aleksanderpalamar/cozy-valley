@@ -37,7 +37,7 @@ export const RESOURCES_BOOK = bookText({
     'food-and-rest': chapterText(
       'Comer, beber, descansar',
       page(
-        'Corpo não é ferramenta que se usa até quebrar. É companheiro de viagem.\n\nComa antes da fome apertar e beba antes de lembrar da sede.',
+        'Corpo não é ferramenta que se usa até quebrar. É companheiro de viagem.\n\nComa antes de a fome apertar e beba antes de a sede chegar.',
         { scene: SceneId.MEAL, valley: `Com saciedade e hidratação a partir de ${NEED_LEVELS.comfort}, o descanso rende mais. Se baixarem, o jogo só lembra você.` },
       ),
       page(
@@ -46,7 +46,7 @@ export const RESOURCES_BOOK = bookText({
       ),
       page(
         'Parar não é o contrário de trabalhar. É a parte do trabalho em que o corpo entende o que fez.\n\nSe a terra pode descansar um inverno inteiro, você pode descansar uma tarde.',
-        { scene: SceneId.NIGHT_REST, valley: 'Durma na cama ou coma algo para recuperar energia.', life: 'Crianças em idade escolar costumam precisar de 9 a 12 horas de sono por noite. E cogumelos ou frutas do mato só se comem quando uma pessoa adulta que entende confirma.' },
+        { scene: SceneId.NIGHT_REST, valley: 'Durma na cama ou coma algo para recuperar energia.', life: 'Crianças em idade escolar costumam precisar de 9 a 12 horas de sono por noite. E só coma cogumelos ou frutas do mato se uma pessoa adulta que entende do assunto disser que pode.' },
       ),
     ),
   },

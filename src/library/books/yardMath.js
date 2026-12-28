@@ -53,7 +53,7 @@ export const YARD_MATH_BOOK = bookText({
         { scene: SceneId.HARVEST },
       ),
       page(
-        'Repartir é dividir com nome de gente. Distribua um para cada pessoa, depois mais um, até acabar.',
+        'Repartir é dividir pensando em quem vai receber. Distribua um para cada pessoa, depois mais um, até acabar.',
         {
           scene: SceneId.TWO_CUPS,
           question: question(

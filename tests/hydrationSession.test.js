@@ -73,6 +73,6 @@ test('o reflexo no lago acompanha os pronomes escolhidos, e não a identidade, s
   };
   assert.match(reflectionOf(PronounKind.SHE), /que a menina do reflexo também/);
   assert.match(reflectionOf(PronounKind.HE), /que o menino do reflexo também/);
-  assert.match(reflectionOf(PronounKind.THEY), /que quem olha do reflexo também/);
-  assert.match(reflectionOf(PronounKind.UNDISCLOSED), /que quem olha do reflexo também/);
+  assert.match(reflectionOf(PronounKind.THEY), /que a pessoa do reflexo também/);
+  assert.match(reflectionOf(PronounKind.UNDISCLOSED), /que a pessoa do reflexo também/);
 });

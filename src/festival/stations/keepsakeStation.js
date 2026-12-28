@@ -30,7 +30,7 @@ export const createKeepsakeStation = ({ state, update, show }) => {
     return show({
       page: 'keepsake-taken',
       title: 'Cesta das lembranças',
-      text: 'A sua lembrança deste ano já foi. A cesta continua cheia para quem ainda vai chegar.',
+      text: 'Você já pegou a sua lembrança deste ano. A cesta continua cheia para quem ainda vai chegar.',
       options: [leaveOption('Aproveitar a festa')],
     });
   };

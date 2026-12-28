@@ -25,7 +25,7 @@ export const TRADITIONS = Object.freeze({
   [LegendId.BOITATA]: tradition({
     variants: [
       variant('A mesma carta de 1560 chama de “baetatá, cousa de fogo” uma luz que corria de um lado para outro. E avisa: não se sabe com certeza o que é.', 'ANCHIETA'),
-      variant('No sul contam de uma cobra grande que guardou, nos olhos que comeu, a última luz do dia antes de uma noite muito longa.', 'SOUTHERN_LEGENDS'),
+      variant('No sul contam de uma cobra grande que comeu os olhos de muitos bichos e guardou neles a última luz do dia antes de uma noite muito longa.', 'SOUTHERN_LEGENDS'),
     ],
     valley: 'No vale, a luz dá voltas em brasas esquecidas até alguém reparar.',
     hint: 'Campo à direita da praça das ruínas, de noite, sem chuva.',

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
+import { FAILURE_MESSAGES } from '../src/failureMessages.js';
 
 const SOURCES = new URL('../src/', import.meta.url);
 const MUSIC_SCORES = 'music/scores/';
@@ -30,4 +31,10 @@ test('nenhum texto repete palavra nem tem espaço fora do lugar', () => {
 test('toda aspa aberta em um texto é fechada', () => {
   const unbalanced = texts.filter(({ text }) => text.split('“').length !== text.split('”').length);
   assert.deepEqual(unbalanced, []);
+});
+
+test('os avisos falam com a pessoa, sem trocar “você” por “eu”', () => {
+  Object.values(FAILURE_MESSAGES).forEach((message) =>
+    assert.doesNotMatch(message, /(?<!\p{L})(preciso|estou|conheço|colhi|inventário)(?!\p{L})/iu),
+  );
 });

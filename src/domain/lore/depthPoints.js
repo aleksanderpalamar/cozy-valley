@@ -19,6 +19,6 @@ export const DEPTH_POINTS = Object.freeze({
     { text: 'Três quadrados riscados um dentro do outro, com linhas no meio: é um tabuleiro de trilha. Do lado, nove pedrinhas claras e oito escuras. Alguém ainda está devendo uma.' },
   ]),
   [PointId.ANCIENT_HALL]: restingPlace('Laje em branco', at(RegionId.CAVE_ANCIENT, Prop.CARVED_SLAB, 51, 25), [
-    seen('Esta laje foi alisada, e ninguém escreveu nada. Pode ser que tenha faltado tempo. Pode ser que já estivesse dito.'),
+    seen('Esta laje foi alisada, e ninguém escreveu nada. Pode ser que tenha faltado tempo. Pode ser que já não faltasse dizer nada.'),
   ], ['O silêncio daqui tem um som, fininho. É o seu ouvido procurando companhia.', 'Um grão de areia escorrega na parede. É a notícia do dia.']),
 });

@@ -51,7 +51,7 @@ export const MEMORY_BOOK = bookText({
       ),
       page(
         'Em várias regiões, vizinhos passavam a noite juntos, cantando versos simples para se despedir. São as incelências. Vieram de Portugal e ganharam no Brasil crenças indígenas e africanas.',
-        { scene: SceneId.STORY_CIRCLE, life: 'Muitas memórias de famílias negras e indígenas deixaram de ser escritas. Perguntar aos mais velhos é um jeito de não perdê-las.' },
+        { scene: SceneId.STORY_CIRCLE, life: 'Muitas memórias de famílias negras e indígenas deixaram de ser escritas. Perguntar aos mais velhos é um jeito de guardá-las.' },
       ),
       page(
         'Pôr a cadeira na calçada para conversar no fim da tarde é costume de muita cidade brasileira.\n\nA cadeira vazia de Flora-Lume é invenção deste vale. Por que ela fica vazia? Perguntei. Cada casa me deu uma resposta.\n— Celina',
@@ -65,7 +65,7 @@ export const MEMORY_BOOK = bookText({
         { scene: SceneId.TWO_CUPS },
       ),
       page(
-        'Um relato passa de avó para filho, e do filho para quem vier depois. Em cada passagem ele perde um pedaço e ganha outro. Quem conta quase nunca percebe. Conta com carinho, e carinho também arredonda.',
+        'Um relato passa de mãe para filho, e do filho para quem vier depois. Em cada passagem ele perde um pedaço e ganha outro. Quem conta quase nunca percebe. Conta com carinho, e carinho também arredonda.',
         { scene: SceneId.STORY_CIRCLE },
       ),
       page(

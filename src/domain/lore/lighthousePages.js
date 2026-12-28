@@ -9,7 +9,7 @@ export const REPAIR_PAGES = Object.freeze({
   ),
   [RepairId.GEARS]: mending(
     'Consertar as engrenagens',
-    'A forja do canto ainda acende. O dente novo encaixa no velho, e a roda dá meia volta sozinha, como quem espreguiça.',
+    'A forja do canto ainda acende. O dente novo encaixa no velho, e a roda dá meia-volta sozinha, como quem se espreguiça.',
   ),
   [RepairId.LENS]: mending(
     'Consertar a lente',
@@ -26,7 +26,7 @@ export const KINDLE_OPTION = 'Acender a luz';
 export const FIRST_LIGHT_PAGES = Object.freeze([
   'A chama pega no pavio, do tamanho de uma unha. Aí a lente encontra a chama, e a sala inteira fica dourada.',
   'No andar de baixo, as engrenagens suspiram e começam a girar. Uma faixa de luz passa pela areia, pelas ondas, e vai embora sem pressa. Já volta.',
-  'Ao lado da lamparina, o cristal azul acende também. Só um pouco, como quem dá lugar no banco. Ninguém sabe quem deixou ele ali. A luz não parece se importar.',
+  'Ao lado da lamparina, o cristal azul acende também. Só um pouco, como quem dá lugar no banco. Ninguém sabe quem o deixou ali. A luz não parece se importar.',
 ]);
 
 export const FIRST_LIGHT_FAREWELL = 'Boa noite, farol';

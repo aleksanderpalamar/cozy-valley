@@ -29,7 +29,7 @@ export const CARE_LINES = Object.freeze({
   ),
   [NpcId.CORA]: care(
     'O mar também recua para voltar cheio. Coma alguma coisa quando puder, {menina|menino|criança}.',
-    'A água daqui é só para olhar. Para beber, sobe o rio. O corpo da gente é um barquinho de água doce.',
+    'A água daqui é só para olhar. Para beber, suba o rio. O corpo da gente é um barquinho de água doce.',
   ),
   [NpcId.PINGO]: care(
     'Sua barriga fez um barulho de baleia! Faz de novo! …Ou come alguma coisa, também serve.',

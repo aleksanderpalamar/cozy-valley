@@ -8,7 +8,7 @@ export const DISH_DESCRIPTIONS = Object.freeze({
   [ItemId.STRAWBERRY_SALAD]: 'Morangos partidos ao meio com flor-de-mel. Tem gosto de janela aberta.',
   [ItemId.TOMATO_SALAD]: 'Tomate maduro sobre pão torrado. Quase não vai ao fogo, e a cozinha agradece.',
   [ItemId.PUMPKIN_CREAM]: 'Abóbora batida com cogumelo-dourado. A colher fica em pé por um instante.',
-  [ItemId.WINTER_BROTH]: 'Couve, nabo e pinhão. A mesma receita da sua cozinha, com o tempo da panela dela.',
+  [ItemId.WINTER_BROTH]: 'Couve, nabo e pinhão. A mesma receita da sua cozinha, com a paciência da Dona Amora.',
   [ItemId.EGG_TOAST]: 'Ovo na chapa em cima do pão da casa. A gema decide sozinha para onde vai.',
   [ItemId.MUFFIN]: 'Bolinho de abóbora, um pouco torto. O Tico jura que os tortos são melhores.',
   [ItemId.JAM]: 'Morango e mirtilo no pote de tampa xadrez. A mesma receita da sua cozinha.',

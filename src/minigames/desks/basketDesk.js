@@ -79,7 +79,7 @@ export const basketDesk = Object.freeze({
   game: baskets,
   title: 'Cestas da colheita',
   instructions:
-    'Três cestas vão para longe da praça: uma sobe ao farol, outra às ruínas, e a terceira fica para quem passar. Cada casa pediu do seu jeito.\n\nTudo o que está na mesa é da comunidade. Nada sai da sua mochila.',
+    'Três cestas para encher: uma vai para o farol, outra para as ruínas, e a terceira fica na praça, para quem passar. Cada casa pediu do seu jeito.\n\nTudo o que está na mesa é da comunidade. Nada sai da sua mochila.',
   cue: SoundCue.PICKUP,
   checkLabel: 'Conferir as cestas',
   finishLabel: 'Entregar assim mesmo',

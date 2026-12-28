@@ -72,8 +72,8 @@ test('antes de confirmar, a cama mostra a hora, o despertar e a energia de cada 
       'Dormir até as 06:00',
     ],
   );
-  assert.equal(rests[2].detail, 'acorda 22:10, dia 4 · +8 de energia');
-  assert.equal(rests[4].detail, 'acorda 06:00, dia 5 · +80 de energia');
+  assert.equal(rests[2].detail, 'acorda às 22:10, dia 4 · +8 de energia');
+  assert.equal(rests[4].detail, 'acorda às 06:00, dia 5 · +80 de energia');
   assert.equal(seen.rests.length, 0);
 });
 

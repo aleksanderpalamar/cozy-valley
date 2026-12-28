@@ -42,5 +42,5 @@ export const listCrops = (state) => {
 
 export const describeToday = (state) => {
   const { calendar, clock, climate } = state;
-  return `Hoje, ${describeDate(calendar, clock.day)}: ${describeForecast(climate.today)}. ${describeFestivalNews(state)} ${WILD_NOTES[seasonOf(state)]} O que a terra gosta de plantar em cada época:`;
+  return `Hoje, ${describeDate(calendar, clock.day)}: ${describeForecast(climate.today)}. ${describeFestivalNews(state)} ${WILD_NOTES[seasonOf(state)]} O que a terra gosta de receber em cada época:`;
 };

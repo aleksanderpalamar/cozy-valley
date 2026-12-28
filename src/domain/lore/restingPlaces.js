@@ -18,7 +18,7 @@ const seen = (text, when, momentId = null) => Object.freeze({ text, when, moment
 
 export const RESTING_PLACES = Object.freeze({
   [PointId.FARM_PORCH]: restingPlace('Varanda', at(RegionId.FARM, Prop.BARREL, 17, 9), [
-    seen('Você senta na beira da varanda, onde a madeira já tem o formato de alguém.', {}),
+    seen('Você se senta na beira da varanda, onde a madeira já tem o formato de alguém.', {}),
     seen('O ar treme em cima da horta. Até as abelhas pararam para beber um gole de orvalho.', inSeason(SUMMER)),
     seen('A horta dorme sob um lençol branco. Embaixo dele, a terra continua trabalhando, bem devagar.', inSeason(WINTER)),
     seen('O sol ainda não apareceu, mas cada gota de orvalho já sabe. Uma por uma, elas acendem.', during(DAWN), MomentId.PORCH_DAWN),

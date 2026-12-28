@@ -35,7 +35,7 @@ export const TIME_BOOK = bookText({
         { scene: SceneId.BENCH },
       ),
       page(
-        '“Quando eu terminar tudo, eu descanso.” Mas tudo é um lugar que anda para trás quando a gente chega perto.\n\nQue parte do seu descanso está esperando na fila?',
+        '“Quando eu terminar tudo, eu descanso.” Mas esse “tudo” se afasta sempre que a gente chega perto.\n\nQue parte do seu descanso está esperando na fila?',
         { scene: SceneId.HOURGLASS },
       ),
       page(

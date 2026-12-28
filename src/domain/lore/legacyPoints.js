@@ -153,7 +153,7 @@ export const LEGACY_POINTS = Object.freeze({
       },
       {
         when: { active: [QuestId.REPLY] },
-        text: 'A garrafa está vazia e limpa, com uma folha em branco e um lápis mordido do lado. O que você escreve para o outro lado do mar?',
+        text: 'A garrafa está vazia e limpa, com uma folha em branco e um lápis mordido ao lado. O que você escreve para o outro lado do mar?',
         choiceId: ChoiceId.BOTTLE_REPLY,
       },
       {

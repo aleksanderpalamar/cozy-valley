@@ -41,7 +41,7 @@ export const bouquetDesk = Object.freeze({
   game: bouquet,
   title: 'Arranjo de flores',
   instructions:
-    'Cinco lugares, oito plantas e um vaso. Escolha com três ou mais, do jeito que o seu olho gostar.\n\nAqui não há certo nem errado. As flores são do jardim da vila, e o arranjo fica na praça para todo mundo ver.',
+    'Cinco lugares, oito plantas e um vaso. Use três plantas ou mais, do jeito que você gostar.\n\nAqui não há certo nem errado. As flores são do jardim da vila, e o arranjo fica na praça para todo mundo ver.',
   cue: SoundCue.PLANT,
   checkLabel: 'Pronto, é este',
   finishLabel: null,
