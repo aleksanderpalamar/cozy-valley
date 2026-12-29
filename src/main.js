@@ -6,7 +6,7 @@ import { createValleySound } from './audio/valley/createValleySound.js';
 import { Mood } from './audio/valley/mood.js';
 import { createControls } from './controls/createControls.js';
 import { createGameMenu } from './controls/gameMenu.js';
-import { createValleyIntro } from './controls/valleyIntro.js';
+import { bindTitleExtras } from './controls/titleExtras.js';
 import { watchInterruptions } from './controls/watchInterruptions.js';
 import { suggestQuality } from './domain/illumination/quality.js';
 import { isPrologueDone } from './domain/prologue/prologueStatus.js';
@@ -160,7 +160,7 @@ bindDialogSounds(dialogElement, soundEvents.announce);
 offline.connect();
 onTap(document.querySelector('#menu-button'), gameMenu.open);
 document.querySelector('#title-controls').addEventListener('click', gameMenu.openControls);
-document.querySelector('#valley-intro').addEventListener('click', createValleyIntro(dialog).open);
+bindTitleExtras({ page: window, dialog });
 controls.onChange(hud.touchControls.release);
 watchInterruptions(window, () => {
   hud.touchControls.release();

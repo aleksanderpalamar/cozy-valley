@@ -4,7 +4,7 @@ import { ABOUT_PAGE, SCREENSHOTS } from './siteIdentity.js';
 const picture = ({ path, alt, width, height }, loading = 'lazy') =>
   `<img src="./${path}" alt="${alt}" width="${width}" height="${height}" loading="${loading}">`;
 
-export const createAboutPage = (homepage) => `<!doctype html>
+export const createAboutPage = (homepage, pix) => `<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -56,6 +56,12 @@ ${picture(SCREENSHOTS.beach)}
 <p>Sim. Depois da primeira visita, espere o menu mostrar “Pronto para jogar sem internet”. Daí em diante o jogo abre mesmo sem conexão.</p>
 <h3>Onde fica a minha partida?</h3>
 <p>No seu navegador, em três slots, e ela é salva sozinha. Limpar os dados do navegador apaga as partidas, então exporte um backup de vez em quando.</p>
+
+<h2>Doação via Pix</h2>
+<p>Este QR Code é para doações via Pix, de qualquer valor, que ajudam a manter o projeto. Quem recebe é ${pix.receiver}. A doação é voluntária e não libera nada: o jogo é completo para todo mundo.</p>
+<img class="pix" src="./divulgacao/pix.svg" alt="QR Code do Pix para ${pix.receiver}" width="228" height="228" loading="lazy">
+<p>No celular, copie este código e use o Pix Copia e Cola do seu banco:</p>
+<p class="pix-code">${pix.code}</p>
 
 <p><a class="play" href="./">Começar uma vida no vale</a></p>
 </main>
