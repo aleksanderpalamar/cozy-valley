@@ -22,6 +22,19 @@ test('lista todos os arquivos publicados, menos o próprio worker', async (t) =>
   assert.equal(files[1].integrity, 'sha256-ypeBEsobvcr6wjGzmiPcTaeG7/gUfE5yuYB3ha/uSLs=');
 });
 
+test('o que só serve aos buscadores fica fora do cache do jogo', async (t) => {
+  const directory = await createDist(t, {
+    ...FILES,
+    'robots.txt': 'a',
+    'sitemap.xml': 'a',
+    'sobre.html': 'a',
+  });
+  await mkdir(join(directory, 'divulgacao'));
+  await writeFile(join(directory, 'divulgacao/vila.webp'), 'a');
+  const { files } = await describeBuild(directory, '1.0.0');
+  assert.deepEqual(files.map(({ path }) => path), ['', 'assets/a.js']);
+});
+
 test('a versão muda com qualquer conteúdo e só com ele', async (t) => {
   const versionOf = async (files) =>
     (await describeBuild(await createDist(t, files), '1.0.0')).version;

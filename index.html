@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Cozy Valley</title>
-    <meta name="description" content="Uma fazendinha em pixel art para plantar, pescar, construir e conhecer a vizinhança, com ou sem internet." />
+    <title>Cozy Valley: jogo de fazenda em pixel art no navegador</title>
+    <meta name="description" content="Jogo de fazenda em pixel art, grátis e em português, direto no navegador. Plante, pesque, decore a casa e conheça os moradores do vale, até sem internet." />
     <meta name="theme-color" content="#234f36" />
     <meta name="apple-mobile-web-app-title" content="Cozy Valley" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -43,8 +43,16 @@
     <link rel="stylesheet" href="/src/styles/questToast.css" />
     <link rel="stylesheet" href="/src/styles/caveSign.css" />
     <link rel="stylesheet" href="/src/styles/smallScreens.css" />
+    <link rel="stylesheet" href="/src/styles/noScript.css" />
   </head>
   <body data-screen="title">
+    <noscript>
+      <div class="no-script">
+        <h2>Cozy Valley</h2>
+        <p>Um jogo de fazenda em pixel art para plantar, pescar, decorar a casa e conhecer os moradores do vale.</p>
+        <p>Para jogar, ative o JavaScript do navegador. <a href="/sobre.html">Conheça o jogo</a>.</p>
+      </div>
+    </noscript>
     <main id="game"></main>
     <div id="left-corner">
       <div id="clock-row">

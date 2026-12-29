@@ -44,6 +44,7 @@ A extensão do arquivo não decide a licença. O que decide é o papel do conte�
 | Onde | O quê |
 | --- | --- |
 | `public/assets/`, `public/icons/` | Sprites, terrenos, objetos, ícones e logotipo, com os mapas de recorte em `.json` |
+| `public/divulgacao/`, textos de `build/search/` | Capturas do jogo e textos da página de apresentação |
 | `docs/` | Textos dos documentos. Trechos de código dentro deles são `GPL-3.0-only` |
 | Imagens, músicas e sons que o jogo gera ao rodar | O resultado, não o programa que o gera |
 | Conteúdo criativo guardado dentro de `src/` | Veja a seguir |
@@ -69,7 +70,7 @@ A regra vale para frases, desenhos e mapas originais que estejam em outros arqui
 
 - O histórico do Git registra uma única pessoa como autora de commits. Não há contribuições de outras pessoas, e o repositório não tinha licença antes da versão 0.58.0. Nenhuma permissão anterior foi alterada.
 - O código, a arte, os textos e a música foram feitos com ajuda de IA (Claude, da Anthropic), sob a direção do mantenedor, como registram os commits. A proteção autoral de material feito assim varia entre países. O projeto não afirma ter exclusividade sobre todo resultado.
-- As imagens de `public/` foram desenhadas por scripts feitos para o projeto, que não estão no repositório. Os arquivos PNG são a forma que o projeto mantém e edita hoje. Nenhum pacote de arte de terceiros foi usado.
+- As imagens de `public/assets/` e `public/icons/` foram desenhadas por scripts feitos para o projeto, que não estão no repositório. Os arquivos PNG são a forma que o projeto mantém e edita hoje. Nenhum pacote de arte de terceiros foi usado.
 
 ## Música
 
