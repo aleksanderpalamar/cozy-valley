@@ -11,6 +11,7 @@ import { paintSleepers } from '../sleep/sleeperTextures.js';
 import { paintHome } from '../home/art/homeTextures.js';
 import { paintFestive } from '../festival/art/festiveTextures.js';
 import { paintLighthouse } from '../lighthouse/art/lighthouseTextures.js';
+import { paintForest } from '../forest/art/forestTextures.js';
 import { paintWeeds } from '../flora/weedTextures.js';
 import { paintGrandfather } from '../people/grandfatherTexture.js';
 import { paintStonework } from '../mining/art/stoneTextures.js';
@@ -54,6 +55,7 @@ export class BootScene extends Phaser.Scene {
     paintSleepers(this.textures, TextureKey.SLEEPERS);
     paintGrandfather(this.textures, TextureKey.GRANDFATHER);
     paintWeeds(this.textures);
+    paintForest(this.textures);
     paintStonework(this.textures);
     paintFestive(this.textures);
     paintLighthouse(this.textures);

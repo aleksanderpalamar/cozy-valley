@@ -33,6 +33,11 @@ export const STEP_RECIPES = Object.freeze({
     noise({ from: between(random, 900, 1150), to: 1500, q: 1.6, gain: 0.2, seconds: 0.07, attack: 0.015 }),
     noise({ from: 1700, to: 1000, q: 1.4, gain: 0.11, seconds: 0.08, attack: 0.02, delay: 0.05 }),
   ]),
+  [SoundCue.STEP_LEAVES]: composed(LOW, (random) => [
+    noise({ from: between(random, 2500, 3300), to: 1500, q: 0.7, gain: 0.3, seconds: 0.09, attack: 0.01 }),
+    noise({ from: between(random, 3600, 4300), q: 1.4, gain: 0.12, seconds: 0.03, delay: 0.05 }),
+    noise({ filter: 'lowpass', from: 420, to: 200, gain: 0.34, seconds: 0.05 }),
+  ]),
   [SoundCue.STEP_RUG]: composed(LOW, (random) => [
     noise({ filter: 'lowpass', from: between(random, 260, 330), to: 150, gain: 0.4, seconds: 0.07, attack: 0.008 }),
   ]),

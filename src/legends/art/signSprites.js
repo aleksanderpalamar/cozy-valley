@@ -61,6 +61,14 @@ const SPROUTING = BARE_CIRCLE.map((row, index) => {
   return plant ? [...row].map((ink, at) => (plant[at] === '.' ? ink : plant[at])).join('') : row;
 });
 
+const LEAF_RING = Object.freeze([
+  '......oo..yo.........', '...yo........oy......', '..oo...........oo....', '.o...............o...', '.yo.............oy...',
+  '..oo...........oy....', '...oy..oo..yo.oo.....', '......oy...oo........',
+]);
+const WATER_LIGHT = Object.freeze(['yy.............yyy...', '.yww.........yywwyy..', '...wwyy...yywwy..yy..', '.....ywwwwwwy.......y', '.......yyyy..........']);
+const TURNED_FERNS = sprite('..............l', 'll...........ll', '.lll....ll..lg.', '..lgll...lllg..', '...gglll..lgg..', '.....ggg...g...');
+const KNOCKED_ROOT = sprite('......ddddd........', '...dddbbbbbdd......', '.ddbbbbbbbbbbdd....', 'dbbyybbyybbyybbddd.', 'bbbyybbyybbyybbbbbd', 'dbbbbbbbbbbbbbbbbbb', '.ddd.dbbd..dbbbd.dd', '......dd....ddd....');
+
 const EMPTY_BOWL = sprite('bbbbbbbbb', 'byyyyyyyb', '.bbbbbbb.', '..bbbbb..');
 
 export const SIGN_SPRITES = Object.freeze({
@@ -71,11 +79,15 @@ export const SIGN_SPRITES = Object.freeze({
   [ClueId.WET_FOOTPRINTS]: WET_FOOTPRINTS,
   [ClueId.LONE_HORSESHOE]: HOOFPRINTS,
   [ClueId.TENDED_STONES]: STONES,
+  [ClueId.LEAF_RING]: LEAF_RING,
+  [ClueId.WATER_LIGHT]: WATER_LIGHT,
+  [ClueId.TURNED_LEAVES]: TURNED_FERNS,
   [EncounterId.WHIRLWIND]: WHIRL,
   [EncounterId.LOW_LIGHT]: PILE,
   [EncounterId.RIVER_SONG]: COMB,
   [EncounterId.FAR_HOOVES]: EMPTY_BOWL,
   [EncounterId.BARE_GROUND]: BARE_CIRCLE,
+  [EncounterId.ROOT_KNOCKS]: KNOCKED_ROOT,
   ...EVIDENCE_SPRITES,
 });
 
@@ -85,6 +97,7 @@ export const TRACE_SPRITES = Object.freeze({
   [EncounterId.RIVER_SONG]: COMB,
   [EncounterId.FAR_HOOVES]: HOOFPRINTS,
   [EncounterId.BARE_GROUND]: BARE_CIRCLE,
+  [EncounterId.ROOT_KNOCKS]: KNOCKED_ROOT,
 });
 
 const ANSWER_SPRITES = Object.freeze({ [EncounterId.BARE_GROUND]: { water: SPROUTING } });

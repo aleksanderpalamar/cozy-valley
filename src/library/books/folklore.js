@@ -32,7 +32,7 @@ export const FOREST_LEGENDS_BOOK = bookText({
       ),
       page(
         'Em muitos relatos, ele não é contra quem precisa da mata para viver. Ele se zanga com quem derruba e estraga sem precisar.\n\nDe que tamanho é o “preciso” de cada pessoa?',
-        { scene: SceneId.CURUPIRA, valley: 'Ele vive em floresta grande e fechada. A mata do vale é pequena, e aqui só se ouvem os relatos.' },
+        { scene: SceneId.CURUPIRA, valley: 'Na Mata dos Pousos há quem escute batidas nas raízes. Essa parte é invenção deste jogo.' },
       ),
     ),
     boitata: chapterText(

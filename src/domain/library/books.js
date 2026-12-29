@@ -121,6 +121,17 @@ export const BOOKS = Object.freeze({
     chapter('farewells', 4, LessonId.FAREWELL_CUSTOMS),
     chapter('two-versions', 3, LessonId.MANY_VERSIONS),
   ),
+  [BookId.FOREST_LIFE]: book(
+    NATURE,
+    chapter('forest-floors', 3, LessonId.FOREST_LAYERS),
+    chapter('pine-nuts', 3, LessonId.PINE_NUTS),
+    chapter('slow-lives', 3, LessonId.LIVING_FOREST),
+  ),
+  [BookId.OLD_PATHS]: book(
+    HISTORY,
+    chapter('reading-paths', 3, LessonId.OLD_PATHS),
+    chapter('who-walked', 3, LessonId.FOREST_PEOPLES),
+  ),
 });
 
 export const findChapter = (bookId, chapterId) =>

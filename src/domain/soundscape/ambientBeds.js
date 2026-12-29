@@ -1,6 +1,7 @@
 import { RegionId } from '../regionIds.js';
 import { REGIONS } from '../regions.js';
 import { Season, seasonOf } from '../time/calendar.js';
+import { breezeUnder } from './canopySound.js';
 import { feetOf } from './footing.js';
 import { NOWHERE, hearNearest } from './hearing.js';
 import { airInside } from './lighthouseSounds.js';
@@ -34,6 +35,7 @@ const BIOMES = Object.freeze({
   [RegionId.RUINS]: biome(0.55, 0.22),
   [RegionId.BEACH]: biome(0.34, 0.08),
   [RegionId.CEMETERY]: biome(0.3, 0.5),
+  [RegionId.FOREST]: biome(0.3, 0.7),
   [RegionId.CAVE]: biome(0, 0),
 });
 const STILL = biome(0, 0);
@@ -71,7 +73,8 @@ const hearRain = ({ rain }, shelter) => {
 };
 
 const hearAir = (state, { gale, rain, snow }) => {
-  const { wind, leaves } = BIOMES[biomeOf(state.location.regionId)] ?? STILL;
+  const open = BIOMES[biomeOf(state.location.regionId)] ?? STILL;
+  const { wind, leaves } = breezeUnder(state, open);
   const season = SEASONS[seasonOf(state)];
   const hush = 1 - SNOW_HUSH * snow;
   return {

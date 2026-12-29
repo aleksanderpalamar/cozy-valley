@@ -76,6 +76,8 @@ export const MomentId = Object.freeze({
   FIRST_LIGHT: 'first-light',
   HILL_DAWN: 'hill-dawn',
   HILL_DUSK: 'hill-dusk',
+  CLEARING_DAWN: 'clearing-dawn',
+  IMBUIA_LIGHT: 'imbuia-light',
   FLOWERS_FEAST: 'flowers-feast',
   SUN_FEAST: 'sun-feast',
   HARVEST_FEAST: 'harvest-feast',

@@ -171,4 +171,20 @@ export const FACTS = Object.freeze({
     'O banco gasto nas pontas',
     'Embaixo do banco está escrito: “Z e D, Ano 35. Combinado: sempre deste lado.”',
   ),
+  [FactId.REST_PATH]: place(
+    'O caminho dos pousos',
+    'Pedras em pé marcam um caminho calçado que atravessa a mata. É mais velho que Alto-Lume, e ninguém sabe o nome de quem o fez.',
+  ),
+  [FactId.REST_HEARTH]: place(
+    'O fogão do Pouso Velho',
+    'Uma roda de pedras queimadas guarda cinza e casca de pinhão de muitas refeições.',
+  ),
+  [FactId.STONE_RING]: place(
+    'A roda das cinco pedras',
+    'Na clareira da mata há cinco pedras em roda e riscos fundos no chão.',
+  ),
+  [FactId.OLD_IMBUIA]: place(
+    'A imbuia velha',
+    'Uma árvore larga como uma casa, com bromélias nos galhos e um oco na raiz. É mais velha que as pedras da mata.',
+  ),
 });

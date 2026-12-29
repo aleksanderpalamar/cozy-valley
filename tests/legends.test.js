@@ -54,7 +54,7 @@ test('encontros só existem onde a lenda tem ambiente, e as demais esperam regi�
     assert.ok(findRegionsOf(legendId).includes(place.regionId), legendId),
   );
   const waiting = legendIds.filter((legendId) => awaitsHabitat(legendId));
-  assert.deepEqual(waiting.toSorted(), [LegendId.BOTO, LegendId.CURUPIRA, LegendId.MATINTA, LegendId.NEGRINHO].toSorted());
+  assert.deepEqual(waiting.toSorted(), [LegendId.BOTO, LegendId.MATINTA, LegendId.NEGRINHO].toSorted());
   waiting.forEach((legendId) =>
     assert.ok(Object.values(ENCOUNTERS).every((encounter) => encounter.legendId !== legendId), legendId),
   );
@@ -63,9 +63,9 @@ test('encontros só existem onde a lenda tem ambiente, e as demais esperam regi�
 });
 
 test('uma região nova basta para uma lenda futura encontrar seu ambiente', () => {
-  const regions = { ...REGION_HABITATS, 'mata-funda': LEGENDS[LegendId.CURUPIRA].habitats };
-  assert.deepEqual(findRegionsOf(LegendId.CURUPIRA, regions), ['mata-funda']);
-  assert.equal(awaitsHabitat(LegendId.CURUPIRA, regions), false);
+  const regions = { ...REGION_HABITATS, 'rio-amazonico': LEGENDS[LegendId.BOTO].habitats };
+  assert.deepEqual(findRegionsOf(LegendId.BOTO, regions), ['rio-amazonico']);
+  assert.equal(awaitsHabitat(LegendId.BOTO, regions), false);
 });
 
 test('todo sinal fica em chão livre, alcançável e longe de outros objetos', () => {

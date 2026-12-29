@@ -19,6 +19,7 @@ const REGION_MUSIC = Object.freeze({
   [RegionId.BEACH]: chooseSeasonalTrack,
   [RegionId.CEMETERY]: always(PlaceTrack.CEMETERY),
   [RegionId.RUINS]: silentMusic,
+  [RegionId.FOREST]: silentMusic,
   [RegionId.CAVE]: silentMusic,
   ...inDeepLevels(silentMusic),
   ...Object.fromEntries(LIGHTHOUSE_FLOORS.map((regionId) => [regionId, silentMusic])),

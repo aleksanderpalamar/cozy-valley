@@ -11,6 +11,13 @@ const FORAGE = Object.freeze({
   [Season.WINTER]: ItemId.PINE_NUT,
 });
 
+const FALLEN_CONES = Object.freeze({
+  [Season.SPRING]: ItemId.STICK,
+  [Season.SUMMER]: ItemId.STICK,
+  [Season.AUTUMN]: ItemId.PINE_NUT,
+  [Season.WINTER]: ItemId.PINE_NUT,
+});
+
 const gatherable = (itemId, hours, seasonalItems = null) =>
   Object.freeze({ itemId, respawnMs: hours * GAME_HOUR, seasonalItems });
 
@@ -23,6 +30,7 @@ export const GATHERABLES = Object.freeze({
   [Prop.PEBBLES]: gatherable(ItemId.STONE, 3),
   [Prop.FIBER_GRASS]: gatherable(ItemId.FIBER, 3),
   [Prop.MUSHROOM]: gatherable(FORAGE[Season.AUTUMN], 24, FORAGE),
+  [Prop.PINE_CONE]: gatherable(ItemId.PINE_NUT, 24, FALLEN_CONES),
 });
 
 export const yieldOf = ({ itemId, seasonalItems }, season) => seasonalItems?.[season] ?? itemId;

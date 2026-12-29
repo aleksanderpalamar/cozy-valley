@@ -21,6 +21,10 @@ Cada nível tem os seus chamados em `src/domain/soundscape/caveSounds.js`: gotas
 
 Vento leve nas árvores, folhas, pássaros de dia, coruja e grilos à noite. De vez em quando, um galho range ou a sineta do portão balança (`GATE_CHIME`). Não há sustos nem som de caverna, e nenhuma pista depende de som.
 
+## Mata dos Pousos
+
+A copa muda o som. `src/domain/soundscape/canopySound.js` abafa o vento onde ela é fechada e deixa mais folhas soando. Somam-se troncos que rangem, pingos que caem da copa quando chove, o córrego e passos nas folhas secas (`TRUNK_CREAK`, `CANOPY_DRIP`, `STEP_LEAVES`). Há pausas longas, e nenhuma música toca ali. As batidas na raiz (`ROOT_KNOCK`) vêm com um tremor visível e uma legenda.
+
 ## Farol da Maré Mansa
 
 O mar de longe, o vento no vidro da sala da lanterna e a madeira que range, em `src/domain/soundscape/lighthouseSounds.js`. Com a luz acesa, somam-se as engrenagens. A trilha das estações não entra ali.

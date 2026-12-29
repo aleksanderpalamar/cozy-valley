@@ -25,6 +25,10 @@ export const ClueId = Object.freeze({
   RIVER_PAGE: 'river-page',
   ROAD_PAGE: 'road-page',
   STONE_PAGE: 'stone-page',
+  LEAF_RING: 'leaf-ring',
+  WATER_LIGHT: 'water-light',
+  TURNED_LEAVES: 'turned-leaves',
+  SCORED_SEED: 'scored-seed',
 });
 
 export const EncounterId = Object.freeze({
@@ -33,6 +37,7 @@ export const EncounterId = Object.freeze({
   RIVER_SONG: 'river-song',
   FAR_HOOVES: 'far-hooves',
   BARE_GROUND: 'bare-ground',
+  ROOT_KNOCKS: 'root-knocks',
 });
 
 export const Manifestation = Object.freeze({
@@ -45,4 +50,5 @@ export const Manifestation = Object.freeze({
   DUST: 'dust',
   BARE_EARTH: 'bare-earth',
   KEEPSAKE: 'keepsake',
+  KNOCKS: 'knocks',
 });

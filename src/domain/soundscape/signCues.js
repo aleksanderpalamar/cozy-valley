@@ -13,6 +13,7 @@ const SIGN_CUES = Object.freeze({
   [Manifestation.RIPPLES]: SoundCue.RIVER_VOICE,
   [Manifestation.DUST]: SoundCue.FAR_HOOVES,
   [Manifestation.BARE_EARTH]: SoundCue.HUSH,
+  [Manifestation.KNOCKS]: SoundCue.ROOT_KNOCK,
 });
 
 export const cueOfSign = ({ manifestation, caption }) =>

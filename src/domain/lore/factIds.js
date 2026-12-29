@@ -38,5 +38,9 @@ export const FactId = Object.freeze({
   OAR_STONE: 'oar-stone',
   SCALE_STONE: 'scale-stone',
   SHARED_BENCH: 'shared-bench',
+  REST_PATH: 'rest-path',
+  REST_HEARTH: 'rest-hearth',
+  STONE_RING: 'stone-ring',
+  OLD_IMBUIA: 'old-imbuia',
   GENTLE_LIGHT: 'gentle-light',
 });

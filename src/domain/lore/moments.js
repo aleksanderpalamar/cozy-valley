@@ -71,6 +71,14 @@ export const MOMENTS = Object.freeze({
     'Fim de tarde no Alto da Saudade',
     'A luz passou pelos nomes devagar, como quem lê. Você leu junto.',
   ),
+  [MomentId.CLEARING_DAWN]: moment(
+    'Névoa na clareira',
+    'As cinco pedras boiaram por alguns minutos. Depois a névoa subiu, e elas voltaram a ter pé.',
+  ),
+  [MomentId.IMBUIA_LIGHT]: moment(
+    'Luz embaixo da imbuia',
+    'Um fio de sol desceu por muitos andares de folhas e parou na sua mão, como se tivesse o endereço.',
+  ),
   [MomentId.FLOWERS_FEAST]: moment(
     'Festa das Primeiras Flores',
     'O seu arranjo ficou entre os outros, na mesa da praça. Nenhum era igual, e a mesa parecia uma só.',

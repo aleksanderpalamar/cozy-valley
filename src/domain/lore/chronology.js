@@ -4,6 +4,8 @@ const event = (id, yearsAgo, title, text, facts) =>
   Object.freeze({ id, yearsAgo, title, text, facts: Object.freeze(facts) });
 
 export const CHRONOLOGY = Object.freeze([
+  event('rest-path', 420, 'O caminho dos pousos', 'Gente que hoje ninguém sabe nomear abre um caminho calçado entre a serra e a ladeira, com uma pedra em cada lugar de descanso.', [FactId.REST_PATH, FactId.REST_HEARTH]),
+  event('quiet-rests', 340, 'O mato fecha o caminho', 'Os pousos param de receber gente, ninguém sabe por quê. As raízes passam por cima da calçada, sem pressa.', [FactId.REST_PATH, FactId.STONE_RING]),
   event('first-light', 300, 'A primeira luz', 'Os lumeiros acham a nascente e aprendem a guardar luz nos cristais de orvalho. O sino toca uma vez por dia, para avisar que o trabalho acabou.', [FactId.LUMEIROS, FactId.DEW_SPRING]),
   event('stored-light', 160, 'A luz guardada', 'Alto-Lume passa a guardar luz para “um dia”. O sino toca a cada hora, e as mesas vão ficando vazias.', [FactId.STORED_LIGHT]),
   event('lampless-night', 110, 'A Noite sem Lume', 'A nascente enfraquece. O povo decide partir, acende tudo o que guardou e janta junto uma última vez. Vésper toca o sino até o fim.', [FactId.LAMPLESS_NIGHT, FactId.LAST_SUPPER, FactId.LAST_NAME]),

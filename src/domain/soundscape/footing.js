@@ -11,7 +11,7 @@ import { isSameTile, isWithin } from '../tiles.js';
 import { Season, seasonOf } from '../time/calendar.js';
 import { SoundCue } from './soundCues.js';
 
-const { STEP_GRASS, STEP_DIRT, STEP_TILLED, STEP_STONE, STEP_WOOD, STEP_SAND, STEP_SNOW, STEP_RUG } =
+const { STEP_GRASS, STEP_DIRT, STEP_TILLED, STEP_STONE, STEP_WOOD, STEP_SAND, STEP_SNOW, STEP_RUG, STEP_LEAVES } =
   SoundCue;
 
 const HALF_TILE = 0.5;
@@ -29,6 +29,12 @@ const TERRAIN_STEPS = Object.freeze({
   [Terrain.FLOOR]: STEP_WOOD,
   [Terrain.WATER]: STEP_WOOD,
   [Terrain.SEA]: STEP_WOOD,
+});
+
+const PROP_STEPS = Object.freeze({
+  [Prop.STEPPING_STONE]: STEP_STONE,
+  [Prop.LEAF_LITTER]: STEP_LEAVES,
+  [Prop.FERN]: STEP_LEAVES,
 });
 
 const SNOWY = Object.freeze([Terrain.GRASS, Terrain.MEADOW]);
@@ -58,6 +64,9 @@ const isTilled = ({ plots }, regionId, tile) =>
 const isSnowy = (state, regionId, terrain) =>
   SNOWY.includes(terrain) && isOpenAir(regionId) && seasonOf(state) === Season.WINTER;
 
+const coverOf = ({ props }, tile) =>
+  props.find((prop) => prop.type in PROP_STEPS && isSameTile(prop, tile))?.type;
+
 export const stepCueAt = (state, regionId, feet) => {
   const map = livingMapOf(state, regionId);
   const tile = tileOf(feet);
@@ -66,7 +75,7 @@ export const stepCueAt = (state, regionId, feet) => {
   if (isTilled(state, regionId, tile)) return STEP_TILLED;
   if (isSnowy(state, regionId, terrain)) return STEP_SNOW;
   if (terrain === Terrain.FLOOR && isOnRug(map, tile)) return STEP_RUG;
-  return TERRAIN_STEPS[terrain] ?? STEP_DIRT;
+  return PROP_STEPS[coverOf(map, tile)] ?? TERRAIN_STEPS[terrain] ?? STEP_DIRT;
 };
 
 export const findPropAt = (regionId, tile) =>

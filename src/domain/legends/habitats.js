@@ -15,12 +15,13 @@ export const Habitat = Object.freeze({
   UNDERGROUND: 'underground',
 });
 
-const { COUNTRY_ROAD, FIELD, FRESH_WATER, REMOTE_PLACE, HOUSE, SEASHORE, UNDERGROUND } = Habitat;
+const { COUNTRY_ROAD, FIELD, FRESH_WATER, REMOTE_PLACE, HOUSE, SEASHORE, UNDERGROUND, DEEP_FOREST } = Habitat;
 
 export const REGION_HABITATS = Object.freeze({
   [RegionId.FARM]: Object.freeze([FIELD, FRESH_WATER]),
   [RegionId.ROAD]: Object.freeze([COUNTRY_ROAD, FIELD, FRESH_WATER]),
   [RegionId.RUINS]: Object.freeze([FIELD, REMOTE_PLACE]),
+  [RegionId.FOREST]: Object.freeze([DEEP_FOREST, FIELD, FRESH_WATER]),
   [RegionId.CAVE]: Object.freeze([REMOTE_PLACE, UNDERGROUND]),
   ...inDeepLevels(Object.freeze([UNDERGROUND])),
   [RegionId.BEACH]: Object.freeze([SEASHORE]),
