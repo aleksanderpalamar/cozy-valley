@@ -73,5 +73,10 @@ export const LESSON_CATALOG = Object.freeze({
   [LessonId.FOUNTAIN_YEARS]: entry('Anos da fonte', 'Você aprendeu a contar os anos da fonte.', 'Ajuda a ler as datas do Alto da Saudade.'),
   [LessonId.FIRST_FAMILIES]: entry('As primeiras casas', 'Você conheceu as famílias que começaram a vila.', 'Ajuda a ligar os nomes das pedras aos moradores de hoje.'),
   [LessonId.FAREWELL_CUSTOMS]: entry('Jeitos de lembrar', 'Você conheceu costumes de memória e despedida.', 'Ajuda a entender por que um gesto continua sem explicação.'),
+  [LessonId.FOREST_LAYERS]: entry('Os andares da mata', 'Você conheceu as árvores e plantas da mata de araucária.', 'Ajuda a reconhecer quem vive em cada altura da floresta.'),
+  [LessonId.PINE_NUTS]: entry('O pinhão', 'Você aprendeu quando o pinhão cai e quem depende dele.', 'Ajuda a colher na época certa e a deixar para a mata.'),
+  [LessonId.LIVING_FOREST]: entry('Vidas compridas', 'Você conheceu bromélias, xaxins e imbuias.', 'Ajuda a entender por que há plantas que ninguém leva.'),
+  [LessonId.OLD_PATHS]: entry('Ler caminhos', 'Você aprendeu a ler camadas, sinais e sombras.', 'Ajuda a entender um lugar antigo sem mexer nele.'),
+  [LessonId.FOREST_PEOPLES]: entry('Quem caminhava por aqui', 'Você leu sobre povos que vivem com a mata de araucária.', 'Ajuda a separar o que é história do Brasil do que é invenção do vale.'),
   [LessonId.MANY_VERSIONS]: entry('Duas versões', 'Você aprendeu três perguntas para comparar relatos.', 'Ajuda quando duas pessoas lembram a mesma coisa de jeitos diferentes.'),
 });

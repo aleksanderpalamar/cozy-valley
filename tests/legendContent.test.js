@@ -84,7 +84,7 @@ test('nenhum texto culpa uma lenda pelo sumiço do avô nem adianta segredos', (
 test('todas as respostas a um encontro são gentis, diferentes e lembradas por alguém', () => {
   Object.entries(ENCOUNTERS).forEach(([encounterId, { answers: options, clueId }]) => {
     assert.ok(Object.keys(options).length >= 3);
-    assert.ok(CLUES[clueId].isPage, encounterId);
+    assert.equal(CLUES[clueId].place, null, encounterId);
     Object.keys(options).forEach((answerId) =>
       assert.ok(lines.some(({ when }) => when.answered?.[encounterId] === answerId), `${encounterId} ${answerId}`),
     );

@@ -3,6 +3,7 @@ import { BookCategory, BookId } from '../../domain/library/libraryIds.js';
 import { compose } from '../../people/pixelGrid.js';
 import { block, put } from './brushes.js';
 import { CHEST, LANTERN } from './farmSprites.js';
+import { ARAUCARIA, REST_STONE } from './forestSceneSprites.js';
 import { BIRD, CANDLE, CAP, FIRE, PINK_DOLPHIN } from './legendSprites.js';
 import { CHAIR } from './memorySprites.js';
 import { FOOTPRINTS } from './signSketches.js';
@@ -51,6 +52,8 @@ const EMBLEMS = Object.freeze({
   [BookId.PATH_SIGNS]: FOOTPRINTS,
   [BookId.ROCKS]: AMETHYST_CLUSTER,
   [BookId.MEMORY]: CHAIR,
+  [BookId.FOREST_LIFE]: ARAUCARIA,
+  [BookId.OLD_PATHS]: REST_STONE,
 });
 
 const SPINE_WIDTH = 4;

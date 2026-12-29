@@ -12,6 +12,9 @@ Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diá
 | A voz da ponte | Com várias fontes | Três notas, taquaras, livro da balsa ou a tela da Jasmim | Cora |
 | A escrita das pedras | Para ir aos poucos | Qualquer pedra riscada, os decalques ou o papel do avô | Celina |
 | A galeria que descansa | Para ir aos poucos | Qualquer sinal nos níveis da gruta, o caderno sem data ou uma conversa | Breu |
+| O rastro que só entra | Para começar | Qualquer rastro ou a cuia na Mata dos Pousos | Breu |
+| O caminho debaixo das raízes | Para ir aos poucos | A calçada, as cinzas, os riscos da roda ou a laje do córrego | Nilo |
+| Já estava | Com várias fontes | Os talhos do Alto da Saudade, o papel do Nilo, o degrau das ruínas, o sinal da gruta ou a ficha do Ano 19 | Celina |
 
 ## Origem das informações
 
@@ -79,6 +82,34 @@ As pistas estão nos níveis 2, 3, 4 e 5, na biblioteca e em conversas com Bento
 | O que dizer às famílias? | Interpretação | Cada uma guardou uma metade, e os dois se entenderam | O banco desmente a mágoa eterna, e Firmino não estava lá |
 
 As pistas estão no Alto da Saudade, na biblioteca, no posto de cartas, na praia e em conversas com Bento, Tico, Dona Amora e Cora. Quem são essas pessoas está em [cemiterio.md](cemiterio.md).
+
+### O rastro que só entra
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| Quais dois sinais mostram que as botas saíram? | Observação | Terra amontoada na frente e passos curtos que se afastam | Quem anda de costas empurra a terra para o lado da ponta do pé |
+| Como foi a visita? | Lógica | Passo largo, presente e pausa em qualquer ordem, galhinhos | As pistas não dizem se a cuia veio antes da pausa |
+| O que dizer de cada coisa? | Interpretação | Botas: uma pessoa. Presente: um gesto antigo. Pegadas pequenas: em aberto **ou** a história que contam | O carvão no pano aponta para o Breu; as pegadas não têm galhinhos dobrados |
+
+### O caminho debaixo das raízes
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| O que chegou primeiro? | Lógica | Calçada, muitas refeições, mato, fogo pequeno | A ordem das camadas do barranco |
+| Quantas pedras havia? | Contas do vale | 5 | Duas horas com uma pedra a cada meia hora, contando as pontas |
+| Que época cada risco marca? | Ambiente | Perto: verão. Meio: primavera e outono. Longe: inverno | A sombra do meio-dia muda de tamanho, e a do meio acontece duas vezes |
+| O que a laje diz? | Interpretação | Anéis: água. Galho: descanse. Gomos: o caminho segue | Cada sinal está virado para o que ele diz |
+
+A laje aparece molhando com a mão, então ninguém precisa esperar chuva.
+
+### Já estava
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| Em que ordem o caminho passava? | Exploração | Pouso Velho, Pedra do Alto, entrada, ruínas, Alto da Saudade | De um a cinco talhos |
+| O que liga a pedra à gente da mata? | Observação | Pedrinhas de rio no pé e talhos na quina | São os únicos gestos repetidos |
+| O que cada lugar fez? | Lógica | Gruta: desviou. Ruínas: usou e deixou à vista. Alto: pediu licença | A curva das letras, os talhos para cima e a ficha do Ano 19 |
+| O que as pistas sustentam? | Interpretação | Havia um caminho, e era de antes de Alto-Lume | Nenhuma pista traz um nome nem um motivo |
 
 ## Regras de escrita
 

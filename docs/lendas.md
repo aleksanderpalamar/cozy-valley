@@ -24,7 +24,7 @@ O avô tinha um **caderno número quinze**, só de causos, sem nenhuma conta. As
 | Mula sem Cabeça | Mais de um lado | Estrada de terra | Encontro na estrada |
 | Corpo-Seco | Ninguém sabe ao certo | Lugar afastado | Encontro nas ruínas |
 | Cuca | Mistério | Casa | Relatos e livro |
-| Curupira | Proteção | Floresta fechada | Relatos e livro; espera uma região futura |
+| Curupira | Proteção | Floresta fechada | Encontro na Mata dos Pousos |
 | Matinta Pereira | Ninguém sabe ao certo | Povoado amazônico | Relatos, livro e o assobio de um passarinho; espera uma região futura |
 | Boto | Mais de um lado | Rio amazônico | Relatos e livro; espera uma região futura. Nunca aparece na praia |
 | Negrinho do Pastoreio | Proteção | Campos do sul | Relatos e livro; espera uma região futura |
@@ -49,6 +49,9 @@ O avô tinha um **caderno número quinze**, só de causos, sem nenhuma conta. As
 | Pegadas molhadas | Estrada | Dia 4, com luz |
 | Pedrinhas em fila | Ruínas | Dia 4, com luz |
 | Marcas de casco | Estrada | Dia 5, com luz |
+| Folhas em roda (Saci) | Mata dos Pousos | Dia 2, de manhã ou à tarde |
+| Samambaias viradas (Curupira) | Mata dos Pousos | Dia 2, da manhã ao anoitecer |
+| Brilho embaixo d’água (Boitatá) | Mata dos Pousos | Dia 3, à noite |
 
 ### Encontros
 
@@ -59,6 +62,7 @@ O avô tinha um **caderno número quinze**, só de causos, sem nenhuma conta. As
 | Canto no rio | Iara | Anoitecer ou noite | Cantarolar da margem, escutar, dar boa-noite | Folha do rio |
 | Cascos na estrada | Mula sem Cabeça | Noite | Abrir caminho, oferecer ajuda, encher a cuia | Folha da estrada |
 | Canto onde nada nasce | Corpo-Seco | Da manhã ao anoitecer | Molhar a terra, fazer companhia, prometer voltar | Folha da terra seca |
+| Batidas na raiz | Curupira | Amanhecer ou anoitecer | Bater também, escutar, agradecer pela sombra | Nenhuma: fica um pinhão riscado |
 
 Cada encontro acontece uma vez. **Agora não** deixa tudo como estava. Nenhuma resposta depende de aparência ou crença.
 
@@ -126,7 +130,7 @@ As condições usam o mesmo motor das conversas (`src/domain/conditions.js`): re
 
 ## Preparar uma região nova
 
-Declare os ambientes da região em `REGION_HABITATS`. As lendas que esperavam por eles deixam de esperar. Os ambientes `deep-forest`, `amazon-river`, `amazon-village` e `southern-plains` já existem no catálogo e ainda não pertencem a nenhum mapa.
+Declare os ambientes da região em `REGION_HABITATS`. As lendas que esperavam por eles deixam de esperar. A Mata dos Pousos usa `deep-forest`. Os ambientes `amazon-river`, `amazon-village` e `southern-plains` já existem no catálogo e ainda não pertencem a nenhum mapa.
 
 Os testes recusam um encontro em região sem ambiente compatível, em chão bloqueado ou fora de alcance.
 

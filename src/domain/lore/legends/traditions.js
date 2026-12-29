@@ -19,8 +19,8 @@ export const TRADITIONS = Object.freeze({
       variant('Uma carta de 1560 já fala dele: povos indígenas deixavam penas, leques e flechas nos caminhos do mato, como oferta.', 'ANCHIETA'),
       variant('No século 19, foi descrito como pequeno, de pés virados para trás, protetor da floresta contra quem a estraga sem precisar.', 'SELVAGEM'),
     ],
-    valley: 'No vale só chegaram os relatos. A mata daqui é pequena para ele.',
-    hint: 'Mora em floresta grande e fechada, longe daqui.',
+    valley: 'Na Mata dos Pousos há rastros virados e batidas nas raízes. Ninguém viu quem bate.',
+    hint: 'Trilha larga perto da imbuia velha, ao amanhecer ou ao entardecer.',
   }),
   [LegendId.BOITATA]: tradition({
     variants: [

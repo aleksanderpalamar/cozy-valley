@@ -19,6 +19,7 @@ const HABITATS = Object.freeze({
   [RegionId.VILLAGE]: Habitat.LAKE,
   [RegionId.RUINS]: Habitat.LAKE,
   [RegionId.ROAD]: Habitat.RIVER,
+  [RegionId.FOREST]: Habitat.RIVER,
   [RegionId.BEACH]: Habitat.SEA,
   [RegionId.CAVE]: Habitat.GROTTO,
   ...inDeepLevels(Habitat.GROTTO),

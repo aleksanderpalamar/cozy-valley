@@ -40,6 +40,13 @@ export const LEGEND_RECIPES = Object.freeze({
     const from = between(random, 420, 520);
     return [0, 0.38, 0.76].flatMap((delay) => [hoof(from, delay), hoof(from * 0.85, delay + 0.13)]);
   }),
+  [SoundCue.ROOT_KNOCK]: composed(LOW, (random) => {
+    const from = between(random, 128, 150);
+    return [0, 0.42, 0.84].flatMap((delay) => [
+      tone({ wave: 'triangle', from, to: from * 0.7, gain: 0.09, seconds: 0.16, attack: 0.008, delay }),
+      noise({ filter: 'lowpass', from: 520, to: 240, gain: 0.07, seconds: 0.07, delay }),
+    ]);
+  }),
   [SoundCue.HUSH]: composed(LOW, (random) => [
     noise({ filter: 'lowpass', from: between(random, 320, 420), to: 220, gain: 0.07, seconds: 1.1, attack: 0.5 }),
   ]),

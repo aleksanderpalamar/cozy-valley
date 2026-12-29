@@ -4,6 +4,7 @@ import { TILE_SIZE } from '../domain/terrain.js';
 import { pickVariant } from '../domain/variation.js';
 import { isWeed } from '../domain/wilds.js';
 import { isFestive } from '../festival/art/festiveSheet.js';
+import { isForestProp } from '../forest/art/forestSheet.js';
 import { isAnnex } from '../home/art/annexSheet.js';
 import { describeFurniture } from '../home/furnitureLook.js';
 import { isLighthouseProp } from '../lighthouse/art/lighthouseSheet.js';
@@ -62,6 +63,7 @@ const sheetOf = (prop, attire) => {
   if (isLighthouseProp(prop)) return TextureKey.LIGHTHOUSE;
   if (isAnnex(prop)) return attire.annexes;
   if (isStonework(prop)) return attire.stonework;
+  if (isForestProp(prop)) return attire.forest;
   return isWeed(prop) ? attire.weeds : attire.props;
 };
 

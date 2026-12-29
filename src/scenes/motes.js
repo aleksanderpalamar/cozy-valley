@@ -6,6 +6,7 @@ import { Depth } from './depth.js';
 const OUTDOOR_MOTES = Object.freeze({
   [RegionId.RUINS]: Object.freeze({ tint: 0xf6f0b8, frequency: 90 }),
   [RegionId.CEMETERY]: Object.freeze({ tint: 0xf3dfd0, frequency: 260 }),
+  [RegionId.FOREST]: Object.freeze({ tint: 0xe9f0b4, frequency: 170 }),
 });
 
 const motesOf = (regionId) =>

@@ -3,6 +3,7 @@ import { Weather } from '../../climate/weatherConfig.js';
 import { RegionId } from '../../regionIds.js';
 import { DayPeriod } from '../../time/dayPeriod.js';
 import { answer, encounter, spot } from './describeLegend.js';
+import { FOREST_ENCOUNTERS } from './forestSigns.js';
 
 const { MORNING, AFTERNOON, DUSK, NIGHT, LATE_NIGHT } = DayPeriod;
 const { SUNNY, PARTLY_CLOUDY, CLOUDY, FOG } = Weather;
@@ -161,4 +162,5 @@ export const ENCOUNTERS = Object.freeze({
     traceLabel: 'Roda de pedrinhas',
     traceLook: Manifestation.BARE_EARTH,
   }),
+  ...FOREST_ENCOUNTERS,
 });

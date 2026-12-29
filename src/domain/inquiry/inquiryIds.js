@@ -5,6 +5,9 @@ export const CaseId = Object.freeze({
   DEPTHS: 'resting-gallery',
   CHAIR: 'door-chair',
   BANKS: 'other-bank',
+  STEPS: 'inward-steps',
+  PATH: 'buried-path',
+  STANDING: 'already-there',
 });
 
 export const EvidenceId = Object.freeze({
@@ -72,6 +75,31 @@ export const EvidenceId = Object.freeze({
   BENTO_VERSION: 'bento-version',
   CORA_VERSION: 'cora-version',
   VERSIONS_CHAPTER: 'versions-chapter',
+  INWARD_BOOTS: 'inward-boots',
+  STOPPED_BOOTS: 'stopped-boots',
+  BENT_TWIGS: 'bent-twigs',
+  ROOT_GIFT: 'root-gift',
+  SMALL_STEPS: 'small-steps',
+  BREU_ELDER: 'breu-elder',
+  NILO_LANTERN: 'nilo-lantern',
+  CURUPIRA_CHAPTER: 'curupira-chapter',
+  FITTED_PAVING: 'fitted-paving',
+  STUMP_ON_STONE: 'stump-on-stone',
+  ASH_LAYERS: 'ash-layers',
+  SHADOW_MARKS: 'shadow-marks',
+  WATER_LETTERS: 'water-letters',
+  NILO_PACES: 'nilo-paces',
+  AMORA_ROAST: 'amora-roast',
+  CORA_MAST: 'cora-mast',
+  OLD_PATHS_CHAPTER: 'old-paths-chapter',
+  LONE_STONE: 'lone-stone',
+  HILL_NOTCHES: 'hill-notches',
+  FOREST_NOTCHES: 'forest-notches',
+  EMPTY_SOCKET: 'empty-socket',
+  REUSED_STEP: 'reused-step',
+  OLDER_MARK: 'older-mark',
+  FIRST_CARD: 'first-card',
+  NILO_EDGES: 'nilo-edges',
 });
 
 export const PuzzleId = Object.freeze({
@@ -96,6 +124,17 @@ export const PuzzleId = Object.freeze({
   LOST_WORDS: 'lost-words',
   OAR_AND_SCALE: 'oar-and-scale',
   BOTH_HALVES: 'both-halves',
+  WAY_OUT: 'way-out',
+  VISIT_ORDER: 'visit-order',
+  WHAT_STANDS: 'what-stands',
+  LAYERS_OF_TIME: 'layers-of-time',
+  REST_COUNT: 'rest-count',
+  NOON_SHADOWS: 'noon-shadows',
+  WET_SIGNS: 'wet-signs',
+  NOTCH_ROAD: 'notch-road',
+  SAME_HANDS: 'same-hands',
+  THREE_RESPECTS: 'three-respects',
+  WHAT_CAN_BE_SAID: 'what-can-be-said',
 });
 
 export const EvidenceOrigin = Object.freeze({
@@ -148,4 +187,5 @@ export const SketchId = Object.freeze({
   CHAIR: 'chair',
   OAR: 'oar',
   SCALE: 'scale',
+  NOTCHES: 'notches',
 });

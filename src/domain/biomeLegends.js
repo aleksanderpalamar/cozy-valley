@@ -2,7 +2,7 @@ import { LEGEND, SPAWN_SYMBOL, blocked, open } from './mapLegend.js';
 import { Prop } from './props.js';
 import { Terrain } from './terrain.js';
 
-const { CAVE_FLOOR, CAVE_WATER, CLIFF, FLAGSTONE, GRASS, ROCK, SAND, SEA } = Terrain;
+const { CAVE_FLOOR, CAVE_WATER, CLIFF, FLAGSTONE, GRASS, ROCK, SAND, SEA, WATER, MEADOW } = Terrain;
 
 export const RUINS_LEGEND = new Map([
   ...LEGEND,
@@ -41,6 +41,34 @@ export const CEMETERY_LEGEND = new Map([
   ['d', blocked(GRASS, Prop.GARDEN_LANTERN)],
   ['n', blocked(GRASS, Prop.LOW_WALL)],
   ['v', open(GRASS, Prop.FLOWER_BED)],
+]);
+
+export const FOREST_LEGEND = new Map([
+  ...LEGEND,
+  ['_', open(FLAGSTONE)],
+  ['A', blocked(MEADOW, Prop.ARAUCARIA)],
+  ['C', blocked(MEADOW, Prop.CANOPY_TREE)],
+  ['I', blocked(MEADOW, Prop.IMBUIA)],
+  ['x', blocked(MEADOW, Prop.TREE_FERN)],
+  ['j', blocked(MEADOW, Prop.YERBA_MATE)],
+  ['v', blocked(MEADOW, Prop.UNDERGROWTH)],
+  ['V', blocked(MEADOW, Prop.UNDERGROWTH)],
+  ['X', blocked(MEADOW)],
+  ['h', open(MEADOW, Prop.FERN)],
+  ['d', open(MEADOW, Prop.LEAF_LITTER)],
+  ['m', open(GRASS, Prop.BROMELIAD)],
+  ['i', open(GRASS, Prop.PINE_CONE)],
+  ['b', blocked(GRASS, Prop.BUSH)],
+  ['s', open(WATER, Prop.STEPPING_STONE)],
+  ['1', blocked(GRASS, Prop.REST_STONE)],
+  ['2', blocked(GRASS, Prop.GNARLED_ROOTS)],
+  ['3', blocked(GRASS, Prop.GRINDING_STONE)],
+  ['4', blocked(GRASS, Prop.RING_STONE)],
+  ['5', blocked(GRASS, Prop.OLD_HEARTH)],
+  ['6', blocked(GRASS, Prop.LOG_SEAT)],
+  ['7', blocked(GRASS, Prop.LEANING_STONE)],
+  ['8', blocked(GRASS, Prop.GREAT_IMBUIA)],
+  ['9', blocked(GRASS, Prop.CAIRN)],
 ]);
 
 export const BEACH_LEGEND = new Map([

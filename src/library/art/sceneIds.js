@@ -68,4 +68,11 @@ export const SceneId = Object.freeze({
   FURNITURE: 'furniture',
   FLOOR_PLAN: 'floor-plan',
   HOUSE_WINGS: 'house-wings',
+  ARAUCARIAS: 'araucarias',
+  FOREST_FLOORS: 'forest-floors',
+  PINE_NUT: 'pine-nut',
+  BROMELIAD_CUP: 'bromeliad-cup',
+  REST_STONES: 'rest-stones',
+  ROOT_PATH: 'root-path',
+  SHADOW_STONE: 'shadow-stone',
 });

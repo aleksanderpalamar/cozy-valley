@@ -4,10 +4,12 @@ import { COIN_MATH_BOOK } from './books/coinMath.js';
 import { ANIMALS_BOOK, SOIL_BOOK } from './books/farming.js';
 import { FISHING_BOOK } from './books/fishing.js';
 import { FOREST_LEGENDS_BOOK, WATER_LEGENDS_BOOK } from './books/folklore.js';
+import { FOREST_LIFE_BOOK } from './books/forestLife.js';
 import { VILLAGE_BOOK, VIVALDI_BOOK } from './books/history.js';
 import { MEMORY_BOOK } from './books/memory.js';
 import { ROCKS_BOOK } from './books/minerals.js';
 import { SEASONS_BOOK } from './books/nature.js';
+import { OLD_PATHS_BOOK } from './books/oldPaths.js';
 import { ROAD_LEGENDS_BOOK, WHISTLES_BOOK } from './books/oralTradition.js';
 import { PATH_SIGNS_BOOK } from './books/pathSigns.js';
 import { NEIGHBORS_BOOK, TIME_BOOK } from './books/philosophy.js';
@@ -50,6 +52,8 @@ export const BOOK_TEXTS = Object.freeze({
   [BookId.PATH_SIGNS]: PATH_SIGNS_BOOK,
   [BookId.ROCKS]: ROCKS_BOOK,
   [BookId.MEMORY]: MEMORY_BOOK,
+  [BookId.FOREST_LIFE]: FOREST_LIFE_BOOK,
+  [BookId.OLD_PATHS]: OLD_PATHS_BOOK,
 });
 
 export const chapterTextOf = (bookId, chapterId) => BOOK_TEXTS[bookId].chapters[chapterId];

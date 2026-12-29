@@ -55,6 +55,18 @@ export const NATURE_RECIPES = Object.freeze({
     tone({ wave: 'triangle', from: between(random, 150, 190), to: 125, gain: 0.05, seconds: 0.35, attack: 0.1 }),
     rustle(random, 0.12),
   ]),
+  [NatureCall.TRUNK_CREAK]: composed(LOW, (random) => {
+    const from = between(random, 92, 118);
+    return [
+      tone({ wave: 'triangle', from, to: from * 1.18, gain: 0.05, seconds: 0.7, attack: 0.28 }),
+      tone({ wave: 'triangle', from: from * 1.5, to: from * 1.36, gain: 0.018, seconds: 0.5, attack: 0.2, delay: 0.3 }),
+      noise({ filter: 'lowpass', from: 420, to: 260, gain: 0.05, seconds: 0.6, attack: 0.25 }),
+    ];
+  }),
+  [NatureCall.CANOPY_DRIP]: composed(LOW, (random) => [
+    drop(random, { lowest: 480, highest: 820, gain: 0.026 }),
+    noise({ from: between(random, 1700, 2300), to: 1200, q: 1.1, gain: 0.05, seconds: 0.05, delay: 0.02 }),
+  ]),
   [NatureCall.FISH_JUMP]: composed(LOW, (random) => [
     noise({ from: 1000, to: 500, q: 0.9, gain: 0.12, seconds: 0.16, attack: 0.01 }),
     drop(random, { lowest: 300, highest: 420, gain: 0.09 }),

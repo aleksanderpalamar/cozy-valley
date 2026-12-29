@@ -3,6 +3,7 @@ import { FIELD, GREY_LAKE, LAKE, MEADOW, NIGHT, NIGHT_LAKE, PAGE, SCENE_SIZE, SN
 import { block, lineUp, put } from './brushes.js';
 import * as farm from './farmSprites.js';
 import * as nature from './natureSprites.js';
+import { FOREST_SCENES } from './forestScenes.js';
 import { HOME_SCENES } from './homeScenes.js';
 import { LEGEND_SCENES } from './legendScenes.js';
 import { MEMORY_SCENES } from './memoryScenes.js';
@@ -74,6 +75,7 @@ const SCENES = Object.freeze({
   ...STONE_SCENES,
   ...HOME_SCENES,
   ...MEMORY_SCENES,
+  ...FOREST_SCENES,
 });
 
 export const drawScene = (sceneId) => compose(SCENE_SIZE, SCENES[sceneId]());

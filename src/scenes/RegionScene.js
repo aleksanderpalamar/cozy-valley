@@ -22,6 +22,8 @@ import { createTravelGate } from '../world/travelGate.js';
 import { bindWorldTaps } from '../world/worldTaps.js';
 import { createAmbience } from './ambience.js';
 import { createAnnouncer } from './announcer.js';
+import { createCanopyFade } from '../forest/canopyFade.js';
+import { createCanopyShade } from '../forest/canopyShade.js';
 import { createAttire } from './attire.js';
 import { createGameplay } from './createGameplay.js';
 import { createMotes } from './motes.js';
@@ -57,6 +59,7 @@ export class RegionScene extends Phaser.Scene {
     this.light = null;
     this.attire = null;
     this.weather = null;
+    this.canopy = null;
     this.gate = null;
     this.followFishing = null;
     this.readCursorIntent = null;
@@ -75,6 +78,8 @@ export class RegionScene extends Phaser.Scene {
     const props = createPropSprites(this, this.landscape.current, this.attire);
     createAmbience(this, map);
     createMotes(this, regionId, world);
+    createCanopyShade(this, map);
+    this.canopy = createCanopyFade({ map, props });
 
     const announcer = createAnnouncer(this.time, this.status);
     const context = this.setUpGameplay({ map, announcer, props }, trip);
@@ -185,6 +190,7 @@ export class RegionScene extends Phaser.Scene {
     fatigue.update();
     caveGuide.update();
     this.attire.update();
+    this.canopy.update(this.player.position, frameMs);
     this.weather.update();
     this.light.update(frameMs);
     this.regionHud.render(interaction);

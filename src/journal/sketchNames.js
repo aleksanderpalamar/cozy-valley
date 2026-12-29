@@ -21,4 +21,5 @@ export const SKETCH_NAMES = Object.freeze({
   [SketchId.CHAIR]: 'cadeira',
   [SketchId.OAR]: 'remo',
   [SketchId.SCALE]: 'balança',
+  [SketchId.NOTCHES]: 'talhos na quina',
 });

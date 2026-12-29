@@ -3,7 +3,7 @@ import { NpcId } from '../../npcs.js';
 
 const said = (text, when) => Object.freeze({ text, when: Object.freeze(when) });
 const ended = (caseId, endingId) => ({ ended: { [caseId]: endingId } });
-const { WIND, RIVER, STONES, DEPTHS, CHAIR, BANKS } = CaseId;
+const { WIND, RIVER, STONES, DEPTHS, CHAIR, BANKS, STEPS, PATH, STANDING } = CaseId;
 
 export const INQUIRY_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze([
@@ -27,6 +27,9 @@ export const INQUIRY_LINES = Object.freeze({
     said('Hoje eu fiz a ronda sem sentar. A placa é bem grande, né? Dá para ler de longe.', ended(CHAIR, 'claim')),
   ]),
   [NpcId.CELINA]: Object.freeze([
+    said('A ficha da pedra em pé é a única com mais perguntas do que respostas. Coloquei-a na frente de todas.', ended(STANDING, 'leave')),
+    said('O Nilo gravou a linha nova na placa. Errou uma letra e quis recomeçar. Pedi que deixasse. Também é de alguém que cuidou.', ended(STANDING, 'add')),
+    said('Hoje uma criança me perguntou quem colocou a pedra lá. Eu disse: não sabemos. Ela disse: que legal! Nenhum nome bonito teria feito melhor.', ended(STANDING, 'name')),
     said('Alguém pediu emprestado o livro dos sinais. Saiu com “faltam muitos” na primeira página, e ninguém reclamou. Estou reconsiderando várias coisas.', ended(STONES, 'publish')),
     said('Mantenho a ficha: “Existe mais, e está em boas mãos.” Às vezes eu a releio. É a minha favorita, para constar.', ended(STONES, 'family')),
     said('Tentei escrever “espera” com um galho aberto. Saiu torto. Quem usa uma língua erra nela. Vou me acostumar.', ended(STONES, 'answer')),
@@ -37,6 +40,9 @@ export const INQUIRY_LINES = Object.freeze({
     said('Pintei a ponte de novo. Desta vez pintei as taquaras também. E deixei um pedaço em branco, para a voz que só o Tico ouviu.', { finished: [RIVER] }),
   ]),
   [NpcId.NILO]: Object.freeze([
+    said('Limpei mais um palmo hoje. Com a escova. A do Bento custou caro e veio sem cerda. É de treino, ele disse.', ended(PATH, 'brush')),
+    said('Andei descalço na calçada inteira! Sabe o que eu descobri? Que ela é fria. Sete anos de estudo, e isso não estava em nenhum caderno.', ended(PATH, 'walk')),
+    said('O xaxim que tombou está firme. Visito toda semana. Levo água e notícia. Ele parece preferir a água.', ended(PATH, 'dig')),
     said('Três gomos, caminho! Eu passei sete anos chamando de “três pãezinhos”. Não conte para a Celina. Ela já sabe, mas não conte.', { finished: [STONES] }),
     said('Continuo sem prova da luz no céu. Mas repare: a lenda também manda parar. Há mais de um jeito de guardar um aviso!', { finished: [DEPTHS] }),
   ]),
@@ -52,6 +58,9 @@ export const INQUIRY_LINES = Object.freeze({
     said('Agora está escrito “guardou”. Eu li sozinho! Demorei, mas li.', { ...ended(WIND, 'board'), reconciled: [WIND] }),
   ]),
   [NpcId.BREU]: Object.freeze([
+    said('Dobrei uns galhinhos do seu lado da trilha também. Você é de outra altura.', ended(STEPS, 'join')),
+    said('Você passou por fora do meu rastro ontem. Eu notei. Fazia tempo que ninguém tomava cuidado com o meu pé.', ended(STEPS, 'keep')),
+    said('Tiraram foto da placa, me disseram. Foto não. Desenho. O Tico me desenhou de costas. Ficou parecido.', ended(STEPS, 'announce')),
     said('Fui ver a pedra de sentar. De dia. Com óculos. Sentei, esperei e olhei a luz. Igual está escrito nela.', { finished: [STONES] }),
     said('Tirei o pó das picaretas. Treze. A menor cabe na minha mão. Coloquei de volta no lugar dela.', ended(DEPTHS, 'rest')),
     said('Vieram umas crianças ver a plaquinha. Leram em voz alta. O eco leu junto.', ended(DEPTHS, 'tell')),

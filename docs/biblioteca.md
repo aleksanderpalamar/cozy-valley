@@ -51,6 +51,7 @@ Todos os textos são originais deste projeto. Nenhuma tradução foi copiada.
 - **Perto dos outros**: apresenta o karma como um conceito com sentidos próprios no hinduísmo, no budismo e no jainismo, sem resumir essas tradições.
 - **Quem mora no mato**, **Vozes de água doce**, **Assobios e cantigas** e **Causos de beira de estrada**: folclore brasileiro. As fontes e a separação entre tradição e ficção estão em [lendas.md](lendas.md).
 - **Causos de Flora-Lume**: ficção do vale, e o próprio livro avisa.
+- **A mata de pinheiro** e **Caminhos que o mato guardou**: plantas, preservação e povos reais do sul do Brasil. A gente dos pousos é ficção, e o livro avisa. As fontes estão em [floresta.md](floresta.md).
 - **Nomes que ficaram**: junta costumes brasileiros reais e ficção do vale, e diz o que é cada coisa. As fontes estão em [cemiterio.md](cemiterio.md).
 
 ## Save

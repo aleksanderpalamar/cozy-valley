@@ -10,6 +10,7 @@ const GLOW = Object.freeze({ beads: 12, gapMs: 210, turnMs: 9_000, width: 40, he
 const GLOW_TINTS = Object.freeze([0xffe9a8, 0xf3bb5d, 0x9fd8e8]);
 const RIPPLES = Object.freeze({ count: 4, right: 60, rise: 18, width: 14, height: 26, turnMs: 3_400 });
 const HALO = Object.freeze({ tint: 0xffc37a, scale: 0.55, alpha: 0.32, pulse: 0.1, breathMs: 2_600, lift: 14 });
+const KNOCK = Object.freeze({ everyMs: 4_200, beats: Object.freeze([0, 420, 840]), ringMs: 700, tint: 0xf3dfb0 });
 const DUST = Object.freeze({
   frame: EffectFrame.SMOKE,
   tint: 0xd9b88f,
@@ -95,11 +96,28 @@ const raiseDust = (scene, { x, y }) => {
   };
 };
 
+const knockRoot = (scene, { x, y }) => {
+  const rings = KNOCK.beats.map(() => image(scene, EffectFrame.RIPPLE, y + 1).setTint(KNOCK.tint));
+  return {
+    parts: rings,
+    update: (now) =>
+      rings.forEach((ring, index) => {
+        const share = ((now % KNOCK.everyMs) - KNOCK.beats[index]) / KNOCK.ringMs;
+        const isRinging = share >= 0 && share < 1;
+        ring
+          .setPosition(x + (index - 1) * 8, y - 4)
+          .setAlpha(isRinging ? 1 - share : 0)
+          .setScale(0.4 + Math.max(share, 0) * 0.8);
+      }),
+  };
+};
+
 const MOTIONS = Object.freeze({
   [Manifestation.WHIRL]: spinLeaves,
   [Manifestation.GLOW]: crawlLight,
   [Manifestation.RIPPLES]: singWater,
   [Manifestation.DUST]: raiseDust,
+  [Manifestation.KNOCKS]: knockRoot,
 });
 
 const STILL = Object.freeze({ parts: Object.freeze([]), update: () => undefined });

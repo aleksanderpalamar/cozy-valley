@@ -33,6 +33,8 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 
 | Quando | Acontecimento | O que houve |
 | --- | --- | --- |
+| Há uns 420 anos | O caminho dos pousos | Gente que hoje ninguém sabe nomear abre um caminho calçado entre a serra e a ladeira, com uma pedra em cada lugar de descanso. |
+| Há uns 340 anos | O mato fecha o caminho | Os pousos param de receber gente, ninguém sabe por quê. As raízes passam por cima da calçada, sem pressa. |
 | Há uns 300 anos | A primeira luz | Os lumeiros acham a nascente e aprendem a guardar luz nos cristais de orvalho. O sino toca uma vez por dia, para avisar que o trabalho acabou. |
 | Há uns 160 anos | A luz guardada | Alto-Lume passa a guardar luz para “um dia”. O sino toca a cada hora, e as mesas vão ficando vazias. |
 | Há uns 110 anos | A Noite sem Lume | A nascente enfraquece. O povo decide partir, acende tudo o que guardou e janta junto uma última vez. Vésper toca o sino até o fim. |
@@ -59,6 +61,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 | Vila de Flora-Lume | A fonte trazida do morro, o registro dos fundadores, o escaninho da carta que esperou |
 | Estrada para Flora-Lume | O marco morno e o banco de quem parou na metade |
 | Ruínas de Alto-Lume | Os nichos do “um dia”, o sino, a mesa do último jantar |
+| Mata dos Pousos | A calçada, as pedras em pé e o fogão da gente dos pousos ([floresta.md](floresta.md)) |
 | Gruta dos Ecos | A nascente limpa pedra a pedra e a parede dos nomes |
 | Níveis de baixo da gruta | As galerias de quem parou de cavar para a água voltar a quem morava em cima |
 | Praia da Maré Mansa | O farol, o barco dos três bancos e as cartas da outra margem |
@@ -105,6 +108,10 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 - **O marceneiro Anacleto**: A pedra do Anacleto diz que ele fez “a primeira” no Ano 41 e não cobrou.
 - **Um remo na pedra do feirante**: Zeferino vendia na feira e nunca teve barco. Mesmo assim, pediu um remo na pedra.
 - **Uma balança na pedra da barqueira**: Damiana levava gente de uma margem à outra. Na pedra dela há uma balança de feira.
+- **O caminho dos pousos**: Pedras em pé marcam um caminho calçado que atravessa a mata. É mais velho que Alto-Lume, e ninguém sabe o nome de quem o fez.
+- **O fogão do Pouso Velho**: Uma roda de pedras queimadas guarda cinza e casca de pinhão de muitas refeições.
+- **A roda das cinco pedras**: Na clareira da mata há cinco pedras em roda e riscos fundos no chão.
+- **A imbuia velha**: Uma árvore larga como uma casa, com bromélias nos galhos e um oco na raiz. É mais velha que as pedras da mata.
 - **O banco gasto nas pontas**: Embaixo do banco está escrito: “Z e D, Ano 35. Combinado: sempre deste lado.”
 
 ## Moradores
@@ -362,6 +369,8 @@ As quatro são compatíveis: jantar, ruínas, gruta, praia, estrada, casa. O jog
 - **Inverno em volta do fogo**: O estoque estava cheio, a janela, branca, e o tempo, finalmente, todo seu.
 - **Orvalho no Alto da Saudade**: Cada nome tinha uma gota na última letra. Quando o sol chegou, elas foram embora sem fazer barulho.
 - **Fim de tarde no Alto da Saudade**: A luz passou pelos nomes devagar, como quem lê. Você leu junto.
+- **Névoa na clareira**: As cinco pedras boiaram por alguns minutos. Depois a névoa subiu, e elas voltaram a ter pé.
+- **Luz embaixo da imbuia**: Um fio de sol desceu por muitos andares de folhas e parou na sua mão, como se tivesse o endereço.
 - **Festa das Primeiras Flores**: O seu arranjo ficou entre os outros, na mesa da praça. Nenhum era igual, e a mesa parecia uma só.
 - **Festa da Chegada do Sol**: Todo mundo virou para o mesmo lado e esperou. O sol não fez nada de novo. Foi por isso que vocês vieram.
 - **Festa da Colheita**: Os pratos deram a volta na mesa e voltaram misturados. Você comeu um pouco da horta de cada pessoa.

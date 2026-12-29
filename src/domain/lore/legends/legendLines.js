@@ -6,7 +6,7 @@ import { QuestId } from '../../questIds.js';
 const said = (text, when) => Object.freeze({ text, when: Object.freeze(when) });
 const knowing = (...legends) => ({ legends });
 const answered = (encounterId, answerId) => ({ answered: { [encounterId]: answerId } });
-const { WHIRLWIND, LOW_LIGHT, RIVER_SONG, FAR_HOOVES, BARE_GROUND } = EncounterId;
+const { WHIRLWIND, LOW_LIGHT, RIVER_SONG, FAR_HOOVES, BARE_GROUND, ROOT_KNOCKS } = EncounterId;
 
 export const LEGEND_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze([
@@ -20,15 +20,18 @@ export const LEGEND_LINES = Object.freeze({
     said('Contaram que você abriu caminho na estrada, de noite, e não saiu contando vantagem. Dá para conhecer uma pessoa pelo que ela não espalha.', answered(FAR_HOOVES, 'yield')),
   ]),
   [NpcId.TICO]: Object.freeze([
+    said('Você bateu na raiz e ela RESPONDEU?! Eu bati na porta do correio hoje e ninguém respondeu, e olha que eu estava lá dentro!', answered(ROOT_KNOCKS, 'knock')),
     said('Você assobiou DE VOLTA para ele?! Eu treinei o meu assobio a semana toda. Até agora só respondeu a chaleira da Dona Amora.', answered(WHIRLWIND, 'whistle')),
     said('Minha mãe já ouviu a mesma história em três vilas, com três finais. Perguntei qual era o certo. Ela escreveu: “o da vila em que você está dormindo”.', knowing(LegendId.MATINTA)),
   ]),
   [NpcId.CELINA]: Object.freeze([
+    said('Dizem que você agradeceu a uma árvore em voz alta. Eu agradeço às estantes há anos. Em voz baixa, claro. É uma biblioteca.', answered(ROOT_KNOCKS, 'thank')),
     said('A letra do seu avô muda no caderno quinze. Fica maior. Quem anota causo não economiza papel, pelo visto.', { clues: [ClueId.FIRST_PAGE] }),
     said('O Tico me contou das folhas. Pedi para copiar e arquivei todas as versões, sem escolher a certa. Há um ano eu não teria conseguido.', { completed: [QuestId.LOOSE_PAGES] }),
     said('Alguém leu a estante de folclore e devolveu os livros na ordem. Desconfio de você. É um elogio, para constar.', { knows: [LessonId.STORY_KEEPING] }),
   ]),
   [NpcId.JASMIM]: Object.freeze([
+    said('Você encostou o ouvido na raiz. Eu faço isso com semente. Quem passa acha estranho. Quem encosta entende.', answered(ROOT_KNOCKS, 'listen')),
     said('O Tico me mostrou onde você achou as folhas. Fiz um ponto de tinta para cada uma. Ligando os pontos, não dá desenho nenhum. Dá um passeio.', { completed: [QuestId.LOOSE_PAGES] }),
     said('Tentei pintar o Curupira. Fiz só as pegadas, indo para o lado errado. A Celina olhou e virou o quadro de cabeça para baixo. Ficou melhor.', knowing(LegendId.CURUPIRA)),
   ]),

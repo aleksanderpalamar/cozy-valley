@@ -2,6 +2,7 @@ import { ClueId, LegendId, Manifestation } from '../../legends/legendIds.js';
 import { RegionId } from '../../regionIds.js';
 import { DayPeriod } from '../../time/dayPeriod.js';
 import { clue, spot } from './describeLegend.js';
+import { FOREST_CLUES } from './forestSigns.js';
 import { PAGES } from './pages.js';
 
 const { DAWN, MORNING, AFTERNOON, DUSK, NIGHT, LATE_NIGHT } = DayPeriod;
@@ -63,4 +64,5 @@ export const CLUES = Object.freeze({
     caption: 'Umas pedrinhas claras apontam para o norte.',
     text: 'Uma fila de pedrinhas atravessa o capim e aponta para o canto mais longe das ruínas, ao norte. Estão limpas: alguém cuida delas. O Breu chama aquele canto de “o lugar que espera”.',
   }),
+  ...FOREST_CLUES,
 });

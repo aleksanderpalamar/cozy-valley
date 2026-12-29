@@ -11,6 +11,11 @@ const LegendAction = Object.freeze({ ANSWER: 'answer', READ_PAGE: 'read-page', C
 const option = (label, type, details = {}) => ({ label, action: { type, ...details } });
 const close = (label) => option(label, LegendAction.CLOSE);
 
+const keepsakeOptions = (clueId) =>
+  CLUES[clueId].isPage
+    ? [option('Ler a folha', LegendAction.READ_PAGE, { clueId }), close('Guardar a folha')]
+    : [option('Olhar de perto', LegendAction.READ_PAGE, { clueId }), close('Guardar com cuidado')];
+
 const listAnswers = (encounterId) => {
   const answers = Object.entries(ENCOUNTERS[encounterId].answers).map(([answerId, { label }]) =>
     option(label, LegendAction.ANSWER, { encounterId, answerId }),
@@ -37,14 +42,14 @@ export const createLegendSession = ({ store, presenter }) => {
     show({
       label,
       text: answers[answerId].reply,
-      options: [option('Ler a folha', LegendAction.READ_PAGE, { clueId }), close('Guardar a folha')],
+      options: keepsakeOptions(clueId),
     });
     learn(resolveEncounter(store.state, encounterId, answerId), clueId);
   };
 
   const readPage = (clueId) => {
     const { label, text } = CLUES[clueId];
-    show({ label, text, options: [close('Guardar a folha')] });
+    show({ label, text, options: keepsakeOptions(clueId).slice(-1) });
   };
 
   const perform = (action) => {

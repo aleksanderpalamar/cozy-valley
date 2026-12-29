@@ -10,6 +10,7 @@ import { resolveIntroduction } from './introductions.js';
 import { BOOK_LINES } from './lore/bookLines.js';
 import { BOND_TALK } from './lore/bondTalk.js';
 import { CARE_LINES } from './lore/careLines.js';
+import { FOREST_LINES } from './lore/forest/forestLines.js';
 import { VISIT_LINES } from './lore/cemetery/visitLines.js';
 import { CHAPTERS } from './lore/chapters.js';
 import { SEASON_LINES } from './lore/seasonLines.js';
@@ -70,6 +71,7 @@ const resolveIdleText = (state, npcId, scene) => {
     ...LEGEND_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...INQUIRY_LINES[npcId].filter(({ when }) => isMet(state, when)),
     ...VISIT_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
+    ...FOREST_LINES[npcId].filter(({ when }) => isMet(state, when, scene)),
     ...listFestiveLines(state, npcId),
     ...listBondLines(state, npcId, karma),
   ];

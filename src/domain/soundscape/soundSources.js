@@ -28,11 +28,17 @@ const PROP_SOURCES = Object.freeze({
   [Prop.CAMPFIRE]: Object.freeze({ kind: SourceKind.FIRE, center: 0 }),
   [Prop.TREE]: Object.freeze({ kind: SourceKind.TREE, center: 0 }),
   [Prop.FOREST]: Object.freeze({ kind: SourceKind.TREE, center: 0 }),
+  [Prop.ARAUCARIA]: Object.freeze({ kind: SourceKind.TREE, center: 0 }),
+  [Prop.CANOPY_TREE]: Object.freeze({ kind: SourceKind.TREE, center: 0 }),
+  [Prop.IMBUIA]: Object.freeze({ kind: SourceKind.TREE, center: 0 }),
+  [Prop.GREAT_IMBUIA]: Object.freeze({ kind: SourceKind.TREE, center: 1 }),
   [Prop.CRYSTAL]: Object.freeze({ kind: SourceKind.CRYSTAL, center: 0 }),
   [Prop.GIANT_CRYSTAL]: Object.freeze({ kind: SourceKind.CRYSTAL, center: 0 }),
   [Prop.GEODE]: Object.freeze({ kind: SourceKind.CRYSTAL, center: 0 }),
   [Prop.DEW_CRYSTAL]: Object.freeze({ kind: SourceKind.CRYSTAL, center: 0 }),
 });
+
+const RUNNING_WATERS = Object.freeze([RegionId.ROAD, RegionId.FOREST]);
 
 const waterKindOf = (regionId, terrain) => {
   switch (terrain) {
@@ -41,7 +47,7 @@ const waterKindOf = (regionId, terrain) => {
     case Terrain.CAVE_WATER:
       return SourceKind.LAKE;
     case Terrain.WATER:
-      return regionId === RegionId.ROAD ? SourceKind.RIVER : SourceKind.LAKE;
+      return RUNNING_WATERS.includes(regionId) ? SourceKind.RIVER : SourceKind.LAKE;
     default:
       return null;
   }

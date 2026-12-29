@@ -14,11 +14,13 @@ import { GAME_HOUR } from './time/timeConfig.js';
 import { isWeed, tendTiles } from './wilds.js';
 
 const REGROWTH_MS = 6 * GAME_HOUR;
+const FOREST_REGROWTH_MS = 48 * GAME_HOUR;
 const ANYWHERE = Object.freeze({ left: 0, top: 0, right: Infinity, bottom: Infinity });
 const place = (area, renewalMs) => Object.freeze({ area, renewalMs });
 const HARVEST_AREAS = Object.freeze({
   [RegionId.ROAD]: place(Object.freeze({ left: 49, top: 3, right: 76, bottom: 13 }), REGROWTH_MS),
   [RegionId.CAVE]: place(ANYWHERE, REGROWTH_MS),
+  [RegionId.FOREST]: place(ANYWHERE, FOREST_REGROWTH_MS),
   ...inDeepLevels(place(ANYWHERE, DEEP_RENEWAL_MS)),
 });
 
@@ -41,7 +43,15 @@ export const HARVESTABLES = Object.freeze({
   ...DEPOSITS,
 });
 
-const PROTECTED_BY_TOOL = Object.freeze({ [Prop.FOREST]: ItemId.AXE });
+const PROTECTED_BY_TOOL = Object.freeze({
+  [Prop.FOREST]: ItemId.AXE,
+  [Prop.ARAUCARIA]: ItemId.AXE,
+  [Prop.CANOPY_TREE]: ItemId.AXE,
+  [Prop.IMBUIA]: ItemId.AXE,
+  [Prop.GREAT_IMBUIA]: ItemId.AXE,
+  [Prop.TREE_FERN]: ItemId.AXE,
+  [Prop.YERBA_MATE]: ItemId.AXE,
+});
 const NEEDS = Object.freeze({
   [ItemId.HOE]: FailureReason.NEEDS_HOE,
   [ItemId.AXE]: FailureReason.NEEDS_AXE,

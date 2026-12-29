@@ -20,6 +20,7 @@ export const LID = sprite('.....d.....', '....dod....', '...aaaaa...', '.aahhhaa
 const FOOTPRINT = Object.freeze(['.e.e.e.', '.......', '..eee..', '.eeeee.', '.eeeee.', '..eee..', '..eee..', '.eeee..', '.eeee..', '..ee...']);
 export const RIBBON = sprite('.......dd', '.......dd', 'r..rrr.dd', 'rrrrrrrdd', '.rr..rrdd', '.......dd', '.......dd', '.......dd', '......ddd');
 const SHELL = sprite('...i...', '.iwiwi.', 'iwiwiwi', 'iwiwiwi', '.iwiwi.', '..iii..');
+const NOTCHES = Object.freeze(['n......', 'nnnn...', 'n......', 'nnnn...', 'n......', 'nnnn...', 'n......', 'nnnn...', 'n......']);
 
 export const FOOTPRINTS = Object.freeze(['.e.e.......', '...........', '.eee.......', '.eee...e.e.', '..e........', '.ee....eee.', '.......eee.', '........e..', '.......ee..']);
 
@@ -44,4 +45,5 @@ export const SKETCHES = Object.freeze({
   [SketchId.CHAIR]: CHAIR,
   [SketchId.OAR]: OAR,
   [SketchId.SCALE]: SCALE,
+  [SketchId.NOTCHES]: NOTCHES,
 });

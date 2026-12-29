@@ -1,11 +1,12 @@
 import { BEACH_ROWS } from './beachRows.js';
-import { BEACH_LEGEND, CAVE_LEGEND, CEMETERY_LEGEND, RUINS_LEGEND } from './biomeLegends.js';
+import { BEACH_LEGEND, CAVE_LEGEND, CEMETERY_LEGEND, FOREST_LEGEND, RUINS_LEGEND } from './biomeLegends.js';
 import { CAVE_DESCENT, DEEP_CAVE_REGIONS } from './cave/caveRegions.js';
 import { CAVE_ROWS } from './caveRows.js';
 import { CEMETERY_ROWS } from './cemeteryRows.js';
 import { connection, longWay, outdoor } from './describeRegion.js';
 import { ExitId } from './exits.js';
 import { FARM_ROWS } from './farmRows.js';
+import { FOREST_ROWS } from './forest/forestRows.js';
 import { Prop } from './props.js';
 import { Ground, RegionId } from './regionIds.js';
 import { ROAD_ROWS } from './roadRows.js';
@@ -89,6 +90,24 @@ export const OUTDOOR_REGIONS = Object.freeze({
         RegionId.CAVE,
         ExitId.SOUTH,
         'Um degrau, outro degrau… e o ar fica fresco como orvalho.',
+      ),
+      [ExitId.WEST]: longWay(
+        RegionId.FOREST,
+        ExitId.EAST,
+        'As colunas ficam para trás. O caminho entra na sombra, e o chão começa a estalar baixinho…',
+      ),
+    },
+  }),
+  [RegionId.FOREST]: outdoor({
+    name: 'Mata dos Pousos',
+    rows: FOREST_ROWS,
+    legend: FOREST_LEGEND,
+    welcome: 'Mata dos Pousos: pinheiros altos, água por perto e pedras que sabem o caminho.',
+    connections: {
+      [ExitId.EAST]: longWay(
+        RegionId.RUINS,
+        ExitId.WEST,
+        'A sombra vai clareando, folha por folha, até aparecer a primeira coluna…',
       ),
     },
   }),

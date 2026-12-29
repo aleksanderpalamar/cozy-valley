@@ -5,7 +5,7 @@ import { addDurability } from './toolMigration.js';
 import { addHome } from './homeMigration.js';
 import { addFolklore, addInquiry } from './legendMigrations.js';
 
-export const SAVE_VERSION = 29;
+export const SAVE_VERSION = 30;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -191,4 +191,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   26: openNewPlaces,
   27: redressProtagonist,
   28: addHome,
+  29: openNewPlaces,
 });

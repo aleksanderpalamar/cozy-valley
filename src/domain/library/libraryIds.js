@@ -33,6 +33,8 @@ export const BookId = Object.freeze({
   PATH_SIGNS: 'path-signs',
   ROCKS: 'rocks-and-minerals',
   MEMORY: 'village-memory',
+  FOREST_LIFE: 'forest-life',
+  OLD_PATHS: 'old-paths',
 });
 
 export const LessonId = Object.freeze({
@@ -91,6 +93,11 @@ export const LessonId = Object.freeze({
   CARPENTRY: 'carpentry',
   FURNITURE_MAKING: 'furniture-making',
   HOME_PLANNING: 'home-planning',
+  FOREST_LAYERS: 'forest-layers',
+  PINE_NUTS: 'pine-nuts',
+  LIVING_FOREST: 'living-forest',
+  OLD_PATHS: 'old-paths',
+  FOREST_PEOPLES: 'forest-peoples',
 });
 
 export const Practice = Object.freeze({ FISHING: 'fishing' });

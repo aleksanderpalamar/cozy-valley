@@ -4,6 +4,7 @@ import { isMet } from './conditions.js';
 import { Direction } from './direction.js';
 import { currentFestival } from './festival/festivalClock.js';
 import { FESTIVAL_GATHERINGS } from './festival/gatherings.js';
+import { FOREST_VISITS } from './forest/visits.js';
 import { habit } from './habit.js';
 import { FactId } from './lore/factIds.js';
 import { ChoiceId } from './lore/storyIds.js';
@@ -38,6 +39,7 @@ export const HABITS = Object.freeze([
     lanternRoom(21, 14, 24, RIGHT),
   ),
   ...CEMETERY_VISITS,
+  ...FOREST_VISITS,
   habit(NpcId.CORA, LUNCH_BLOCK, afterInvitation, cantina(17, 13, 24, LEFT)),
   habit(NpcId.PINGO, LUNCH_BLOCK, afterInvitation, cantina(20, 13, 24, LEFT)),
   habit(

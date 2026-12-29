@@ -37,19 +37,24 @@ export const TextureKey = Object.freeze({
   SUMMER_ANNEXES: 'annexes-summer',
   AUTUMN_ANNEXES: 'annexes-autumn',
   WINTER_ANNEXES: 'annexes-winter',
+  SPRING_FOREST: 'forest-spring',
+  SUMMER_FOREST: 'forest-summer',
+  AUTUMN_FOREST: 'forest-autumn',
+  WINTER_FOREST: 'forest-winter',
   SUMMER_TERRAIN: 'terrain-summer',
   AUTUMN_TERRAIN: 'terrain-autumn',
   WINTER_TERRAIN: 'terrain-winter',
 });
 
-const attire = ({ terrain, props, weeds, annexes, stonework = TextureKey.STONEWORK }) =>
-  Object.freeze({ terrain, props, weeds, annexes, stonework });
+const attire = ({ terrain, props, weeds, annexes, forest, stonework = TextureKey.STONEWORK }) =>
+  Object.freeze({ terrain, props, weeds, annexes, forest, stonework });
 
 export const EVERYDAY_ATTIRE = attire({
   terrain: TextureKey.TERRAIN,
   props: TextureKey.PROPS,
   weeds: TextureKey.SPRING_WEEDS,
   annexes: TextureKey.SPRING_ANNEXES,
+  forest: TextureKey.SPRING_FOREST,
 });
 
 export const SEASON_ATTIRE = Object.freeze({
@@ -58,24 +63,28 @@ export const SEASON_ATTIRE = Object.freeze({
     props: TextureKey.SPRING_PROPS,
     weeds: TextureKey.SPRING_WEEDS,
     annexes: TextureKey.SPRING_ANNEXES,
+    forest: TextureKey.SPRING_FOREST,
   }),
   [Season.SUMMER]: attire({
     terrain: TextureKey.SUMMER_TERRAIN,
     props: TextureKey.SUMMER_PROPS,
     weeds: TextureKey.SUMMER_WEEDS,
     annexes: TextureKey.SUMMER_ANNEXES,
+    forest: TextureKey.SUMMER_FOREST,
   }),
   [Season.AUTUMN]: attire({
     terrain: TextureKey.AUTUMN_TERRAIN,
     props: TextureKey.AUTUMN_PROPS,
     weeds: TextureKey.AUTUMN_WEEDS,
     annexes: TextureKey.AUTUMN_ANNEXES,
+    forest: TextureKey.AUTUMN_FOREST,
   }),
   [Season.WINTER]: attire({
     terrain: TextureKey.WINTER_TERRAIN,
     props: TextureKey.WINTER_PROPS,
     weeds: TextureKey.WINTER_WEEDS,
     annexes: TextureKey.WINTER_ANNEXES,
+    forest: TextureKey.WINTER_FOREST,
     stonework: TextureKey.SNOWY_STONEWORK,
   }),
 });

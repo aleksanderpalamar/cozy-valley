@@ -37,7 +37,7 @@ As peças tocam na fazenda, na estrada, na vila e na praia, dentro e fora das ca
 | --- | --- |
 | Fazenda, estrada, vila, praia e casas | A da estação e da hora (`seasonalTrack.js`) |
 | Alto da Saudade | *Alto da Saudade*, em qualquer hora, estação ou clima |
-| Ruínas, gruta, tendas e farol por dentro | Nenhuma: só os sons do lugar |
+| Mata dos Pousos, ruínas, gruta, tendas e farol por dentro | Nenhuma: só os sons do lugar |
 
 Ao trocar de lugar, a música que toca some por inteiro antes de a próxima começar. Pedir a mesma música não recomeça nada. A abertura tem a trilha dela e não passa por aqui. Para dar música a uma região, crie a peça, registre em `songbook.js` e troque a linha da região.
 
