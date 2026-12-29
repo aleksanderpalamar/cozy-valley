@@ -53,6 +53,11 @@ O servidor que hospeda o jogo lê esses nomes na última release: não os mude s
 release criada na página do GitHub também funciona, porque cria a tag, e recebe os arquivos no fim do
 workflow. Arquivos já publicados não são substituídos: corrija com uma nova PATCH.
 
+Se a publicação parar no meio, rode de novo o job que falhou: arquivos iguais são aproveitados, e só um
+rascunho pode ter arquivos trocados. As publicações acontecem uma por vez, e uma versão só vira
+*Latest* se nenhuma maior já estiver publicada. O GitHub guarda só uma publicação na fila: com três
+tags ao mesmo tempo, uma pode ser cancelada e precisar ser rodada de novo.
+
 ```bash
 git tag -a vX.Y.Z <commit-na-main> -m 'Cozy Valley X.Y.Z'
 git push origin vX.Y.Z
