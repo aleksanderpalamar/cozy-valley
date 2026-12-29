@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { describeSound } from '../src/audio/soundMessages.js';
 import { ControlsMode } from '../src/controls/controlsPreference.js';
-import { MenuChoice, adaptNotice, describeControls } from '../src/controls/controlsMessages.js';
+import { MenuChoice, TITLE_SETTINGS, adaptNotice, describeControls } from '../src/controls/controlsMessages.js';
 import { EffectsMode, createVisualEffects } from '../src/effects/visualEffects.js';
 import { createGameMenu } from '../src/controls/gameMenu.js';
 import { Notice } from '../src/saves/saveMessages.js';
@@ -43,10 +43,26 @@ test('escolher o modo dos controles volta para o menu da partida', async () => {
 });
 
 test('voltar ou fechar a escolha dos controles não muda o modo', async () => {
-  const scene = createScene([MenuChoice.CLOSE]);
-  await scene.menu.openControls();
-  await scene.menu.openControls();
+  const scene = createScene([MenuChoice.CONTROLS, MenuChoice.CLOSE, MenuChoice.CONTROLS]);
+  await scene.menu.openFromTitle();
   assert.equal(scene.controls.mode, ControlsMode.AUTO);
+});
+
+test('no menu inicial, os controles ficam dentro de Configurações', async () => {
+  const scene = createScene([MenuChoice.CONTROLS, ControlsMode.TOUCH, MenuChoice.CLOSE]);
+  await scene.menu.openFromTitle();
+  assert.equal(scene.controls.mode, ControlsMode.TOUCH);
+  assert.deepEqual(scene.asked, ['Configurações', 'Controles de toque', 'Configurações']);
+});
+
+test('as Configurações do menu inicial só trazem o que vale fora da partida', () => {
+  assert.deepEqual(TITLE_SETTINGS.options.map(({ choice }) => choice), [
+    MenuChoice.CONTROLS,
+    MenuChoice.APPEARANCE,
+    MenuChoice.EFFECTS,
+    MenuChoice.SOUND,
+    MenuChoice.CLOSE,
+  ]);
 });
 
 test('os efeitos visuais podem ser reduzidos pelo menu da partida', async () => {

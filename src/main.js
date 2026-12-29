@@ -159,7 +159,7 @@ bindStatus(store, hud);
 bindDialogSounds(dialogElement, soundEvents.announce);
 offline.connect();
 onTap(document.querySelector('#menu-button'), gameMenu.open);
-document.querySelector('#title-controls').addEventListener('click', gameMenu.openControls);
+document.querySelector('#title-settings').addEventListener('click', gameMenu.openFromTitle);
 bindTitleExtras({ page: window, dialog });
 controls.onChange(hud.touchControls.release);
 watchInterruptions(window, () => {
