@@ -507,7 +507,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 ## Progresso
 
-O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
+O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. **Conheça o vale** conta de onde vem a inspiração do jogo, e o canto inferior direito mostra o link do repositório e a versão, lidos do `package.json` a cada build. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
 Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil e regador, os livros e os conhecimentos ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 

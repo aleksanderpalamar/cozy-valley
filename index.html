@@ -43,6 +43,7 @@
     <link rel="stylesheet" href="/src/styles/questToast.css" />
     <link rel="stylesheet" href="/src/styles/caveSign.css" />
     <link rel="stylesheet" href="/src/styles/smallScreens.css" />
+    <link rel="stylesheet" href="/src/styles/titleCorner.css" />
     <link rel="stylesheet" href="/src/styles/noScript.css" />
   </head>
   <body data-screen="title">
@@ -99,8 +100,13 @@
         <button id="new-game" type="button">Novo jogo</button>
         <button id="continue-game" type="button">Continuar</button>
         <button id="title-controls" type="button">Controles</button>
+        <button id="valley-intro" type="button">Conheça o vale</button>
         <button id="install" type="button" hidden>Instalar Cozy Valley</button>
       </div>
+      <footer id="title-corner">
+        <a href="%GAME_REPOSITORY%" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span id="game-version">v%GAME_VERSION%</span>
+      </footer>
     </nav>
     <section id="prologue" aria-label="Abertura" tabindex="-1" hidden>
       <div class="prologue-frame" aria-hidden="true"></div>

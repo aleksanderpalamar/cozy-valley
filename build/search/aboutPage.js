@@ -32,6 +32,9 @@ ${picture(SCREENSHOTS.farm, 'eager')}
 <li><strong>Descobrir histórias:</strong> cartas, lendas e livros da biblioteca contam o passado do vale e da sua família.</li>
 </ul>
 
+<h2>De onde vem o vale</h2>
+<p>Cozy Valley é inspirado em Stardew Valley, mas a sua história traz elementos do folclore brasileiro. Os moradores contam causos de Saci, Iara, Boitatá e Mula sem Cabeça, e quem caminha com atenção pode encontrar essas lendas pelo caminho. É um jogo independente, sem ligação com os criadores de Stardew Valley.</p>
+
 <h2>Uma vila que tem vida própria</h2>
 <p>Em Flora-Lume, cada pessoa tem a sua rotina: trabalha, passeia, volta para casa e dorme na própria cama. Os moradores lembram do que você contou, e as amizades crescem com o tempo.</p>
 ${picture(SCREENSHOTS.village)}
