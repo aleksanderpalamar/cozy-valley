@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { createSearchPlugin } from '../build/search/searchPlugin.js';
 import { GAME_PAGE } from '../build/search/siteIdentity.js';
+import { PIX_ACCOUNT } from '../src/support/pixAccount.js';
+import { createPixCode } from '../src/support/pixCode.js';
 
 const HOME = 'https://exemplo.test/';
 const PACKAGE = { version: '1.2.3', homepage: HOME };
@@ -84,9 +86,10 @@ test('a apresentação tem texto, um título principal, caminho para o jogo e im
     assert.match(image, /alt="[^"]{10,}"/);
     assert.match(image, /width="\d+" height="\d+"/);
     const [, path] = image.match(/src="\.\/([^"]+)"/);
-    await readFile(new URL(`public/${path}`, root));
+    if (!files.has(path)) await readFile(new URL(`public/${path}`, root));
   }
   assert.ok(files.has('divulgacao/sobre.css'));
+  assert.ok(page.includes(createPixCode(PIX_ACCOUNT)));
 });
 
 test('sem JavaScript, a página explica o jogo e leva à apresentação', async () => {

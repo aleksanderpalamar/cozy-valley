@@ -84,3 +84,16 @@ footer {
   color: #f8e8c4;
   text-align: center;
 }
+
+.pix {
+  width: 228px;
+  max-width: 100%;
+}
+
+.pix-code {
+  padding: 8px;
+  border: 2px solid #a9744a;
+  background: #fff8e2;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

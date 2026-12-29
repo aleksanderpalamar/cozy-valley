@@ -555,6 +555,12 @@ O Service Worker só existe no build de produção. Para testar, use `npm run bu
 
 Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um é conferido por assinatura antes de entrar no cache. Evite que o servidor mande guardar o `sw.js` por muito tempo.
 
+## Doação via Pix
+
+O canto superior esquerdo do menu inicial traz um QR Code do Pix, sem valor definido, que abre uma janela com o código para copiar. Em telas menores aparece só a plaquinha **Doação via Pix**. A doação é voluntária e não muda nada no jogo.
+
+A chave, o nome e a cidade ficam em `src/support/pixAccount.js`. **Quem publicar uma cópia do jogo deve trocá-los ou retirar o QR Code.** O código e a imagem são gerados pelo próprio projeto, em `src/support`, sem serviço externo, e o jogo não sabe quem doou.
+
 ## Busca e compartilhamento
 
 O build acrescenta à página o endereço oficial, o cartão de compartilhamento e os dados estruturados do jogo, e gera `robots.txt`, `sitemap.xml` e a apresentação, `sobre.html`.
@@ -610,6 +616,7 @@ Esses arquivos ficam fora do cache offline: o jogo não precisa deles, e a hospe
 - `src/offline`: Service Worker, cache versionado e avisos de atualização.
 - `build`: plugins do Vite que geram o `sw.js`, com a lista de arquivos do build, e a Content Security Policy da página.
 - `src/gameStore.js`: estado único do jogo.
+- `src/support`: código Pix, QR Code e tela de doação.
 - `src/controls`: detecção de toque, preferência dos controles e menu da partida.
 - `src/input`: teclado e toque convertidos nos mesmos comandos. Uma entrada nova só precisa seguir `inputEvents.js`.
 - `public/assets`: terreno em tiles de 16 × 16 (`terrain.png`: linha 0 com a grama e, nas demais, os 47 formatos de borda de cada terreno), folhas de cada estação com o mesmo recorte (`terrain-*.png` e `props-*.png`), efeitos do tempo (`weather`, `fog.png` e `clouds.png`), estações do relógio (`seasons.png`), atlas de objetos (`props`), controles de toque (`controls.png`), relógio (`clock.png`), e ícones de fome e sede (`needs.png`). A protagonista e os moradores não estão aqui: são desenhados por `src/people`.
