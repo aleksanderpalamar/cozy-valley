@@ -6,14 +6,18 @@ export const WORKER_FILE = 'sw.js';
 
 const SHELL_FILE = 'index.html';
 const SHELL_PATH = '';
+const ONLINE_ONLY = Object.freeze([WORKER_FILE, 'robots.txt', 'sitemap.xml', 'sobre.html']);
+const ONLINE_FOLDER = 'divulgacao/';
 const VERSION_LENGTH = 12;
+
+const isCached = (path) => !ONLINE_ONLY.includes(path) && !path.startsWith(ONLINE_FOLDER);
 
 const listFiles = async (directory) => {
   const entries = await readdir(directory, { recursive: true, withFileTypes: true });
   return entries
     .filter((entry) => entry.isFile())
     .map(({ parentPath, name }) => relative(directory, join(parentPath, name)).split(sep).join('/'))
-    .filter((path) => path !== WORKER_FILE);
+    .filter(isCached);
 };
 
 const describeFile = async (directory, path) => {

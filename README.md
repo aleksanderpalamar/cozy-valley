@@ -1,6 +1,6 @@
 # Cozy Valley
 
-RPG de fazenda em pixel art para navegador, feito com [Phaser](https://phaser.io/).
+RPG de fazenda em pixel art para navegador, feito com [Phaser](https://phaser.io/). Jogue em **[cozyvalley.aleksanderpalamar.dev](https://cozyvalley.aleksanderpalamar.dev/)** ou [conheça o jogo](https://cozyvalley.aleksanderpalamar.dev/sobre.html).
 
 ## Requisitos
 
@@ -507,7 +507,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 ## Progresso
 
-O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
+O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. **Conheça o vale** conta de onde vem a inspiração do jogo, e o canto inferior direito mostra o link do repositório e a versão, lidos do `package.json` a cada build. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
 Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil e regador, os livros e os conhecimentos ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 
@@ -554,6 +554,17 @@ Depois da primeira visita com conexão, quando o menu inicial mostrar **Pronto p
 O Service Worker só existe no build de produção. Para testar, use `npm run build` e `npm run preview`.
 
 Ao publicar, envie todo o conteúdo de `dist/` sem alterar os arquivos: cada um é conferido por assinatura antes de entrar no cache. Evite que o servidor mande guardar o `sw.js` por muito tempo.
+
+## Busca e compartilhamento
+
+O build acrescenta à página o endereço oficial, o cartão de compartilhamento e os dados estruturados do jogo, e gera `robots.txt`, `sitemap.xml` e a apresentação, `sobre.html`.
+
+- **Endereço do site:** `homepage`, no `package.json`. Quem publicar uma cópia do jogo deve trocá-lo, ou os buscadores vão apontar para o original.
+- **Títulos, descrições e imagens:** `build/search/siteIdentity.js`. O `title` e a `description` do `index.html` precisam ser iguais aos dele; um teste confere.
+- **Apresentação:** `build/search/aboutPage.js` e `sobre.css`, na mesma pasta. Ao criar outra página, inclua-a no mapa do site, em `searchPlugin.js`.
+- **Capturas:** `public/divulgacao`, em 1200 × 630.
+
+Esses arquivos ficam fora do cache offline: o jogo não precisa deles, e a hospedagem pode alterar o `robots.txt`, o que faria a conferência do cache falhar.
 
 ## Organização
 
