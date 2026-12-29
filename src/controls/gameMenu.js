@@ -1,7 +1,7 @@
 import { describeSound } from '../audio/soundMessages.js';
 import { describeEffects } from '../effects/visualEffects.js';
 import { ControlsMode } from './controlsPreference.js';
-import { GAME_MENU, MenuChoice, describeControls } from './controlsMessages.js';
+import { GAME_MENU, MenuChoice, TITLE_SETTINGS, describeControls } from './controlsMessages.js';
 
 export const createGameMenu = ({
   dialog,
@@ -58,10 +58,13 @@ export const createGameMenu = ({
     isOpen = false;
   };
 
+  const openMenu = (content) =>
+    once(async () => {
+      while (await perform(await dialog.ask(content)));
+    });
+
   return {
-    open: once(async () => {
-      while (await perform(await dialog.ask(GAME_MENU)));
-    }),
-    openControls: once(chooseControls),
+    open: openMenu(GAME_MENU),
+    openFromTitle: openMenu(TITLE_SETTINGS),
   };
 };

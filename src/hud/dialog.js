@@ -48,6 +48,7 @@ export const createDialog = (element, { onOpen = () => {} } = {}) => {
       );
       onOpen();
       element.showModal();
+      element.scrollTop = 0;
     });
 
   return {
@@ -57,11 +58,7 @@ export const createDialog = (element, { onOpen = () => {} } = {}) => {
     ask: (content) => present(content, (choose) => [createOptionList(content.options, choose)]),
     askLook: (content) => present(content, (choose) => [createLookEditor(content, choose)]),
     askSound: (content) => present(content, (choose) => [createSoundPanel(content, choose)]),
-    askSupport(content) {
-      const answer = present(content, (choose) => [createSupportPanel(content, choose)]);
-      element.scrollTop = 0;
-      return answer;
-    },
+    askSupport: (content) => present(content, (choose) => [createSupportPanel(content, choose)]),
     askSlot: (content) =>
       present(content, (choose) => [
         createSlotList(content.slots, choose),

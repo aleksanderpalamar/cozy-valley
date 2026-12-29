@@ -28,7 +28,7 @@
 
 @media (max-width: 640px) and (min-height: 521px) {
   #title-menu {
-    padding-bottom: calc(max(9vh, 104px) + env(safe-area-inset-bottom));
+    padding-bottom: calc(max(9vh, 120px) + env(safe-area-inset-bottom));
   }
 
   [data-screen='title'] #offline {
@@ -47,8 +47,37 @@
   }
 }
 
+@media (min-height: 521px) and (max-height: 700px) {
+  .title-options {
+    gap: 12px;
+  }
+
+  .title-options button {
+    padding-block: 8px;
+  }
+}
+
 @media (max-height: 360px) {
   #title-menu img {
     --scale: 2;
+  }
+
+  #title-menu .title-options {
+    gap: 9px 16px;
+  }
+
+  #title-menu .title-options button {
+    padding-block: 5px;
+    font-size: 16px;
+  }
+
+  #title-menu .title-options #install {
+    padding-block: 0;
+    font-size: 12px;
+  }
+
+  #title-menu #install::before {
+    width: 24px;
+    height: 24px;
   }
 }

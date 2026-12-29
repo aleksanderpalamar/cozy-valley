@@ -34,8 +34,13 @@
   }
 
   #title-menu #install {
+    padding: 4px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  #about-author:has(+ #install[hidden]) {
     grid-column: 1 / -1;
-    padding-block: 4px;
   }
 
   [data-screen='title'] #offline {

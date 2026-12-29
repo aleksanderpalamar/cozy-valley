@@ -46,7 +46,7 @@ Tudo pode ser jogado só com toque, em pé ou deitado.
 
 No modo de edição, toque ou arraste para mudar o lugar da peça e toque na prévia para confirmar. O direcional e os botões da barra também servem.
 
-Os controles aparecem sozinhos quando a tela de toque é a entrada principal do aparelho. Em notebooks com tela de toque, eles aparecem ao tocar e somem ao usar o mouse ou o teclado. Em **Controles**, no menu inicial e no menu da partida, dá para mostrar ou esconder sempre. A escolha fica guardada no aparelho, separada dos saves.
+Os controles aparecem sozinhos quando a tela de toque é a entrada principal do aparelho. Em notebooks com tela de toque, eles aparecem ao tocar e somem ao usar o mouse ou o teclado. Em **Configurações → Controles**, no menu inicial e durante a partida, dá para mostrar ou esconder sempre. A escolha fica guardada no aparelho, separada dos saves.
 
 ## Sua personagem
 
@@ -507,7 +507,7 @@ Os testes acusam morador citando quem não conhece, fato sem origem e rota bloqu
 
 ## Progresso
 
-O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. **Conheça o vale** conta de onde vem a inspiração do jogo, e o canto inferior direito mostra o link do repositório e a versão, lidos do `package.json` a cada build. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
+O menu inicial tem **Novo jogo** e **Continuar**, com três slots independentes. **Configurações** reúne controles, aparência, efeitos visuais e som, que também podem ser mudados durante a partida. **Conheça o vale** conta de onde vem a inspiração do jogo, **Sobre** apresenta quem o fez, e o canto inferior direito mostra o link do repositório e a versão, lidos do `package.json` a cada build. Cada slot mostra onde a partida parou, quando foi salva e as moedas, e pode ser excluído.
 
 Durante a partida, o jogo salva sozinho no slot ativo, em IndexedDB: logo após cada mudança importante, a cada 5 segundos e ao sair da página. Ao continuar, a partida volta à mesma região e posição. O dia, a hora, a estação, o tempo, a previsão, a energia, a fome, a sede e a água de cada cantil e regador, os livros e os conhecimentos ficam guardados em cada slot, e o tempo não passa enquanto o jogo está fechado.
 

@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { createReleasePlugin } from '../build/releasePlugin.js';
-import { createValleyIntro } from '../src/controls/valleyIntro.js';
+import { ABOUT_AUTHOR } from '../src/controls/aboutAuthor.js';
+import { createInfoScreen } from '../src/controls/infoScreen.js';
+import { VALLEY_INTRO } from '../src/controls/valleyIntro.js';
 
 const REPOSITORY = 'https://exemplo.test/jogo';
 const root = new URL('../', import.meta.url);
@@ -36,6 +38,35 @@ test('a versão vale também durante o desenvolvimento', () => {
   assert.equal(createReleasePlugin({ packageInfo: {} }).apply, undefined);
 });
 
+test('o menu traz Configurações e Sobre, sem um botão de controles à parte', () => {
+  const options = page.match(/<div class="title-options">[\s\S]*?<\/div>/)[0];
+  const labels = [...options.matchAll(/<button[^>]*>([^<]*)</g)].map(([, label]) => label);
+  assert.deepEqual(labels, [
+    'Novo jogo',
+    'Continuar',
+    'Configurações',
+    'Conheça o vale',
+    'Sobre',
+    'Instalar Cozy Valley',
+  ]);
+});
+
+test('sobre conta a trajetória de quem fez o jogo', () => {
+  assert.equal(ABOUT_AUTHOR.title, 'Sobre');
+  const subjects = [
+    'Aleksander Palamar',
+    'mais de 20 anos',
+    '1997',
+    '12 anos',
+    'Visual Basic',
+    'Delphi',
+    'FATEC Curitiba',
+    'Dom Bosco',
+    'FIAP',
+  ];
+  subjects.forEach((subject) => assert.ok(ABOUT_AUTHOR.text.includes(subject), subject));
+});
+
 test('conheça o vale fala da inspiração e do folclore, uma janela por vez', async () => {
   const asked = [];
   let close = null;
@@ -47,7 +78,7 @@ test('conheça o vale fala da inspiração e do folclore, uma janela por vez', a
       });
     },
   };
-  const intro = createValleyIntro(dialog);
+  const intro = createInfoScreen(dialog, VALLEY_INTRO);
   const first = intro.open();
   await intro.open();
   assert.equal(asked.length, 1);

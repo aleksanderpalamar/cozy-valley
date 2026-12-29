@@ -24,19 +24,29 @@ const MODE_LABELS = Object.freeze({
 export const adaptNotice = (notice, isTouch) =>
   isTouch && notice === Notice.CONTROLS ? TOUCH_NOTICE : notice;
 
+const DEVICE_OPTIONS = Object.freeze([
+  Object.freeze({ choice: MenuChoice.CONTROLS, label: 'Controles' }),
+  Object.freeze({ choice: MenuChoice.APPEARANCE, label: 'Aparência' }),
+  Object.freeze({ choice: MenuChoice.EFFECTS, label: 'Efeitos visuais' }),
+  Object.freeze({ choice: MenuChoice.SOUND, label: 'Som' }),
+]);
+
 export const GAME_MENU = Object.freeze({
   title: 'Configurações',
   text: 'O vale espera por você.',
   options: [
     { choice: MenuChoice.CLOSE, label: 'Voltar ao jogo' },
     { choice: MenuChoice.SAVE, label: 'Salvar' },
-    { choice: MenuChoice.CONTROLS, label: 'Controles' },
-    { choice: MenuChoice.APPEARANCE, label: 'Aparência' },
-    { choice: MenuChoice.EFFECTS, label: 'Efeitos visuais' },
-    { choice: MenuChoice.SOUND, label: 'Som' },
+    ...DEVICE_OPTIONS,
     { choice: MenuChoice.PROLOGUE, label: 'Rever a abertura' },
     { choice: MenuChoice.TITLE, label: 'Menu inicial' },
   ],
+});
+
+export const TITLE_SETTINGS = Object.freeze({
+  title: 'Configurações',
+  text: 'As escolhas valem só para este aparelho.',
+  options: [...DEVICE_OPTIONS, { choice: MenuChoice.CLOSE, label: 'Voltar' }],
 });
 
 export const describeControls = (currentMode) => ({
