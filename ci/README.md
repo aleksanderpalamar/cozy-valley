@@ -36,3 +36,24 @@ bash ci/osv-scanner.sh
 bash ci/semgrep.sh "$RUNNER_TEMP/semgrep" javascript python typescript yaml/github-actions
 python3 -m ci.security sarif "$RUNNER_TEMP/semgrep"
 ```
+
+## Release
+
+Enviar uma tag `vX.Y.Z` inicia `.github/workflows/release.yml`. Ele confere se a tag coincide com
+`package.json` e `package-lock.json` e se o commit está na `main`, repete o Quality Gate, gera o build
+e publica a release com três arquivos:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `cozy-valley.tar.gz` | O site pronto, com `index.html` e `VERSION` na raiz |
+| `VERSION` | O número da versão |
+| `SHA256SUMS` | Os resumos dos outros dois |
+
+O servidor que hospeda o jogo lê esses nomes na última release: não os mude sem atualizá-lo. Uma
+release criada na página do GitHub também funciona, porque cria a tag, e recebe os arquivos no fim do
+workflow. Arquivos já publicados não são substituídos: corrija com uma nova PATCH.
+
+```bash
+git tag -a vX.Y.Z <commit-na-main> -m 'Cozy Valley X.Y.Z'
+git push origin vX.Y.Z
+```
