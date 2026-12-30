@@ -25,7 +25,16 @@ def manifest_versions(root):
     }
 
 
-def problems(tag, versions, is_on_branch):
+def notes_path(root, version):
+    return root / "docs" / "versoes" / f"{version}.md"
+
+
+def has_notes(root, version):
+    path = notes_path(root, version)
+    return path.is_file() and path.read_text().startswith(f"# Cozy Valley v{version}\n")
+
+
+def problems(tag, versions, is_on_branch, is_described=True):
     version = tag_version(tag)
     if version is None:
         return [f"A tag {tag!r} não segue o formato vX.Y.Z."]
@@ -35,6 +44,8 @@ def problems(tag, versions, is_on_branch):
     ]
     if not is_on_branch:
         found.append(f"O commit da tag não está na {CONFIG.branch}.")
+    if not is_described:
+        found.append(f"Faltam as notas em docs/versoes/{version}.md, com o título '# Cozy Valley v{version}'.")
     return found
 
 
@@ -45,7 +56,8 @@ def on_branch():
 
 def main():
     tag = os.environ.get("RELEASE_TAG", "")
-    found = problems(tag, manifest_versions(Path.cwd()), on_branch())
+    root = Path.cwd()
+    found = problems(tag, manifest_versions(root), on_branch(), has_notes(root, tag_version(tag)))
     if found:
         print("\n".join(found), file=sys.stderr)
         return 1

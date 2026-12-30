@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 import { WORKER_FILE, describeBuild } from './describeBuild.js';
+import { readReleaseNotes } from './releaseNotes.js';
 
 const WORKER_ENTRY = fileURLToPath(new URL('../src/offline/serviceWorker.js', import.meta.url));
 
@@ -24,7 +25,7 @@ const buildWorker = (outDir, description, banner) =>
     },
   });
 
-export const offlinePlugin = ({ packageVersion, banner }) => {
+export const offlinePlugin = ({ packageVersion, banner, readRelease = readReleaseNotes }) => {
   let outDir = null;
   let hasFailed = false;
 
@@ -39,7 +40,8 @@ export const offlinePlugin = ({ packageVersion, banner }) => {
     },
     async closeBundle() {
       if (hasFailed) return;
-      await buildWorker(outDir, await describeBuild(outDir, packageVersion), banner);
+      const release = await readRelease(packageVersion);
+      await buildWorker(outDir, { ...(await describeBuild(outDir, packageVersion)), release }, banner);
     },
   };
 };

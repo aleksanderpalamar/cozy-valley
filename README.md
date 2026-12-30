@@ -13,6 +13,7 @@ Node.js 22.12 ou superior.
 | `npm install` | Instala as dependências |
 | `npm run dev` | Inicia o servidor de desenvolvimento |
 | `npm test` | Executa os testes do domínio e do armazenamento |
+| `npm run test:e2e` | Testa a atualização e as notificações no Chrome instalado |
 | `npm run build` | Gera os arquivos estáticos em `dist/` |
 | `npm run preview` | Serve o build localmente |
 
@@ -557,7 +558,8 @@ O manifest fica em `public/manifest.webmanifest` e os ícones, em `public/icons`
 
 Depois da primeira visita com conexão, quando o menu inicial mostrar **Pronto para jogar sem internet**, o jogo inteiro abre e funciona offline. O navegador só permite isso em `localhost` ou em um endereço **HTTPS**; em HTTP comum, o jogo funciona, mas precisa do servidor e avisa isso no menu inicial. Publique sempre com HTTPS.
 
-- **Atualizações**: a versão nova é baixada em segundo plano e só fica disponível completa. O botão **Atualizar agora** aparece no menu inicial, nunca durante a partida, e exige que as outras abas do jogo estejam fechadas. Fechar todas as abas também aplica a atualização na próxima visita.
+- **Atualizações**: a versão nova é baixada em segundo plano e só fica disponível completa. O jogo mostra as novidades e pergunta se você quer **Atualizar agora** ou **Mais tarde**; durante a partida, só avisa no canto. Antes de atualizar, a partida é salva e conferida. As outras abas do jogo precisam estar fechadas. Fechar todas as abas também aplica a atualização na próxima visita.
+- **Notificações**: opcionais, só para versões novas. Ligue e desligue em **Configurações → Atualizações**. Ver [Avisos e atualização](docs/atualizacoes.md).
 - **Falhas**: se a atualização não baixar inteira, o jogo segue na versão atual.
 - **Saves**: ficam no IndexedDB, separados do cache do jogo. Atualizar ou apagar o cache não mexe neles.
 
@@ -592,6 +594,9 @@ Esses arquivos ficam fora do cache offline: o jogo não precisa deles, e a hospe
 - `src/world`: passagem entre regiões e interações.
 - `src/exploration`: pontos de interesse, coletas e caderno.
 - `src/bag`: mochila, baú, fabricação e escolha da construção.
+- `src/update`, `src/push`: painel de atualização e notificações de versão nova.
+- `server`: serviço que guarda as inscrições e envia as notificações.
+- `e2e`: testes no Chrome, entre duas versões do jogo.
 - `src/water`: ondas e anéis de água.
 - `src/fishing`, `src/harvesting`, `src/building`, `src/homestead`: pesca, coleta com ferramentas, posicionamento de construções e animais.
 - `src/tools`: textos de conservação, desgaste e quebra das ferramentas.

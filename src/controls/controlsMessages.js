@@ -8,6 +8,7 @@ export const MenuChoice = Object.freeze({
   APPEARANCE: 'appearance',
   EFFECTS: 'effects',
   SOUND: 'sound',
+  UPDATES: 'updates',
   PROLOGUE: 'prologue',
   TITLE: 'title',
 });
@@ -48,6 +49,13 @@ export const TITLE_SETTINGS = Object.freeze({
   text: 'As escolhas valem só para este aparelho.',
   options: [...DEVICE_OPTIONS, { choice: MenuChoice.CLOSE, label: 'Voltar' }],
 });
+
+const UPDATES_OPTION = Object.freeze({ choice: MenuChoice.UPDATES, label: 'Atualizações' });
+
+export const withUpdates = ({ options, ...menu }) => {
+  const place = options.findIndex(({ choice }) => choice === MenuChoice.SOUND) + 1;
+  return { ...menu, options: options.toSpliced(place, 0, UPDATES_OPTION) };
+};
 
 export const describeControls = (currentMode) => ({
   title: 'Controles de toque',

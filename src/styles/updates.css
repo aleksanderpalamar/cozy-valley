@@ -1,0 +1,18 @@
+#save-dialog[open][data-layout='news'] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#save-dialog[data-layout='news'] .dialog-text {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #a9744a #f8e8c4;
+}
+
+#save-dialog[data-layout='news'] .dialog-options {
+  flex: none;
+}

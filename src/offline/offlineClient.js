@@ -1,16 +1,18 @@
 import { WorkerMessage } from './messages.js';
+import { OfflineStatus, SearchOutcome, UpdateOutcome, WorkerState } from './offlineStates.js';
 
-export const OfflineStatus = Object.freeze({
-  PREPARING: 'preparing',
-  READY: 'ready',
-  INCOMPLETE: 'incomplete',
-  UPDATE_READY: 'update-ready',
-  UPDATE_BLOCKED: 'update-blocked',
-  UPDATE_FAILED: 'update-failed',
-  INSECURE: 'insecure',
-});
+const TAKEOVER_MS = 10_000;
 
-const WorkerState = Object.freeze({ INSTALLING: 'installing', REDUNDANT: 'redundant' });
+const untilInstalled = (worker) =>
+  new Promise((resolve) => {
+    const check = () => {
+      if (worker.state === WorkerState.INSTALLING) return;
+      worker.removeEventListener('statechange', check);
+      resolve();
+    };
+    worker.addEventListener('statechange', check);
+    check();
+  });
 
 export const createOfflineClient = ({
   container,
@@ -19,10 +21,13 @@ export const createOfflineClient = ({
   isPlaying,
   reload,
   onStatus,
+  later = setTimeout,
 }) => {
+  const wasControlled = Boolean(container.controller);
   let registration = null;
   let status = null;
   let isApplying = false;
+  let hasReloaded = false;
 
   const setStatus = (nextStatus) => {
     if (nextStatus === status) return;
@@ -34,8 +39,8 @@ export const createOfflineClient = ({
     const { active, waiting } = registration;
     if (!active) return setStatus(OfflineStatus.PREPARING);
     if (waiting) return setStatus(OfflineStatus.UPDATE_READY);
-    const { isReady } = await send(active, { type: WorkerMessage.CHECK });
-    return setStatus(isReady ? OfflineStatus.READY : OfflineStatus.INCOMPLETE);
+    const reply = await send(active, { type: WorkerMessage.CHECK });
+    return setStatus(reply?.isReady ? OfflineStatus.READY : OfflineStatus.INCOMPLETE);
   };
 
   const follow = (worker) => {
@@ -60,36 +65,64 @@ export const createOfflineClient = ({
   const lookForUpdate = async () => {
     try {
       await registration.update();
+      return true;
     } catch {
       await refresh();
+      return false;
     }
   };
 
-  container.addEventListener('controllerchange', () => {
-    if (!isApplying) return;
-    isApplying = false;
+  const reloadOnce = () => {
+    if (hasReloaded) return;
+    hasReloaded = true;
     reload();
+  };
+
+  container.addEventListener('controllerchange', () => {
+    if (isApplying || (wasControlled && !isPlaying())) reloadOnce();
   });
 
+  const connect = async () => {
+    try {
+      adopt(await container.register(workerUrl, { updateViaCache: 'none' }));
+    } catch (error) {
+      console.warn(error);
+      setStatus(OfflineStatus.INCOMPLETE);
+      return false;
+    }
+    await refresh();
+    return lookForUpdate();
+  };
+
   return {
-    async connect() {
-      try {
-        adopt(await container.register(workerUrl, { updateViaCache: 'none' }));
-      } catch (error) {
-        console.warn(error);
-        setStatus(OfflineStatus.INCOMPLETE);
-        return;
-      }
-      await refresh();
-      await lookForUpdate();
+    connect,
+    get hasUpdate() {
+      return Boolean(registration?.waiting);
+    },
+    async search() {
+      const isOnline = await connect();
+      if (registration?.waiting) return SearchOutcome.READY;
+      if (!isOnline) return SearchOutcome.OFFLINE;
+      if (!registration.installing) return SearchOutcome.CURRENT;
+      await untilInstalled(registration.installing);
+      return registration.waiting ? SearchOutcome.READY : SearchOutcome.FAILED;
+    },
+    async describeNewest() {
+      const worker = registration?.waiting ?? registration?.active ?? null;
+      return worker === null ? null : send(worker, { type: WorkerMessage.DESCRIBE });
     },
     async applyUpdate() {
-      if (isPlaying() || !registration?.waiting) return;
+      if (!registration?.waiting) return UpdateOutcome.NONE;
       isApplying = true;
-      const { isApplied } = await send(registration.waiting, { type: WorkerMessage.APPLY });
-      if (isApplied) return;
+      const reply = await send(registration.waiting, { type: WorkerMessage.APPLY });
+      if (reply?.isApplied) {
+        later(reloadOnce, TAKEOVER_MS);
+        return UpdateOutcome.APPLIED;
+      }
       isApplying = false;
+      if (reply === null) return UpdateOutcome.FAILED;
       setStatus(OfflineStatus.UPDATE_BLOCKED);
+      return UpdateOutcome.BLOCKED;
     },
   };
 };

@@ -1,4 +1,5 @@
 import { LoadStatus, findDamaged, resolveLoad, tokenOf } from './loadResult.js';
+import { canonicalize } from './canonicalJson.js';
 import { SaveProblem } from './saveCodec.js';
 
 export const SaveOutcome = Object.freeze({
@@ -112,6 +113,15 @@ export const createSaveVault = ({ storage, codec, reportError = console.error })
       } catch (error) {
         reportError(error);
         return { status: LoadStatus.UNREADABLE };
+      }
+    },
+    async confirm(data) {
+      try {
+        const opened = codec.open((await storage.read()).current);
+        return opened.ok && canonicalize(opened.save.data) === canonicalize(data);
+      } catch (error) {
+        reportError(error);
+        return false;
       }
     },
     save: (data) => writeData(data, isObserved),

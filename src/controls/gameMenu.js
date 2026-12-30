@@ -1,7 +1,7 @@
 import { describeSound } from '../audio/soundMessages.js';
 import { describeEffects } from '../effects/visualEffects.js';
 import { ControlsMode } from './controlsPreference.js';
-import { GAME_MENU, MenuChoice, TITLE_SETTINGS, describeControls } from './controlsMessages.js';
+import { GAME_MENU, MenuChoice, TITLE_SETTINGS, describeControls, withUpdates } from './controlsMessages.js';
 
 export const createGameMenu = ({
   dialog,
@@ -9,6 +9,7 @@ export const createGameMenu = ({
   effects,
   openAppearance,
   sound,
+  openUpdates = null,
   openSaves,
   replayPrologue,
   leaveGame,
@@ -41,6 +42,9 @@ export const createGameMenu = ({
       case MenuChoice.SOUND:
         await dialog.askSound(describeSound(sound, MenuChoice.CLOSE));
         return true;
+      case MenuChoice.UPDATES:
+        await openUpdates();
+        return true;
       case MenuChoice.PROLOGUE:
         replayPrologue();
         return false;
@@ -58,10 +62,12 @@ export const createGameMenu = ({
     isOpen = false;
   };
 
-  const openMenu = (content) =>
-    once(async () => {
+  const openMenu = (menu) => {
+    const content = openUpdates === null ? menu : withUpdates(menu);
+    return once(async () => {
       while (await perform(await dialog.ask(content)));
     });
+  };
 
   return {
     open: openMenu(GAME_MENU),

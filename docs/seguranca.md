@@ -50,7 +50,7 @@ As operações ficam em `src/domain` e devolvem um estado novo inteiro ou uma re
 
 ## Página
 
-O build inclui uma Content Security Policy (`build/contentSecurityPlugin.js`) que só aceita código, estilo e conexões do próprio endereço. O servidor de desenvolvimento não a usa, porque o Vite precisa de recursos que ela bloqueia. O jogo monta a interface com texto, nunca com HTML, não tem telemetria e não faz conexões externas.
+O build inclui uma Content Security Policy (`build/contentSecurityPlugin.js`) que só aceita código, estilo e conexões do próprio endereço. O servidor de desenvolvimento não a usa, porque o Vite precisa de recursos que ela bloqueia. O jogo monta a interface com texto, nunca com HTML, não tem telemetria e não faz conexões externas. Quem ativa as notificações registra uma inscrição no próprio endereço do jogo, e o navegador recebe os avisos pelo serviço de push dele. O que é guardado e quem pode enviar estão em [Avisos e atualização](atualizacoes.md).
 
 As ferramentas de desenvolvedor e os atalhos do navegador não são bloqueados: isso não protegeria nada.
 

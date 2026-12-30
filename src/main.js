@@ -27,7 +27,6 @@ import { createTouchInput } from './input/touchInput.js';
 import { chooseAppearance } from './illumination/appearanceMenu.js';
 import { createLighting } from './illumination/lightingPreference.js';
 import { createInstall } from './install/createInstall.js';
-import { createOffline } from './offline/createOffline.js';
 import { createPrologue } from './prologue/createPrologue.js';
 import { createSaves } from './saves/createSaves.js';
 import { BootScene } from './scenes/BootScene.js';
@@ -40,6 +39,7 @@ import { SceneKey } from './scenes/sceneKeys.js';
 import { switchScene } from './scenes/switchScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
 import { TravelScene } from './scenes/TravelScene.js';
+import { createUpdates } from './update/createUpdates.js';
 import { createStopwatch } from './time/stopwatch.js';
 import { createTimekeeper } from './time/timekeeper.js';
 import { createStatusDisplay } from './statusDisplay.js';
@@ -70,14 +70,14 @@ const saves = createSaves({
   onRestart: openTrip,
   onLeave() {
     switchScene(game, SceneKey.TITLE);
-    offline.connect();
+    updates.connect();
   },
 });
-const offline = createOffline({
+const updates = createUpdates({
   page: window,
-  baseUrl: import.meta.env.BASE_URL,
-  isEnabled: import.meta.env.PROD,
-  isPlaying: saves.isPlaying,
+  env: import.meta.env,
+  dialog,
+  saves,
 });
 createInstall({
   page: window,
@@ -103,6 +103,7 @@ const gameMenu = createGameMenu({
   effects,
   openAppearance: (closeChoice) => chooseAppearance({ dialog, lighting, closeChoice }),
   sound,
+  openUpdates: updates.openSettings,
   openSaves: saves.openMenu,
   replayPrologue,
   leaveGame: saves.leaveGame,
@@ -157,7 +158,7 @@ const services = {
 
 bindStatus(store, hud);
 bindDialogSounds(dialogElement, soundEvents.announce);
-offline.connect();
+updates.connect();
 onTap(document.querySelector('#menu-button'), gameMenu.open);
 document.querySelector('#title-settings').addEventListener('click', gameMenu.openFromTitle);
 bindTitleExtras({ page: window, dialog });

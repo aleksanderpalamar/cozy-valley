@@ -7,7 +7,7 @@ por `workflow_call`, outros workflows, como o de release. O check final tem o no
 | Verificação | O que confere |
 |---|---|
 | Convenções | actionlint, testes do próprio gate, espaços no diff, tamanho dos arquivos, branch e checklist do PR |
-| Node | `npm ci`, `npm test` e `npm run build` no Node 22.12, a versão mínima do projeto |
+| Node | `npm ci`, `npm test`, `npm run test:e2e` e `npm run build` no Node 22.12, a versão mínima do projeto |
 | Segurança | Credenciais, dependências e análise estática. Ver [SECURITY-GATE.md](SECURITY-GATE.md) |
 
 Arquivos antigos acima do limite de linhas podem ficar do mesmo tamanho ou diminuir, mas não crescer.
@@ -40,7 +40,7 @@ python3 -m ci.security sarif "$RUNNER_TEMP/semgrep"
 ## Release
 
 Enviar uma tag `vX.Y.Z` inicia `.github/workflows/release.yml`. Ele confere se a tag coincide com
-`package.json` e `package-lock.json` e se o commit está na `main`, repete o Quality Gate, gera o build
+`package.json` e `package-lock.json`, se existe `docs/versoes/X.Y.Z.md` e se o commit está na `main`, repete o Quality Gate, gera o build
 e publica a release com três arquivos:
 
 | Arquivo | Conteúdo |
@@ -57,6 +57,10 @@ Se a publicação parar no meio, rode de novo o job que falhou: arquivos iguais 
 rascunho pode ter arquivos trocados. As publicações acontecem uma por vez, e uma versão só vira
 *Latest* se nenhuma maior já estiver publicada. O GitHub guarda só uma publicação na fila: com três
 tags ao mesmo tempo, uma pode ser cancelada e precisar ser rodada de novo.
+
+O job **Avisar jogadores** espera a versão chegar à produção, confere os arquivos e pede ao serviço de
+avisos que notifique quem se inscreveu. Ele não repete avisos já enviados, então pode ser rodado de novo.
+Ver [Avisos e atualização](../docs/atualizacoes.md).
 
 ```bash
 git tag -a vX.Y.Z <commit-na-main> -m 'Cozy Valley X.Y.Z'
