@@ -7,16 +7,17 @@ const BASE_SLACK = 14;
 const isStanding = ({ type, visible, alpha, depth }) =>
   visible && depth > 0 && depth < Depth.CLOUD_SHADOW && alpha > LOWEST_ALPHA && FIGURES.includes(type);
 
-const readFigure = (sprite, measure) => {
+const readFigure = (sprite, { measure, isPerson }) => {
   const { frame, flipX } = sprite;
   const [scaleX, scaleY] = [Math.abs(sprite.scaleX), Math.abs(sprite.scaleY)];
   const originX = flipX ? 1 - sprite.originX : sprite.originX;
-  const left = sprite.x - frame.realWidth * scaleX * originX + frame.x * scaleX;
-  const top = sprite.y - frame.realHeight * scaleY * sprite.originY + frame.y * scaleY;
+  const left = Math.floor(sprite.x) - frame.realWidth * scaleX * originX + frame.x * scaleX;
+  const top = Math.floor(sprite.y) - frame.realHeight * scaleY * sprite.originY + frame.y * scaleY;
   const bottom = top + frame.cutHeight * scaleY;
   const { foot: solidRows, isThin } = measure(frame);
   const foot = top + solidRows * scaleY;
   const isGrounded = Math.abs(foot - sprite.depth) <= BASE_SLACK;
+  const uv = flipX ? [frame.u1, frame.v0, frame.u0, frame.v1] : [frame.u0, frame.v0, frame.u1, frame.v1];
   return {
     left,
     top,
@@ -27,18 +28,20 @@ const readFigure = (sprite, measure) => {
     isThin,
     alpha: sprite.alpha,
     texture: frame.source.glTexture.webGLTexture,
-    uv: flipX ? [frame.u1, frame.v0, frame.u0, frame.v1] : [frame.u0, frame.v0, frame.u1, frame.v1],
+    uv,
+    texel: [(uv[2] - uv[0]) / frame.cutWidth, (uv[3] - uv[1]) / frame.cutHeight],
+    isPerson: isPerson(sprite),
   };
 };
 
 const mayMatter = ({ x, depth }, { left, top, right, bottom }) =>
   x > left - 70 && x < right + 70 && depth > top - 80 && depth < bottom + 130;
 
-export const listStanding = (scene, view, measure) => {
+export const listStanding = (scene, view, readers) => {
   const figures = [];
   for (const child of scene.children.list) {
     if (child.depth >= Depth.CLOUD_SHADOW) break;
-    if (isStanding(child) && mayMatter(child, view)) figures.push(readFigure(child, measure));
+    if (isStanding(child) && mayMatter(child, view)) figures.push(readFigure(child, readers));
   }
   return figures;
 };

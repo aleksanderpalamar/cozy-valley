@@ -90,6 +90,40 @@ void main() {
   gl_FragColor = vec4(light * 0.5 * vData.y, vData.y);
 }`;
 
+export const RIM = `${HEAD}
+uniform sampler2D uSprite;
+uniform vec4 uFrame;
+uniform vec2 uStep;
+uniform vec3 uLeft;
+uniform vec3 uRight;
+uniform vec3 uTop;
+float solidAt(vec2 place) {
+  vec2 inside = step(uFrame.xy, place) * step(place, uFrame.zw);
+  return step(0.6, texture2D(uSprite, place).a) * inside.x * inside.y;
+}
+float edge(vec2 side) {
+  return solidAt(vUv + side) * (1.0 - solidAt(vUv + side * 2.0));
+}
+void main() {
+  vec4 color = texture2D(uSprite, vUv);
+  if (color.a < 0.6) discard;
+  vec3 light = uLeft * edge(vec2(-uStep.x, 0.0));
+  light = max(light, uRight * edge(vec2(uStep.x, 0.0)));
+  light = max(light, uTop * edge(vec2(0.0, -uStep.y)));
+  float bright = step(0.3, max(color.r, max(color.g, color.b)));
+  float power = max(light.r, max(light.g, light.b));
+  float cold = max(0.0, light.b - light.r);
+  light.rg *= 1.0 - cold * vec2(0.8, 0.45);
+  vec3 glow = light * (0.32 + color.rgb * 0.38 + cold * 0.5);
+  gl_FragColor = vec4(glow, power * 0.35 + cold * 0.6) * bright;
+}`;
+
+export const COPY = `${HEAD}
+uniform sampler2D uSprite;
+void main() {
+  gl_FragColor = texture2D(uSprite, vUv);
+}`;
+
 export const VEIL = `${HEAD}
 uniform sampler2D uSprite;
 void main() {

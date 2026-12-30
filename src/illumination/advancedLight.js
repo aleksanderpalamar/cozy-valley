@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { TextureKey } from '../assets.js';
 import { airIn } from '../domain/climate/atmosphere.js';
 import { frameView, screenArea } from '../domain/illumination/viewArea.js';
 import { createWaterFinder } from '../domain/illumination/waterArea.js';
@@ -9,6 +10,7 @@ import { createLightKit } from './lightKit.js';
 import { createLightModel } from './lightModel.js';
 import { drawGlows, drawHalos } from './passes/glowPass.js';
 import { drawLight, drawVeil } from './passes/lightPass.js';
+import { drawRimLight, drawRims } from './passes/rimPass.js';
 import { drawShadows } from './passes/shadowPass.js';
 import { drawReflections, drawWater } from './passes/waterPass.js';
 import { readWater } from './readWater.js';
@@ -16,8 +18,11 @@ import { createSilhouettes } from './silhouettes.js';
 import { listStanding } from './standing.js';
 
 const WATER_DEPTH = (Depth.TERRAIN + Depth.WATER_EFFECTS) / 2;
+const PEOPLE = Object.freeze([TextureKey.PLAYER, TextureKey.VILLAGERS]);
 const CLEAR_BLUR = 0.4;
 const CLOUD_BLUR = 1.8;
+
+const isPerson = ({ texture }) => PEOPLE.includes(texture.key);
 
 export const createAdvancedLight = (scene, context) => {
   const { regionId, map, world, landscape, store, attire, effects, limits, place, onError } = context;
@@ -26,11 +31,12 @@ export const createAdvancedLight = (scene, context) => {
   const water = readWater(scene.textures, map, attire.terrain);
   const settings = { bufferScale: limits.bufferScale, occlusion: model.occlusion, water };
   const kit = betweenPipelines(scene.renderer, () => createLightKit(gl, settings));
-  const measure = createSilhouettes();
+  const readers = { measure: createSilhouettes(), isPerson };
   const isNearWater = createWaterFinder(map);
   const worldSize = [world.width, world.height];
   let shown = {};
   let frame = null;
+  let hasRims = false;
 
   const guard = (paint) => (_renderer, camera, matrix) => {
     try {
@@ -57,7 +63,7 @@ export const createAdvancedLight = (scene, context) => {
     kit.fit(view.size);
     frame = {
       ...view,
-      figures: listStanding(scene, view.rectangle, measure),
+      figures: listStanding(scene, view.rectangle, readers),
       walls,
       beams,
       lights: model.lightsIn(view.rectangle),
@@ -73,6 +79,7 @@ export const createAdvancedLight = (scene, context) => {
     drawLight(kit, frame);
     drawHalos(kit, frame);
     if (water !== null) drawReflections(kit, frame);
+    hasRims = drawRims(kit, frame);
   };
 
   const onScreen = (matrix) => {
@@ -89,7 +96,10 @@ export const createAdvancedLight = (scene, context) => {
   });
   const above = scene.add.extern().setDepth(Depth.DARKNESS);
   above.render = guard((_camera, matrix) => {
-    if (frame !== null) drawVeil(kit, onScreen(matrix));
+    if (frame === null) return;
+    const view = onScreen(matrix);
+    drawVeil(kit, view);
+    if (hasRims) drawRimLight(kit, view);
   });
 
   return {

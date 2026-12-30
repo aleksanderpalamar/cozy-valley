@@ -1,6 +1,6 @@
 import { createPainter } from './gl/painter.js';
 import { createProgram } from './gl/programs.js';
-import { FAN, GROUND, MIRROR, SILHOUETTE, STANDING, VEIL, WATER } from './gl/shaders.js';
+import { COPY, FAN, GROUND, MIRROR, RIM, SILHOUETTE, STANDING, VEIL, WATER } from './gl/shaders.js';
 import { createDataTexture, createSurface } from './gl/surfaces.js';
 
 const SOURCES = Object.freeze({
@@ -8,6 +8,8 @@ const SOURCES = Object.freeze({
   fan: FAN,
   ground: GROUND,
   standing: STANDING,
+  rim: RIM,
+  copy: COPY,
   veil: VEIL,
 });
 const WATER_SOURCES = Object.freeze({ mirror: MIRROR, water: WATER });
@@ -36,6 +38,7 @@ export const createLightKit = (gl, { bufferScale, occlusion, water }) => {
     surfaces = { shade: createSurface(gl, reduced, isSmooth) };
     surfaces.glow = createSurface(gl, reduced, isSmooth);
     surfaces.light = createSurface(gl, next);
+    surfaces.rim = createSurface(gl, next);
     if (water !== null) surfaces.mirror = createSurface(gl, reduced);
   };
   const dropSurfaces = () => {
