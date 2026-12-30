@@ -23,6 +23,29 @@ Os mapas são desenhados à mão, linha a linha, em `src/domain/sea/maps`. **Cad
 
 A praia, o píer e o farol não mudaram.
 
+## Entrar na água
+
+| Onde | O que **E** oferece |
+| --- | --- |
+| No píer | Pescar, nadar ou embarcar no Volta-Já |
+| Nadando | Mergulhar. Perto do píer ou do bote, também subir nele |
+| No bote | Pescar ou mergulhar. Perto do píer, também desembarcar |
+| No fundo | Subir |
+
+Nadar não pede leitura. Quem escolhe **Nadar** pula para o lado em que há água mais perto. **Pescar** usa a vara que estiver na mochila, sem precisar escolhê-la antes, e do bote saem os peixes de mar. Conversar com quem está no píer passa na frente do menu.
+
+As regras ficam em `src/domain/sea/crossings.js`, o menu em `src/sea/seaMenu.js`, e o pulo e o mergulho em `src/sea/plunge.js`. Com o movimento reduzido, a troca de lugar acontece sem o pulo.
+
+### Desenho do nado
+
+O corpo é desenhado em `src/sea/art/swimmer`, em um quadro maior que o de quem anda:
+
+- **no fundo**: nado de peito em oito tempos, com o corpo deitado e as pernas batendo; parado, a pessoa flutua mexendo braços e pernas;
+- **na superfície**: crawl em oito tempos, com um braço fora da água de cada vez; parado, a pessoa boia com a cabeça e os ombros de fora. O que está abaixo da linha da água aparece com a cor da água;
+- **passagens**: o pulo tem três tempos, e o mergulho a partir da superfície, cinco.
+
+A aparência, o cabelo, a barba e o equipamento de quem joga aparecem em todos eles.
+
 ## Aprender e se equipar
 
 Mergulhar se aprende no livro **Descer e voltar**, na biblioteca. O capítulo 1 libera o mergulho, e o 2, o cilindro. Ter o equipamento não basta. Antes da leitura, a tentativa mostra o livro, o capítulo e o horário da biblioteca. Remar não pede leitura.
@@ -48,7 +71,7 @@ Tudo se faz na bancada, com o que o vale já tinha. Basta levar na mochila: o qu
 
 ## O bote
 
-O **Volta-Já** é da Cora e fica ao lado do píer. Ele desliza um pouco depois da última remada, para nas pedras e fica exatamente onde você mergulhou. O quadro do canto mostra a direção e a distância dele, na superfície e no fundo, e a sombra do casco aparece na areia. Desembarcar no píer amarra o bote de volta. No mar, as ferramentas ficam na mochila; comer e beber a bordo continua possível.
+O **Volta-Já** é da Cora e fica ao lado do píer. Ele desliza um pouco depois da última remada, para nas pedras e fica exatamente onde você mergulhou. O quadro do canto mostra a direção e a distância dele, na superfície e no fundo, e a sombra do casco aparece na areia. Desembarcar no píer amarra o bote de volta. No mar, as ferramentas ficam na mochila; pescar, comer e beber a bordo continua possível.
 
 O casco tem duas camadas, e quem rema fica entre elas (`src/sea/boatLayers.js`). A remada tem quatro tempos. O bote andando deixa uma esteira que se abre e some; parado, solta anéis de água. As ondas (`src/water`) aparecem em alto-mar e no mar da praia, e aumentam com nuvem e chuva. Com o movimento reduzido, as ondas ficam paradas e não há esteira.
 

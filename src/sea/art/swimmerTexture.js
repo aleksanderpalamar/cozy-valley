@@ -4,10 +4,11 @@ import { paintGrid, placeFrame } from '../../people/paintPeople.js';
 import { createSheetTexture } from '../../people/sheetTexture.js';
 import { resolvePalette } from '../../people/wardrobe.js';
 import { GEAR_INKS } from './gearParts.js';
+import { wetPalette } from './swimmer/wetInks.js';
 import { SWIMMER_SHEET, drawSwimmer } from './swimmerSheet.js';
 
 const paintSwimmer = (texture, protagonist, gear) => {
-  const palette = { ...resolvePalette(protagonist.look), ...GEAR_INKS };
+  const palette = wetPalette({ ...resolvePalette(protagonist.look), ...GEAR_INKS });
   drawSwimmer(protagonist, gear).forEach((grid, index) =>
     paintGrid(texture.context, grid, palette, placeFrame(SWIMMER_SHEET, index)),
   );

@@ -12,7 +12,7 @@ export const registerPlayerAnimations = (animations) => {
         key,
         frames: animations.generateFrameNumbers(motion.sheet, { frames: framesOf(motion, facing) }),
         frameRate: motion.frameRate,
-        repeat: -1,
+        repeat: motion.repeat,
       });
     }),
   );

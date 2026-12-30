@@ -324,7 +324,7 @@ Regras, catálogo e custos: [docs/casa.md](docs/casa.md).
 6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda. O farol tem três andares e pode ser consertado e aceso: [docs/farol.md](docs/farol.md).
 7. **Alto da Saudade**: ao norte da vila, o antigo cemitério, com as pedras das primeiras famílias, o mural, um ipê e bancos para ficar um pouco. Histórias e mapa: [docs/cemiterio.md](docs/cemiterio.md).
 8. **Mata dos Pousos**: a oeste das ruínas, uma mata de araucária com clareiras, córrego, uma imbuia muito velha e os restos de um caminho antigo. História, plantas e mapa: [docs/floresta.md](docs/floresta.md).
-9. **Mar da Maré Mansa**: do píer da praia, de bote ou mergulhando. Embaixo há cinco lugares, do **Raso do Píer** ao **Vale do Lume Fundo**, com vida marinha para observar e vestígios antigos: [docs/mar.md](docs/mar.md).
+9. **Mar da Maré Mansa**: do píer da praia dá para pescar, nadar ou sair de bote, e da água ou do bote, mergulhar. Embaixo há cinco lugares, do **Raso do Píer** ao **Vale do Lume Fundo**, com vida marinha para observar e vestígios antigos: [docs/mar.md](docs/mar.md).
 
 A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta ou escada, use **E** para passar.
 

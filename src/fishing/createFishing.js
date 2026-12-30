@@ -1,7 +1,10 @@
 import Phaser from 'phaser';
-import { findCastSpot } from '../domain/castSpot.js';
+import { findCastSpot, findWaterside } from '../domain/castSpot.js';
+import { FailureReason } from '../domain/failureReason.js';
 import { findHabitat } from '../domain/fish.js';
 import { FishingPhase } from '../domain/fishing.js';
+import { HOTBAR_SIZE } from '../domain/gameState.js';
+import { ItemId } from '../domain/items.js';
 import { LESSON_MESSAGE_MS, describeFailure } from '../library/lessonGuide.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { Gesture } from '../player/gestures.js';
@@ -24,15 +27,16 @@ export const createFishing = (scene, { regionId, landscape, store, player, annou
   const view = createFishingView(scene, { player, visualEffects });
   let spots = null;
   const announce = (text) => announcer.announce(text, MESSAGE_DURATION_MS);
+  const showFailure = (reason, lessonId = null) => {
+    const text = describeFailure(store.state, { reason, lessonId });
+    announcer.announce(text, lessonId === null ? MESSAGE_DURATION_MS : LESSON_MESSAGE_MS);
+  };
   const session = createFishingSession({
     regionId,
     landscape,
     store,
     presenter: {
-      showFailure(reason, lessonId = null) {
-        const text = describeFailure(store.state, { reason, lessonId });
-        announcer.announce(text, lessonId === null ? MESSAGE_DURATION_MS : LESSON_MESSAGE_MS);
-      },
+      showFailure,
       showCatch(itemId) {
         view.showCatch(itemId);
         player.perform(Gesture.SHOW);
@@ -53,20 +57,38 @@ export const createFishing = (scene, { regionId, landscape, store, player, annou
   const isWater = (tile) => findHabitat(regionId, landscape.current, tile) !== null;
   const aim = (near) => ({ near, far: findCastSpot(near, player.tile, isWater) });
 
+  const cast = (tile, slot) => {
+    const isHandled = session.cast(tile, slot);
+    if (session.isOpen()) {
+      announcer.clear();
+      spots = aim(session.target);
+      view.startCast();
+      player.perform(Gesture.FISH);
+    }
+    return isHandled;
+  };
+
   return {
     session,
     get prompt() {
       return PROMPTS[session.line?.phase] ?? null;
     },
-    use() {
-      const isHandled = session.cast(player.target);
-      if (session.isOpen()) {
-        announcer.clear();
-        spots = aim(session.target);
-        view.startCast();
-        player.perform(Gesture.FISH);
+    findWaterside: () => findWaterside(player.tile, player.facing, isWater),
+    use: () => cast(player.target),
+    fishHere() {
+      const slot = store.state.inventory.findIndex((held) => held?.itemId === ItemId.FISHING_ROD);
+      if (slot < 0) {
+        showFailure(FailureReason.NO_FISHING_ROD);
+        return;
       }
-      return isHandled;
+      const waterside = findWaterside(player.tile, player.facing, isWater);
+      if (waterside === null) {
+        showFailure(FailureReason.NO_WATER);
+        return;
+      }
+      player.face(waterside.direction);
+      if (slot < HOTBAR_SIZE) store.update({ selectedSlot: slot });
+      cast(waterside.tile, slot);
     },
     update(elapsedMs) {
       session.advance(elapsedMs);

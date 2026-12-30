@@ -21,6 +21,7 @@ export const FailureReason = Object.freeze({
   QUEST_NOT_ACTIVE: 'quest-not-active',
   ALREADY_GATHERED: 'already-gathered',
   NO_WATER: 'no-water',
+  NO_FISHING_ROD: 'no-fishing-rod',
   AWAY_FROM_HOME: 'away-from-home',
   NEEDS_HOE: 'needs-hoe',
   NEEDS_AXE: 'needs-axe',

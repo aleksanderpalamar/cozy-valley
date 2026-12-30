@@ -36,6 +36,7 @@ const READERS = Object.freeze({
   measure: () => ({ foot: 32, isThin: false }),
   isPerson: ({ texture }) => texture.key === 'player',
   isAfloat: ({ texture }) => texture.key === 'rowboat',
+  isImmersed: ({ texture }) => texture.key === 'swimmer',
 });
 const readOne = (sprite) => listStanding({ children: { list: [sprite] } }, VIEW, READERS)[0];
 
@@ -64,4 +65,10 @@ test('a figura diz se é uma pessoa', () => {
 test('a figura espelhada anda no sentido contrário dentro da folha', () => {
   assert.ok(readOne(spriteAt(100, 104)).texel[0] > 0);
   assert.ok(readOne(spriteAt(100, 104, { flipX: true })).texel[0] < 0);
+});
+
+test('quem está dentro da água não faz sombra nem reflexo', () => {
+  const swimmer = readOne(spriteAt(100, 104, { texture: { key: 'swimmer' } }));
+  assert.deepEqual([swimmer.isThin, swimmer.isImmersed], [true, true]);
+  assert.equal(readOne(spriteAt(100, 104)).isImmersed, false);
 });

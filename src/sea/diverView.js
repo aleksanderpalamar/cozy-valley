@@ -1,12 +1,19 @@
 import { TextureKey } from '../assets.js';
+import { Direction } from '../domain/direction.js';
 import { RegionId } from '../domain/regionIds.js';
 import { SoundCue } from '../domain/soundscape/soundCues.js';
 import { isSubmerged } from '../domain/sea/seaPlaces.js';
 import { Depth } from '../scenes/depth.js';
+import { createRipples } from '../water/ripples.js';
 
 const BREATH = Object.freeze({ every: 2.6, bubbles: 4, lift: 12 });
+const MOUTH_AHEAD = Object.freeze({ [Direction.LEFT]: -12, [Direction.RIGHT]: 12, [Direction.UP]: 0, [Direction.DOWN]: 0 });
 const STROKE_SECONDS = 0.8;
-const RIPPLE = Object.freeze({ speed: 2.2, drop: 1 });
+const RINGS = Object.freeze({
+  still: Object.freeze({ every: 1.6, size: 24, seconds: 1.8 }),
+  moving: Object.freeze({ every: 0.5, size: 20, seconds: 1 }),
+});
+const ARRIVAL_BUBBLES = 14;
 const NO_DIVER = Object.freeze({ update: () => {} });
 
 const createStrokes = ({ player, soundEvents }) => {
@@ -32,13 +39,16 @@ const createBreathing = (scene, { player, visualEffects }) => {
       emitting: false,
     })
     .setDepth(Depth.AIR);
-  let waited = 0;
+  let waited = BREATH.every;
+  let count = ARRIVAL_BUBBLES;
   return (seconds) => {
     waited += seconds;
     if (waited < BREATH.every) return;
     waited = 0;
     const { x, y } = player.position;
-    bubbles.emitParticleAt(x, y - BREATH.lift, visualEffects.isReduced ? 1 : BREATH.bubbles);
+    const ahead = MOUTH_AHEAD[player.facing] * (player.isWalking ? 1 : 0.4);
+    bubbles.emitParticleAt(x + ahead, y - BREATH.lift, visualEffects.isReduced ? 1 : count);
+    count = BREATH.bubbles;
   };
 };
 
@@ -56,15 +66,23 @@ const createSwimmer = (scene, context) => {
 const createFloater = (scene, context) => {
   const { player, visualEffects } = context;
   const swim = createStrokes(context);
-  const ripple = scene.add.image(0, 0, TextureKey.RIPPLE).setAlpha(0.7);
-  let time = 0;
+  const ripples = createRipples(scene, Depth.WATER_EFFECTS);
+  let untilRing = 0;
+
+  const ringAround = (seconds) => {
+    untilRing -= seconds;
+    if (untilRing > 0 || visualEffects.isReduced) return;
+    const { every, ...ring } = player.isWalking ? RINGS.moving : RINGS.still;
+    untilRing = every;
+    const { x, y } = player.position;
+    ripples.add({ x, y, ...ring });
+  };
+
   return {
     update(seconds) {
       swim(seconds);
-      time += visualEffects.isReduced ? 0 : seconds;
-      const { x, y } = player.position;
-      const size = 1 + Math.sin(time * RIPPLE.speed) * 0.08;
-      ripple.setPosition(Math.round(x), Math.round(y - 6)).setScale(size).setDepth(y + 8);
+      ringAround(seconds);
+      ripples.update(seconds);
     },
   };
 };

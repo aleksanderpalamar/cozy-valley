@@ -1,28 +1,29 @@
 import Phaser from 'phaser';
 import { EffectFrame, TextureKey } from '../assets.js';
+import { Direction } from '../domain/direction.js';
 import { FEET_CENTER_OFFSET_Y, tilesUnderFeet, toLocation, toPixels } from '../domain/location.js';
 import { Activity, resolveMotion } from '../domain/movement.js';
 import { Gait } from '../domain/sea/gait.js';
 import { glide } from '../domain/sea/glide.js';
 import { resolveTarget } from '../domain/targeting.js';
 import { TILE_SIZE } from '../domain/terrain.js';
-import { PERSON_FRAME } from '../people/poses.js';
 import { Depth } from '../scenes/depth.js';
 import { GAITS } from './gaits.js';
 import { GESTURE_MS } from './gestures.js';
 import { animationKey, registerPlayerAnimations } from './playerAnimations.js';
 import { standingDepth } from './standingDepth.js';
 
-const feetOffsetY = ({ height }) => (PERSON_FRAME.height - height) / 2 + FEET_CENTER_OFFSET_Y;
+const feetOffsetY = ({ displayOriginY }, { height }) => displayOriginY + FEET_CENTER_OFFSET_Y - height / 2;
+const SIDEWAYS = Object.freeze([Direction.LEFT, Direction.RIGHT]);
 const REVEALING_ALPHA = 0.45;
 
-const createSprite = (scene, arrival, { texture, feet, visibleHeight }) => {
+const createSprite = (scene, arrival, { texture, feet, drop }) => {
   const { x, y } = toPixels(arrival);
   const sprite = scene.physics.add.sprite(x, y, texture);
 
+  sprite.setDisplayOrigin(sprite.width / 2, sprite.height / 2 - drop);
   sprite.body.setSize(feet.width, feet.height, false);
-  sprite.body.setOffset(feet.offsetX, feetOffsetY(feet));
-  if (visibleHeight !== null) sprite.setCrop(0, 0, sprite.width, visibleHeight);
+  sprite.body.setOffset(feet.offsetX, feetOffsetY(sprite, feet));
   sprite.setCollideWorldBounds(true);
   return sprite;
 };
@@ -101,7 +102,7 @@ export class Player {
   }
 
   get isAfloat() {
-    return this.gait.waterline !== null;
+    return this.gait.isAfloat;
   }
 
   get position() {
@@ -134,9 +135,12 @@ export class Player {
 
   syncDepth() {
     const { x, y, height } = this.sprite;
-    const feet = y + height / 2;
+    const { shadow, waterline } = this.gait;
+    const ground = y + (waterline ?? height / 2);
+    const isLyingAcross = this.isWalking && SIDEWAYS.includes(this.facing);
 
-    this.sprite.setDepth(standingDepth(this.sprite, this.gait.waterline));
-    this.shadow.setPosition(x, feet - 1 + (this.gait.shadow?.drop ?? 0));
+    this.sprite.setDepth(standingDepth(this.sprite, waterline));
+    if (shadow === null) return;
+    this.shadow.setPosition(x, ground - 1 + shadow.drop).setScale(isLyingAcross ? shadow.stretch : 1, 1);
   }
 }

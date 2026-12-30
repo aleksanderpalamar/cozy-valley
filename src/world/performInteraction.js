@@ -28,7 +28,7 @@ export const performInteraction = (interaction, context) => {
     case InteractionKind.SLEEPER:
       return village.tiptoe(interaction.npcId);
     case InteractionKind.SEA:
-      return sea.cross(interaction.act);
+      return sea.perform(interaction);
     case InteractionKind.WILDLIFE:
       return sea.observe(interaction);
     default:

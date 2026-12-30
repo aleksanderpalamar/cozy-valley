@@ -79,12 +79,16 @@ export const mirror = ({ width, height, cells }) => ({
   cells: cells.map((_, index) => cells[index - 2 * (index % width) + width - 1]),
 });
 
-const readColor = (color) => [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16));
+const readPair = (color, start) => Number.parseInt(color.slice(start, start + 2), 16);
+const readColor = (color) => [
+  ...[1, 3, 5].map((start) => readPair(color, start)),
+  color.length > 7 ? readPair(color, 7) : OPAQUE,
+];
 
 export const toPixels = ({ width, height, cells }, palette) => {
   const pixels = new Uint8ClampedArray(width * height * CHANNELS);
   const colors = new Map(
-    Object.entries(palette).map(([ink, color]) => [ink, [...readColor(color), OPAQUE]]),
+    Object.entries(palette).map(([ink, color]) => [ink, readColor(color)]),
   );
   cells.forEach((cell, index) => {
     if (cell !== null) pixels.set(colors.get(cell), index * CHANNELS);

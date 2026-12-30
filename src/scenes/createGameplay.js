@@ -72,7 +72,7 @@ export const createGameplay = (scene, context) => {
   const festival = createFestival(scene, { ...context, village, isBusy });
   const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy() });
   const doors = createDoorsView(scene, context);
-  const sea = createSea(scene, { ...context, isBusy });
+  const sea = createSea(scene, { ...context, isBusy, fishing });
   const caveGuide = createCaveGuide(scene, context);
   dialogs = createDialogs([
     village.session,
@@ -89,6 +89,7 @@ export const createGameplay = (scene, context) => {
     festival.session,
     journal,
     ...dining.sessions,
+    ...sea.sessions,
   ]);
   hud.panel.onChoose(dialogs.choose);
   const fatigue = createFatigueNotices({ ...context, isBusy });

@@ -19,7 +19,7 @@ export const DIVING_BOOK = bookText({
       'Um fôlego só',
       page(
         'Do píer, a Maré Mansa parece só água. Com a cabeça embaixo dela, aparecem a areia, o capim-marinho e os peixes na sombra das estacas.\n\nComece por ali, onde é raso. Encha o peito, desça devagar e suba enquanto ainda sobra ar.',
-        { scene: SceneId.PIER_BELOW, valley: 'Com este capítulo, a ponta do píer da Praia da Maré Mansa ganha a opção Mergulhar.' },
+        { scene: SceneId.PIER_BELOW, valley: 'Com este capítulo, dá para mergulhar. No píer da Praia da Maré Mansa, escolha Nadar. Dentro da água, use o botão de ação para mergulhar.' },
       ),
       page(
         'Sem equipamento, você leva só o ar do peito. Uma barra azul, chamada Fôlego, mostra quanto resta.\n\nEla diminui embaixo d’água e se enche depressa quando você põe a cabeça para fora.',

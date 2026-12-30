@@ -32,8 +32,8 @@ export const drawReflections = ({ gl, painter, programs, surfaces }, { figures, 
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   programs.mirror.use({ uSprite: 0, uArea: area, uFlip: 1 });
   figures
-    .filter(({ left, right, base, top }) =>
-      isNearWater({ left, right, top: base, bottom: base + Math.min(VISIBLE_DEPTH, base - top) }))
+    .filter(({ left, right, base, top, isImmersed }) =>
+      !isImmersed && isNearWater({ left, right, top: base, bottom: base + Math.min(VISIBLE_DEPTH, base - top) }))
     .forEach((figure) => {
       painter.dress(figure.texture);
       drawMirror(painter, figure);

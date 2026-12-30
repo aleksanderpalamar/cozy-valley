@@ -13,13 +13,14 @@ import { act, arrive } from './support/seaPlay.js';
 import { freeDiver, fullDiver, placedAt } from './support/seaScenario.js';
 
 const { OPEN_SEA, SEA_SHALLOWS, SEA_BLUE } = RegionId;
-const { EMBARK, LAND, DIVE, DIVE_FROM_PIER, SURFACE } = SeaAct;
+const { FISH, SWIM, EMBARK, LAND, DIVE, SURFACE } = SeaAct;
 const onPier = (state) => placedAt(state, PIER_REGION, PIER.column, PIER.row);
 const sailTo = (state, column, row) => ({ ...state, location: { ...state.location, column, row } });
-const actsAt = (state) => listCrossings(state, state.location.regionId).map(({ act: seaAct }) => seaAct);
+const actsAt = (state) => listCrossings(state, state.location.regionId).flatMap(({ choices }) => choices);
+const belowPier = () => act(act(onPier(freeDiver()), SWIM).state, DIVE).state;
 
-test('no píer dá para embarcar ou mergulhar', () => {
-  assert.deepEqual(actsAt(onPier(freeDiver())), [EMBARK, DIVE_FROM_PIER]);
+test('no píer dá para pescar, nadar ou embarcar', () => {
+  assert.deepEqual(actsAt(onPier(freeDiver())), [FISH, SWIM, EMBARK]);
 });
 
 test('qualquer pessoa pode remar, e o bote sai de perto do píer', () => {
@@ -63,7 +64,7 @@ test('desembarcar devolve ao píer com tudo na mochila', () => {
 });
 
 test('sem ar, a volta é para o bote ou para o píer, sem perder nada', () => {
-  const fromPier = act(onPier(freeDiver()), DIVE_FROM_PIER).state;
+  const fromPier = belowPier();
   assert.equal(fromPier.location.regionId, SEA_SHALLOWS);
   const ashore = arrive(returnToSupport({ ...fromPier, sea: { ...fromPier.sea, breath: 0 } }));
   assert.equal(ashore.location.regionId, PIER_REGION);
@@ -79,7 +80,7 @@ test('sem ar, a volta é para o bote ou para o píer, sem perder nada', () => {
 });
 
 test('com pouco ar, subir passa na frente de tudo', () => {
-  const below = act(onPier(freeDiver()), DIVE_FROM_PIER).state;
+  const below = belowPier();
   assert.equal(needsAir(below), false);
   assert.equal(needsAir({ ...below, sea: { ...below.sea, breath: 0.2 } }), true);
 });

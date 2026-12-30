@@ -4,7 +4,6 @@ export const WEB_SIZE = Object.freeze({ width: 128, height: 128 });
 export const SHAFT_SIZE = Object.freeze({ width: 96, height: 200 });
 
 export const BUBBLE_SIZE = Object.freeze({ width: 7, height: 7 });
-export const RIPPLE_SIZE = Object.freeze({ width: 40, height: 14 });
 
 const CELL = 16;
 const CELLS = WEB_SIZE.width / CELL;
@@ -60,11 +59,4 @@ export const bubbleAt = (x, y) => {
   if (reach > 3.3) return 0;
   if (x === 2 && y === 2) return 1;
   return reach > 2.2 ? 0.75 : 0.18;
-};
-
-export const rippleAt = (x, y) => {
-  const reach = Math.hypot((x - 19.5) / 19.5, (y - 6.5) / 6.5);
-  const isBroken = Math.floor(x / 5) % 4 === 1;
-  if (reach > 1 || isBroken) return 0;
-  return reach > 0.86 ? 0.75 : 0;
 };

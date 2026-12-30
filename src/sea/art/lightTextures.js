@@ -1,5 +1,5 @@
 import { TextureKey } from '../../assets.js';
-import { BUBBLE_SIZE, RIPPLE_SIZE, SHAFT_SIZE, WEB_SIZE, bubbleAt, rippleAt, shaftAt, webAt } from './lightPatterns.js';
+import { BUBBLE_SIZE, SHAFT_SIZE, WEB_SIZE, bubbleAt, shaftAt, webAt } from './lightPatterns.js';
 
 const FULL = 255;
 
@@ -19,7 +19,4 @@ export const paintCaustics = (textures) => paint(textures, TextureKey.CAUSTICS, 
 
 export const paintSunShaft = (textures) => paint(textures, TextureKey.SUN_SHAFT, SHAFT_SIZE, shaftAt);
 
-export const paintWaterMarks = (textures) => {
-  paint(textures, TextureKey.BUBBLE, BUBBLE_SIZE, bubbleAt);
-  paint(textures, TextureKey.RIPPLE, RIPPLE_SIZE, rippleAt);
-};
+export const paintWaterMarks = (textures) => paint(textures, TextureKey.BUBBLE, BUBBLE_SIZE, bubbleAt);

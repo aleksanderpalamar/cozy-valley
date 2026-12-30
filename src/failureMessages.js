@@ -21,6 +21,8 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.QUEST_NOT_AVAILABLE]: 'Esta missão não está disponível.',
   [FailureReason.ALREADY_GATHERED]: 'Você já colheu aqui. Daqui a pouco nasce mais.',
   [FailureReason.NO_WATER]: 'Fique de frente para a água para pescar.',
+  [FailureReason.NO_FISHING_ROD]:
+    'Você precisa levar uma vara de pesca na mochila. Dá para fabricar uma ou comprar do Bento.',
   [FailureReason.AWAY_FROM_HOME]: 'Só dá para construir no terreno da sua fazenda.',
   [FailureReason.NEEDS_HOE]:
     'O mato voltou devagarinho. A enxada abre espaço de novo, quando você quiser.',
@@ -86,7 +88,7 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.HOUSE_COMPLETE]: 'A casa já tem todos os cômodos.',
   [FailureReason.NEEDS_DIVING_GEAR]: 'Lá embaixo pede equipamento de mergulho. Dá para fabricar na mochila, em Mergulho.',
   [FailureReason.TANK_EMPTY]: 'O cilindro está vazio. Ele se enche quando você sobe no bote ou no píer.',
-  [FailureReason.NO_SEABED]: 'Aqui o fundo é fundo demais. Procure outro ponto para mergulhar.',
+  [FailureReason.NO_SEABED]: 'Neste ponto não dá para mergulhar. Procure outro lugar, como perto do píer.',
   [FailureReason.HANDS_IN_WATER]: 'No mar, isso fica guardado na mochila.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

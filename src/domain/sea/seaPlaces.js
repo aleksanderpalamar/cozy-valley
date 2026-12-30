@@ -3,8 +3,17 @@ import { FEET_CENTER_OFFSET_Y, isStandable, toPixels } from '../location.js';
 import { RegionId } from '../regionIds.js';
 import { regionMapOf } from '../regionMaps.js';
 import { TILE_SIZE } from '../terrain.js';
+import { COAST } from './maps/openSeaRows.js';
 
 const { BEACH, OPEN_SEA, SEA_SHALLOWS, SEA_REEF, SEA_WRECK, SEA_BLUE, SEA_DEEP } = RegionId;
+
+const JUMP_TILES = 2;
+const JUMPS = Object.freeze({
+  [Direction.UP]: Object.freeze({ across: 0, down: -JUMP_TILES }),
+  [Direction.DOWN]: Object.freeze({ across: 0, down: JUMP_TILES }),
+  [Direction.LEFT]: Object.freeze({ across: -JUMP_TILES, down: 0 }),
+  [Direction.RIGHT]: Object.freeze({ across: JUMP_TILES, down: 0 }),
+});
 
 const area = (column, row, columns, rows) => Object.freeze({ column, row, columns, rows });
 const at = (column, row, facing) => Object.freeze({ column, row, facing });
@@ -24,10 +33,26 @@ export const PIER = at(57, 29.8, Direction.LEFT);
 export const PIER_REGION = BEACH;
 export const PIER_STEPS = Object.freeze({
   BOAT: Object.freeze({ x: 57.5 * TILE_SIZE, y: 32 * TILE_SIZE }),
-  WATER: Object.freeze({ x: 60 * TILE_SIZE, y: 31 * TILE_SIZE }),
+});
+export const PIER_AREA = Object.freeze({
+  left: 52 * TILE_SIZE,
+  right: 60 * TILE_SIZE,
+  top: 30 * TILE_SIZE,
+  bottom: 32 * TILE_SIZE,
 });
 export const PIER_LADDER = Object.freeze({ x: 18 * TILE_SIZE, y: 47 * TILE_SIZE });
-export const FIRST_DIVE = at(8, 14, Direction.RIGHT);
+
+export const landingOf = ({ column, row, facing }) => ({
+  column: column + JUMPS[facing].across,
+  row: row + JUMPS[facing].down,
+  facing,
+});
+
+export const toOpenSea = ({ column, row, facing }) => ({
+  column: column - COAST.beachColumn,
+  row: row + COAST.row,
+  facing,
+});
 
 export const isSubmerged = (regionId) => regionId in SEABEDS;
 export const isAtSea = (regionId) => regionId === OPEN_SEA || isSubmerged(regionId);

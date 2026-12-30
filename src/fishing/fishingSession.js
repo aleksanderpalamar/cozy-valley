@@ -13,7 +13,6 @@ import { Practice } from '../domain/library/libraryIds.js';
 import { checkPractice } from '../domain/library/learning.js';
 import { ItemId } from '../domain/items.js';
 import { pickUp } from '../domain/load.js';
-import { selectedItemOf } from '../domain/selection.js';
 import { exert } from '../domain/stamina.js';
 import { Effort } from '../domain/staminaConfig.js';
 import { wearTool } from '../domain/toolUse.js';
@@ -75,8 +74,8 @@ export const createFishingSession = ({
       return target;
     },
     isOpen: () => line !== null,
-    cast(tile) {
-      if (selectedItemOf(store.state) !== ItemId.FISHING_ROD) return false;
+    cast(tile, slot = store.state.selectedSlot) {
+      if (store.state.inventory[slot]?.itemId !== ItemId.FISHING_ROD) return false;
       const lesson = checkPractice(store.state, Practice.FISHING);
       if (!lesson.ok) {
         presenter.showFailure(lesson.reason, lesson.lessonId);
@@ -96,7 +95,7 @@ export const createFishingSession = ({
       }
       store.update({ stamina: effort.state.stamina, needs: effort.state.needs });
       target = tile;
-      rodId = store.state.inventory[store.state.selectedSlot].toolId;
+      rodId = store.state.inventory[slot].toolId;
       line = cast;
       return true;
     },

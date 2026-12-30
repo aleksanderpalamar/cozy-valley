@@ -70,6 +70,13 @@ const findFurniture = (position, { points, books, menus }) => [
   ...within(position, menus, MENU_REACH, InteractionKind.MENU),
 ];
 
+const findCrossing = (position, crossings) => {
+  const [nearest] = within(position, crossings, SEA_REACH, InteractionKind.SEA).sort(
+    (first, second) => first.distance - second.distance,
+  );
+  return nearest?.interaction ?? null;
+};
+
 export const resolveInteraction = (
   position,
   {
@@ -102,8 +109,7 @@ export const resolveInteraction = (
     ...found,
     ...within(position, stations, FESTIVAL_REACH, InteractionKind.FESTIVAL),
     ...within(position, sleepers, SLEEPER_REACH, InteractionKind.SLEEPER),
-    ...within(position, crossings, SEA_REACH, InteractionKind.SEA),
     ...within(position, wildlife, WILDLIFE_REACH, InteractionKind.WILDLIFE),
   ].sort((first, second) => first.distance - second.distance);
-  return nearest?.interaction ?? null;
+  return nearest?.interaction ?? findCrossing(position, crossings);
 };

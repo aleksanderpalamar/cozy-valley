@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { REGIONS, RegionId, findExit, resolveArrival, resolveDestination } from '../src/domain/regions.js';
 import { regionMapOf } from '../src/domain/regionMaps.js';
-import { FIRST_DIVE, MOORING, PIER, SEABEDS, SEABED_IDS, isAtSea, isSubmerged, seabedBelow, toSeabed, toSurface } from '../src/domain/sea/seaPlaces.js';
+import { MOORING, PIER, SEABEDS, SEABED_IDS, isAtSea, isSubmerged, seabedBelow, toSeabed, toSurface } from '../src/domain/sea/seaPlaces.js';
 import { isStandable } from '../src/domain/location.js';
 import { reachableTiles, tileKey } from './support/reachableTiles.js';
 
-const { BEACH, OPEN_SEA, SEA_SHALLOWS, SEA_DEEP } = RegionId;
+const { BEACH, OPEN_SEA, SEA_DEEP } = RegionId;
 
 test('o mar é feito de seis lugares desenhados, do raso ao fundo', () => {
   assert.equal(SEABED_IDS.length, 5);
@@ -72,8 +72,7 @@ test('passagens entre os fundos são de ida e volta, e chegam em chão livre', (
   });
 });
 
-test('píer, bote e primeiro mergulho ficam em lugares livres', () => {
+test('píer e bote ficam em lugares livres', () => {
   assert.ok(isStandable(regionMapOf(BEACH), PIER));
   assert.ok(isStandable(regionMapOf(OPEN_SEA), MOORING));
-  assert.ok(isStandable(regionMapOf(SEA_SHALLOWS), FIRST_DIVE));
 });

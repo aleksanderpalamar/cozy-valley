@@ -50,7 +50,6 @@ export const TextureKey = Object.freeze({
   CAUSTICS: 'caustics',
   SUN_SHAFT: 'sun-shaft',
   BUBBLE: 'bubble',
-  RIPPLE: 'ripple',
   SUMMER_TERRAIN: 'terrain-summer',
   AUTUMN_TERRAIN: 'terrain-autumn',
   WINTER_TERRAIN: 'terrain-winter',

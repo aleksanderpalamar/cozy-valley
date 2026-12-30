@@ -3,19 +3,21 @@ import { RegionId } from '../regionIds.js';
 import { chooseSource, refillTank } from './air.js';
 import { checkDepth } from './depthRules.js';
 import {
-  FIRST_DIVE,
   MOORING,
   PIER,
   PIER_REGION,
   distanceInTiles,
   findFreeSpot,
+  landingOf,
   seabedBelow,
+  toOpenSea,
   toSeabed,
   toSurface,
 } from './seaPlaces.js';
 
-const { OPEN_SEA, SEA_SHALLOWS } = RegionId;
+const { OPEN_SEA } = RegionId;
 const SEARCH_TILES = 9;
+const SHORE_TILES = 4;
 const BOAT_AT_HAND = 2.5;
 
 const moved = (state, sea, trip) => ({ ok: true, state: { ...state, sea }, trip });
@@ -40,11 +42,17 @@ const enterWater = (state, regionId, resumeAt, boat) => {
   return moved(state, sea, { regionId, resumeAt });
 };
 
-export const diveFromPier = (state) =>
-  enterWater({ ...state, sea: refillTank(state.sea) }, SEA_SHALLOWS, FIRST_DIVE, null);
+export const swimFromPier = (state, place) => {
+  const resumeAt = findFreeSpot(OPEN_SEA, toOpenSea(landingOf(place)), SEARCH_TILES);
+  if (resumeAt === null) return failure(FailureReason.NO_WATER);
+  return moved(state, { ...refillTank(state.sea), isAboard: false, boat: null }, { regionId: OPEN_SEA, resumeAt });
+};
+
+const seabedNear = (place) =>
+  seabedBelow(place) ?? seabedBelow({ ...place, column: place.column + SHORE_TILES });
 
 export const diveHere = (state, place) => {
-  const regionId = seabedBelow(place);
+  const regionId = seabedNear(place);
   const spot = regionId && findFreeSpot(regionId, toSeabed(regionId, place), SEARCH_TILES);
   if (!spot) return failure(FailureReason.NO_SEABED);
   return enterWater(state, regionId, spot, state.sea.isAboard ? place : state.sea.boat);
