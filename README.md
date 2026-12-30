@@ -25,6 +25,8 @@ Node.js 22.12 ou superior.
 | Espaço ou E | Usa, come ou bebe o item da mão, conversa com quem está perto, bebe ou coleta água, examina, coleta ou usa a porta |
 | I ou B (ou o botão Mochila) | Abre a mochila, a fabricação e a construção |
 | Q | Troca de página na mochila |
+| Arrastar um item para fora da mochila | Solta uma unidade no chão |
+| Ctrl + clique nos itens, depois arrastar | Marca vários espaços e solta tudo de uma vez |
 | J (ou o botão Diário) | Abre e fecha o diário de descobertas |
 | C | Come ou bebe o item escolhido na mochila |
 | Clique no mapa | Usa a ferramenta ou o item da mão no tile ao lado, ou age na porta, no animal ou no objeto que estiver ao alcance. Na pesca, puxa a linha. No modo de edição, pega a peça e a coloca |
@@ -42,6 +44,7 @@ Tudo pode ser jogado só com toque, em pé ou deitado.
 | Botão pequeno | Usa a ferramenta quando há algo para interagir por perto, ou desiste da pesca |
 | Toque no mapa | Age no que está ao alcance, como uma porta, um morador, um animal ou o tile ao lado |
 | Barra rápida | Escolhe o item |
+| Segurar um item da mochila e arrastar para fora | Solta uma unidade no chão |
 | Mochila, Diário e Configurações | Abrem cada tela; listas longas rolam com o dedo |
 
 No modo de edição, toque ou arraste para mudar o lugar da peça e toque na prévia para confirmar. O direcional e os botões da barra também servem.
@@ -178,11 +181,13 @@ A barra com o rosto da personagem, acima dos itens, mostra a **energia**, de 0 a
 - **Recuperar**: descanse na cama ou coma verduras, ovos, cogumelos e peixes, com o item na mão ou pelo botão **Comer** da mochila.
 - **Peso**: cada item tem o seu, e a mochila aguenta 60 kg. A partir da metade, ela anda aos poucos mais devagar e se cansa mais. No limite, o que não couber fica onde está.
 - **Baús**: o da casa e os que você fabrica têm 20 espaços e guardam até 200 kg cada; o de cada galpão, 24 espaços e 400 kg. Quando a mochila começa a pesar, o jogo avisa e lembra do baú.
+- **Soltar no chão**: arraste o item para fora da mochila. Ele cai perto de você e some depois de 3 minutos de jogo; antes disso, chegue perto e use **Pegar** para levar de volta, com o mesmo desgaste, frescor e conteúdo. O badalo de bronze é o único item que não pode ser solto.
 
 ### Ajustar energia e carga
 
 - `src/domain/itemWeights.js`: peso de cada item, em gramas.
 - `src/domain/loadConfig.js`: limite da mochila por nível (`BAG_CAPACITIES`), baú da casa, velocidade e esforço conforme a carga. O limite do galpão fica em `src/domain/structures.js`.
+- `src/domain/drops.js`: quanto tempo o item fica no chão (`DROP_LASTS`) e o que não pode ser solto. O formato 32 do save guarda `drops`: região, lugar, tempo que falta e o item inteiro. Partidas antigas começam com o chão vazio.
 - `src/domain/staminaConfig.js`: consumo por hora e por atividade, energia mínima de cada esforço e recuperação no descanso.
 - `src/domain/rest.js`: opções de descanso (`REST_CHOICES`).
 

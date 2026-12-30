@@ -2,6 +2,7 @@ import { BagPage } from '../bag/bagSession.js';
 import { createBag } from '../bag/createBag.js';
 import { createHammerUse } from '../building/hammerUse.js';
 import { createDining } from '../dining/createDining.js';
+import { createDrops } from '../drops/createDrops.js';
 import { createEditor } from '../editor/createEditor.js';
 import { createEating } from '../eating/createEating.js';
 import { createExploration } from '../exploration/createExploration.js';
@@ -73,6 +74,7 @@ export const createGameplay = (scene, context) => {
   const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy() });
   const doors = createDoorsView(scene, context);
   const sea = createSea(scene, { ...context, isBusy, fishing });
+  const drops = createDrops(scene, context);
   const caveGuide = createCaveGuide(scene, context);
   dialogs = createDialogs([
     village.session,
@@ -110,6 +112,7 @@ export const createGameplay = (scene, context) => {
     journal,
     doors,
     sea,
+    drops,
     caveGuide,
     dialogs,
     fatigue,

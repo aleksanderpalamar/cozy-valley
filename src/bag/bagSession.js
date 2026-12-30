@@ -1,4 +1,3 @@
-import { findChest } from '../domain/chests.js';
 import { consumeAt, describeUse } from '../domain/consume.js';
 import { capacityOf, describeLoad } from '../domain/load.js';
 import { swapSlots } from '../domain/storage.js';
@@ -10,10 +9,11 @@ import { describeFailure } from '../library/lessonGuide.js';
 import { listNotebook } from '../library/notebook.js';
 import { describeToday, listCrops } from './almanac.js';
 import { listRecipes } from './bagPages.js';
+import { describeDrop, describeMarks, dropFromBag, toggleMark } from './bagDropping.js';
 import { BagPage } from './bagPage.js';
 import { PAGE_TEXTS, describeTransfer } from './bagTexts.js';
 import { isMaking, makeFrom } from './bagMaking.js';
-import { transferStack } from './bagTransfer.js';
+import { describeChest, transferStack } from './bagTransfer.js';
 import { listWorkshop } from './workshopPage.js';
 import { checkPlan } from './workshopPlan.js';
 
@@ -24,20 +24,11 @@ export const GRID_COLUMNS = 6;
 const CYCLE = Object.freeze([BagPage.ITEMS, BagPage.CRAFT, BagPage.BUILD, BagPage.ALMANAC]);
 const CLOSED = null;
 
-export const createBagSession = ({ store, regionId, render, onBuild, onConsume = () => {}, rollLuck = Math.random }) => {
+export const createBagSession = (options) => {
+  const { store, regionId, readFloor, render, onBuild, onConsume = () => {}, rollLuck = Math.random } = options;
   let view = CLOSED;
   let chestId = null;
   const caution = createRawCaution();
-
-  const describeChest = (slots) => {
-    const chest = findChest(store.state, chestId);
-    if (chest === null) return { slots, storage: [] };
-    return {
-      slots,
-      storage: chest.slots,
-      chestLoad: describeLoad(chest.slots, chest.capacity),
-    };
-  };
 
   const describeMealAt = ({ slots, selected }) =>
     slots ? describeUse(store.state, selected) : null;
@@ -57,7 +48,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
       case BagPage.COOK:
         return describeKitchen(store.state);
       case BagPage.CHEST:
-        return describeChest(inventory);
+        return describeChest(store.state, chestId);
       default:
         return { slots: inventory, storage: [] };
     }
@@ -73,6 +64,7 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
       page,
       selected: 0,
       held: null,
+      marked: [],
       isError: false,
       text: PAGE_TEXTS[page],
       load: describeLoad(store.state.inventory, capacityOf(store.state)),
@@ -133,6 +125,21 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
     return show(BagPage.CHEST, { selected: index, text: describeTransfer(result) });
   };
 
+  const mark = (index) => {
+    if (!view?.slots?.[index]) return;
+    const marked = toggleMark(view.marked, index);
+    const text = marked.length > 0 ? describeMarks(marked) : PAGE_TEXTS[view.page];
+    show(view.page, { selected: index, marked, text });
+  };
+
+  const drop = (index, { isAdding = false } = {}) => {
+    if (!view?.slots?.[index]) return undefined;
+    const result = dropFromBag(store.state, readFloor(), { marked: view.marked, index, isAdding });
+    if (!result.ok) return fail(result, index);
+    store.update(result.state);
+    return show(view.page, { selected: index, text: describeDrop(result) });
+  };
+
   const eatSelected = () => {
     if (!view || view.meal === null) return undefined;
     const { selected } = view;
@@ -171,6 +178,8 @@ export const createBagSession = ({ store, regionId, render, onBuild, onConsume =
     toggle: () => (view ? close() : show(BagPage.ITEMS)),
     close,
     choose,
+    mark,
+    drop,
     eat: eatSelected,
     confirm: () => choose(view?.selected),
     nextPage,

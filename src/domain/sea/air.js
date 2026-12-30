@@ -38,6 +38,9 @@ export const canUseTank = (state) =>
 export const chooseSource = (state) =>
   canUseTank(state) && state.sea.tank > 0 ? AirSource.TANK : AirSource.BREATH;
 
+export const settleSource = (state) =>
+  isUnderwater(state) ? { ...state.sea, source: chooseSource(state) } : state.sea;
+
 export const refillTank = (sea) => ({ ...sea, tank: FULL_AIR, breath: FULL_AIR });
 
 const spend = (sea, gameTime) => ({

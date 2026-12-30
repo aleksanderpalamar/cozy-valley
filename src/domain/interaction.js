@@ -15,6 +15,7 @@ export const InteractionKind = Object.freeze({
   SLEEPER: 'sleeper',
   SEA: 'sea',
   WILDLIFE: 'wildlife',
+  DROP: 'drop',
 });
 
 const DOOR_REACH = 18;
@@ -31,6 +32,7 @@ const FESTIVAL_REACH = 20;
 const SLEEPER_REACH = 24;
 const SEA_REACH = 30;
 const WILDLIFE_REACH = 32;
+const DROP_REACH = 20;
 
 const distanceBetween = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
 
@@ -94,6 +96,7 @@ export const resolveInteraction = (
     sleepers = [],
     crossings = [],
     wildlife = [],
+    drops = [],
   },
 ) => {
   const found = findSigns(position, signs);
@@ -110,6 +113,7 @@ export const resolveInteraction = (
     ...within(position, stations, FESTIVAL_REACH, InteractionKind.FESTIVAL),
     ...within(position, sleepers, SLEEPER_REACH, InteractionKind.SLEEPER),
     ...within(position, wildlife, WILDLIFE_REACH, InteractionKind.WILDLIFE),
+    ...within(position, drops, DROP_REACH, InteractionKind.DROP),
   ].sort((first, second) => first.distance - second.distance);
   return nearest?.interaction ?? findCrossing(position, crossings);
 };

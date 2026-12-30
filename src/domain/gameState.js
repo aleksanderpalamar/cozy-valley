@@ -3,6 +3,7 @@ import { createClimate } from './climate/climate.js';
 import { createCooking } from './cooking/skill.js';
 import { createEconomy } from './commerce.js';
 import { createDining } from './dining/orders.js';
+import { createDrops } from './drops.js';
 import { createTool, issueTools } from './durability.js';
 import { createExploration } from './exploration.js';
 import { createFestivals } from './festival/editions.js';
@@ -77,6 +78,7 @@ export const createGameState = ({
   festivals: createFestivals(),
   lighthouse: createLighthouse(),
   sea: createSea(),
+  drops: createDrops(),
   wilds: createWilds(),
   homestead: createHomestead(),
   home: createHome(),

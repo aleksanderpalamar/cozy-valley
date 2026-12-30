@@ -1,6 +1,7 @@
 import { advanceClimate, timeUntilChange } from '../climate/climate.js';
 import { fieldOf } from '../climate/fieldWeather.js';
 import { tollOf } from '../climate/weatherToll.js';
+import { advanceDrops, ageDrops } from '../drops.js';
 import { advanceGathered } from '../exploration.js';
 import { toSpotId } from '../gathering.js';
 import { advanceAnimals } from '../husbandry.js';
@@ -36,7 +37,8 @@ const settleEachHour = (state, previous) => {
   const hours = hourOf(state.clock) - hourOf(previous.clock);
   if (hours === 0) return state;
   const inventory = ageFood(state.inventory, hours);
-  return settleGround({ ...state, inventory }, regionMapOf(PROPERTY_ID));
+  const drops = ageDrops(state.drops, hours);
+  return settleGround({ ...state, inventory, drops }, regionMapOf(PROPERTY_ID));
 };
 
 const passStretch = (state, gameTime) =>
@@ -51,6 +53,7 @@ const passStretch = (state, gameTime) =>
     stamina: drainStamina(state.stamina, gameTime),
     needs: drainNeeds(state.needs, gameTime, tollOf(state)),
     sea: breathe(state, gameTime),
+    drops: advanceDrops(state.drops, gameTime),
   });
 
 export const passTime = (state, gameTime) => {

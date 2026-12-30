@@ -1,4 +1,4 @@
-const TAP_SLOP = 12;
+export const TAP_SLOP = 12;
 const PRIMARY_BUTTON = 0;
 
 const silenceNativeClick = (element) =>

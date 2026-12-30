@@ -62,6 +62,7 @@ const PLAIN_FIELDS = Object.freeze([
   'festivals',
   'lighthouse',
   'sea',
+  'drops',
   'wilds',
   'homestead',
   'home',

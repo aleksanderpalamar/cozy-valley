@@ -11,6 +11,8 @@ export const addSea = (data) => ({
   sea: { isAboard: false, boat: null, source: 'breath', breath: 1, tank: 1, sightings: [] },
 });
 
+export const addDrops = (data) => ({ ...data, drops: [] });
+
 export const openNewPlaces = (data) => data;
 
 export const markPrologueDone = (data) => ({ ...data, prologue: 'done' });

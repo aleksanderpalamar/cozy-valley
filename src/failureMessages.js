@@ -73,6 +73,7 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.ANSWER_INCOMPLETE]: 'Ainda há um espaço vazio. Complete e confira de novo.',
   [FailureReason.NOTE_EMPTY]: 'A anotação está em branco. Escreva alguma coisa ou junte uma referência.',
   [FailureReason.JOURNAL_FULL]: 'O diário está cheio. Apague uma anotação antiga para abrir espaço.',
+  [FailureReason.ONE_OF_A_KIND]: 'O badalo de bronze não pode ser solto: só existe um, e você ainda vai precisar dele.',
   [FailureReason.NOTHING_HERE]: 'Não há nada para mudar de lugar aqui.',
   [FailureReason.OUTSIDE_ROOM]: 'Aqui não há chão livre da casa.',
   [FailureReason.NEEDS_WALL]: 'Isso se pendura na parede do fundo de um cômodo.',

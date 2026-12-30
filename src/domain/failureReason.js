@@ -71,6 +71,7 @@ export const FailureReason = Object.freeze({
   ALREADY_REPAIRED: 'already-repaired',
   NOT_RESTORED: 'not-restored',
   NOTHING_HERE: 'nothing-here',
+  ONE_OF_A_KIND: 'one-of-a-kind',
   OUTSIDE_ROOM: 'outside-room',
   NEEDS_WALL: 'needs-wall',
   NEEDS_TABLE: 'needs-table',

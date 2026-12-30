@@ -17,6 +17,7 @@ export const describeInteraction = (interaction) => {
     case InteractionKind.SLEEPER:
     case InteractionKind.SEA:
     case InteractionKind.WILDLIFE:
+    case InteractionKind.DROP:
       return interaction.label;
     case InteractionKind.SIGN:
       if (interaction.hostLabel) return `Procurar: ${interaction.hostLabel}`;
