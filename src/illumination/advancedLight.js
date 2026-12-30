@@ -25,17 +25,18 @@ const CLEAR_BLUR = 0.4;
 const CLOUD_BLUR = 1.8;
 
 const isPerson = ({ texture }) => PEOPLE.includes(texture.key);
-const isAfloat = ({ texture }) => texture.key === TextureKey.ROWBOAT;
+const floatsWith = (player) => (sprite) =>
+  sprite.texture.key === TextureKey.ROWBOAT || (player.isAfloat && sprite === player.sprite);
 
 export const createAdvancedLight = (scene, context) => {
-  const { regionId, map, world, landscape, store, attire, effects, limits, place, onError } = context;
+  const { regionId, map, world, landscape, store, attire, effects, limits, place, player, onError } = context;
   const { gl } = scene.renderer;
   const model = createLightModel({ ...context, place });
   const water = readWater(scene.textures, map, attire.terrain);
   const isUnderwater = place.shelter === Shelter.UNDERWATER;
   const settings = { bufferScale: limits.bufferScale, occlusion: model.occlusion, water, isUnderwater };
   const kit = betweenPipelines(scene.renderer, () => createLightKit(gl, settings));
-  const readers = { measure: createSilhouettes(), isPerson, isAfloat };
+  const readers = { measure: createSilhouettes(), isPerson, isAfloat: floatsWith(player) };
   const isNearWater = createWaterFinder(map);
   const worldSize = [world.width, world.height];
   let shown = {};

@@ -45,6 +45,7 @@ export const TextureKey = Object.freeze({
   SEA_ANIMALS: 'sea-animals',
   SWIMMER: 'swimmer',
   ROWBOAT: 'rowboat',
+  WAVES: 'waves',
   REEF_WALL: 'reef-wall',
   CAUSTICS: 'caustics',
   SUN_SHAFT: 'sun-shaft',

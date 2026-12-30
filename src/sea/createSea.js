@@ -15,6 +15,7 @@ import { createSeaGuide } from './seaGuide.js';
 import { describeArrival, describeRefusal, describeSighting } from './seaMessages.js';
 import { createFloraSway } from './floraSway.js';
 import { createWaterHaze } from './light/waterHaze.js';
+import { createSwell } from '../water/swellView.js';
 import { createWildlife } from './wildlife.js';
 
 const MESSAGE_MS = 4500;
@@ -32,6 +33,7 @@ export const createSea = (scene, context) => {
   const { regionId, player, store, announcer, gate, soundEvents, isBusy } = context;
   const isHere = isAtSea(regionId);
   const wildlife = createWildlife(scene, context);
+  const swell = createSwell(scene, context);
   const boat = createBoatView(scene, context);
   const diver = createDiverView(scene, context);
   const flora = createFloraSway(scene, context);
@@ -99,6 +101,7 @@ export const createSea = (scene, context) => {
     },
     update(frameMs) {
       const seconds = Math.min(frameMs, 100) / 1000;
+      swell.update(seconds);
       boat.update(seconds);
       wildlife.update(seconds);
       diver.update(seconds);

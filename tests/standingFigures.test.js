@@ -51,6 +51,11 @@ test('o bote não faz sombra em quem está dentro dele', () => {
   assert.equal(readOne(spriteAt(100, 104)).isThin, false);
 });
 
+test('o que flutua se reflete a partir da linha da água', () => {
+  assert.equal(readOne(spriteAt(100, 104, { depth: 127, texture: { key: 'rowboat' } })).base, 127);
+  assert.equal(readOne(spriteAt(100, 104, { depth: 127 })).base, 120);
+});
+
 test('a figura diz se é uma pessoa', () => {
   assert.equal(readOne(spriteAt(100, 104)).isPerson, true);
   assert.equal(readOne(spriteAt(100, 104, { texture: { key: 'props' } })).isPerson, false);

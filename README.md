@@ -250,7 +250,7 @@ A loja e a mochila mostram a época, a duração e a colheita prevista de cada s
 
 Primeiro leia “O primeiro arremesso”, na estante de pesca da [biblioteca](#biblioteca). Depois, com a **vara de pesca** na mão, use **E** de frente para a água.
 
-1. Espere a boia afundar.
+1. Espere a boia afundar. Uma sombra chega perto e belisca antes de fisgar.
 2. Quando aparecer o `!`, use **E** para fisgar.
 3. Use **E** cada vez que o marcador passar pelo verde. Três erros soltam o peixe.
 
@@ -586,6 +586,7 @@ Esses arquivos ficam fora do cache offline: o jogo não precisa deles, e a hospe
 - `src/world`: passagem entre regiões e interações.
 - `src/exploration`: pontos de interesse, coletas e caderno.
 - `src/bag`: mochila, baú, fabricação e escolha da construção.
+- `src/water`: ondas e anéis de água.
 - `src/fishing`, `src/harvesting`, `src/building`, `src/homestead`: pesca, coleta com ferramentas, posicionamento de construções e animais.
 - `src/tools`: textos de conservação, desgaste e quebra das ferramentas.
 - `src/domain/climate`: sorteio do tempo por estação, previsão, abrigo e efeito na terra e no corpo.

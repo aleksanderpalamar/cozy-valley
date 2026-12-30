@@ -50,6 +50,8 @@ Tudo se faz na bancada, com o que o vale já tinha. Basta levar na mochila: o qu
 
 O **Volta-Já** é da Cora e fica ao lado do píer. Ele desliza um pouco depois da última remada, para nas pedras e fica exatamente onde você mergulhou. O quadro do canto mostra a direção e a distância dele, na superfície e no fundo, e a sombra do casco aparece na areia. Desembarcar no píer amarra o bote de volta. No mar, as ferramentas ficam na mochila; comer e beber a bordo continua possível.
 
+O casco tem duas camadas, e quem rema fica entre elas (`src/sea/boatLayers.js`). A remada tem quatro tempos. O bote andando deixa uma esteira que se abre e some; parado, solta anéis de água. As ondas (`src/water`) aparecem em alto-mar e no mar da praia, e aumentam com nuvem e chuva. Com o movimento reduzido, as ondas ficam paradas e não há esteira.
+
 ## Vida no mar
 
 São trinta espécies, 21 de bichos e nove de plantas, corais e parentes. Chegar perto e usar **Observar** anota a espécie no diário, em **Vida no mar**. Nenhuma vira item, criação ou missão de coleta, e um teste garante isso.

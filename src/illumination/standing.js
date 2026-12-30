@@ -16,7 +16,8 @@ const readFigure = (sprite, { measure, isPerson, isAfloat }) => {
   const bottom = top + frame.cutHeight * scaleY;
   const { foot: solidRows, isThin } = measure(frame);
   const foot = top + solidRows * scaleY;
-  const isGrounded = Math.abs(foot - sprite.depth) <= BASE_SLACK;
+  const isFloating = isAfloat(sprite);
+  const isGrounded = !isFloating && Math.abs(foot - sprite.depth) <= BASE_SLACK;
   const uv = flipX ? [frame.u1, frame.v0, frame.u0, frame.v1] : [frame.u0, frame.v0, frame.u1, frame.v1];
   return {
     left,
@@ -25,7 +26,7 @@ const readFigure = (sprite, { measure, isPerson, isAfloat }) => {
     bottom,
     depth: sprite.depth,
     base: isGrounded ? foot : sprite.depth,
-    isThin: isThin || isAfloat(sprite),
+    isThin: isThin || isFloating,
     alpha: sprite.alpha,
     texture: frame.source.glTexture.webGLTexture,
     uv,

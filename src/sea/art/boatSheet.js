@@ -4,7 +4,9 @@ import { outline } from '../../people/pixelGrid.js';
 
 export const BOAT_FRAME = Object.freeze({ width: 72, height: 56 });
 export const BoatLayer = Object.freeze({ BACK: 'back', FRONT: 'front' });
-export const STROKES = Object.freeze([0, 1]);
+export const STROKES = Object.freeze([0, 1, 2, 3]);
+export const REST_STROKE = 1;
+export const PULL_STROKE = 1;
 export const BOAT_VIEWS = Object.freeze([Direction.RIGHT, Direction.DOWN, Direction.UP]);
 export const boatFrameName = (facing, layer, stroke) => `${facing}-${layer}-${stroke}`;
 
@@ -41,6 +43,24 @@ const drawOar = (sketch, from, to, blade) => {
   }
 };
 
+const SIDE_BLADES = Object.freeze([
+  Object.freeze({ x: 15, y: 2 }),
+  Object.freeze({ x: 3, y: 5 }),
+  Object.freeze({ x: -14, y: 3 }),
+  Object.freeze({ x: -5, y: -4 }),
+]);
+const END_BLADES = Object.freeze([
+  Object.freeze({ x: 27, y: -11 }),
+  Object.freeze({ x: 30, y: -17 }),
+  Object.freeze({ x: 27, y: -24 }),
+  Object.freeze({ x: 29, y: -25 }),
+]);
+
+const bladeAtEnd = (isBowUp, stroke) => {
+  const { x, y } = END_BLADES[stroke];
+  return { x, y: isBowUp && stroke !== 3 ? END_BLADES[2 - stroke].y : y };
+};
+
 const drawSideFront = (sketch, stroke) => {
   eachAcross((x, share) => {
     const top = railAt(share);
@@ -50,7 +70,8 @@ const drawSideFront = (sketch, stroke) => {
     }
     if (Math.abs(share) < 0.9 && x % 5 < 3) sketch.dot(x, keelAt(share), 'x');
   });
-  drawOar(sketch, [X + 2, WATER_LINE - 14], stroke === 0 ? [X - 15, WATER_LINE + 3] : [X + 12, WATER_LINE + 4], 0.36);
+  const { x, y } = SIDE_BLADES[stroke];
+  drawOar(sketch, [X + 2, WATER_LINE - 14], [X + x, WATER_LINE + y], 0.36);
 };
 
 const TOP = 10;
@@ -77,9 +98,22 @@ const drawEndFront = (isBowUp) => (sketch, stroke) => {
     for (let y = rail; y <= keel; y += 1) sketch.dot(X + across, y, isStem ? 'F' : PLANKS[Math.min(PLANKS.length - 1, y - rail)]);
     if (Math.abs(across) < 11 && (across + 13) % 5 < 3) sketch.dot(X + across, keel, 'x');
   }
-  const reach = stroke === 0 ? -5 : 9;
-  [-1, 1].forEach((side) => drawOar(sketch, [X + side * 11, TOP + 19], [X + side * 29, TOP + 22 + reach], 0.34));
+  const { x, y } = bladeAtEnd(isBowUp, stroke);
+  [-1, 1].forEach((side) => drawOar(sketch, [X + side * 11, TOP + 19], [X + side * x, WATER_LINE + y], 0.34));
 };
+
+const mirrorBlade = ({ x, y }) => ({ x: -x, y });
+const bothSides = (isBowUp) => STROKES.map((stroke) => {
+  const blade = bladeAtEnd(isBowUp, stroke);
+  return [blade, mirrorBlade(blade)];
+});
+
+export const BOAT_BLADES = Object.freeze({
+  [Direction.RIGHT]: SIDE_BLADES.map((blade) => [blade]),
+  [Direction.LEFT]: SIDE_BLADES.map((blade) => [mirrorBlade(blade)]),
+  [Direction.DOWN]: bothSides(false),
+  [Direction.UP]: bothSides(true),
+});
 
 const SHAPES = Object.freeze({
   [Direction.RIGHT]: Object.freeze({ [BoatLayer.BACK]: drawSideBack, [BoatLayer.FRONT]: drawSideFront }),

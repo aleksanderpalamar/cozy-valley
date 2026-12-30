@@ -27,6 +27,7 @@ export const MOTIONS = Object.freeze({
     ...Array(IDLE_FRAMES_BEFORE_BLINK).fill(2),
     3,
   ]),
+  [Gesture.SHOW]: motion(Gesture.SHOW, HeroineSheet.WORK, WALK_FRAME_RATE, [1, 0, 0, 0]),
   [Gesture.DRINK]: motion(Gesture.DRINK, HeroineSheet.CARE, CARE_FRAME_RATE, [2, 3]),
   [Stroke.TREAD]: motion(Stroke.TREAD, SWIMMER_SHEET, WALK_FRAME_RATE, [
     ...Array(IDLE_FRAMES_BEFORE_BLINK).fill(2),

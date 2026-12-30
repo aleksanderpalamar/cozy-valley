@@ -11,6 +11,7 @@ import { Depth } from '../scenes/depth.js';
 import { GAITS } from './gaits.js';
 import { GESTURE_MS } from './gestures.js';
 import { animationKey, registerPlayerAnimations } from './playerAnimations.js';
+import { standingDepth } from './standingDepth.js';
 
 const feetOffsetY = ({ height }) => (PERSON_FRAME.height - height) / 2 + FEET_CENTER_OFFSET_Y;
 const REVEALING_ALPHA = 0.45;
@@ -99,6 +100,10 @@ export class Player {
     this.sprite.setAlpha(isRevealing ? REVEALING_ALPHA : 1);
   }
 
+  get isAfloat() {
+    return this.gait.waterline !== null;
+  }
+
   get position() {
     return this.sprite.body.center;
   }
@@ -131,7 +136,7 @@ export class Player {
     const { x, y, height } = this.sprite;
     const feet = y + height / 2;
 
-    this.sprite.setDepth(feet);
+    this.sprite.setDepth(standingDepth(this.sprite, this.gait.waterline));
     this.shadow.setPosition(x, feet - 1 + (this.gait.shadow?.drop ?? 0));
   }
 }

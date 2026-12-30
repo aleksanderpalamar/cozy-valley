@@ -10,10 +10,10 @@ export const FishingPhase = Object.freeze({
   RETRIEVED: 'retrieved',
 });
 
+export const CAST_MS = 850;
 export const BITE_WINDOW_MS = 1100;
 export const MAX_MISSES = 3;
 
-const CAST_MS = 450;
 const MIN_WAIT_MS = 1400;
 const EXTRA_WAIT_MS = 3200;
 const { CASTING, WAITING, BITE, REELING, CAUGHT, ESCAPED, RETRIEVED } = FishingPhase;
