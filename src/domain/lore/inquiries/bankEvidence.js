@@ -77,7 +77,7 @@ export const BANK_EVIDENCE = Object.freeze({
     relatedIds: [EvidenceId.CROSSING_LOG, EvidenceId.MARKET_STONE],
   }),
   [EvidenceId.VERSIONS_CHAPTER]: readInBook(BANKS, LessonId.MANY_VERSIONS, {
-    title: 'Duas pessoas, duas janelas',
+    title: 'Comparar dois relatos',
     text: 'O livro diz que duas lembranças diferentes podem ser sinceras. Antes de escolher uma, vale perguntar onde cada pessoa estava, o que dava para ver dali e quem contou depois.',
     context: 'Livro “Nomes que ficaram”',
   }),

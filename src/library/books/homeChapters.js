@@ -17,11 +17,11 @@ export const HOME_CHAPTERS = Object.freeze({
   carpentry: chapterText(
     'Marcenaria de quintal',
     page(
-      'Todo móvel responde a um corpo. A altura do banco é a do joelho; a da mesa, a do cotovelo.\n\nAntes de cortar, sente, estique o braço e imagine.',
+      'A medida de um móvel depende de quem vai usar. O banco deve ter a altura do joelho; a mesa, a do cotovelo de quem está sentado.\n\nTire as medidas antes de cortar.',
       { scene: SceneId.FURNITURE, valley: 'Os móveis são feitos em Mochila → Construir, com um martelo por perto.' },
     ),
     page(
-      'Comece pelo banquinho. Três pés não balançam nem em chão torto, e o erro sai barato.\n\nDepois dele, a cadeira é só um banquinho com onde encostar.',
+      'Comece pelo banquinho. Com três pés, ele fica firme mesmo em chão torto. E gasta pouco material, se você errar.\n\nDepois dele, faça a cadeira, que é um banco com encosto.',
       { scene: SceneId.PLANKS, valley: `Banquinho: ${materialsOf(STOOL)}. Cadeira: ${materialsOf(CHAIR)}.` },
     ),
     page(
@@ -29,7 +29,7 @@ export const HOME_CHAPTERS = Object.freeze({
       { scene: SceneId.FURNITURE, valley: `Rede: ${materialsOf(HAMMOCK)}.` },
     ),
     page(
-      'Retalho não é resto. É o pedaço que ainda não encontrou os outros.\n\nBarro vira moringa, sobra de linha vira bordado, e a casa vai ficando com a sua cara.',
+      'Guarde os retalhos de madeira, barro e linha.\n\nCom barro se faz moringa. Com sobra de linha se faz bordado. Pedaços pequenos de madeira servem para enfeites.',
       { scene: SceneId.MATERIALS, life: 'De verdade, corte e lixa pedem óculos, máscara e uma pessoa adulta por perto.' },
     ),
   ),
@@ -40,15 +40,15 @@ export const HOME_CHAPTERS = Object.freeze({
       { scene: SceneId.FURNITURE, valley: `Uma cama nova pesa ${FURNITURE[BED].weight / CAPACITY_UNIT} kg e pede ${materialsOf(BED)}.` },
     ),
     page(
-      'A mesa é o centro da casa mesmo quando fica no canto. É nela que se come, se escreve e se conversa.',
+      'A mesa serve para comer, escrever e conversar. Deixe espaço em volta dela para puxar as cadeiras.',
       { scene: SceneId.TWO_CUPS, valley: `Mesa: ${materialsOf(TABLE)}. Em cima dela cabem lamparina, vaso e moringa.` },
     ),
     page(
-      'Guardar perto poupa passos. Um baú na cozinha, outro no quarto, e ninguém precisa procurar no escuro.',
+      'Tenha um baú na cozinha e outro no quarto. Assim cada coisa fica perto do lugar em que é usada.',
       { scene: SceneId.CHEST, valley: `Baú de casa: ${CHEST_FACTS.storageSlots} espaços e até ${CHEST_FACTS.storageWeight / CAPACITY_UNIT} kg. Ele muda de lugar com tudo dentro.` },
     ),
     page(
-      'Luz baixa descansa. Uma lamparina na mesa e uma luminária no canto já bastam para a noite ficar gentil.',
+      'À noite, luz fraca cansa menos os olhos. Uma lamparina na mesa e uma luminária no canto bastam para um cômodo.',
       { scene: SceneId.LANTERN, valley: `Lamparina: ${materialsOf(TABLE_LAMP)}. Ela acende sozinha quando escurece.` },
     ),
   ),
@@ -63,11 +63,11 @@ export const HOME_CHAPTERS = Object.freeze({
       { scene: SceneId.FLOOR_PLAN, valley: 'A prévia avisa quando algo tapa a porta ou deixa um móvel importante sem acesso.' },
     ),
     page(
-      'Uma casa cresce encostada nela mesma. O puxado aproveita a parede que já existe e começa pela cozinha, onde todo mundo acaba parando.',
+      'Puxado é um cômodo novo, feito ao lado da casa. Ele aproveita uma parede que já existe e gasta menos material. No vale, o primeiro é a cozinha.',
       { scene: SceneId.HOUSE_WINGS, valley: `Puxado: ${priceOf(KITCHEN_HOUSE)}. Quarto novo: ${priceOf(BEDROOM_HOUSE)}.` },
     ),
     page(
-      'Antes de ampliar, limpe o terreno do lado. E pergunte se precisa.\n\nCasa pequena também é casa inteira. Quem mora bem em um cômodo não está devendo nada a ninguém.',
+      'Antes de ampliar, limpe o terreno do lado. Depois, junte os materiais e as moedas.\n\nAmpliar é opcional. Dá para jogar o tempo todo com a casa pequena.',
       { scene: SceneId.HOUSE_WINGS, valley: 'A casa cresce para a esquerda de quem olha a porta. Nada do que está lá dentro sai do lugar.' },
     ),
   ),

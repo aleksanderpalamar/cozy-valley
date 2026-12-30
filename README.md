@@ -336,7 +336,7 @@ As regiões se ligam pelas saídas nas bordas do mapa, sempre nos dois sentidos,
 
 Quanto mais fundo na gruta, mais raros os minerais: ferro e quartzo, depois ametista e quartzo-rosa, prata e turmalina, ouro e topázio-imperial.
 
-- Pedra e cobre não pedem estudo. Os outros se aprendem em “O que a pedra conta”, na biblioteca. Antes disso, a placa embaixo do relógio descreve a pedra que está à sua frente e diz o que ler.
+- Pedra e cobre não pedem estudo. Os outros se aprendem em “Rochas, cristais e metais”, na biblioteca. Antes disso, a placa embaixo do relógio descreve a pedra que está à sua frente e diz o que ler.
 - Cada veio pede de 4 a 9 golpes e volta depois de alguns dias.
 - Os minerais viram pregos, peças de ourivesaria, um lampião de ferro, um canteiro de cristais e um relógio de sol, ou podem ser vendidos.
 - Subir nunca depende de picareta, energia ou moedas.
@@ -404,8 +404,8 @@ Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichá
 | Capítulo | Libera |
 |---|---|
 | A linha e a água, 1 | Pescar |
-| O fundo também é lugar, 1 | Mergulhar |
-| O fundo também é lugar, 1 e 2 | Usar o cilindro de ar |
+| Descer e voltar, 1 | Mergulhar |
+| Descer e voltar, 1 e 2 | Usar o cilindro de ar |
 | Manual de quem constrói, 1 e 2 | Cerca e portão |
 | Manual de quem constrói, 1 e 3 | Baú |
 | Manual de quem constrói, 1, 2 e 4 | Galpão e galinheiro |
@@ -413,9 +413,9 @@ Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichá
 | Manual de quem constrói, 1, 6 e 7 | Todos os móveis |
 | Manual de quem constrói, 1, 6 e 8 | Ampliar a casa |
 | Manual de quem constrói, “Pedra, luz e enfeite” | Lampião de ferro, canteiro de cristais e relógio de sol |
-| O que a pedra conta, 1 | Ferro e quartzo |
-| O que a pedra conta, 1 e 2 | Quartzo-rosa, ametista, turmalina e topázio-imperial |
-| O que a pedra conta, 1 e 3 | Prata e ouro |
+| Rochas, cristais e metais, 1 | Ferro e quartzo |
+| Rochas, cristais e metais, 1 e 2 | Quartzo-rosa, ametista, turmalina e topázio-imperial |
+| Rochas, cristais e metais, 1 e 3 | Prata e ouro |
 
 O que você aprendeu fica no **Caderno de conhecimentos**, na biblioteca e em **Mochila → Almanaque**. As perguntas dos livros são opcionais: não dão nota e aceitam quantas tentativas você quiser.
 

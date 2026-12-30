@@ -96,7 +96,7 @@ export const STONE_EVIDENCE = Object.freeze({
     relatedIds: [EvidenceId.FOLDED_NOTE, EvidenceId.TRACING_SHEET],
   }),
   [EvidenceId.DRAWN_CHAPTER]: readInBook(STONES, LessonId.DRAWN_WORDS, {
-    title: 'Desenho que é palavra',
+    title: 'Sinais desenhados',
     text: 'O livro diz que um sinal pode mostrar a coisa, lembrar uma ideia ou ser só um acordo entre quem lê. Por isso se compara um sinal com outro, em vez de adivinhar pelo desenho.',
     context: 'Livro “Sinais do caminho”',
   }),

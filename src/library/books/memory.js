@@ -16,7 +16,7 @@ export const MEMORY_BOOK = bookText({
         { scene: SceneId.CLOCK, question: question('Celestina chegou ao Ano 9 com um ano de idade. Quantos anos ela fez no Ano 30?', [21, 22, 23], 22, 'Quem nasceu no Ano 8 faz 22 no Ano 30: 30 menos 8.') },
       ),
       page(
-        'No Alto da Saudade as pedras usam essa conta. Algumas têm só uma data. Uma não tem nem nome.\n\nQuando falta um pedaço, a vila deixa o lugar vazio. Vazio também informa.\n— Celina',
+        'No Alto da Saudade as pedras usam essa conta. Algumas têm só uma data. Uma não tem nem nome.\n\nQuando falta um pedaço, a vila deixa o lugar vazio. Assim quem lê sabe que falta uma informação.\n— Celina',
         { scene: SceneId.HEADSTONES },
       ),
     ),
@@ -65,11 +65,11 @@ export const MEMORY_BOOK = bookText({
         { scene: SceneId.TWO_CUPS },
       ),
       page(
-        'Um relato passa de mãe para filho, e do filho para quem vier depois. Em cada passagem ele perde um pedaço e ganha outro. Quem conta quase nunca percebe. Conta com carinho, e carinho também arredonda.',
+        'Um relato passa de mãe para filho, e do filho para quem vier depois. Em cada passagem ele perde um pedaço e ganha outro. Quem conta quase nunca percebe. Muitas vezes muda um detalhe porque gosta da pessoa de quem fala.',
         { scene: SceneId.STORY_CIRCLE },
       ),
       page(
-        'Por isso as fichas daqui têm etiqueta: “vi”, “está escrito”, “me contaram”, “eu acho”.\n\nNenhuma vale menos. Só não são a mesma coisa.\n— Celina',
+        'Por isso as fichas daqui têm etiqueta: “vi”, “está escrito”, “me contaram”, “eu acho”.\n\nTodas servem, mas é preciso saber qual é qual.\n— Celina',
         { scene: SceneId.LOANS, valley: 'O diário usa etiquetas parecidas nas investigações.' },
       ),
     ),

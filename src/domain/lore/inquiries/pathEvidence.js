@@ -69,7 +69,7 @@ export const PATH_EVIDENCE = Object.freeze({
   [EvidenceId.OLD_PATHS_CHAPTER]: readInBook(PATH, LessonId.OLD_PATHS, {
     title: 'Ler um caminho antigo',
     text: 'O livro ensina três coisas: o que está embaixo chegou antes; sinal se lê junto com o lugar em que ele está; e, no sul do Brasil, a sombra do meio-dia é curta no verão e comprida no inverno.',
-    context: 'Caminhos que o mato guardou, capítulo 1',
+    context: 'Caminhos antigos da mata, capítulo 1',
     relatedIds: [EvidenceId.SHADOW_MARKS, EvidenceId.WATER_LETTERS, EvidenceId.ASH_LAYERS],
   }),
 });

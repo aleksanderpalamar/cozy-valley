@@ -47,12 +47,12 @@ Diminuir as páginas de um capítulo publicado ou exigir leitura para algo que j
 Todos os textos são originais deste projeto. Nenhuma tradução foi copiada.
 
 - **O tempo que a gente tem**: inspirado nas ideias de *De Brevitate Vitae* (*Sobre a Brevidade da Vida*), de Sêneca, escrito por volta do ano 49 e em domínio público no original em latim.
-- **O ano em quatro violinos**: fatos gerais da vida de Antonio Vivaldi (1678–1741) e de *As Quatro Estações*, publicadas em 1725. As fontes musicais estão em [trilha.md](trilha.md).
+- **Vivaldi e As Quatro Estações**: fatos gerais da vida de Antonio Vivaldi (1678–1741) e de *As Quatro Estações*, publicadas em 1725. As fontes musicais estão em [trilha.md](trilha.md).
 - **Perto dos outros**: apresenta o karma como um conceito com sentidos próprios no hinduísmo, no budismo e no jainismo, sem resumir essas tradições.
-- **Quem mora no mato**, **Vozes de água doce**, **Assobios e cantigas** e **Causos de beira de estrada**: folclore brasileiro. As fontes e a separação entre tradição e ficção estão em [lendas.md](lendas.md).
+- **Lendas da mata**, **Lendas de água doce**, **Assobios e cantigas** e **Causos de beira de estrada**: folclore brasileiro. As fontes e a separação entre tradição e ficção estão em [lendas.md](lendas.md).
 - **Causos de Flora-Lume**: ficção do vale, e o próprio livro avisa.
-- **A mata de pinheiro** e **Caminhos que o mato guardou**: plantas, preservação e povos reais do sul do Brasil. A gente dos pousos é ficção, e o livro avisa. As fontes estão em [floresta.md](floresta.md).
-- **O fundo também é lugar**: vida marinha e cuidados reais, com regras de mergulho inventadas para o jogo. O livro lembra a festa de Iemanjá como fé viva, sem usá-la como personagem. Ver [mar.md](mar.md).
+- **A mata de pinheiro** e **Caminhos antigos da mata**: plantas, preservação e povos reais do sul do Brasil. A gente dos pousos é ficção, e o livro avisa. As fontes estão em [floresta.md](floresta.md).
+- **Descer e voltar**: vida marinha e cuidados reais, com regras de mergulho inventadas para o jogo. O livro lembra a festa de Iemanjá como fé viva, sem usá-la como personagem. Ver [mar.md](mar.md).
 - **Nomes que ficaram**: junta costumes brasileiros reais e ficção do vale, e diz o que é cada coisa. As fontes estão em [cemiterio.md](cemiterio.md).
 
 ## Save

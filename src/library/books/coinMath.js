@@ -41,7 +41,7 @@ export const COIN_MATH_BOOK = bookText({
     coins: chapterText(
       'Moedas',
       page(
-        `Você tem ${balance} moedas, e cada semente de rabanete custa ${seedPrice}. Quantas dá para comprar?\n\n${balance} ÷ ${seedPrice} = ${seeds}\n\nDá, mas aí não sobra moeda para mais nada. Orçamento é decidir antes de gastar.`,
+        `Você tem ${balance} moedas, e cada semente de rabanete custa ${seedPrice}. Quantas dá para comprar?\n\n${balance} ÷ ${seedPrice} = ${seeds}\n\nDá, mas aí não sobra moeda para mais nada. Orçamento é decidir quanto gastar com cada coisa antes de comprar.`,
         { scene: SceneId.COINS },
       ),
       page(
@@ -58,11 +58,11 @@ export const COIN_MATH_BOOK = bookText({
         },
       ),
       page(
-        `Quer um galinheiro? Só de moedas, ele pede ${coop.coins}. Vendendo rabanetes a ${radishPrice}:\n\n${radishesForCoop - 1} × ${radishPrice} = ${(radishesForCoop - 1) * radishPrice} (ainda falta)\n${radishesForCoop} × ${radishPrice} = ${radishesForCoop * radishPrice} (deu, e sobrou)\n\nUm sonho grande fica mais simples quando vira uma quantidade.`,
+        `Quer um galinheiro? Só de moedas, ele pede ${coop.coins}. Vendendo rabanetes a ${radishPrice}:\n\n${radishesForCoop - 1} × ${radishPrice} = ${(radishesForCoop - 1) * radishPrice} (ainda falta)\n${radishesForCoop} × ${radishPrice} = ${radishesForCoop * radishPrice} (deu, e sobrou)\n\nCom a conta feita, você sabe quanto falta para comprar.`,
         { scene: SceneId.COOP },
       ),
       page(
-        'Experimente separar o que ganha em três potes: usar agora, guardar para depois e dividir.\n\nNão existe divisão certa para todo mundo. Existe a que você escolheu pensando.',
+        'Experimente separar o que ganha em três potes: usar agora, guardar para depois e dividir.\n\nNão existe uma divisão certa para todo mundo. Ela depende do que cada pessoa precisa.',
         { scene: SceneId.COINS, life: 'Pergunte em casa como as compras são planejadas. Orçamento é assunto de família.' },
       ),
     ),
@@ -92,7 +92,7 @@ export const COIN_MATH_BOOK = bookText({
     clocks: chapterText(
       'Contas de relógio',
       page(
-        `Um dia do vale tem 24 horas e passa em ${REAL_MINUTES_PER_DAY} minutos dos seus. Então cada hora de lá dura ${REAL_MINUTES_PER_DAY / 24} minuto aqui.\n\nEnquanto você lê, o relógio do vale espera.`,
+        `Um dia do vale tem 24 horas e passa em ${REAL_MINUTES_PER_DAY} minutos dos seus. Então cada hora de lá dura ${REAL_MINUTES_PER_DAY / 24} minuto aqui.\n\nEnquanto você lê, o relógio do vale fica parado.`,
         { scene: SceneId.CLOCK },
       ),
       page(

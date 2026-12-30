@@ -25,7 +25,7 @@ A praia, o píer e o farol não mudaram.
 
 ## Aprender e se equipar
 
-Mergulhar se aprende no livro **O fundo também é lugar**, na biblioteca. O capítulo 1 libera o mergulho, e o 2, o cilindro. Ter o equipamento não basta. Antes da leitura, a tentativa mostra o livro, o capítulo e o horário da biblioteca. Remar não pede leitura.
+Mergulhar se aprende no livro **Descer e voltar**, na biblioteca. O capítulo 1 libera o mergulho, e o 2, o cilindro. Ter o equipamento não basta. Antes da leitura, a tentativa mostra o livro, o capítulo e o horário da biblioteca. Remar não pede leitura.
 
 | Item | Receita | Para quê |
 | --- | --- | --- |

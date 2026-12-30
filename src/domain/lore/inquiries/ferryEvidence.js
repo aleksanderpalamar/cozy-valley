@@ -38,7 +38,7 @@ export const FERRY_EVIDENCE = Object.freeze({
     title: 'Potes deitados',
     host: inside(Prop.CLAY_JAR, 'Potes de barro'),
     caption: 'Dois potes grandes descansam de boca aberta.',
-    text: 'Os potes estão calçados com pedra, com a boca para o lado mais calmo da água. Na entrada de um deles há conchas vazias e areia varrida. Alguém mora ali e faz faxina.',
+    text: 'Os potes estão calçados com pedra, com a boca para o lado mais calmo da água. Na entrada de um deles há conchas vazias, e a areia foi empurrada para fora. Algum bicho usa o pote de toca.',
     context: 'Jardim das Âncoras, potes de barro',
     relatedIds: [EvidenceId.STACKED_BALLAST, EvidenceId.SEA_MANNERS],
   }),
@@ -73,8 +73,8 @@ export const FERRY_EVIDENCE = Object.freeze({
     relatedIds: [EvidenceId.CORA_FERRY, EvidenceId.ROUND_HOLE],
   }),
   [EvidenceId.SEA_MANNERS]: readInBook(FERRY, LessonId.SEA_CARE, {
-    title: 'Casa de alguém',
-    text: 'O manual lembra que concha vazia, na água, ainda é casa. O mesmo vale para qualquer vão: quem é mole procura toca, quem é pequeno procura fresta, quem é grande procura sombra.',
+    title: 'Abrigo de bicho',
+    text: 'O manual diz que o caranguejo-ermitão se abriga em conchas vazias. Outros bichos usam o vão que encontram: os de corpo mole procuram toca, os pequenos procuram fresta e os grandes ficam na sombra.',
     context: 'Livro sobre o mar',
   }),
 });

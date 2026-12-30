@@ -63,7 +63,7 @@ export const RIVER_EVIDENCE = Object.freeze({
   }),
   [EvidenceId.SOUND_CHAPTER]: readInBook(RIVER, LessonId.WATER_SOUNDS, {
     title: 'O som na beira d’água',
-    text: 'O livro diz que, à noitinha, o som corre mais longe por cima da água. E que tubo comprido faz voz grossa, tubo curto faz voz fina.',
+    text: 'O livro diz que, à noitinha, o som corre mais longe por cima da água. E que tubo comprido faz som grosso, tubo curto faz som fino.',
     context: 'Livro “Sinais do caminho”',
   }),
   [EvidenceId.IARA_CHAPTER]: readInBook(RIVER, LessonId.IARA_TALES, {

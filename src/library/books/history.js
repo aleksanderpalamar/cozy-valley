@@ -2,7 +2,7 @@ import { SceneId } from '../art/sceneIds.js';
 import { bookText, chapterText, page } from '../page.js';
 
 export const VILLAGE_BOOK = bookText({
-  title: 'Flora-Lume contada por ela mesma',
+  title: 'Flora-Lume contada por quem mora nela',
   description: 'Relatos curtos de quem mora aqui, reunidos por Celina.',
   chapters: {
     'around-the-fountain': chapterText(
@@ -12,22 +12,22 @@ export const VILLAGE_BOOK = bookText({
         { scene: SceneId.FOUNTAIN, valley: 'O Registro dos fundadores fica aqui mesmo, na estante ao lado.' },
       ),
       page(
-        'Relato de uma lavadeira, sem data: “A primeira coisa que fizemos foi votar. A segunda foi sopa. Até hoje não sei qual das duas segurou a vila de pé.”',
+        'Relato de uma lavadeira, sem data: “A primeira coisa que fizemos foi votar. A segunda foi sopa. Até hoje não sei qual das duas foi mais importante.”',
         { scene: SceneId.MEAL },
       ),
       page(
-        'Relato de um carteiro antigo: “No começo não havia nome de rua. Eu entregava pela cor da janela. Um dia pintaram três casas, e a correspondência passou uma semana passeando.”',
+        'Relato de um carteiro antigo: “No começo não havia nome de rua. Eu entregava pela cor da janela. Um dia pintaram três casas, e passei uma semana entregando carta na casa errada.”',
         { scene: SceneId.LETTER },
       ),
       page(
-        'Lá no alto do morro há ruínas de outra vila, Alto-Lume. Perguntei a cinco pessoas o que houve ali e anotei seis respostas.\n\nUma boa história aguenta uma página em branco. Deixei esta, para quem for até lá.\n— Celina',
+        'Lá no alto do morro há ruínas de outra vila, Alto-Lume. Perguntei a cinco pessoas o que houve ali e anotei seis respostas.\n\nNão sei qual é a certa. Deixei o resto da página em branco, para quem for até lá e descobrir mais.\n— Celina',
         { scene: SceneId.LANTERN },
       ),
     ),
     'loan-card': chapterText(
       'A ficha da Fazenda do Orvalho',
       page(
-        'Toda ficha de empréstimo é um retrato pequeno. A da Fazenda do Orvalho tem frente, verso e uma folha colada, porque acabou o espaço.\n\nSeu avô nunca atrasou um livro.',
+        'A biblioteca anota numa ficha todo livro que cada casa leva. A da Fazenda do Orvalho tem frente, verso e uma folha colada, porque acabou o espaço.\n\nSeu avô nunca atrasou um livro.',
         { scene: SceneId.LOANS },
       ),
       page(
@@ -43,7 +43,7 @@ export const VILLAGE_BOOK = bookText({
 });
 
 export const VIVALDI_BOOK = bookText({
-  title: 'O ano em quatro violinos',
+  title: 'Vivaldi e As Quatro Estações',
   description: 'Quem foi Antonio Vivaldi e como a música dele chegou ao vale.',
   chapters: {
     'red-priest': chapterText(
@@ -57,26 +57,26 @@ export const VIVALDI_BOOK = bookText({
         { scene: SceneId.FOUR_NOTES },
       ),
       page(
-        'Ele morreu em Viena, em 1741, e sua música ficou quase esquecida por muito tempo. No século 20, manuscritos reencontrados a trouxeram de volta.\n\nTem coisa boa que só está esperando alguém abrir a caixa.',
+        'Ele morreu em Viena, em 1741, e sua música ficou quase esquecida por muito tempo. No século 20, manuscritos reencontrados a trouxeram de volta.\n\nHoje ele é um dos compositores mais tocados do mundo.',
         { scene: SceneId.LETTER },
       ),
     ),
     listening: chapterText(
       'Escutar as estações',
       page(
-        '“As Quatro Estações” são quatro concertos para violino, publicados em 1725. Cada um pinta uma época do ano sem usar tinta.\n\nJunto deles vieram poemas que contam a cena. Não se sabe ao certo quem os escreveu.',
+        '“As Quatro Estações” são quatro concertos para violino, publicados em 1725. Cada um descreve uma época do ano com sons.\n\nJunto deles vieram poemas que contam a cena. Não se sabe ao certo quem os escreveu.',
         { scene: SceneId.FOUR_NOTES },
       ),
       page(
-        'Na primavera, o violino imita passarinhos e fontes. No verão, o calor pesa até a tempestade chegar correndo.\n\nFeche os olhos: dá para saber quando começa a chover?',
+        'Na primavera, o violino imita passarinhos e fontes. No verão, a música começa lenta, por causa do calor, e termina rápida e forte, com a tempestade.\n\nFeche os olhos: dá para saber quando começa a chover?',
         { scene: SceneId.SPRING },
       ),
       page(
-        'No outono, a festa da colheita dança e depois dorme. No inverno, as notas tremem de frio, até que alguém se senta junto ao fogo e ouve a chuva lá fora.',
+        'No outono, a música descreve a festa da colheita, com dança, e depois o sono de quem festejou. No inverno, notas curtas e repetidas imitam o tremor de frio. Mais adiante, alguém descansa perto do fogo enquanto chove lá fora.',
         { scene: SceneId.WINTER },
       ),
       page(
-        'O vale toca essas músicas do seu jeito, em quatro vozes pequenas: melodia, harmonia, baixo e percussão. De dia uma peça, de noite outra.\n\nQuando sair daqui, pare um instante. Em que estação você está?',
+        'O vale toca essas músicas do seu jeito, em quatro partes: melodia, harmonia, baixo e percussão. De dia uma peça, de noite outra.\n\nQuando sair daqui, pare um instante. Em que estação você está?',
         { scene: SceneId.VIOLIN, valley: 'Os arranjos foram feitos para este jogo a partir de uma edição histórica de 1725. O volume fica em Configurações.' },
       ),
     ),

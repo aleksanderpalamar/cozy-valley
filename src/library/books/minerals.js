@@ -14,18 +14,18 @@ const describeRecipe = (recipeId) => {
 };
 
 export const ROCKS_BOOK = bookText({
-  title: 'O que a pedra conta',
-  description: 'Rochas, cristais e veios: reconhecer antes de bater.',
+  title: 'Rochas, cristais e metais',
+  description: 'Como reconhecer cada mineral e onde extrair na gruta.',
   chapters: {
     'rock-or-mineral': chapterText(
       'Rocha ou mineral?',
       page(
-        'Pegue uma pedra do chão e olhe de perto. Há pintas claras, pintas escuras, um brilhinho no canto?\n\nCada pinta é um mineral. A pedra inteira, com todos juntos, é a rocha. É como um bolo: a rocha é a fatia, e os minerais são os ingredientes.',
+        'Pegue uma pedra do chão e olhe de perto. Há pintas claras, pintas escuras, um brilhinho no canto?\n\nCada pinta é um mineral. A pedra inteira, com todos juntos, é a rocha. Uma rocha pode ter vários minerais ou quase só um.',
         { scene: SceneId.ROCK_KINDS },
       ),
       page(
         'O granito, por exemplo, costuma juntar três minerais: quartzo, feldspato e mica. O quartzo parece vidro, o feldspato é mais opaco, e a mica brilha em folhinhas.',
-        { scene: SceneId.ROCK_KINDS, life: 'Muita pia, bancada e calçada é de granito. Dá para procurar os três ingredientes sem sair da cidade.' },
+        { scene: SceneId.ROCK_KINDS, life: 'Muita pia, bancada e calçada é de granito. Dá para procurar os três minerais neles.' },
       ),
       page(
         'Para reconhecer um mineral, uma pista só não basta. Olhe a forma, a cor, o brilho e a marca que ele deixa ao riscar.\n\nO minério de ferro mais conhecido, a hematita, pode ser cinza por fora. Riscada numa superfície áspera, deixa um traço cor de ferrugem.',
@@ -36,11 +36,11 @@ export const ROCKS_BOOK = bookText({
         {
           scene: SceneId.VEINS,
           valley: `${describeVeins(Prop.IRON_VEIN, Prop.QUARTZ_VEIN)}\n${describeRecipe(RecipeId.IRON_NAILS)}`,
-          life: 'De verdade, o ferro sai do minério em fornos quentíssimos. O vale pula essa parte.',
+          life: 'De verdade, o ferro sai do minério em fornos quentíssimos. No vale essa etapa não existe.',
         },
       ),
       page(
-        'Uma conta de quem carrega: o peso cansa antes da distância.',
+        'Antes de descer à gruta, calcule quanto minério você precisa. Assim você não carrega peso à toa.',
         {
           question: question(
             'Você quer 6 minérios de ferro, e cada veio dá 2. Quantos veios precisa achar?',
@@ -54,41 +54,41 @@ export const ROCKS_BOOK = bookText({
     crystals: chapterText(
       'Cristais',
       page(
-        'Um cristal cresce arrumado. Pecinhas pequenas demais para ver se encaixam sempre do mesmo jeito, camada por camada, e a forma de dentro aparece por fora.\n\nPor isso o quartzo costuma ter seis lados. Ninguém lapidou.',
+        'Um cristal é feito de partículas pequenas demais para ver. Elas se encaixam sempre do mesmo jeito, camada por camada, e isso define a forma dele.\n\nPor isso o quartzo costuma ter seis lados, mesmo sem ninguém lapidar.',
         { scene: SceneId.CRYSTAL_KINDS },
       ),
       page(
-        'A ametista é um quartzo roxo. A cor vem de um pouquinho de ferro e de muito tempo perto da radiação natural das rochas.\n\nÀs vezes ela cresce dentro de uma pedra oca, o geodo. Por fora, ninguém diria.',
+        'A ametista é um quartzo roxo. A cor vem de um pouquinho de ferro e de muito tempo perto da radiação natural das rochas.\n\nÀs vezes ela cresce dentro de uma pedra oca, o geodo. Por fora, ele parece uma pedra comum.',
         { scene: SceneId.CRYSTAL_KINDS, life: 'O Rio Grande do Sul é um dos lugares do mundo com mais ametistas. Há até uma cidade chamada Ametista do Sul.' },
       ),
       page(
-        'A turmalina gosta de cor: verde, rosa, azul, às vezes duas no mesmo cristal. Repare nas linhas finas ao longo da vareta.\n\nO topázio imperial é dourado, alaranjado ou rosado. O mais famoso vem da região de Ouro Preto, em Minas Gerais.',
+        'A turmalina pode ser verde, rosa ou azul, e às vezes tem duas cores no mesmo cristal. Ela é comprida e tem linhas finas ao longo do corpo.\n\nO topázio imperial é dourado, alaranjado ou rosado. O mais famoso vem da região de Ouro Preto, em Minas Gerais.',
         { scene: SceneId.CRYSTAL_KINDS },
       ),
       page(
-        'Cristal duro também quebra. Dureza é resistir ao risco. Não é resistir à pancada.\n\nBata em volta, nunca em cima. Quem tem pressa volta para casa com farelo.',
+        'Cristal duro também quebra. Dureza é resistir ao risco. Não é resistir à pancada.\n\nBata na rocha em volta, nunca no cristal, para ele sair inteiro.',
         {
           scene: SceneId.VEINS,
           valley: describeVeins(Prop.ROSE_QUARTZ_VEIN, Prop.AMETHYST_VEIN, Prop.TOURMALINE_VEIN, Prop.TOPAZ_VEIN),
         },
       ),
       page(
-        'Um cristal raro não precisa virar moeda. Pode virar presente, luz na varanda ou um lugar bonito no jardim.',
+        'Os cristais podem ser vendidos, dados de presente ou usados em enfeites e joias.',
         {
           scene: SceneId.CRYSTAL_KINDS,
           valley: `${describeRecipe(RecipeId.AMETHYST_PENDANT)}\n${describeRecipe(RecipeId.TOURMALINE_BROOCH)}`,
-          life: 'Pedra bonita não cura doença. Ela pode, sim, fazer bem de olhar.',
+          life: 'Pedra bonita não cura doença. Ela serve de enfeite e de objeto de estudo.',
         },
       ),
     ),
     'metal-veins': chapterText(
       'Veios de metal',
       page(
-        'Água quente anda pelas rachaduras da rocha e leva um pouco de tudo dissolvido. Quando esfria, vai deixando o que carregava.\n\nA rachadura se enche, e fica um risco de outra cor: um veio. É um rio antigo que virou pedra.',
+        'Embaixo da terra, água muito quente passa pelas rachaduras da rocha com minerais dissolvidos. Quando ela esfria, esses minerais ficam presos ali.\n\nCom o tempo a rachadura se enche, e aparece uma faixa de outra cor: o veio.',
         { scene: SceneId.VEINS },
       ),
       page(
-        'O ouro quase não reage com nada. Não enferruja, não escurece. Por isso às vezes aparece puro, em fios ou grãos.\n\nUm mineral chamado pirita também é amarelo e brilha. Já enganou tanta gente que ganhou o apelido de ouro de tolo.',
+        'O ouro quase não reage com nada. Não enferruja, não escurece. Por isso às vezes aparece puro, em fios ou grãos.\n\nUm mineral chamado pirita também é amarelo e brilha. Por ser confundida com ouro, ficou conhecida como ouro de tolo.',
         { scene: SceneId.VEINS },
       ),
       page(
@@ -96,21 +96,21 @@ export const ROCKS_BOOK = bookText({
         {
           scene: SceneId.VEINS,
           valley: `${describeVeins(Prop.SILVER_VEIN, Prop.GOLD_VEIN)}\n${describeRecipe(RecipeId.GOLD_FILIGREE)}`,
-          life: 'Filigrana é a arte de torcer fios de metal até virarem renda. Natividade, no Tocantins, é conhecida por ela.',
+          life: 'Filigrana é a arte de torcer fios de metal para formar desenhos vazados. Natividade, no Tocantins, é conhecida por ela.',
         },
       ),
       page(
-        'No Brasil dos anos 1700, quem tirou o ouro da terra foram, em grande parte, pessoas escravizadas. Muitas vinham de regiões da África onde já se sabia minerar e trabalhar metais.\n\nO brilho das igrejas daquele tempo tem mãos. Vale lembrar delas antes de lembrar do ouro.',
+        'No Brasil dos anos 1700, quem tirou o ouro da terra foram, em grande parte, pessoas escravizadas. Muitas vinham de regiões da África onde já se sabia minerar e trabalhar metais.\n\nBoa parte do ouro das igrejas daquele tempo foi extraída por elas.',
         { scene: SceneId.LANTERN, life: 'Isto aconteceu de verdade. A gruta do vale, com os veios dela, é invenção deste jogo.' },
       ),
       page(
-        'Na gruta do vale, cada nível guarda minerais diferentes. É uma regra deste jogo.\n\nNa natureza, descer mais não garante achar coisa mais rara. O que conta é a história daquela rocha: calor, água, pressão e tempo.',
+        'Na gruta do vale, cada nível guarda minerais diferentes. É uma regra deste jogo.\n\nNa natureza, descer mais não garante achar coisa mais rara. O que conta é como aquela rocha se formou: o calor, a água, a pressão e o tempo.',
         {
           question: question(
             `Um veio dá 1 minério de ouro e volta em ${GOLD_DAYS} dias. Quantos minérios ele dá em ${GOLD_DAYS * GOLD_HARVESTS} dias?`,
             [1, GOLD_HARVESTS, GOLD_DAYS],
             GOLD_HARVESTS,
-            `${GOLD_DAYS * GOLD_HARVESTS} dividido por ${GOLD_DAYS} é ${GOLD_HARVESTS}. Bom motivo para continuar plantando enquanto espera.`,
+            `${GOLD_DAYS * GOLD_HARVESTS} dividido por ${GOLD_DAYS} é ${GOLD_HARVESTS}. A cada ${GOLD_DAYS} dias, um minério.`,
           ),
         },
       ),
@@ -118,19 +118,19 @@ export const ROCKS_BOOK = bookText({
     'cave-manners': chapterText(
       'Como visitar uma gruta',
       page(
-        'Uma gota cai do teto. Antes de cair, deixa um grãozinho de mineral. Outra gota, outro grãozinho.\n\nAssim cresce uma estalactite, tão devagar que pode levar séculos para ganhar a largura de uma mão. Quem encosta deixa gordura da pele, e ali a pedra pode parar de crescer.',
+        'A água que pinga do teto da gruta traz mineral dissolvido. Cada gota deixa um pouco dele antes de cair.\n\nAssim cresce uma estalactite. Ela pode levar séculos para ganhar a largura de uma mão. Quem encosta deixa gordura da pele, e ali a pedra pode parar de crescer.',
         { scene: SceneId.CAVE_DRIPS },
       ),
       page(
-        'As que descem são estalactites. As que sobem do chão são estalagmites. Quando as duas se encontram, viram coluna. Só que esse encontro leva milhares de anos.',
+        'As que descem são estalactites. As que sobem do chão são estalagmites. Quando as duas crescem até se juntar, formam uma coluna. Isso leva milhares de anos.',
         { scene: SceneId.CAVE_DRIPS, valley: 'Estalactites, colunas e os cristais grandes da gruta não se quebram. A picareta só serve nos veios e nas pedras.' },
       ),
       page(
-        'Água que anda por baixo da terra não acaba na gruta. Ela vai para o poço, para o rio, para a horta de alguém.\n\nQuem muda o caminho da água lá embaixo muda a vida de quem mora em cima.',
+        'A água que passa pela gruta continua por baixo da terra e abastece poços, nascentes e rios.\n\nSe alguém desvia essa água lá embaixo, pode faltar água para quem mora em cima.',
         { scene: SceneId.CAVE_DRIPS, life: 'Cavar abaixo do nível da água pode baixar poços e secar nascentes. Por isso, minas de verdade precisam vigiar a água o tempo todo.' },
       ),
       page(
-        'Entrar é fácil. A boa visita é a que sabe a hora de sair.\n\nGuarde na memória o caminho de volta antes de escolher o próximo.',
+        'Antes de entrar em uma galeria nova, repare no caminho de volta.\n\nSaia enquanto ainda tiver energia, comida e espaço na mochila.',
         {
           scene: SceneId.LANTERN,
           valley: 'Toda escada da gruta sobe, com qualquer energia e sem ferramenta. O caminho de volta nunca fecha.',

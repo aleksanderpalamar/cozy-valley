@@ -83,7 +83,7 @@ export const WIND_EVIDENCE = Object.freeze({
   }),
   [EvidenceId.WIND_CHAPTER]: readInBook(WIND, LessonId.WIND_SIGNS, {
     title: 'O que o vento carrega',
-    text: 'O livro conta que o chão quente empurra o ar para cima, e às vezes ele sobe girando. Um vento assim carrega folha, papel e pano. Coisa pesada, ele só cutuca.',
+    text: 'O livro conta que o chão quente empurra o ar para cima, e às vezes ele sobe girando. Um vento assim carrega folha, papel e pano. Coisa pesada, ele não consegue levantar.',
     context: 'Livro “Sinais do caminho”',
   }),
   [EvidenceId.SACI_CHAPTER]: readInBook(WIND, LessonId.SACI_TALES, {

@@ -26,7 +26,7 @@ export const BOOK_LINES = Object.freeze({
     said('Então leu sobre o tempo. Não me conte se concordou. Conte em que linha você parou para olhar pela janela.', knowing(LessonId.ATTENTION)),
   ]),
   [NpcId.JASMIM]: Object.freeze([
-    said('Sabe aquele livro das quatro roupas do vale? Fui eu que escolhi a ordem das cores. Mudei nove vezes.', knowing(LessonId.SEASON_SIGNS)),
+    said('Sabe aquele livro das quatro estações do vale? Fui eu que escolhi a ordem das cores. Mudei nove vezes.', knowing(LessonId.SEASON_SIGNS)),
     said('Vivaldi pintava com violino, {nome}. Ando tentando o contrário: tocar com tinta. Por enquanto só respinguei.', knowing(LessonId.SEASON_MUSIC)),
   ]),
   [NpcId.NILO]: Object.freeze([

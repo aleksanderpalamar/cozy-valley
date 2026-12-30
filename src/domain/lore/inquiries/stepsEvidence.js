@@ -64,7 +64,7 @@ export const STEPS_EVIDENCE = Object.freeze({
   [EvidenceId.CURUPIRA_CHAPTER]: readInBook(STEPS, LessonId.CURUPIRA_TALES, {
     title: 'O Curupira e a floresta',
     text: 'O livro conta que em 1560 já se falava em ofertas deixadas nos caminhos do mato. E que o Curupira tem os pés virados para trás: quem segue o rastro anda para o lado errado.',
-    context: 'Quem mora no mato, capítulo 2',
+    context: 'Lendas da mata, capítulo 2',
     relatedIds: [EvidenceId.ROOT_GIFT, EvidenceId.SMALL_STEPS],
   }),
 });

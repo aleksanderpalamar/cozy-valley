@@ -33,20 +33,20 @@ export const SEA_POINTS = Object.freeze({
     { when: { facts: [FactId.BOTTLE_LETTER] }, text: 'Pedra clara, beirada chanfrada, letras em fila. Lembra o jeito de Alto-Lume. Metade daquele povo atravessou o mar, dizem. Uma pedra pesada é das primeiras coisas que se larga no caminho. É só um palpite seu.' },
   ]),
   [PointId.SEA_WRECK_BOAT]: point('Barco no fundo', at(SEA_WRECK, Prop.SUNKEN_BOAT, 20, 12, 7), [
-    { text: 'Um barco largo, de travessia, pousado na areia como se esperasse passageiro. No banco há riscos em grupos de cinco, muitos: idas e voltas. Os peixes entram por um lado e saem pelo outro, sem pagar.' },
+    { text: 'Um barco largo, de travessia, pousado de pé na areia. No banco há riscos em grupos de cinco, muitos: idas e voltas. Os peixes entram por um lado e saem pelo outro.' },
     { when: AFTER_FERRY, text: 'O barco da cheia. Três anos de idas e voltas, contadas no banco. Agora ele não sai do lugar, e o movimento continua. Dentro dele alguma coisa pisca, some e pisca outra vez.' },
   ], { facts: [FactId.SUNKEN_FERRY] }),
   [PointId.SEA_WRECK_LAMPS]: point('Lamparinas de barro', at(SEA_WRECK, Prop.CLAY_LAMPS, 17, 14), [
     { text: 'Quatro lamparinas de barro em fila, da menor para a maior. Não têm pavio nem marca de queimado. Nunca foram acesas. Quem coloca lamparinas embaixo da água não está pensando em enxergar.' },
   ]),
   [PointId.SEA_WRECK_SLAB]: point('Laje de pé', at(SEA_WRECK, Prop.SUNKEN_SLAB, 9, 13), [
-    { text: 'Na laje, a maior parte das letras se foi. Sobraram espaços vazios do tamanho das palavras. Uma estrela-do-mar ocupa o lugar de uma delas, muito séria.' },
+    { text: 'Na laje, a maior parte das letras se foi. Sobraram espaços vazios do tamanho das palavras. Uma estrela-do-mar está grudada bem no lugar de uma delas.' },
   ]),
   [PointId.SEA_WRECK_ANCHOR]: point('Âncora de dois braços', at(SEA_WRECK, Prop.OLD_ANCHOR, 24, 21), [
     { text: 'Ferro grosso, vestido de coral. A corrente acaba num elo aberto com martelo: soltaram a âncora de propósito, para não arrastar o fundo. Em volta dela, o jardim nunca foi arado.' },
   ]),
   [PointId.SEA_WRECK_MARK]: point(MARK, at(SEA_WRECK, Prop.SEA_MARK, 39, 20), [
-    { text: 'Um galho aberto, como na pedra do recife. Ao pé dela alguém deixou um banquinho de pedra. Embaixo da água, e um banquinho. Você confere duas vezes.' },
+    { text: 'Um galho aberto, como na pedra do recife. Ao pé dela alguém deixou um banquinho de pedra. Ninguém senta no fundo do mar para descansar. Quem o trouxe tinha outro motivo.' },
     { when: AFTER_STONES, text: 'O galho aberto você conhece: em terra, ele fica perto de quem espera. Aqui também há onde sentar. Talvez seja a mesma palavra. Talvez seja só uma boa ideia que duas gentes tiveram.' },
   ], SIGNS),
   [PointId.SEA_BLUE_MARK]: point(MARK, at(SEA_BLUE, Prop.SEA_MARK, 30, 9), [

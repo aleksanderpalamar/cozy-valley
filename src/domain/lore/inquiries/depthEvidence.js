@@ -105,7 +105,7 @@ export const DEPTH_EVIDENCE = Object.freeze({
   }),
   [EvidenceId.CAVE_CHAPTER]: readInBook(DEPTHS, LessonId.CAVE_CARE, {
     title: 'A água que anda por baixo',
-    text: 'O livro diz que cavar abaixo do nível da água pode baixar poços e secar nascentes. Quem muda o caminho da água lá embaixo muda a vida de quem mora em cima.',
-    context: 'Livro “O que a pedra conta”',
+    text: 'O livro diz que cavar abaixo do nível da água pode baixar poços e secar nascentes. Se alguém desvia essa água lá embaixo, pode faltar água para quem mora em cima.',
+    context: 'Livro “Rochas, cristais e metais”',
   }),
 });

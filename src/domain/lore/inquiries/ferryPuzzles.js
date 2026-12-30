@@ -75,7 +75,7 @@ export const FERRY_PUZZLES = Object.freeze({
       'Quem é mole deixa conchas vazias na porta.',
       'Meça pelo tamanho: dois dedos, uma boca de pote, um casco inteiro.',
     ],
-    miss: 'Alguém ficou apertado ou com espaço demais. Compare o tamanho do morador e o da casa.',
+    miss: 'Alguém ficou apertado ou com espaço demais. Compare o tamanho do bicho e o do abrigo.',
     solved: 'Toca, fresta e sombra. Cada canto tem a medida de alguém.',
   }),
   [PuzzleId.THREE_TELLINGS]: puzzle({

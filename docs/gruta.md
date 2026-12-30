@@ -20,14 +20,14 @@ As escadas ligam cada nível ao seguinte. No nível 4, uma passagem com pedras s
 
 | Mineral | Golpes | Rende | Volta em | Leitura |
 |---|---|---|---|---|
-| Ferro | 5 | 2 | 2 dias | “O que a pedra conta”, 1 |
-| Quartzo | 4 | 2 | 2 dias | “O que a pedra conta”, 1 |
-| Quartzo-rosa | 5 | 1 | 3 dias | “O que a pedra conta”, 2 |
-| Ametista | 6 | 1 | 4 dias | “O que a pedra conta”, 2 |
-| Turmalina | 7 | 1 | 5 dias | “O que a pedra conta”, 2 |
-| Prata | 7 | 1 | 5 dias | “O que a pedra conta”, 3 |
-| Ouro | 8 | 1 | 8 dias | “O que a pedra conta”, 3 |
-| Topázio-imperial | 9 | 1 | 9 dias | “O que a pedra conta”, 2 |
+| Ferro | 5 | 2 | 2 dias | “Rochas, cristais e metais”, 1 |
+| Quartzo | 4 | 2 | 2 dias | “Rochas, cristais e metais”, 1 |
+| Quartzo-rosa | 5 | 1 | 3 dias | “Rochas, cristais e metais”, 2 |
+| Ametista | 6 | 1 | 4 dias | “Rochas, cristais e metais”, 2 |
+| Turmalina | 7 | 1 | 5 dias | “Rochas, cristais e metais”, 2 |
+| Prata | 7 | 1 | 5 dias | “Rochas, cristais e metais”, 3 |
+| Ouro | 8 | 1 | 8 dias | “Rochas, cristais e metais”, 3 |
+| Topázio-imperial | 9 | 1 | 9 dias | “Rochas, cristais e metais”, 2 |
 
 - Pedra e cobre continuam livres, sem leitura. Nos níveis novos, voltam uma vez por dia; na entrada, no ritmo de sempre.
 - Sem a leitura, a placa descreve a pedra pela forma e pela cor, e o golpe é recusado sem gastar energia nem picareta.

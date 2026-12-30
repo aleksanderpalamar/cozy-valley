@@ -56,7 +56,7 @@ A **gente dos pousos** é uma invenção deste jogo. Há uns 420 anos, antes de 
 
 ## Povos de verdade
 
-A gente dos pousos não representa nenhum povo indígena. O livro *Caminhos que o mato guardou* fala, à parte, dos Kaingang e dos Laklãnõ-Xokleng, que vivem hoje no sul do Brasil. O jogo não põe palavras, rituais nem objetos deles na mata.
+A gente dos pousos não representa nenhum povo indígena. O livro *Caminhos antigos da mata* fala, à parte, dos Kaingang e dos Laklãnõ-Xokleng, que vivem hoje no sul do Brasil. O jogo não põe palavras, rituais nem objetos deles na mata.
 
 ## Lendas
 

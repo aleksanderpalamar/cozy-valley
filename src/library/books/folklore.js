@@ -2,7 +2,7 @@ import { SceneId } from '../art/sceneIds.js';
 import { bookText, chapterText, page } from '../page.js';
 
 export const FOREST_LEGENDS_BOOK = bookText({
-  title: 'Quem mora no mato',
+  title: 'Lendas da mata',
   description: 'Saci, Curupira e Boitatá: de onde vêm e como mudam de um lugar para outro.',
   chapters: {
     saci: chapterText(
@@ -16,7 +16,7 @@ export const FOREST_LEGENDS_BOOK = bookText({
         { scene: SceneId.STORY_CIRCLE, life: 'Alguns textos daquela época desenhavam o Saci com preconceito contra pessoas negras. Dá para gostar da história e contar melhor.' },
       ),
       page(
-        'Saci Cererê, Saterê, Siriri… São muitos nomes, e vários imitam canto de passarinho.\n\nTalvez a lenda tenha nascido assim: alguém ouviu um assobio no mato, não viu ninguém e inventou uma companhia.',
+        'Saci Cererê, Saterê, Siriri… São muitos nomes, e vários imitam canto de passarinho.\n\nTalvez a lenda tenha nascido assim: alguém ouviu um assobio no mato, não viu ninguém e criou uma história para explicar.',
         { scene: SceneId.SACI, valley: 'No vale, dizem que ele aparece no capim da estrada, de dia e sem chuva. Essa parte é invenção deste jogo.' },
       ),
     ),
@@ -31,7 +31,7 @@ export const FOREST_LEGENDS_BOOK = bookText({
         { scene: SceneId.CURUPIRA },
       ),
       page(
-        'Em muitos relatos, ele não é contra quem precisa da mata para viver. Ele se zanga com quem derruba e estraga sem precisar.\n\nDe que tamanho é o “preciso” de cada pessoa?',
+        'Em muitos relatos, ele não é contra quem precisa da mata para viver. Ele se zanga com quem derruba e estraga sem precisar.\n\nPor isso muita gente vê nessa lenda um aviso para cuidar da floresta.',
         { scene: SceneId.CURUPIRA, valley: 'Na Mata dos Pousos há quem escute batidas nas raízes. Essa parte é invenção deste jogo.' },
       ),
     ),
@@ -46,7 +46,7 @@ export const FOREST_LEGENDS_BOOK = bookText({
         { scene: SceneId.BOITATA },
       ),
       page(
-        'Há quem explique a luz por gases que saem do brejo. Há quem prefira a cobra. As duas histórias fazem a mesma coisa: ensinam a olhar o campo de noite.',
+        'Há quem explique a luz por gases que saem do brejo. Há quem prefira a cobra. A primeira é uma tentativa de explicação. A segunda é a lenda.',
         { scene: SceneId.BOITATA, valley: 'Dizem que uma luz passa pelo campo das ruínas, em noite sem chuva. É invenção deste jogo.', life: 'Fogo no mato é perigoso de verdade. Se vir um, afaste-se, avise uma pessoa adulta e ligue para os bombeiros: 193.' },
       ),
     ),
@@ -54,7 +54,7 @@ export const FOREST_LEGENDS_BOOK = bookText({
 });
 
 export const WATER_LEGENDS_BOOK = bookText({
-  title: 'Vozes de água doce',
+  title: 'Lendas de água doce',
   description: 'Iara e Boto, dos rios e igarapés. Nenhum dos dois mora no mar.',
   chapters: {
     iara: chapterText(
@@ -64,7 +64,7 @@ export const WATER_LEGENDS_BOOK = bookText({
         { scene: SceneId.IARA },
       ),
       page(
-        'Com o tempo, as histórias dos povos indígenas se encontraram com as de sereias e mouras encantadas, que vieram de longe. No século 19, poetas juntaram tudo.\n\nLenda também viaja, e volta com roupa nova.',
+        'Com o tempo, as histórias dos povos indígenas se encontraram com as de sereias e mouras encantadas, que vieram de longe. No século 19, poetas juntaram tudo.\n\nFoi assim que a Iara ganhou a aparência que conhecemos hoje.',
         { scene: SceneId.IARA },
       ),
       page(
@@ -75,7 +75,7 @@ export const WATER_LEGENDS_BOOK = bookText({
     boto: chapterText(
       'O Boto e o chapéu',
       page(
-        'O boto-cor-de-rosa existe: é um golfinho de rio que vive na Amazônia. É curioso, esperto e chega perto dos barcos.\n\nEm volta dele nasceu um segundo Boto, feito de palavras.',
+        'O boto-cor-de-rosa existe: é um golfinho de rio que vive na Amazônia. É curioso, esperto e chega perto dos barcos.\n\nA partir dele surgiu a lenda do Boto.',
         { scene: SceneId.BOTO },
       ),
       page(
