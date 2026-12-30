@@ -4,6 +4,7 @@ import { drawAt } from '../src/domain/climate/randomDraw.js';
 import { Weather } from '../src/domain/climate/weatherConfig.js';
 import { createGameState } from '../src/domain/gameState.js';
 import { DEEP_LEVEL_IDS } from '../src/domain/cave/caveLevels.js';
+import { isSubmerged } from '../src/domain/sea/seaPlaces.js';
 import { RegionId } from '../src/domain/regions.js';
 import { Bed } from '../src/domain/soundscape/ambientBeds.js';
 import { createCallTimer } from '../src/domain/soundscape/callTimer.js';
@@ -190,7 +191,7 @@ test('gotas, ecos e ventos de caverna só existem na gruta', () => {
   outside.forEach((regionId) =>
     [12, 23].forEach((hour) => {
       const { calls, echo } = hear({ regionId, hour });
-      assert.equal(echo, 0, regionId);
+      assert.equal(echo > 0, isSubmerged(regionId), regionId);
       assert.ok(!calls.some(({ call }) => [DRIP, DEEP_DRIP, STONE_ECHO, PASSAGE_WIND].includes(call)), regionId);
     }),
   );

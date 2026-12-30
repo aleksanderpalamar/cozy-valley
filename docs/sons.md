@@ -29,6 +29,10 @@ A copa muda o som. `src/domain/soundscape/canopySound.js` abafa o vento onde ela
 
 O mar de longe, o vento no vidro da sala da lanterna e a madeira que range, em `src/domain/soundscape/lighthouseSounds.js`. Com a luz acesa, somam-se as engrenagens. A trilha das estações não entra ali.
 
+## Mar da Maré Mansa
+
+No bote, ondas e água batendo no casco. No fundo, as ondas ficam abafadas conforme a profundidade, e entram água, correnteza, bolhas, estalos do recife e um canto grave ao longe. O eco cresce com a profundidade. Nenhuma região do mar tem música. Remada, braçada, mergulho, subida, ar baixo e descoberta têm som próprio, e cada aviso de ar toca uma vez por degrau. Tudo segue os volumes de efeitos e ambiente.
+
 ## Quartos e tendas
 
 Os quartos da vila são parte das casas e seguem com a trilha das estações. Nas tendas do Nilo e do Breu ficam só os sons das ruínas e da gruta, sem trilha.

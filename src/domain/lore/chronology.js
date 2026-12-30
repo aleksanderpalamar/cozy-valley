@@ -14,6 +14,7 @@ export const CHRONOLOGY = Object.freeze([
   event('dew-farm', 105, 'A casa do orvalho', 'Vésper segue a água da nascente e constrói a fazenda onde ela brota.', [FactId.FARM_ROOTS]),
   event('first-stone', 91, 'A primeira pedra', 'Alguém de fora chega com sementes de ipê no bolso e não segue viagem. A vila sobe a ladeira, planta a árvore e abre o Alto da Saudade.', [FactId.SEED_TRAVELER, FactId.MEMORY_GARDEN]),
   event('flood-year', 77, 'O ano sem ponte', 'A cheia leva a ponte, e a vila atravessa o rio de barco até levantar outra.', [FactId.OAR_HOUSE]),
+  event('new-bridge', 74, 'A ponte nova', 'A vila volta a atravessar o rio a pé. O barco que a levou por três anos some da margem, e cada casa conta um motivo.', [FactId.OAR_HOUSE, FactId.SUNKEN_FERRY]),
   event('first-chair', 69, 'A primeira cadeira', 'O Anacleto faz uma cadeira e não cobra. Quase ninguém se lembra para quem foi.', [FactId.STONE_CHAIR, FactId.WOODWORKER]),
   event('three-friends', 50, 'Na próxima lua', 'Seu avô, Amora e Cora planejam atravessar o mar. A lua certa não chega.', [FactId.THREE_SEATS]),
   event('ledgers', 30, 'Os anos contados', 'Seu avô anota o que rende cada hora e recusa os almoços de domingo.', [FactId.HOUR_LEDGERS]),

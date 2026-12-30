@@ -20,6 +20,7 @@ import { createLighthouse } from './lighthouse/repairs.js';
 import { createNeeds } from './needs.js';
 import { PrologueStatus } from './prologue/prologueStatus.js';
 import { createProtagonist } from './protagonist/protagonist.js';
+import { createSea } from './sea/seaState.js';
 import { MAX_STAMINA } from './staminaConfig.js';
 import { createStory } from './story.js';
 import { createCalendar } from './time/calendar.js';
@@ -75,6 +76,7 @@ export const createGameState = ({
   cooking: createCooking(),
   festivals: createFestivals(),
   lighthouse: createLighthouse(),
+  sea: createSea(),
   wilds: createWilds(),
   homestead: createHomestead(),
   home: createHome(),

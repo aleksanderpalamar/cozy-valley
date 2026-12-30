@@ -2,7 +2,7 @@ import { InteractionKind, resolveInteraction } from '../domain/interaction.js';
 import { performInteraction } from './performInteraction.js';
 
 export const createInteractions = ({ player, gameplay }) => {
-  const { village, doors, exploration, homestead, hydration, reading, dining, legends, festival, isBusy } = gameplay;
+  const { village, doors, exploration, homestead, hydration, reading, dining, legends, festival, sea, isBusy } = gameplay;
 
   const listPlaces = () => ({
     doors: doors.doors,
@@ -16,17 +16,22 @@ export const createInteractions = ({ player, gameplay }) => {
     signs: legends.signs,
     stations: festival.places,
     sleepers: village.sleepers,
+    crossings: sea.crossings,
+    wildlife: sea.wildlife,
   });
 
   const asWater = (source) => source && { kind: InteractionKind.WATER, ...source };
-  const findWater = () => asWater(hydration.refillSource ?? hydration.shore);
+  const findRefill = () => (sea.isAtSea ? null : asWater(hydration.refillSource));
+  const findWater = () => (sea.isAtSea ? null : findRefill() ?? asWater(hydration.shore));
 
   const find = () => {
     if (isBusy()) return null;
     const places = { villagers: village.villagers, ...listPlaces() };
     return (
-      asWater(hydration.refillSource) ??
+      sea.urgent ??
+      findRefill() ??
       resolveInteraction(player.position, places) ??
+      sea.fallback ??
       findWater()
     );
   };

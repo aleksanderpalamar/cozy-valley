@@ -12,6 +12,7 @@ import { advancePlots } from '../plots.js';
 import { PROPERTY_ID } from '../property.js';
 import { regionMapOf } from '../regionMaps.js';
 import { settleGround } from '../ground.js';
+import { breathe } from '../sea/air.js';
 import { drainStamina } from '../stamina.js';
 import { advanceWilds } from '../wilds.js';
 import { advanceClock, timeUntil } from './clock.js';
@@ -49,6 +50,7 @@ const passStretch = (state, gameTime) =>
     homestead: advanceAnimals(state.homestead, gameTime),
     stamina: drainStamina(state.stamina, gameTime),
     needs: drainNeeds(state.needs, gameTime, tollOf(state)),
+    sea: breathe(state, gameTime),
   });
 
 export const passTime = (state, gameTime) => {

@@ -1,6 +1,7 @@
 import { createGameState } from '../domain/gameState.js';
 import { isGatherSpot } from '../domain/gatherSpots.js';
 import { isOnProperty, PROPERTY_ID } from '../domain/property.js';
+import { returnSafely } from '../domain/sea/safeReturn.js';
 import { isHarvestNode } from '../domain/harvesting.js';
 import { regionMapOf } from '../domain/regionMaps.js';
 import { STRUCTURES } from '../domain/structures.js';
@@ -60,6 +61,7 @@ const PLAIN_FIELDS = Object.freeze([
   'cooking',
   'festivals',
   'lighthouse',
+  'sea',
   'wilds',
   'homestead',
   'home',
@@ -115,7 +117,7 @@ const restoreLocation = (location, homestead) => {
 export const restoreGameState = ({ balance, plots, ...saved }) => {
   const fresh = createGameState();
   const data = pickFields(saved);
-  return {
+  return returnSafely({
     ...fresh,
     ...data,
     economy: { ...fresh.economy, balance },
@@ -124,5 +126,5 @@ export const restoreGameState = ({ balance, plots, ...saved }) => {
     land: { cleared: keepKeys(data.land.cleared, isHarvestNode) },
     wilds: restoreWilds(data.wilds),
     location: restoreLocation(data.location, data.homestead),
-  };
+  });
 };

@@ -2,32 +2,35 @@ import Phaser from 'phaser';
 import { EffectFrame, TextureKey } from '../assets.js';
 import { FEET_CENTER_OFFSET_Y, tilesUnderFeet, toLocation, toPixels } from '../domain/location.js';
 import { Activity, resolveMotion } from '../domain/movement.js';
+import { Gait } from '../domain/sea/gait.js';
+import { glide } from '../domain/sea/glide.js';
 import { resolveTarget } from '../domain/targeting.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { PERSON_FRAME } from '../people/poses.js';
 import { Depth } from '../scenes/depth.js';
+import { GAITS } from './gaits.js';
 import { GESTURE_MS } from './gestures.js';
 import { animationKey, registerPlayerAnimations } from './playerAnimations.js';
 
-const FEET = Object.freeze({ width: 10, height: 6, offsetX: 9 });
-const FEET_OFFSET_Y = (PERSON_FRAME.height - FEET.height) / 2 + FEET_CENTER_OFFSET_Y;
-const SHADOW_ALPHA = 0.8;
+const feetOffsetY = ({ height }) => (PERSON_FRAME.height - height) / 2 + FEET_CENTER_OFFSET_Y;
 const REVEALING_ALPHA = 0.45;
 
-const createSprite = (scene, arrival) => {
+const createSprite = (scene, arrival, { texture, feet, visibleHeight }) => {
   const { x, y } = toPixels(arrival);
-  const sprite = scene.physics.add.sprite(x, y, TextureKey.PLAYER);
+  const sprite = scene.physics.add.sprite(x, y, texture);
 
-  sprite.body.setSize(FEET.width, FEET.height, false);
-  sprite.body.setOffset(FEET.offsetX, FEET_OFFSET_Y);
+  sprite.body.setSize(feet.width, feet.height, false);
+  sprite.body.setOffset(feet.offsetX, feetOffsetY(feet));
+  if (visibleHeight !== null) sprite.setCrop(0, 0, sprite.width, visibleHeight);
   sprite.setCollideWorldBounds(true);
   return sprite;
 };
 
 export class Player {
-  constructor(scene, arrival, input) {
+  constructor(scene, arrival, input, gait = Gait.WALK) {
     registerPlayerAnimations(scene.anims);
     this.input = input;
+    this.gait = GAITS[gait];
     this.facing = arrival.facing;
     this.isWalking = false;
     this.gesture = null;
@@ -35,13 +38,19 @@ export class Player {
     this.clock = scene.time;
     this.shadow = scene.add
       .image(0, 0, TextureKey.PROPS, EffectFrame.SHADOW)
-      .setAlpha(SHADOW_ALPHA)
+      .setAlpha(this.gait.shadow?.alpha ?? 0)
       .setDepth(Depth.GROUND_DECORATION);
-    this.sprite = createSprite(scene, arrival);
+    this.sprite = createSprite(scene, arrival, this.gait);
     this.followSprite(scene.events);
   }
 
-  update() {
+  steer(wanted, seconds) {
+    const { handling, speed } = this.gait;
+    const aim = { x: wanted.x * speed, y: wanted.y * speed };
+    return handling === null ? aim : glide(this.sprite.body.velocity, aim, handling, seconds);
+  }
+
+  update(elapsedMs = 0) {
     const pace = this.input.readPace();
     const { velocity, facing, activity } = resolveMotion(
       this.input.readIntent(),
@@ -51,13 +60,15 @@ export class Player {
 
     this.facing = facing;
     this.isWalking = activity === Activity.WALKING;
-    this.sprite.setVelocity(velocity.x, velocity.y);
+    const { x, y } = this.steer(velocity, elapsedMs / 1000);
+    this.sprite.setVelocity(x, y);
     if (this.isWalking) this.gesture = null;
-    this.sprite.play(animationKey(this.gesture ?? activity, facing), true);
+    this.sprite.play(animationKey(this.gesture ?? this.gait.motions[activity], facing), true);
     this.sprite.anims.timeScale = this.isWalking ? pace : 1;
   }
 
   perform(gesture) {
+    if (!this.gait.hasGestures) return;
     this.gestureTimer?.remove();
     this.gesture = gesture;
     const duration = GESTURE_MS[gesture] ?? null;
@@ -121,6 +132,6 @@ export class Player {
     const feet = y + height / 2;
 
     this.sprite.setDepth(feet);
-    this.shadow.setPosition(x, feet - 1);
+    this.shadow.setPosition(x, feet - 1 + (this.gait.shadow?.drop ?? 0));
   }
 }

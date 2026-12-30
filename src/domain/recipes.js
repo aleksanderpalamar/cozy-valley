@@ -17,6 +17,11 @@ export const RecipeId = Object.freeze({
   AMETHYST_PENDANT: 'amethyst-pendant',
   TOURMALINE_BROOCH: 'tourmaline-brooch',
   GOLD_FILIGREE: 'gold-filigree',
+  DIVING_MASK: 'diving-mask',
+  DIVING_SUIT: 'diving-suit',
+  FINS: 'fins',
+  AIR_TANK: 'air-tank',
+  SEA_LANTERN: 'sea-lantern',
 });
 
 export const RecipeSection = Object.freeze({
@@ -24,6 +29,7 @@ export const RecipeSection = Object.freeze({
   MATERIALS: 'Materiais de construção',
   ANIMALS: 'Criação',
   JEWELRY: 'Ourivesaria',
+  DIVING: 'Mergulho',
 });
 
 const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
@@ -31,7 +37,7 @@ const items = (itemId, quantity) => Object.freeze({ itemId, quantity });
 const recipe = (section, product, ...ingredients) =>
   Object.freeze({ section, product, ingredients: Object.freeze(ingredients) });
 
-const { TOOLS, MATERIALS, ANIMALS, JEWELRY } = RecipeSection;
+const { TOOLS, MATERIALS, ANIMALS, JEWELRY, DIVING } = RecipeSection;
 
 export const RECIPES = Object.freeze({
   [RecipeId.HOE]: recipe(
@@ -105,5 +111,40 @@ export const RECIPES = Object.freeze({
     items(ItemId.GOLD_FILIGREE, 1),
     items(ItemId.GOLD_ORE, 1),
     items(ItemId.SILVER_ORE, 1),
+  ),
+  [RecipeId.DIVING_MASK]: recipe(
+    DIVING,
+    items(ItemId.DIVING_MASK, 1),
+    items(ItemId.QUARTZ, 1),
+    items(ItemId.COPPER_ORE, 1),
+    items(ItemId.ROPE, 1),
+  ),
+  [RecipeId.FINS]: recipe(
+    DIVING,
+    items(ItemId.FINS, 1),
+    items(ItemId.PLANK, 2),
+    items(ItemId.FIBER, 6),
+    items(ItemId.ROPE, 1),
+  ),
+  [RecipeId.DIVING_SUIT]: recipe(
+    DIVING,
+    items(ItemId.DIVING_SUIT, 1),
+    items(ItemId.FIBER, 16),
+    items(ItemId.ROPE, 4),
+    items(ItemId.SHELL, 2),
+  ),
+  [RecipeId.AIR_TANK]: recipe(
+    DIVING,
+    items(ItemId.AIR_TANK, 1),
+    items(ItemId.IRON_ORE, 3),
+    items(ItemId.COPPER_ORE, 2),
+    items(ItemId.NAILS, 4),
+  ),
+  [RecipeId.SEA_LANTERN]: recipe(
+    DIVING,
+    items(ItemId.SEA_LANTERN, 1),
+    items(ItemId.QUARTZ, 1),
+    items(ItemId.COPPER_ORE, 1),
+    items(ItemId.GLOW_CAP, 2),
   ),
 });

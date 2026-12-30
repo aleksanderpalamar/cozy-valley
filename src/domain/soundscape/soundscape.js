@@ -1,6 +1,7 @@
 import { CAVE_ECHOES } from './caveSounds.js';
 import { SILENT_BEDS, listAmbientBeds } from './ambientBeds.js';
 import { listNatureCalls } from './natureCalls.js';
+import { SEA_ECHOES } from './seaSounds.js';
 import { Shelter, feelWeather, shelterOf } from './surroundings.js';
 
 const NO_CALLS = Object.freeze([]);
@@ -23,7 +24,7 @@ export const composeSoundscape = (state) => {
     beds: listAmbientBeds(state, weather, shelter),
     calls: listNatureCalls(state, weather, shelter),
     shelter,
-    echo: CAVE_ECHOES[regionId] ?? OPEN_ECHO,
+    echo: CAVE_ECHOES[regionId] ?? SEA_ECHOES[regionId] ?? OPEN_ECHO,
     pulse: weather.pulse,
   };
 };

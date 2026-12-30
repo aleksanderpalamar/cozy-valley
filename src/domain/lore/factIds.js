@@ -42,5 +42,7 @@ export const FactId = Object.freeze({
   REST_HEARTH: 'rest-hearth',
   STONE_RING: 'stone-ring',
   OLD_IMBUIA: 'old-imbuia',
+  SEA_MARKS: 'sea-marks',
+  SUNKEN_FERRY: 'sunken-ferry',
   GENTLE_LIGHT: 'gentle-light',
 });

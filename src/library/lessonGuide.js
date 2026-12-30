@@ -15,6 +15,11 @@ export const LESSON_MESSAGE_MS = 6500;
 const TOOL_LESSONS = Object.freeze({
   [ItemId.FISHING_ROD]: LessonId.FISHING_BASICS,
   [ItemId.HAMMER]: LessonId.BUILDING_BASICS,
+  [ItemId.DIVING_MASK]: LessonId.DIVING_BASICS,
+  [ItemId.DIVING_SUIT]: LessonId.DIVING_GEAR,
+  [ItemId.FINS]: LessonId.DIVING_BASICS,
+  [ItemId.AIR_TANK]: LessonId.DIVING_GEAR,
+  [ItemId.SEA_LANTERN]: LessonId.DIVING_GEAR,
 });
 
 const nameChapters = (numbers) =>

@@ -15,6 +15,7 @@ Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diá
 | O rastro que só entra | Para começar | Qualquer rastro ou a cuia na Mata dos Pousos | Breu |
 | O caminho debaixo das raízes | Para ir aos poucos | A calçada, as cinzas, os riscos da roda ou a laje do córrego | Nilo |
 | Já estava | Com várias fontes | Os talhos do Alto da Saudade, o papel do Nilo, o degrau das ruínas, o sinal da gruta ou a ficha do Ano 19 | Celina |
+| O barco da cheia | Com várias fontes | O barco, as pedras, a corda ou os potes do Jardim das Âncoras, a folha na praia ou o recado no correio | Cora |
 
 ## Origem das informações
 
@@ -110,6 +111,19 @@ A laje aparece molhando com a mão, então ninguém precisa esperar chuva.
 | O que liga a pedra à gente da mata? | Observação | Pedrinhas de rio no pé e talhos na quina | São os únicos gestos repetidos |
 | O que cada lugar fez? | Lógica | Gruta: desviou. Ruínas: usou e deixou à vista. Alto: pediu licença | A curva das letras, os talhos para cima e a ficha do Ano 19 |
 | O que as pistas sustentam? | Interpretação | Havia um caminho, e era de antes de Alto-Lume | Nenhuma pista traz um nome nem um motivo |
+
+### O barco da cheia
+
+No fundo do mar ([mar.md](mar.md)). É opcional, e nenhuma pista depende do livro.
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| O que não combina com um naufrágio? | Observação | Furo redondo e pedras em fileiras | São os únicos sinais que pedem mão de gente |
+| Em que ordem o serviço foi feito? | Lógica | Limpar, remar, abrir o furo, descer as pedras, enrolar a corda | A folha diz o que veio antes de sair; as pedras estão ao lado do barco; a corda está sobre lascas delas |
+| Para quem serve cada canto? | Ambiente | Potes: polvo. Vãos: camarão e siri. Casco: garoupa | O tamanho de cada abrigo e quem aparece nele |
+| De onde vem cada versão? | Interpretação | Folha: quem estava lá. Cora: metade da frase. Bento: história que cresceu | “Tomou” e “tomou conta” |
+
+Damiana levou para o fundo, no Ano 36, o barco que atravessou a vila enquanto não havia ponte. O final apressado leva um pote para a praça e desaloja o polvo; dá para reparar, sem prazo.
 
 ## Regras de escrita
 

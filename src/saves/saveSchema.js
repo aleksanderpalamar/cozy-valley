@@ -30,6 +30,7 @@ import { isJournal, isJournalCoherent } from './journalSchema.js';
 import { isLibrary, isLibraryCoherent } from './librarySchema.js';
 import { isLighthouse, isLighthouseCoherent } from './lighthouseSchema.js';
 import { isProgressCoherent, isQuestLog } from './progressSchema.js';
+import { isSea } from './seaSchema.js';
 import { isStory } from './storySchema.js';
 import { isCount, isDuration, isInside, isKnown, isRecord, isSlotList } from './schemaChecks.js';
 import { areToolsCoherent } from './toolsSchema.js';
@@ -132,6 +133,7 @@ const SECTION_CHECKS = Object.freeze({
   cooking: ({ cooking }) => isCooking(cooking),
   festivals: ({ festivals }) => areFestivals(festivals),
   lighthouse: ({ lighthouse }) => isLighthouse(lighthouse),
+  sea: ({ sea }) => isSea(sea),
   wilds: ({ wilds }) => areWilds(wilds),
   homestead: ({ homestead }) => isHomestead(homestead),
   home: ({ home }) => isHome(home),

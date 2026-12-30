@@ -3,6 +3,7 @@ import { addItems } from '../../src/domain/inventory.js';
 import { ItemId } from '../../src/domain/items.js';
 import { REPAIRS, isRestored, kindle, repair } from '../../src/domain/lighthouse/repairs.js';
 import { restoreLighthouse } from './lighthouseScenario.js';
+import { SEA_OPERATIONS } from './seaPlay.js';
 
 export const ringWithClapper = (state) => {
   const inventory = [{ itemId: ItemId.BELL_TONGUE, quantity: 1 }, ...state.inventory.slice(1)];
@@ -21,5 +22,6 @@ const restoreStep = (state, repairId) => {
 
 export const TURNING_POINTS = Object.freeze({
   ringBell,
+  ...SEA_OPERATIONS,
   restore: (state, { any }) => restoreStep(state, any(Object.keys(REPAIRS))),
 });

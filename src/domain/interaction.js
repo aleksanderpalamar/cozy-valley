@@ -13,6 +13,8 @@ export const InteractionKind = Object.freeze({
   SIGN: 'sign',
   FESTIVAL: 'festival',
   SLEEPER: 'sleeper',
+  SEA: 'sea',
+  WILDLIFE: 'wildlife',
 });
 
 const DOOR_REACH = 18;
@@ -26,6 +28,8 @@ const MENU_REACH = 22;
 const SIGN_REACH = 26;
 const FESTIVAL_REACH = 20;
 const SLEEPER_REACH = 24;
+const SEA_REACH = 30;
+const WILDLIFE_REACH = 32;
 
 const distanceBetween = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
 
@@ -67,6 +71,8 @@ export const resolveInteraction = (
     signs = [],
     stations = [],
     sleepers = [],
+    crossings = [],
+    wildlife = [],
   },
 ) => {
   const [nearest] = [
@@ -82,6 +88,8 @@ export const resolveInteraction = (
     ...within(position, signs, SIGN_REACH, InteractionKind.SIGN),
     ...within(position, stations, FESTIVAL_REACH, InteractionKind.FESTIVAL),
     ...within(position, sleepers, SLEEPER_REACH, InteractionKind.SLEEPER),
+    ...within(position, crossings, SEA_REACH, InteractionKind.SEA),
+    ...within(position, wildlife, WILDLIFE_REACH, InteractionKind.WILDLIFE),
   ].sort((first, second) => first.distance - second.distance);
   return nearest?.interaction ?? null;
 };

@@ -7,7 +7,7 @@ const BASE_SLACK = 14;
 const isStanding = ({ type, visible, alpha, depth }) =>
   visible && depth > 0 && depth < Depth.CLOUD_SHADOW && alpha > LOWEST_ALPHA && FIGURES.includes(type);
 
-const readFigure = (sprite, { measure, isPerson }) => {
+const readFigure = (sprite, { measure, isPerson, isAfloat }) => {
   const { frame, flipX } = sprite;
   const [scaleX, scaleY] = [Math.abs(sprite.scaleX), Math.abs(sprite.scaleY)];
   const originX = flipX ? 1 - sprite.originX : sprite.originX;
@@ -25,7 +25,7 @@ const readFigure = (sprite, { measure, isPerson }) => {
     bottom,
     depth: sprite.depth,
     base: isGrounded ? foot : sprite.depth,
-    isThin,
+    isThin: isThin || isAfloat(sprite),
     alpha: sprite.alpha,
     texture: frame.source.glTexture.webGLTexture,
     uv,

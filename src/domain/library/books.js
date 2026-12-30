@@ -5,7 +5,7 @@ const chapter = (chapterId, pages, lessonId) => Object.freeze({ chapterId, pages
 const book = (category, ...chapters) =>
   Object.freeze({ category, chapters: Object.freeze(chapters) });
 
-const { FISHING, BUILDING, FARMING, NATURE, RESOURCES, MATH, PHILOSOPHY, HISTORY, FOLKLORE, ORAL_TRADITION, VALLEY_TALES } =
+const { FISHING, BUILDING, FARMING, NATURE, RESOURCES, MATH, PHILOSOPHY, HISTORY, FOLKLORE, ORAL_TRADITION, VALLEY_TALES, SEA } =
   BookCategory;
 
 export const BOOKS = Object.freeze({
@@ -126,6 +126,14 @@ export const BOOKS = Object.freeze({
     chapter('forest-floors', 3, LessonId.FOREST_LAYERS),
     chapter('pine-nuts', 3, LessonId.PINE_NUTS),
     chapter('slow-lives', 3, LessonId.LIVING_FOREST),
+  ),
+  [BookId.DIVING]: book(
+    SEA,
+    chapter('one-breath', 5, LessonId.DIVING_BASICS),
+    chapter('gear', 5, LessonId.DIVING_GEAR),
+    chapter('sea-floors', 4, LessonId.SEA_FLOORS),
+    chapter('sea-manners', 4, LessonId.SEA_CARE),
+    chapter('tide-stories', 3, LessonId.SEA_STORIES),
   ),
   [BookId.OLD_PATHS]: book(
     HISTORY,

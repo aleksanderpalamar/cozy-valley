@@ -8,6 +8,7 @@ import { HOME_SCENES } from './homeScenes.js';
 import { LEGEND_SCENES } from './legendScenes.js';
 import { MEMORY_SCENES } from './memoryScenes.js';
 import { PATH_SCENES } from './pathScenes.js';
+import { SEA_SCENES } from './seaScenes.js';
 import { SceneId } from './sceneIds.js';
 import { STONE_SCENES } from './stoneScenes.js';
 import * as thing from './thingSprites.js';
@@ -76,6 +77,7 @@ const SCENES = Object.freeze({
   ...HOME_SCENES,
   ...MEMORY_SCENES,
   ...FOREST_SCENES,
+  ...SEA_SCENES,
 });
 
 export const drawScene = (sceneId) => compose(SCENE_SIZE, SCENES[sceneId]());

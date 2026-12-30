@@ -7,6 +7,7 @@ export const Shelter = Object.freeze({
   OPEN: 'open',
   INDOORS: 'indoors',
   UNDERGROUND: 'underground',
+  UNDERWATER: 'underwater',
 });
 
 const RAIN_WIND = 0.4;
@@ -16,7 +17,8 @@ const STORM = Object.freeze({ from: 0.75, boost: 0.2 });
 
 export const shelterOf = (regionId) => {
   if (isOpenAir(regionId)) return Shelter.OPEN;
-  const { interior = null } = REGIONS[regionId] ?? {};
+  const { interior = null, depth = null } = REGIONS[regionId] ?? {};
+  if (depth !== null) return Shelter.UNDERWATER;
   return REGIONS[interior?.outsideId ?? regionId]?.isDark ? Shelter.UNDERGROUND : Shelter.INDOORS;
 };
 

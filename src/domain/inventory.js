@@ -1,11 +1,12 @@
 import { createTool, isTool } from './durability.js';
 import { FailureReason, failure } from './failureReason.js';
+import { isDivingGear } from './sea/gearItems.js';
 import { ageOf, blendAges, withAge } from './shelfLife.js';
 import { isContainer } from './waterContainers.js';
 
 export const MAX_STACK = 99;
 
-export const isStackable = (itemId) => !isContainer(itemId) && !isTool(itemId);
+export const isStackable = (itemId) => !isContainer(itemId) && !isTool(itemId) && !isDivingGear(itemId);
 
 export const stackLimitOf = (itemId) => (isStackable(itemId) ? MAX_STACK : 1);
 

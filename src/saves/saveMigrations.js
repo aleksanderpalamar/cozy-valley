@@ -1,11 +1,11 @@
-import { addCooking, addDining, addFestivals, addLighthouse, markPrologueDone, openNewPlaces } from './placeMigrations.js';
+import { addCooking, addDining, addFestivals, addLighthouse, addSea, markPrologueDone, openNewPlaces } from './placeMigrations.js';
 import { redressProtagonist } from './lookMigration.js';
 import { addLibrary } from './libraryMigration.js';
 import { addDurability } from './toolMigration.js';
 import { addHome } from './homeMigration.js';
 import { addFolklore, addInquiry } from './legendMigrations.js';
 
-export const SAVE_VERSION = 30;
+export const SAVE_VERSION = 31;
 
 const emptySlots = (count) => Array(count).fill(null);
 
@@ -192,4 +192,5 @@ export const SAVE_MIGRATIONS = Object.freeze({
   27: redressProtagonist,
   28: addHome,
   29: openNewPlaces,
+  30: addSea,
 });

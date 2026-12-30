@@ -15,6 +15,7 @@ export const outdoor = ({
   welcome = '',
   ground = Ground.GRASS,
   isDark = false,
+  depth = null,
 }) =>
   Object.freeze({
     name,
@@ -23,6 +24,7 @@ export const outdoor = ({
     welcome,
     ground,
     isDark,
+    depth,
     buildings: Object.freeze(buildings),
     connections: Object.freeze(connections),
     interior: null,
@@ -42,6 +44,7 @@ export const indoor = (
     welcome,
     ground: null,
     isDark: false,
+    depth: null,
     buildings: Object.freeze({}),
     connections: Object.freeze({}),
     interior: Object.freeze({ outsideId, theme, stairs: Object.freeze(stairs) }),

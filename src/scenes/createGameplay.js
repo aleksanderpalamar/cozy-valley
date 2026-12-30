@@ -20,6 +20,7 @@ import { createLegends } from '../legends/createLegends.js';
 import { createReading } from '../library/createReading.js';
 import { createCaveGuide } from '../mining/createCaveGuide.js';
 import { createRest } from '../rest/createRest.js';
+import { createSea } from '../sea/createSea.js';
 import { createFatigueNotices } from '../stamina/fatigueNotices.js';
 import { createVillage } from '../village/createVillage.js';
 import { createDoorsView } from '../world/doorsView.js';
@@ -71,6 +72,7 @@ export const createGameplay = (scene, context) => {
   const festival = createFestival(scene, { ...context, village, isBusy });
   const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy() });
   const doors = createDoorsView(scene, context);
+  const sea = createSea(scene, { ...context, isBusy });
   const caveGuide = createCaveGuide(scene, context);
   dialogs = createDialogs([
     village.session,
@@ -106,11 +108,12 @@ export const createGameplay = (scene, context) => {
     festival,
     journal,
     doors,
+    sea,
     caveGuide,
     dialogs,
     fatigue,
     gate,
     isBusy,
-    tools: createTools([fishing, harvesting, hydration, hammer, eating, farming]),
+    tools: createTools([sea, fishing, harvesting, hydration, hammer, eating, farming]),
   };
 };

@@ -10,6 +10,7 @@ export const BookCategory = Object.freeze({
   FOLKLORE: 'folklore',
   ORAL_TRADITION: 'oral-tradition',
   VALLEY_TALES: 'valley-tales',
+  SEA: 'sea',
 });
 
 export const BookId = Object.freeze({
@@ -35,6 +36,7 @@ export const BookId = Object.freeze({
   MEMORY: 'village-memory',
   FOREST_LIFE: 'forest-life',
   OLD_PATHS: 'old-paths',
+  DIVING: 'diving-manual',
 });
 
 export const LessonId = Object.freeze({
@@ -98,6 +100,11 @@ export const LessonId = Object.freeze({
   LIVING_FOREST: 'living-forest',
   OLD_PATHS: 'old-paths',
   FOREST_PEOPLES: 'forest-peoples',
+  DIVING_BASICS: 'diving-basics',
+  DIVING_GEAR: 'diving-gear',
+  SEA_FLOORS: 'sea-floors',
+  SEA_CARE: 'sea-care',
+  SEA_STORIES: 'sea-stories',
 });
 
-export const Practice = Object.freeze({ FISHING: 'fishing' });
+export const Practice = Object.freeze({ FISHING: 'fishing', DIVING: 'diving', AIR_TANK: 'air-tank' });

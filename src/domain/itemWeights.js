@@ -90,4 +90,9 @@ export const ITEM_WEIGHTS = Object.freeze({
   [ItemId.BOILED_PINE_NUTS]: 120,
   [ItemId.ROASTED_PUMPKIN]: 700,
   [ItemId.SPOILED_FOOD]: 60,
+  [ItemId.DIVING_MASK]: 400,
+  [ItemId.DIVING_SUIT]: 1_500,
+  [ItemId.FINS]: 700,
+  [ItemId.AIR_TANK]: 3_000,
+  [ItemId.SEA_LANTERN]: 600,
 });

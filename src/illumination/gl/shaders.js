@@ -167,3 +167,25 @@ void main() {
   float spark = step(1.0 - chance, noise(vec2(floor(place.x / 3.0), place.y) + floor(uTime * 1.5) * 0.37));
   gl_FragColor = vec4(mix(color, uShine, spark * 0.7), mix(alpha, 1.0, spark * 0.7));
 }`;
+
+export const CAUSTICS = `${HEAD}
+uniform sampler2D uSprite;
+uniform sampler2D uShade;
+uniform sampler2D uOcclusion;
+uniform vec4 uView;
+uniform vec2 uWorld;
+uniform vec3 uShine;
+uniform float uHaze;
+uniform float uTime;
+float webAt(vec2 place) { return texture2D(uSprite, fract(place / 128.0)).a; }
+void main() {
+  vec2 place = floor(vWorld) + 0.5;
+  vec2 bend = vec2(sin(place.y * 0.05 + uTime * 0.7), cos(place.x * 0.045 + uTime * 0.6)) * 2.5;
+  float first = webAt(floor(place + bend + uTime * vec2(5.0, 3.0)));
+  float second = webAt(floor(place * 0.72 - bend + uTime * vec2(-4.0, 5.0)));
+  float bright = min(first, second) * 1.3 + (first + second) * 0.2;
+  float patches = 0.6 + 0.4 * sin(place.x * 0.021 + uTime * 0.2) * sin(place.y * 0.027 - uTime * 0.16);
+  float open = 1.0 - (1.0 - texture2D(uOcclusion, place / uWorld).r) * 0.6;
+  float shade = texture2D(uShade, (place - uView.xy) / uView.zw).r;
+  gl_FragColor = vec4(uShine * (bright * patches * open * (1.0 - shade * 0.85) + uHaze) * 0.42, 1.0);
+}`;

@@ -183,6 +183,14 @@ export const FACTS = Object.freeze({
     'A roda das cinco pedras',
     'Na clareira da mata há cinco pedras em roda e riscos fundos no chão.',
   ),
+  [FactId.SEA_MARKS]: place(
+    'As pedras do fundo do mar',
+    'No fundo da Maré Mansa há pedras em pé, com dois sinais: telhadinhos e galho aberto. Ninguém sabe quem as gravou, nem se já ficaram no seco.',
+  ),
+  [FactId.SUNKEN_FERRY]: place(
+    'O barco do Jardim das Âncoras',
+    'Um barco de travessia está pousado na areia do fundo, com riscos de muitas idas e voltas no banco.',
+  ),
   [FactId.OLD_IMBUIA]: place(
     'A imbuia velha',
     'Uma árvore larga como uma casa, com bromélias nos galhos e um oco na raiz. É mais velha que as pedras da mata.',

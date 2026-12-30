@@ -3,6 +3,7 @@ import { Prop } from '../domain/props.js';
 import { FESTIVE_LOOKS } from '../festival/art/festiveLooks.js';
 import { FOREST_LOOKS } from '../forest/art/forestLooks.js';
 import { LIGHTHOUSE_LOOKS } from '../lighthouse/art/lighthouseLooks.js';
+import { SEA_LOOKS } from '../sea/art/seaLooks.js';
 
 const DEFAULT_LOOK = Object.freeze({ variants: 1, columns: 1, flat: false, jitter: 0, lift: 0, behind: 0 });
 
@@ -12,6 +13,7 @@ const LOOKS = Object.freeze({
   ...FESTIVE_LOOKS,
   ...LIGHTHOUSE_LOOKS,
   ...FOREST_LOOKS,
+  ...SEA_LOOKS,
   [Prop.TREE]: look({ variants: 4, jitter: 2 }),
   [Prop.FOREST]: look({ variants: 4, jitter: 5 }),
   [Prop.ROCK]: look({ variants: 2 }),

@@ -14,9 +14,10 @@ import { composeLine } from '../domain/protagonist/composeLine.js';
 import { narratorVoice } from '../domain/protagonist/voice.js';
 import { LESSON_CATALOG } from '../library/lessonCatalog.js';
 import { describeSource } from '../library/lessonGuide.js';
+import { SPECIES } from '../sea/speciesCatalog.js';
 import { JournalSection } from './journalPages.js';
 
-export const Category = Object.freeze({ ...EvidenceOrigin, TALE: 'tale', SIGN: 'sign' });
+export const Category = Object.freeze({ ...EvidenceOrigin, TALE: 'tale', SIGN: 'sign', SEA_LIFE: 'sea-life' });
 
 export const CATEGORY_NAMES = Object.freeze({
   [Category.OBSERVED]: 'Vi de perto',
@@ -25,6 +26,7 @@ export const CATEGORY_NAMES = Object.freeze({
   [Category.BOOK]: 'Li num livro',
   [Category.TALE]: 'Causo contado',
   [Category.SIGN]: 'Sinal de lenda',
+  [Category.SEA_LIFE]: 'Vida no mar',
 });
 
 const SECTIONS = Object.freeze({
@@ -34,6 +36,7 @@ const SECTIONS = Object.freeze({
   [Category.ACCOUNT]: JournalSection.ACCOUNTS,
   [Category.TALE]: JournalSection.ACCOUNTS,
   [Category.BOOK]: JournalSection.KNOWLEDGE,
+  [Category.SEA_LIFE]: JournalSection.SEA_LIFE,
 });
 
 const entry = (category, entryId, details) => ({
@@ -109,11 +112,18 @@ const listLessons = (state) =>
       });
     });
 
+const listSeaLife = ({ sea }) =>
+  sea.sightings.map((speciesId) => {
+    const { name, text, kind, regionId } = SPECIES[speciesId];
+    return entry(Category.SEA_LIFE, speciesId, { title: name, text, context: kind, regionId });
+  });
+
 export const listEntries = (state) => [
   ...listEvidence(state).map((evidenceId) => describeEvidence(state, evidenceId)),
   ...listLegendSigns(state),
   ...listTales(state),
   ...listLessons(state),
+  ...listSeaLife(state),
 ];
 
 export const findEntry = (state, entryId) =>

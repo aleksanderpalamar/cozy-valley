@@ -7,6 +7,7 @@ import { REGIONS } from '../domain/regions.js';
 import { RegionId } from '../domain/regionIds.js';
 import { stepAside } from '../domain/stepAside.js';
 import { restUntil } from '../domain/rest.js';
+import { gaitOf, gaitPace } from '../domain/sea/gait.js';
 import { strainWalk } from '../domain/stamina.js';
 import { TILE_SIZE } from '../domain/terrain.js';
 import { toGameTime } from '../domain/time/clock.js';
@@ -18,7 +19,6 @@ import { Player } from '../player/Player.js';
 import { greetWaking } from '../rest/restSession.js';
 import { createInteractions } from '../world/createInteractions.js';
 import { createLandscape } from '../world/landscape.js';
-import { createTravelGate } from '../world/travelGate.js';
 import { bindWorldTaps } from '../world/worldTaps.js';
 import { createAmbience } from './ambience.js';
 import { createAnnouncer } from './announcer.js';
@@ -28,20 +28,15 @@ import { createAttire } from './attire.js';
 import { createGameplay } from './createGameplay.js';
 import { createMotes } from './motes.js';
 import { createPropSprites } from './propSprites.js';
-import { FADE_MS, setUpRegionCamera } from './regionCamera.js';
+import { setUpRegionCamera } from './regionCamera.js';
 import { createRegionGround } from './regionGround.js';
 import { createRegionLight } from './regionLight.js';
 import { createRegionHud } from './regionHud.js';
-import { SceneKey } from './sceneKeys.js';
+import { createRegionGate, fadeInto } from './regionTravel.js';
 import { createCollisionLayer } from './terrainLayers.js';
 import { createWeatherView } from './weather/weatherView.js';
 
 const NOTICE_DURATION_MS = 9000;
-
-const chooseScene = ({ regionId, doorId, resumeAt, rest }) => {
-  if (rest) return SceneKey.REST;
-  return doorId || resumeAt ? regionId : SceneKey.TRAVEL;
-};
 
 export class RegionScene extends Phaser.Scene {
   constructor(regionId, services) {
@@ -85,7 +80,7 @@ export class RegionScene extends Phaser.Scene {
     const context = this.setUpGameplay({ map, announcer, props }, trip);
     const scenery = { ...context, world, isDark };
     const { gameplay, lighting, effects } = this;
-    this.light = createRegionLight(this, { ...scenery, interior: region.interior, gameplay, lighting, effects });
+    this.light = createRegionLight(this, { ...scenery, interior: region.interior, depth: region.depth, gameplay, lighting, effects });
     this.weather = createWeatherView(this, { ...scenery, effects: this.effects });
     this.setUpPhysics(world, props);
     setUpRegionCamera(this, { map, world, sprite: this.player.sprite, viewport: this.viewport });
@@ -102,11 +97,12 @@ export class RegionScene extends Phaser.Scene {
     this.readCursorIntent = input.readIntent;
     const arrival = resolveTripArrival(regionId, landscape.current, trip);
 
-    this.gate = createTravelGate({ regionId, map, onLeave: (next) => this.leave(next) });
+    const gait = gaitOf(store.state, regionId);
+    this.gate = createRegionGate(this, { regionId, map, store });
     this.player = new Player(this, arrival, {
       readIntent,
-      readPace: () => resolvePace(store.state),
-    });
+      readPace: () => resolvePace(store.state) * gaitPace(store.state, gait),
+    }, gait);
     const { player, gate } = this;
     const onRest = (rest) => gate.leaveTo({ regionId, rest });
     const onHomeGrown = () => {
@@ -142,12 +138,7 @@ export class RegionScene extends Phaser.Scene {
   }
 
   leave(trip) {
-    const camera = this.cameras.main;
-    const sceneKey = chooseScene(trip);
-    camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () =>
-      this.scene.start(sceneKey, trip),
-    );
-    camera.fadeOut(FADE_MS);
+    fadeInto(this, trip);
   }
 
   wakeUp(rest) {
@@ -169,10 +160,10 @@ export class RegionScene extends Phaser.Scene {
 
   update(_time, frameMs) {
     if (!this.player) return;
-    const { farming, village, exploration, fishing, editor, homestead, doors, caveGuide, legends, festival, fatigue } =
+    const { farming, village, exploration, fishing, editor, homestead, doors, caveGuide, sea, legends, festival, fatigue } =
       this.gameplay;
     const { elapsedMs } = this.timekeeper;
-    this.player.update();
+    this.player.update(frameMs);
     this.saveLocation();
     this.tireFromWalking(elapsedMs);
     this.landscape.refresh();
@@ -189,6 +180,7 @@ export class RegionScene extends Phaser.Scene {
     festival.update();
     fatigue.update();
     caveGuide.update();
+    sea.update(frameMs);
     this.attire.update();
     this.canopy.update(this.player.position, frameMs);
     this.weather.update();

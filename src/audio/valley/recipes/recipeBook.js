@@ -7,6 +7,7 @@ import { LEGEND_RECIPES } from './legendRecipes.js';
 import { LIGHTHOUSE_RECIPES } from './lighthouseRecipes.js';
 import { MEAL_RECIPES } from './mealRecipes.js';
 import { NATURE_RECIPES } from './natureRecipes.js';
+import { SEA_RECIPES } from './seaRecipes.js';
 import { STEP_RECIPES } from './stepRecipes.js';
 import { TOOL_RECIPES } from './toolRecipes.js';
 
@@ -22,6 +23,7 @@ const RECIPES = Object.freeze({
   ...LEGEND_RECIPES,
   ...BIRD_RECIPES,
   ...NATURE_RECIPES,
+  ...SEA_RECIPES,
 });
 
 export const recipeOf = (cue) => RECIPES[cue];

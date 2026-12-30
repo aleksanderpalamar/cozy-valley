@@ -1,8 +1,9 @@
 import { createOcclusionMap } from '../domain/illumination/ambientOcclusion.js';
 import { chooseLights, settleLight } from '../domain/illumination/lightPlan.js';
 import { createLightTracer } from '../domain/illumination/lightTracer.js';
-import { readMood } from '../domain/illumination/moods.js';
+import { Shelter, readMood } from '../domain/illumination/moods.js';
 import { readRelief } from '../domain/illumination/relief.js';
+import { findSunwells } from '../domain/illumination/sunwells.js';
 import { findWindows, traceBeam } from '../domain/illumination/windowBeams.js';
 
 const COLOR_LIMIT = 255;
@@ -54,7 +55,7 @@ export const createLightModel = ({ world, limits, place, player, listPeople }) =
       const relief = readRelief(land);
       const isFirst = tracer.boxes.length === 0;
       walls = [...relief.walls].sort(WALLS_FIRST);
-      windows = findWindows(land);
+      windows = place.shelter === Shelter.UNDERWATER ? findSunwells(land) : findWindows(land);
       const changed = tracer.setBoxes(relief.boxes);
       if (isFirst) occlusion.rebuild(relief.boxes);
       else occlusion.refresh(relief.boxes, changed);
@@ -71,7 +72,7 @@ export const createLightModel = ({ world, limits, place, player, listPeople }) =
       beams = traceBeams();
     },
     lightsIn(view) {
-      const carried = place.isDark ? [carriedLight(player.position)] : [];
+      const carried = place.isDark || mood.isLanternLit ? [carriedLight(player.position)] : [];
       const people = listPeople();
       const isLeftBehind = ({ isCarried, x, y }) => isCarried && (x !== carried[0]?.x || y !== carried[0]?.y);
       tracer.forget(isLeftBehind);

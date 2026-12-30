@@ -23,6 +23,10 @@ O mundo é desenhado como sempre. Depois, um mapa de luz do tamanho da tela, com
 
 Objetos mais baixos que a lâmpada não seguram a luz dela. A lanterna do farol ilumina por cima de tudo. Personagens e animais fazem sombra quando passam perto de uma luz.
 
+### Embaixo da água
+
+`src/domain/illumination/underwaterLight.js` lê hora, tempo, estação e profundidade e devolve a cor, os feixes e a rede de luz. O resto do caminho é o mesmo: os feixes usam o traçado das janelas (`sunwells.js`), a rede é um passo a mais (`causticsPass.js`), e sombras, lanterna e brilhos são os de sempre. Sem a iluminação avançada, `src/sea/light` desenha a versão simples.
+
 ## O que é recalculado
 
 - **Obstáculos:** só quando o mapa muda, como ao mover móvel, construir, ampliar a casa ou derrubar árvore. Só as luzes e a parte da oclusão que tocam a mudança são refeitas.

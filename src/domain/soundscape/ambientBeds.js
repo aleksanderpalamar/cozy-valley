@@ -5,6 +5,7 @@ import { breezeUnder } from './canopySound.js';
 import { feetOf } from './footing.js';
 import { NOWHERE, hearNearest } from './hearing.js';
 import { airInside } from './lighthouseSounds.js';
+import { listSeaBeds } from './seaSounds.js';
 import { SourceKind, sourcesIn } from './soundSources.js';
 import { Shelter } from './surroundings.js';
 
@@ -20,6 +21,9 @@ export const Bed = Object.freeze({
   FIRE: 'fire',
   ROOF: 'roof',
   GROTTO: 'grotto',
+  UNDERWATER: 'underwater',
+  DEEP_CURRENT: 'deep-current',
+  SURF_ABOVE: 'surf-above',
 });
 
 const HEAVY_RAIN = 0.45;
@@ -37,6 +41,7 @@ const BIOMES = Object.freeze({
   [RegionId.CEMETERY]: biome(0.3, 0.5),
   [RegionId.FOREST]: biome(0.3, 0.7),
   [RegionId.CAVE]: biome(0, 0),
+  [RegionId.OPEN_SEA]: biome(0.42, 0),
 });
 const STILL = biome(0, 0);
 
@@ -59,12 +64,15 @@ export const SILENT_BEDS = Object.freeze(
   Object.fromEntries(Object.values(Bed).map((bed) => [bed, NOWHERE])),
 );
 
+const SEALED = Object.freeze([Shelter.UNDERGROUND, Shelter.UNDERWATER]);
+const OPEN_SWELL = 0.55;
+
 const everywhere = (level) => ({ level: Math.min(1, Math.max(0, level)), pan: 0 });
 
 export const biomeOf = (regionId) => REGIONS[regionId]?.interior?.outsideId ?? regionId;
 
 const hearRain = ({ rain }, shelter) => {
-  if (shelter === Shelter.UNDERGROUND) return {};
+  if (SEALED.includes(shelter)) return {};
   const beds = {
     [Bed.DRIZZLE]: everywhere(rain / HEAVY_RAIN),
     [Bed.DOWNPOUR]: everywhere((rain - HEAVY_RAIN) / (1 - HEAVY_RAIN)),
@@ -81,6 +89,13 @@ const hearAir = (state, { gale, rain, snow }) => {
     [Bed.WIND]: everywhere(Math.max(wind * season.wind, airInside(state.location.regionId).wind) + (wind > 0 ? gale : 0) * 0.5),
     [Bed.LEAVES]: everywhere((leaves * season.leaves + leaves * gale) * hush * (1 - RAIN_COVER * rain)),
   };
+};
+
+const hearSea = ({ location: { regionId } }, { gale }) => {
+  if (regionId === RegionId.OPEN_SEA) return { [Bed.SEA]: everywhere(OPEN_SWELL + gale * 0.4) };
+  return Object.fromEntries(
+    Object.entries(listSeaBeds(regionId)).map(([bed, level]) => [bed, everywhere(level)]),
+  );
 };
 
 const hearSurf = ({ location }) => {
@@ -105,5 +120,6 @@ export const listAmbientBeds = (state, weather, shelter) => ({
   ...hearAir(state, weather),
   ...hearWaters(state),
   ...hearSurf(state),
+  ...hearSea(state, weather),
   [Bed.GROTTO]: everywhere(shelter === Shelter.UNDERGROUND ? 1 : 0),
 });

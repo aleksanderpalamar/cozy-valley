@@ -1,14 +1,17 @@
 import { airIn, readAir } from '../climate/atmosphere.js';
 import { cozinessOf } from '../climate/coziness.js';
 import { shadeTint } from '../climate/skyTint.js';
+import { ItemId } from '../items.js';
 import { findIndoorLights, findOutdoorLights } from '../nightLights.js';
+import { hasGear } from '../sea/gear.js';
 import { findShiningLights } from '../shiningLights.js';
 import { seasonOf } from '../time/calendar.js';
 import { resolveDaylight } from '../time/daylight.js';
 import { describeSky } from '../time/sky.js';
 import { NO_SKY_LIGHT, readSkyLight } from './skyLight.js';
+import { readUnderwater } from './underwaterLight.js';
 
-export const Shelter = Object.freeze({ OPEN: 'open', ROOM: 'room', CAVE: 'cave' });
+export const Shelter = Object.freeze({ OPEN: 'open', ROOM: 'room', CAVE: 'cave', UNDERWATER: 'underwater' });
 
 const FULL = 255;
 const ROOM_DAY = Object.freeze([0.95, 0.94, 0.93]);
@@ -71,10 +74,24 @@ const readCave = ({ regionId, map, state, shade }) => ({
   lights: withStrength(findShiningLights(regionId, map, state), () => CRYSTAL_STRENGTH),
 });
 
+const readSeabed = ({ regionId, map, state, depth }) => {
+  const { tint, sky, color, caustics, beams, isDim } = readUnderwater(state, depth);
+  return {
+    tint,
+    sky,
+    beam: beams > 0 ? { color, lean: sky.lean.x, strength: beams } : null,
+    caustics: { color, strength: caustics },
+    isLanternLit: isDim && hasGear(state, ItemId.SEA_LANTERN),
+    lights: withStrength(findShiningLights(regionId, map, state), () => CRYSTAL_STRENGTH),
+  };
+};
+
 export const readMood = (place) => {
   switch (place.shelter) {
     case Shelter.CAVE:
       return readCave(place);
+    case Shelter.UNDERWATER:
+      return readSeabed(place);
     case Shelter.ROOM:
       return readRoom(place);
     default:

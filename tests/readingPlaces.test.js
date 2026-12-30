@@ -69,5 +69,5 @@ test('tecla, toque na tela e botão levam ao mesmo lugar', () => {
 
 test('a biblioteca abre no primeiro dia, então nada essencial fica fora de alcance', () => {
   assert.equal(isOpenAt(RegionId.LIBRARY, { day: FIRST_MORNING.day, minutes: atTime(9) }), true);
-  assert.equal(Object.keys(LESSONS).filter(isPractical).length, 12);
+  assert.equal(Object.keys(LESSONS).filter(isPractical).length, 14);
 });

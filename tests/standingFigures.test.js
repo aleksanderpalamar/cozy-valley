@@ -35,6 +35,7 @@ const spriteAt = (x, y, changes = {}) => ({
 const READERS = Object.freeze({
   measure: () => ({ foot: 32, isThin: false }),
   isPerson: ({ texture }) => texture.key === 'player',
+  isAfloat: ({ texture }) => texture.key === 'rowboat',
 });
 const readOne = (sprite) => listStanding({ children: { list: [sprite] } }, VIEW, READERS)[0];
 
@@ -43,6 +44,11 @@ test('a luz ocupa os mesmos pixels em que a figura é desenhada', () => {
     const { left, top, right, bottom } = readOne(spriteAt(100 + part, 104 + part));
     assert.deepEqual([left, top, right, bottom], [86, 88, 114, 120]);
   });
+});
+
+test('o bote não faz sombra em quem está dentro dele', () => {
+  assert.equal(readOne(spriteAt(100, 104, { texture: { key: 'rowboat' } })).isThin, true);
+  assert.equal(readOne(spriteAt(100, 104)).isThin, false);
 });
 
 test('a figura diz se é uma pessoa', () => {
