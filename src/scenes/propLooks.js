@@ -3,15 +3,20 @@ import { Prop } from '../domain/props.js';
 import { FESTIVE_LOOKS } from '../festival/art/festiveLooks.js';
 import { FOREST_LOOKS } from '../forest/art/forestLooks.js';
 import { LIGHTHOUSE_LOOKS } from '../lighthouse/art/lighthouseLooks.js';
+import { SEA_LOOKS } from '../sea/art/seaLooks.js';
 
 const DEFAULT_LOOK = Object.freeze({ variants: 1, columns: 1, flat: false, jitter: 0, lift: 0, behind: 0 });
 
 const look = (overrides) => Object.freeze({ ...DEFAULT_LOOK, ...overrides });
 
+const complete = (looks) =>
+  Object.fromEntries(Object.entries(looks).map(([type, details]) => [type, look(details)]));
+
 const LOOKS = Object.freeze({
-  ...FESTIVE_LOOKS,
-  ...LIGHTHOUSE_LOOKS,
-  ...FOREST_LOOKS,
+  ...complete(FESTIVE_LOOKS),
+  ...complete(LIGHTHOUSE_LOOKS),
+  ...complete(FOREST_LOOKS),
+  ...complete(SEA_LOOKS),
   [Prop.TREE]: look({ variants: 4, jitter: 2 }),
   [Prop.FOREST]: look({ variants: 4, jitter: 5 }),
   [Prop.ROCK]: look({ variants: 2 }),

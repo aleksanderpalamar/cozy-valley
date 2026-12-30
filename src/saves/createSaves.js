@@ -10,7 +10,7 @@ import { createGameSession } from './gameSession.js';
 import { createIndexedDbStorage } from './indexedDbStorage.js';
 import { createSaveCodec } from './saveCodec.js';
 import { createSaveMenu } from './saveMenu.js';
-import { labelMenu } from './saveMessages.js';
+import { explainStatus, labelMenu } from './saveMessages.js';
 import { createSlotPicker } from './slotPicker.js';
 import { createSlotShelf } from './slotShelf.js';
 import { createTitleMenu } from './titleMenu.js';
@@ -55,7 +55,14 @@ export const createSaves = ({ store, page, dialog, onRestart, onLeave }) => {
   autosave.onStatus(button.render);
   button.render(autosave.status);
 
+  const secure = async () => {
+    if (!session.isPlaying) return { isSafe: true, reason: '' };
+    const isSafe = await autosave.confirm();
+    return { isSafe, reason: isSafe ? '' : explainStatus(autosave.status) };
+  };
+
   return {
+    secure,
     chooseTrip: title.chooseTrip,
     openMenu: menu.open,
     leaveGame: menu.leaveGame,

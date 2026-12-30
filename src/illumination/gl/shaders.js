@@ -90,6 +90,40 @@ void main() {
   gl_FragColor = vec4(light * 0.5 * vData.y, vData.y);
 }`;
 
+export const RIM = `${HEAD}
+uniform sampler2D uSprite;
+uniform vec4 uFrame;
+uniform vec2 uStep;
+uniform vec3 uLeft;
+uniform vec3 uRight;
+uniform vec3 uTop;
+float solidAt(vec2 place) {
+  vec2 inside = step(uFrame.xy, place) * step(place, uFrame.zw);
+  return step(0.6, texture2D(uSprite, place).a) * inside.x * inside.y;
+}
+float edge(vec2 side) {
+  return solidAt(vUv + side) * (1.0 - solidAt(vUv + side * 2.0));
+}
+void main() {
+  vec4 color = texture2D(uSprite, vUv);
+  if (color.a < 0.6) discard;
+  vec3 light = uLeft * edge(vec2(-uStep.x, 0.0));
+  light = max(light, uRight * edge(vec2(uStep.x, 0.0)));
+  light = max(light, uTop * edge(vec2(0.0, -uStep.y)));
+  float bright = step(0.3, max(color.r, max(color.g, color.b)));
+  float power = max(light.r, max(light.g, light.b));
+  float cold = max(0.0, light.b - light.r);
+  light.rg *= 1.0 - cold * vec2(0.8, 0.45);
+  vec3 glow = light * (0.32 + color.rgb * 0.38 + cold * 0.5);
+  gl_FragColor = vec4(glow, power * 0.35 + cold * 0.6) * bright;
+}`;
+
+export const COPY = `${HEAD}
+uniform sampler2D uSprite;
+void main() {
+  gl_FragColor = texture2D(uSprite, vUv);
+}`;
+
 export const VEIL = `${HEAD}
 uniform sampler2D uSprite;
 void main() {
@@ -132,4 +166,26 @@ void main() {
   float chance = uGlint * exp(-away * away) + uGlint * 0.04;
   float spark = step(1.0 - chance, noise(vec2(floor(place.x / 3.0), place.y) + floor(uTime * 1.5) * 0.37));
   gl_FragColor = vec4(mix(color, uShine, spark * 0.7), mix(alpha, 1.0, spark * 0.7));
+}`;
+
+export const CAUSTICS = `${HEAD}
+uniform sampler2D uSprite;
+uniform sampler2D uShade;
+uniform sampler2D uOcclusion;
+uniform vec4 uView;
+uniform vec2 uWorld;
+uniform vec3 uShine;
+uniform float uHaze;
+uniform float uTime;
+float webAt(vec2 place) { return texture2D(uSprite, fract(place / 128.0)).a; }
+void main() {
+  vec2 place = floor(vWorld) + 0.5;
+  vec2 bend = vec2(sin(place.y * 0.05 + uTime * 0.7), cos(place.x * 0.045 + uTime * 0.6)) * 2.5;
+  float first = webAt(floor(place + bend + uTime * vec2(5.0, 3.0)));
+  float second = webAt(floor(place * 0.72 - bend + uTime * vec2(-4.0, 5.0)));
+  float bright = min(first, second) * 1.3 + (first + second) * 0.2;
+  float patches = 0.6 + 0.4 * sin(place.x * 0.021 + uTime * 0.2) * sin(place.y * 0.027 - uTime * 0.16);
+  float open = 1.0 - (1.0 - texture2D(uOcclusion, place / uWorld).r) * 0.6;
+  float shade = texture2D(uShade, (place - uView.xy) / uView.zw).r;
+  gl_FragColor = vec4(uShine * (bright * patches * open * (1.0 - shade * 0.85) + uHaze) * 0.42, 1.0);
 }`;

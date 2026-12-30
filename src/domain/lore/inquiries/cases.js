@@ -2,6 +2,7 @@ import { CaseId } from '../../inquiry/inquiryIds.js';
 import { BANK_CASE } from './bankCase.js';
 import { CHAIR_CASE } from './chairCase.js';
 import { DEPTH_CASE } from './depthCase.js';
+import { FERRY_CASE } from './ferryCase.js';
 import { PATH_CASE } from './pathCase.js';
 import { RIVER_CASE } from './riverCase.js';
 import { STANDING_CASE } from './standingCase.js';
@@ -19,6 +20,7 @@ export const CASES = Object.freeze({
   [CaseId.STEPS]: STEPS_CASE,
   [CaseId.PATH]: PATH_CASE,
   [CaseId.STANDING]: STANDING_CASE,
+  [CaseId.FERRY]: FERRY_CASE,
 });
 
 export const PUZZLES = Object.freeze(

@@ -1,30 +1,34 @@
 import { CaseId, EvidenceId, SketchId } from '../../inquiry/inquiryIds.js';
 import { LessonId } from '../../library/libraryIds.js';
 import { NpcId } from '../../npcs.js';
+import { Prop } from '../../props.js';
 import { RegionId } from '../../regionIds.js';
-import { heardFrom, readInBook, recorded, seen } from './describeInquiry.js';
+import { heardFrom, inside, readInBook, recorded, seen } from './describeInquiry.js';
 
 const { DEPTHS } = CaseId;
 const { BEADS, RINGS, FORK } = SketchId;
 const DURING = Object.freeze({ investigating: [DEPTHS] });
 
 export const DEPTH_EVIDENCE = Object.freeze({
-  [EvidenceId.TOOL_ROW]: seen(DEPTHS, RegionId.CAVE_GALLERIES, [17, 12], {
+  [EvidenceId.TOOL_ROW]: seen(DEPTHS, RegionId.CAVE_GALLERIES, [16, 9], {
+    isOpening: true,
     title: 'Ferramentas em fila',
     caption: 'Uma fila de ferramentas velhas está encostada na parede.',
     text: 'Treze picaretas encostadas na parede, da maior para a menor. Os cabos foram limpos antes de ficar aqui, e nenhum está quebrado. Há tanto pó em cima que não dá para saber de quando são.',
     context: 'Galerias Rochosas, lado oeste',
     relatedIds: [EvidenceId.PEBBLE_NICHE, EvidenceId.STACKED_WALL],
   }),
-  [EvidenceId.TALLY_BEAM]: recorded(DEPTHS, RegionId.CAVE_GALLERIES, [44, 15], {
+  [EvidenceId.TALLY_BEAM]: recorded(DEPTHS, RegionId.CAVE_GALLERIES, [41, 16], {
     title: 'Viga riscada',
-    caption: 'Alguém riscou contas numa viga.',
+    host: inside(Prop.MINE_BEAM, 'Viga da galeria'),
+    caption: 'De perto, a madeira mostra contas riscadas.',
     text: 'Riscos de canivete, em três linhas. Uma galeria: dois anéis lá no alto. Duas galerias: dois anéis no meio. Três galerias: dois anéis quase no chão. Depois da terceira linha há só um galho aberto, e mais nada.',
     context: 'Galerias Rochosas, viga do lado leste',
     sketches: [RINGS, FORK],
     relatedIds: [EvidenceId.STONE_BASIN, EvidenceId.CLOSING_SLAB],
   }),
-  [EvidenceId.PEBBLE_NICHE]: seen(DEPTHS, RegionId.CAVE_CRYSTALS, [28, 26], {
+  [EvidenceId.PEBBLE_NICHE]: seen(DEPTHS, RegionId.CAVE_CRYSTALS, [42, 26], {
+    lift: 16,
     title: 'Pedrinhas num nicho',
     caption: 'Um nicho na parede guarda pedrinhas arrumadas.',
     text: 'Um nicho baixo, forrado de areia fina. Dentro, doze pedrinhas claras e uma escura. A escura não está separada: está na roda, com as outras.',
@@ -38,7 +42,7 @@ export const DEPTH_EVIDENCE = Object.freeze({
     context: 'Cavernas Profundas, margem do lago oeste',
     relatedIds: [EvidenceId.TALLY_BEAM, EvidenceId.CAVE_CHAPTER],
   }),
-  [EvidenceId.STACKED_WALL]: seen(DEPTHS, RegionId.CAVE_ANCIENT, [16, 25], {
+  [EvidenceId.STACKED_WALL]: seen(DEPTHS, RegionId.CAVE_ANCIENT, [17, 23], {
     title: 'Passagem fechada',
     caption: 'As pedras desta passagem parecem arrumadas.',
     text: 'Estas pedras não caíram do teto. As grandes estão embaixo, as pequenas em cima, com frestas para o ar passar. Foi feito pelo lado de cá. Pela fresta, a lanterna mostra um fio amarelo na rocha.',
@@ -54,17 +58,19 @@ export const DEPTH_EVIDENCE = Object.freeze({
     isStack: true,
     relatedIds: [EvidenceId.TALLY_BEAM, EvidenceId.AMORA_WATER],
   }),
-  [EvidenceId.LAST_PAGE]: seen(DEPTHS, RegionId.CAVE_ANCIENT, [48, 13], {
+  [EvidenceId.LAST_PAGE]: seen(DEPTHS, RegionId.CAVE_ANCIENT, [50, 12], {
     title: 'Folha com a letra do avô',
+    host: inside(Prop.STONE_PILLAR, 'Pé da coluna'),
     caption: 'Uma folha dobrada está presa embaixo de uma pedra.',
     isTakeable: true,
     text: 'A letra é do seu avô: “Desci três vezes para descobrir como eles cavavam. Só na terceira perguntei por que pararam. Sou bom em começar. Estou tentando aprender a outra metade. Deixei tudo no lugar.”',
     context: 'Galerias Antigas, sala do leste',
     relatedIds: [EvidenceId.STACKED_WALL],
   }),
-  [EvidenceId.UNDATED_NOTEBOOK]: recorded(DEPTHS, RegionId.LIBRARY, [17, 17], {
+  [EvidenceId.UNDATED_NOTEBOOK]: recorded(DEPTHS, RegionId.LIBRARY, [12, 11], {
     title: 'Caderno sem data',
-    caption: 'Um caderninho escuro ficou fora da estante.',
+    host: inside(Prop.BOOKSHELF, 'Estante de construção', 2),
+    caption: 'Atrás dos livros há um caderninho escuro, sem etiqueta.',
     text: 'Um caderno copiado de outro mais velho: “Cada pessoa colocou uma pedra na roda. Clara para parar, escura para seguir. Quem colocou a escura ajudou a fechar, e carregou as pedras maiores.” Não diz o ano, nem o assunto da conversa.',
     context: 'Biblioteca, caderno sem etiqueta',
     relatedIds: [EvidenceId.PEBBLE_NICHE, EvidenceId.STACKED_WALL],
@@ -99,7 +105,7 @@ export const DEPTH_EVIDENCE = Object.freeze({
   }),
   [EvidenceId.CAVE_CHAPTER]: readInBook(DEPTHS, LessonId.CAVE_CARE, {
     title: 'A água que anda por baixo',
-    text: 'O livro diz que cavar abaixo do nível da água pode baixar poços e secar nascentes. Quem muda o caminho da água lá embaixo muda a vida de quem mora em cima.',
-    context: 'Livro “O que a pedra conta”',
+    text: 'O livro diz que cavar abaixo do nível da água pode baixar poços e secar nascentes. Se alguém desvia essa água lá embaixo, pode faltar água para quem mora em cima.',
+    context: 'Livro “Rochas, cristais e metais”',
   }),
 });

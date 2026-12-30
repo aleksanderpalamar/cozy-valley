@@ -3,9 +3,9 @@ import { need, puzzle } from './describeInquiry.js';
 
 const { MARKET_STONE, BOAT_STONE, MEETING_BENCH, COPIED_MESSAGE, CROSSING_LOG, FLOOD_PAGE, BENTO_VERSION, CORA_VERSION } = EvidenceId;
 const BENTO_LEAD = 'A família do feirante ainda tem barraca na praça, e memória comprida.';
-const LOG_LEAD = 'Quem rema anota. Procure um diário perto de onde os barcos dormem.';
+const LOG_LEAD = 'Quem rema anota. Na praia, procure um diário onde as redes secam.';
 const MESSAGE_LEAD = 'Um carteiro antigo copiava os recados antes de entregar. O posto ainda guarda o livro.';
-const FLOOD_LEAD = 'O ano da cheia deixou uma página manchada na biblioteca.';
+const FLOOD_LEAD = 'O ano da cheia deixou uma página manchada na biblioteca, no meio dos livros de água.';
 const MARKET_LEAD = 'Siga as pedrinhas brancas até o lado da brita.';
 const BOAT_LEAD = 'Siga as pedrinhas brancas até o lado dos seixos.';
 

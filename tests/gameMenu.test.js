@@ -109,3 +109,21 @@ test('a dica inicial fala de toque só quando os controles de toque estão ativo
   assert.match(adaptNotice(Notice.CONTROLS, true), /Direcional/);
   assert.equal(adaptNotice('Outro aviso', true), 'Outro aviso');
 });
+
+test('Atualizações só aparece quando o jogo pode ser atualizado', async () => {
+  let visits = 0;
+  const contents = [];
+  const choices = [MenuChoice.UPDATES, MenuChoice.CLOSE];
+  const dialog = {
+    async ask(content) {
+      contents.push(content.options.map(({ choice }) => choice));
+      return choices.shift() ?? null;
+    },
+  };
+  await createGameMenu({ dialog, openUpdates: async () => void (visits += 1) }).openFromTitle();
+  assert.equal(visits, 1);
+  assert.equal(contents.length, 2);
+  assert.equal(contents[0].indexOf(MenuChoice.UPDATES), contents[0].indexOf(MenuChoice.SOUND) + 1);
+  await createGameMenu({ dialog }).openFromTitle();
+  assert.equal(contents.at(-1).includes(MenuChoice.UPDATES), false);
+});

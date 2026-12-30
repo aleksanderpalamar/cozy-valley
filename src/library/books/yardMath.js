@@ -37,7 +37,7 @@ export const YARD_MATH_BOOK = bookText({
         { scene: SceneId.ROWS },
       ),
       page(
-        `Uma madeira vira ${countOf(ItemId.PLANK, planksPerWood)}. Duas madeiras viram ${2 * planksPerWood}, três viram ${3 * planksPerWood}.\n\nPara saber quantas madeiras pegar, faça o caminho de volta: divida as tábuas pelo tamanho do grupo.`,
+        `Uma madeira vira ${countOf(ItemId.PLANK, planksPerWood)}. Duas madeiras viram ${2 * planksPerWood}, três viram ${3 * planksPerWood}.\n\nPara saber quantas madeiras pegar, faça a conta inversa: divida as tábuas pelo tamanho do grupo.`,
         {
           scene: SceneId.PLANKS,
           question: question(
@@ -49,11 +49,11 @@ export const YARD_MATH_BOOK = bookText({
         },
       ),
       page(
-        `Você colheu ${beds} rabanetes, guardou 5 e usou 1 para fazer ração. Quantos sobram na cesta?\n\n${beds} − 5 = ${beds - 5}\n${beds - 5} − 1 = ${beds - 6}\n\nUma conta comprida é só uma fila de contas curtas.`,
+        `Você colheu ${beds} rabanetes, guardou 5 e usou 1 para fazer ração. Quantos sobram na cesta?\n\n${beds} − 5 = ${beds - 5}\n${beds - 5} − 1 = ${beds - 6}\n\nUma conta comprida pode ser feita em partes, uma de cada vez.`,
         { scene: SceneId.HARVEST },
       ),
       page(
-        'Repartir é dividir pensando em quem vai receber. Distribua um para cada pessoa, depois mais um, até acabar.',
+        'Repartir é dividir em partes iguais. Distribua um para cada pessoa, depois mais um, até acabar.',
         {
           scene: SceneId.TWO_CUPS,
           question: question(
@@ -88,7 +88,7 @@ export const YARD_MATH_BOOK = bookText({
         },
       ),
       page(
-        'Medir é comparar. No vale, a régua é o quadrado do chão. Em casa, pode ser o palmo, o passo ou a fita métrica.\n\nMeça a mesma mesa com o seu palmo e com o de outra pessoa. Por que deu diferente?',
+        'Medir é comparar com uma medida conhecida. No vale, usamos o quadrado do chão. Em casa, pode ser o palmo, o passo ou a fita métrica.\n\nMeça a mesma mesa com o seu palmo e com o de outra pessoa. Por que deu diferente?',
         { scene: SceneId.FENCE, life: 'É por isso que existem medidas combinadas, como o metro: valem igual para todo mundo.' },
       ),
     ),

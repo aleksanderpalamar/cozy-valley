@@ -43,6 +43,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 | Há uns 105 anos | A casa do orvalho | Vésper segue a água da nascente e constrói a fazenda onde ela brota. |
 | Há uns 91 anos | A primeira pedra | Alguém de fora chega com sementes de ipê no bolso e não segue viagem. A vila sobe a ladeira, planta a árvore e abre o Alto da Saudade. |
 | Há uns 77 anos | O ano sem ponte | A cheia leva a ponte, e a vila atravessa o rio de barco até levantar outra. |
+| Há uns 74 anos | A ponte nova | A vila volta a atravessar o rio a pé. O barco que a levou por três anos some da margem, e cada casa conta um motivo. |
 | Há uns 69 anos | A primeira cadeira | O Anacleto faz uma cadeira e não cobra. Quase ninguém se lembra para quem foi. |
 | Há uns 50 anos | Na próxima lua | Seu avô, Amora e Cora planejam atravessar o mar. A lua certa não chega. |
 | Há uns 30 anos | Os anos contados | Seu avô anota o que rende cada hora e recusa os almoços de domingo. |
@@ -65,6 +66,7 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 | Gruta dos Ecos | A nascente limpa pedra a pedra e a parede dos nomes |
 | Níveis de baixo da gruta | As galerias de quem parou de cavar para a água voltar a quem morava em cima |
 | Praia da Maré Mansa | O farol, o barco dos três bancos e as cartas da outra margem |
+| Mar da Maré Mansa | O barco da cheia, as pedras com sinais e as lajes caídas ([mar.md](mar.md)) |
 | Farol da Maré Mansa | O diário do faroleiro, a lente rachada e o cristal azul que ninguém sabe quem deixou ([farol.md](farol.md)) |
 
 ## Descobertas
@@ -112,6 +114,8 @@ O vale é uma conversa com *Sobre a Brevidade da Vida*, de Sêneca: a vida costu
 - **O fogão do Pouso Velho**: Uma roda de pedras queimadas guarda cinza e casca de pinhão de muitas refeições.
 - **A roda das cinco pedras**: Na clareira da mata há cinco pedras em roda e riscos fundos no chão.
 - **A imbuia velha**: Uma árvore larga como uma casa, com bromélias nos galhos e um oco na raiz. É mais velha que as pedras da mata.
+- **As pedras do fundo do mar**: No fundo da Maré Mansa há pedras em pé, com dois sinais: telhadinhos e galho aberto. Ninguém sabe quem as gravou, nem se já ficaram no seco.
+- **O barco do Jardim das Âncoras**: Um barco de travessia está pousado na areia do fundo, com riscos de muitas idas e voltas no banco.
 - **O banco gasto nas pontas**: Embaixo do banco está escrito: “Z e D, Ano 35. Combinado: sempre deste lado.”
 
 ## Moradores

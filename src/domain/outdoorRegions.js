@@ -11,6 +11,7 @@ import { Prop } from './props.js';
 import { Ground, RegionId } from './regionIds.js';
 import { ROAD_ROWS } from './roadRows.js';
 import { RUINS_ROWS } from './ruinsRows.js';
+import { SEA_REGIONS } from './sea/seaRegions.js';
 import { VILLAGE_ROWS } from './villageRows.js';
 
 export const OUTDOOR_REGIONS = Object.freeze({
@@ -134,6 +135,7 @@ export const OUTDOOR_REGIONS = Object.freeze({
     },
   }),
   ...DEEP_CAVE_REGIONS,
+  ...SEA_REGIONS,
   [RegionId.BEACH]: outdoor({
     name: 'Praia da Maré Mansa',
     rows: BEACH_ROWS,

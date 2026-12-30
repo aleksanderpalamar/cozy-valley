@@ -74,7 +74,10 @@ export const createAutosave = ({ store }) => {
   const writeOnce = async () => {
     const data = captureSaveData(store.state);
     const content = JSON.stringify(data);
-    if (content === savedContent) return;
+    if (content === savedContent) {
+      if (status !== SaveStatus.SAVED) setStatus(SaveStatus.SAVED);
+      return;
+    }
 
     setStatus(SaveStatus.SAVING);
     const outcome = await vault.save(data);
@@ -141,6 +144,13 @@ export const createAutosave = ({ store }) => {
       setStatus(SaveStatus.OFF);
     },
     save,
+    async confirm() {
+      await save();
+      if (!isActive || status !== SaveStatus.SAVED) return false;
+      const isStored = await vault.confirm(JSON.parse(savedContent));
+      if (!isStored) savedContent = null;
+      return isStored;
+    },
     leave,
   };
 };

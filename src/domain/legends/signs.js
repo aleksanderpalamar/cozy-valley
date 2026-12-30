@@ -8,6 +8,7 @@ import { SignKind } from './signKinds.js';
 export { SignKind };
 
 const MIDDLE = 0.5;
+const NEWS_AT_ONCE = 1;
 
 const toSign = (signKind, signId, { place, ...details }) => ({
   signKind,
@@ -17,6 +18,7 @@ const toSign = (signKind, signId, { place, ...details }) => ({
   caption: details.caption,
   manifestation: details.manifestation,
   answerId: details.answerId ?? null,
+  lift: details.lift ?? 0,
   isQuiet: signKind === SignKind.TRACE,
   column: place.column,
   row: place.row,
@@ -33,6 +35,7 @@ const listClues = (state, regionId) =>
   Object.entries(CLUES)
     .filter(isIn(regionId))
     .filter(([clueId, { when }]) => !hasClue(state, clueId) && isMet(state, when, { regionId }))
+    .slice(0, NEWS_AT_ONCE)
     .map(([clueId, clue]) => toSign(SignKind.CLUE, clueId, clue));
 
 const listEncounters = (state, regionId) =>

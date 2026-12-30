@@ -4,8 +4,9 @@ import { sprite } from '../../library/art/brushes.js';
 import { DEPTH_SPRITES } from './depthSprites.js';
 import { FOREST_EVIDENCE_SPRITES } from './forestEvidenceSprites.js';
 import { MEMORY_EVIDENCE_SPRITES } from './memoryEvidenceSprites.js';
+import { SEA_EVIDENCE_SPRITES } from './seaEvidenceSprites.js';
 import { MARKS, markSlab, overlay } from './markedSlab.js';
-import { CARD, CLOTH, LID, RIBBON, SKETCHES } from '../../library/art/signSketches.js';
+import { CLOTH, LID, RIBBON, SKETCHES } from '../../library/art/signSketches.js';
 
 const CLEAR = '.';
 
@@ -28,31 +29,22 @@ const REEDS = [[SketchId.LONG_REED, 2], [SketchId.MIDDLE_REED, 9], [SketchId.SHO
   (frame, [sketchId, x]) => overlay(overlay(frame, ['p', 'p'], x + 2, 4), SKETCHES[sketchId], x, 5),
   overlay(blank(23, 21), BEAM, 0, 0),
 );
-const PAPER_BOX = sprite('..wwwwww...', '.wpppppnn..', 'dddddddddd.', 'dbbbbbbbbd.', 'dboooooobd.', 'dbbbbbbbbd.', 'dddddddddd.');
-const FOLDER = sprite('..wwwwwwww..', '.wwewwwewww.', 'rwewewwwewwr', 'rwwwwwewwwwr', 'rrrrrrrrrrrr', '.dd......dd.', '.dd......dd.');
-const FOLDED_PAPER = sprite(
-  'wwwwwwwp...', 'wwwwwwwpy..', 'waaaawwpyy.', 'wwwwwwwpppp', 'waaaaaaaaww', 'wwwwwwwwwww',
-  'yyyyyyyyyyy', 'ppppppppppp', 'paaaaaaaapp', 'ppppppppppp', 'paaaaaapppp', 'ppppppppppp',
-);
 const CRATE = sprite('.....ww.....', '.....ww..y..', 'dddddddddddd', 'dbbbbbbbbbbd', 'dddddddddddd', 'dbbbbbbbbbbd', 'dddddddddddd', 'd..........d');
 
 export const EVIDENCE_SPRITES = Object.freeze({
   [EvidenceId.CANTINA_CLOTH]: CLOTH,
-  [EvidenceId.LOST_CARD]: CARD,
   [EvidenceId.POT_LID]: LID_AND_STONE,
   [EvidenceId.TREE_RIBBON]: RIBBON,
   [EvidenceId.THREE_NOTES]: RINGS_ON_WATER,
   [EvidenceId.HANGING_REEDS]: REEDS,
-  [EvidenceId.FERRY_LOG]: PAPER_BOX,
   [EvidenceId.LAKE_STONE]: LAKE_SLAB,
   [EvidenceId.DOOR_STONE]: DOOR_SLAB,
   [EvidenceId.SEAT_STONE]: SEAT,
-  [EvidenceId.TRACING_SHEET]: FOLDER,
-  [EvidenceId.FOLDED_NOTE]: FOLDED_PAPER,
   [EvidenceId.HOME_STONE]: ROW_STONE,
   ...DEPTH_SPRITES,
   ...MEMORY_EVIDENCE_SPRITES,
   ...FOREST_EVIDENCE_SPRITES,
+  ...SEA_EVIDENCE_SPRITES,
   [`${CaseId.WIND}-trace`]: CRATE,
   [`${CaseId.RIVER}-trace`]: REEDS,
   [`${CaseId.STONES}-trace`]: ROW_STONE,

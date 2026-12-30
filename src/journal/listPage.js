@@ -21,6 +21,7 @@ const EMPTY_TEXTS = Object.freeze({
   [JournalSection.CLUES]: 'As pistas que você encontrar pelo caminho ficam guardadas aqui.',
   [JournalSection.ACCOUNTS]: 'Converse com os moradores em “Conversar”. O que contarem fica guardado aqui.',
   [JournalSection.KNOWLEDGE]: 'Os capítulos que você terminar na biblioteca ficam guardados aqui.',
+  [JournalSection.SEA_LIFE]: 'Os bichos e as plantas que você observar no mar ficam guardados aqui. Ninguém precisa ser levado.',
   [JournalSection.NOTES]: 'Este espaço é seu. Escreva o que viu, o que ouviu ou o que imagina.',
 });
 const INTRODUCTIONS = Object.freeze({
@@ -29,6 +30,7 @@ const INTRODUCTIONS = Object.freeze({
   [JournalSection.CLUES]: 'O que você viu com os próprios olhos e os registros que encontrou.',
   [JournalSection.ACCOUNTS]: 'O que contaram para você. Um relato pode ser sincero e, mesmo assim, incompleto.',
   [JournalSection.KNOWLEDGE]: 'O que você leu. Um livro ajuda a olhar, mas não responde por você.',
+  [JournalSection.SEA_LIFE]: 'Quem você já observou no mar da Maré Mansa. Há bichos que só aparecem de noite ou lá no fundo.',
   [JournalSection.NOTES]: 'Só você escreve aqui. O diário não confere o que é hipótese.',
 });
 const NO_MATCH = 'Nada com esses filtros. Tente outra palavra ou limpe a busca.';

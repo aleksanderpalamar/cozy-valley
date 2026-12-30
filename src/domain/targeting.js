@@ -8,6 +8,8 @@ const OFFSETS = Object.freeze({
   [Direction.RIGHT]: Object.freeze({ x: 1, y: 0 }),
 });
 
+export const stepOf = (facing) => OFFSETS[facing];
+
 export const resolveTarget = (feet, facing) => ({
   column: Math.floor(feet.x / TILE_SIZE) + OFFSETS[facing].x,
   row: Math.floor(feet.y / TILE_SIZE) + OFFSETS[facing].y,

@@ -1,3 +1,5 @@
+export { PuzzleId } from './puzzleIds.js';
+
 export const CaseId = Object.freeze({
   WIND: 'borrowed-wind',
   RIVER: 'river-voice',
@@ -8,6 +10,7 @@ export const CaseId = Object.freeze({
   STEPS: 'inward-steps',
   PATH: 'buried-path',
   STANDING: 'already-there',
+  FERRY: 'flood-ferry',
 });
 
 export const EvidenceId = Object.freeze({
@@ -100,41 +103,15 @@ export const EvidenceId = Object.freeze({
   OLDER_MARK: 'older-mark',
   FIRST_CARD: 'first-card',
   NILO_EDGES: 'nilo-edges',
-});
-
-export const PuzzleId = Object.freeze({
-  LIGHT_OR_HEAVY: 'light-or-heavy',
-  WIND_ROUTE: 'wind-route',
-  CAREFUL_HANDS: 'careful-hands',
-  REED_VOICES: 'reed-voices',
-  OLD_SIGNALS: 'old-signals',
-  WHAT_IS_KNOWN: 'what-is-known',
-  FIVE_MARKS: 'five-marks',
-  LANTERN_COUNT: 'lantern-count',
-  HOME_MESSAGE: 'home-message',
-  CALM_LEAVING: 'calm-leaving',
-  WATER_MEMORY: 'water-memory',
-  SLAB_WORDS: 'slab-words',
-  WHY_THEY_STOPPED: 'why-they-stopped',
-  CHAIR_YEARS: 'chair-years',
-  CHAIR_SOURCES: 'chair-sources',
-  MIDWIFE_AGE: 'midwife-age',
-  CHAIR_MEANING: 'chair-meaning',
-  WHO_WAITED: 'who-waited',
-  LOST_WORDS: 'lost-words',
-  OAR_AND_SCALE: 'oar-and-scale',
-  BOTH_HALVES: 'both-halves',
-  WAY_OUT: 'way-out',
-  VISIT_ORDER: 'visit-order',
-  WHAT_STANDS: 'what-stands',
-  LAYERS_OF_TIME: 'layers-of-time',
-  REST_COUNT: 'rest-count',
-  NOON_SHADOWS: 'noon-shadows',
-  WET_SIGNS: 'wet-signs',
-  NOTCH_ROAD: 'notch-road',
-  SAME_HANDS: 'same-hands',
-  THREE_RESPECTS: 'three-respects',
-  WHAT_CAN_BE_SAID: 'what-can-be-said',
+  ROUND_HOLE: 'round-hole',
+  STACKED_BALLAST: 'stacked-ballast',
+  COILED_ROPE: 'coiled-rope',
+  LYING_JARS: 'lying-jars',
+  FERRY_PAGE: 'ferry-page',
+  ROPE_NOTE: 'rope-note',
+  CORA_FERRY: 'cora-ferry',
+  BENTO_STORM: 'bento-storm',
+  SEA_MANNERS: 'sea-manners',
 });
 
 export const EvidenceOrigin = Object.freeze({

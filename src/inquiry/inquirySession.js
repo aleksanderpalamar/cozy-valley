@@ -27,9 +27,10 @@ export const createInquirySession = ({ store, presenter }) => {
     choose,
     confirm,
     navigate,
-    observe({ signKind, signId, label, text, isTakeable }) {
-      dialog.open({ label, text, options: [isTakeable ? KEEP : CLOSE] });
-      if (signKind === SignKind.EVIDENCE) note(signId);
+    observe({ signKind, signId, label, text }) {
+      const isEvidence = signKind === SignKind.EVIDENCE;
+      dialog.open({ label, text, options: [isEvidence ? KEEP : CLOSE] });
+      if (isEvidence) note(signId);
     },
   };
 };

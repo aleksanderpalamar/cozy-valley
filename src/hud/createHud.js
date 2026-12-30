@@ -1,4 +1,5 @@
 import { ASSETS_PATH } from '../assets.js';
+import { createAirMeter } from './airMeter.js';
 import { createBag } from './bag.js';
 import { createCaveSign } from './caveSign.js';
 import { createClockView } from './clock.js';
@@ -32,6 +33,7 @@ export const createHud = (root, textSize) => {
     showDining(isDining) {
       root.body.dataset.dining = String(isDining);
     },
+    air: createAirMeter(root.querySelector('#air'), root.body),
     bag: createBag(root.querySelector('#bag'), root.querySelector('#bag-button')),
     caveSign: createCaveSign(root.querySelector('#cave-sign')),
     clock: createClockView(root.querySelector('#clock')),

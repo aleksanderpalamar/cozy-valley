@@ -17,6 +17,8 @@ import { paintGrandfather } from '../people/grandfatherTexture.js';
 import { paintStonework } from '../mining/art/stoneTextures.js';
 import { dressHeroine } from '../people/heroineTextures.js';
 import { paintVillagers } from '../people/villagerTextures.js';
+import { paintSeaTextures } from '../sea/art/seaTextures.js';
+import { dressSwimmer } from '../sea/art/swimmerTexture.js';
 import { enableMultiply } from './canvasBlending.js';
 import { SceneKey } from './sceneKeys.js';
 
@@ -60,6 +62,8 @@ export class BootScene extends Phaser.Scene {
     paintFestive(this.textures);
     paintLighthouse(this.textures);
     paintHome(this.textures);
+    paintSeaTextures(this.textures);
+    dressSwimmer(this.textures, this.store);
     const missing = Object.values(TextureKey).filter((key) => !this.textures.exists(key));
     if (missing.length > 0) {
       this.status.show(`Falha ao carregar: ${missing.join(', ')}. Recarregue a página.`);

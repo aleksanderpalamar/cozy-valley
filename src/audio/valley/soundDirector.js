@@ -1,3 +1,4 @@
+import { isAtSea } from '../../domain/sea/seaPlaces.js';
 import { createCallTimer } from '../../domain/soundscape/callTimer.js';
 import { feetOf, stepCueAt, tileOf } from '../../domain/soundscape/footing.js';
 import { createStride } from '../../domain/soundscape/footsteps.js';
@@ -47,7 +48,7 @@ export const createSoundDirector = ({ store, audio, events, readMood, readPerfor
 
   const playStep = (state) => {
     const { location } = state;
-    if (!stride.follow(location)) return;
+    if (!stride.follow(location) || isAtSea(location.regionId)) return;
     audio.play({ cue: stepCueAt(state, location.regionId, feetOf(location)) });
   };
 

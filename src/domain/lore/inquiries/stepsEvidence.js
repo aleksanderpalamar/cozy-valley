@@ -9,6 +9,7 @@ const DURING = Object.freeze({ investigating: [STEPS] });
 
 export const STEPS_EVIDENCE = Object.freeze({
   [EvidenceId.INWARD_BOOTS]: seen(STEPS, RegionId.FOREST, [58, 27], {
+    isOpening: true,
     title: 'Botas que só entram',
     caption: 'Há marcas de bota na trilha. Todas apontam para dentro da mata.',
     text: 'Dez marcas de bota, e todas apontam para dentro da mata. Nenhuma para fora. A terra está amontoada na frente da ponta, como se o pé tivesse empurrado o chão para lá. O calcanhar mal encostou.',
@@ -63,7 +64,7 @@ export const STEPS_EVIDENCE = Object.freeze({
   [EvidenceId.CURUPIRA_CHAPTER]: readInBook(STEPS, LessonId.CURUPIRA_TALES, {
     title: 'O Curupira e a floresta',
     text: 'O livro conta que em 1560 já se falava em ofertas deixadas nos caminhos do mato. E que o Curupira tem os pés virados para trás: quem segue o rastro anda para o lado errado.',
-    context: 'Quem mora no mato, capítulo 2',
+    context: 'Lendas da mata, capítulo 2',
     relatedIds: [EvidenceId.ROOT_GIFT, EvidenceId.SMALL_STEPS],
   }),
 });

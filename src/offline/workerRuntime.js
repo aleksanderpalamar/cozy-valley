@@ -11,7 +11,7 @@ const withoutQuery = (address) => {
   return url.href;
 };
 
-export const createWorkerRuntime = ({ precache, scope, fetch, clients, skipWaiting }) => {
+export const createWorkerRuntime = ({ precache, release, scope, fetch, clients, skipWaiting }) => {
   const shellUrl = new URL(scope).href;
   const shellAliases = [shellUrl, new URL(SHELL_ALIAS, scope).href];
 
@@ -53,6 +53,8 @@ export const createWorkerRuntime = ({ precache, scope, fetch, clients, skipWaiti
           return check();
         case WorkerMessage.APPLY:
           return apply();
+        case WorkerMessage.DESCRIBE:
+          return release;
         default:
           return null;
       }

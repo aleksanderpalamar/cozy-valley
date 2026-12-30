@@ -11,8 +11,8 @@ const CAPTION_DURATION_MS = 5_000;
 const INQUIRY_SIGNS = Object.freeze([SignKind.EVIDENCE, SignKind.SCENERY]);
 
 export const createLegends = (scene, context) => {
-  const { regionId, player, hud, announcer, store, soundEvents, visualEffects, isBusy, inquiries } = context;
-  const view = createSignsView(scene, { visualEffects });
+  const { regionId, player, hud, announcer, store, soundEvents, visualEffects, props, isBusy, inquiries } = context;
+  const view = createSignsView(scene, { visualEffects, props });
   const noticeSigns = createSignNoticer();
   const describePanel = (panel) =>
     panel && { ...panel, speaker: { name: panel.label, role: REGIONS[regionId].name } };

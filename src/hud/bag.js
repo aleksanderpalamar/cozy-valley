@@ -9,6 +9,7 @@ import { SLOT_LABELS } from './hotbar.js';
 import { createLoadMeter } from './loadMeter.js';
 import { createOptionList } from './optionList.js';
 import { onTap } from './press.js';
+import { bindSlotDrag } from './slotDrag.js';
 import { createSlotContent } from './slotContent.js';
 import { describeSlot } from './slotText.js';
 import { describeWeight, formatWeight } from './weightText.js';
@@ -19,16 +20,19 @@ const TABS = Object.freeze([
   Object.freeze({ page: BagPage.BUILD, label: 'Construir' }),
   Object.freeze({ page: BagPage.ALMANAC, label: 'Almanaque' }),
 ]);
-const HINT = 'Setas ou WASD: escolher · E: confirmar · C: comer ou beber · Q: trocar de página · I ou Esc: fechar';
+const HINT =
+  'Setas ou WASD: escolher · E: confirmar · C: comer ou beber · Q: trocar de página · I ou Esc: fechar · Ctrl + clique: marcar vários para soltar';
 const CLOSE_LABEL = 'Fechar';
 
-const createSlot = (slot, index, { slots, selected, held }, choose) => {
+const createSlot = (slot, index, { slots, selected, held, marked }, choose) => {
   const description = describeSlot(slot, { isStored: index >= slots.length });
   const button = createButton('bag-slot', () => choose(index));
   button.title = description;
   button.setAttribute('aria-label', description);
   button.setAttribute('aria-pressed', String(index === selected));
   button.dataset.held = String(index === held);
+  button.dataset.marked = String(marked.includes(index));
+  if (slot && index < slots.length) button.dataset.carried = String(index);
   const label = SLOT_LABELS[index];
   if (label) button.append(createElement('span', 'hotbar-key', label));
   button.append(...createSlotContent(slot));
@@ -67,6 +71,10 @@ const describeSelection = ({ slots, storage, selected }) => {
 export const createBag = (container, button) => {
   let handlers = null;
   onTap(button, () => handlers?.onToggle());
+  const drag = bindSlotDrag(container, {
+    onDrop: (index, options) => handlers.onDrop(index, options),
+    onMark: (index) => handlers.onMark(index),
+  });
 
   const createHeader = ({ page }) => {
     const header = createElement('div', 'bag-header');
@@ -113,6 +121,7 @@ export const createBag = (container, button) => {
       button.hidden = false;
     },
     render(view) {
+      drag.cancel();
       container.hidden = view === null;
       if (view === null) return;
       const scroll = container.dataset.page === view.page ? container.scrollTop : 0;

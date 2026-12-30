@@ -66,6 +66,8 @@ const PRACTICAL_LESSONS = Object.freeze({
     ],
   }),
   [LessonId.HOME_PLANNING]: lesson({ requires: [LessonId.BUILDING_BASICS, LessonId.CARPENTRY] }),
+  [LessonId.DIVING_BASICS]: lesson({ practices: [Practice.DIVING] }),
+  [LessonId.DIVING_GEAR]: lesson({ requires: [LessonId.DIVING_BASICS], practices: [Practice.AIR_TANK] }),
   [LessonId.MINERALS]: lesson(),
   [LessonId.CRYSTALS]: lesson({ requires: [LessonId.MINERALS] }),
   [LessonId.METAL_VEINS]: lesson({ requires: [LessonId.MINERALS] }),

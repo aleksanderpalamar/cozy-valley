@@ -9,6 +9,7 @@ import { isAnnex } from '../home/art/annexSheet.js';
 import { describeFurniture } from '../home/furnitureLook.js';
 import { isLighthouseProp } from '../lighthouse/art/lighthouseSheet.js';
 import { isStonework } from '../mining/art/stoneSheet.js';
+import { isSeaProp } from '../sea/art/seaSheet.js';
 import { Depth } from './depth.js';
 import { resolveLook } from './propLooks.js';
 
@@ -64,6 +65,7 @@ const sheetOf = (prop, attire) => {
   if (isAnnex(prop)) return attire.annexes;
   if (isStonework(prop)) return attire.stonework;
   if (isForestProp(prop)) return attire.forest;
+  if (isSeaProp(prop)) return TextureKey.SEA_PROPS;
   return isWeed(prop) ? attire.weeds : attire.props;
 };
 

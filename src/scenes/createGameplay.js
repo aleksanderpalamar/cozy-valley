@@ -2,6 +2,7 @@ import { BagPage } from '../bag/bagSession.js';
 import { createBag } from '../bag/createBag.js';
 import { createHammerUse } from '../building/hammerUse.js';
 import { createDining } from '../dining/createDining.js';
+import { createDrops } from '../drops/createDrops.js';
 import { createEditor } from '../editor/createEditor.js';
 import { createEating } from '../eating/createEating.js';
 import { createExploration } from '../exploration/createExploration.js';
@@ -20,6 +21,7 @@ import { createLegends } from '../legends/createLegends.js';
 import { createReading } from '../library/createReading.js';
 import { createCaveGuide } from '../mining/createCaveGuide.js';
 import { createRest } from '../rest/createRest.js';
+import { createSea } from '../sea/createSea.js';
 import { createFatigueNotices } from '../stamina/fatigueNotices.js';
 import { createVillage } from '../village/createVillage.js';
 import { createDoorsView } from '../world/doorsView.js';
@@ -71,6 +73,8 @@ export const createGameplay = (scene, context) => {
   const festival = createFestival(scene, { ...context, village, isBusy });
   const journal = createJournalBook(scene, { ...context, canOpen: () => !isBusy() });
   const doors = createDoorsView(scene, context);
+  const sea = createSea(scene, { ...context, isBusy, fishing });
+  const drops = createDrops(scene, context);
   const caveGuide = createCaveGuide(scene, context);
   dialogs = createDialogs([
     village.session,
@@ -87,6 +91,7 @@ export const createGameplay = (scene, context) => {
     festival.session,
     journal,
     ...dining.sessions,
+    ...sea.sessions,
   ]);
   hud.panel.onChoose(dialogs.choose);
   const fatigue = createFatigueNotices({ ...context, isBusy });
@@ -106,11 +111,13 @@ export const createGameplay = (scene, context) => {
     festival,
     journal,
     doors,
+    sea,
+    drops,
     caveGuide,
     dialogs,
     fatigue,
     gate,
     isBusy,
-    tools: createTools([fishing, harvesting, hydration, hammer, eating, farming]),
+    tools: createTools([sea, fishing, harvesting, hydration, hammer, eating, farming]),
   };
 };

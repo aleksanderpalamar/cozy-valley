@@ -10,9 +10,11 @@ import { listFestivalCalls } from './festivalSounds.js';
 import { listLighthouseCalls } from './lighthouseSounds.js';
 import { HABITS, SPOT_SOURCES, Spot } from './natureHabits.js';
 import { NatureCall } from './soundCues.js';
+import { listSeaCalls } from './seaSounds.js';
 import { SourceKind, sourcesIn } from './soundSources.js';
 import { Shelter } from './surroundings.js';
 
+const SEALED = Object.freeze([Shelter.UNDERGROUND, Shelter.UNDERWATER]);
 const RAREST = 0.05;
 const SNOW_HUSH = 0.6;
 const BEHIND_WALLS = 0.5;
@@ -46,7 +48,7 @@ const locate = ({ spot, call, range, level }, every, state) => {
 };
 
 const listWildlife = (state, weather, shelter) => {
-  if (shelter === Shelter.UNDERGROUND) return [];
+  if (SEALED.includes(shelter)) return [];
   const isInside = shelter === Shelter.INDOORS;
   return HABITS.flatMap((habit) => {
     if (isInside && habit.spot === Spot.SHORE) return [];
@@ -59,7 +61,7 @@ const listWildlife = (state, weather, shelter) => {
 };
 
 const listWeather = ({ rain, isStorm }, shelter) => {
-  if (rain < RAREST || shelter === Shelter.UNDERGROUND) return [];
+  if (rain < RAREST || SEALED.includes(shelter)) return [];
   const isInside = shelter === Shelter.INDOORS;
   const drop = isInside ? NatureCall.WINDOW_DROP : NatureCall.RAINDROP;
   return [
@@ -92,7 +94,7 @@ const listRooms = (state) => {
     ...(crystals.length > 0
       ? [localized(NatureCall.CRYSTAL, 13, crystals, CRYSTAL_RANGE)]
       : []),
-    ...listCaveCalls(regionId).map(({ call, every }) => around(call, every)),
+    ...[...listCaveCalls(regionId), ...listSeaCalls(regionId)].map(({ call, every }) => around(call, every)),
   ];
 };
 

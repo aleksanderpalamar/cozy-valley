@@ -17,15 +17,16 @@ export const findWindows = ({ props, terrain }) =>
     });
 
 export const traceBeam = (pane, lean, boxes, rays) => {
+  const { width = PANE_WIDTH, length = BEAM_LENGTH } = pane;
   const slope = Math.hypot(lean * LEAN, 1);
   const direction = { x: (lean * LEAN) / slope, y: 1 / slope };
   return Array.from({ length: rays }, (_, index) => {
-    const x = pane.x - PANE_WIDTH / 2 + (PANE_WIDTH * index) / (rays - 1);
-    const distance = castRay({ x, y: pane.y }, direction, BEAM_LENGTH, boxes);
+    const x = pane.x - width / 2 + (width * index) / (rays - 1);
+    const distance = castRay({ x, y: pane.y }, direction, length, boxes);
     return {
       from: { x, y: pane.y },
       to: { x: x + direction.x * distance, y: pane.y + direction.y * distance },
-      share: distance / BEAM_LENGTH,
+      share: distance / length,
     };
   });
 };

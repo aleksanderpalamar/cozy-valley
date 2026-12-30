@@ -2,9 +2,10 @@ import { CaseId, EvidenceId, SketchId } from '../../inquiry/inquiryIds.js';
 import { ClueId } from '../../legends/legendIds.js';
 import { LessonId } from '../../library/libraryIds.js';
 import { NpcId } from '../../npcs.js';
+import { Prop } from '../../props.js';
 import { RegionId } from '../../regionIds.js';
 import { DayPeriod } from '../../time/dayPeriod.js';
-import { alreadySeen, heardFrom, readInBook, seen } from './describeInquiry.js';
+import { alreadySeen, heardFrom, inside, readInBook, seen } from './describeInquiry.js';
 
 const { WIND } = CaseId;
 const SECOND_DAY = Object.freeze({ fromDay: 2 });
@@ -12,6 +13,7 @@ const DURING = Object.freeze({ investigating: [WIND] });
 
 export const WIND_EVIDENCE = Object.freeze({
   [EvidenceId.CANTINA_CLOTH]: seen(WIND, RegionId.ROAD, [8, 12], {
+    isOpening: true,
     title: 'Pano no capim',
     isTakeable: true,
     when: SECOND_DAY,
@@ -21,12 +23,13 @@ export const WIND_EVIDENCE = Object.freeze({
     sketches: [SketchId.CLOTH],
     relatedIds: [EvidenceId.LOST_CARD, EvidenceId.TREE_RIBBON],
   }),
-  [EvidenceId.LOST_CARD]: seen(WIND, RegionId.FARM, [41, 19], {
+  [EvidenceId.LOST_CARD]: seen(WIND, RegionId.FARM, [43, 18], {
     title: 'Cartão fora do caminho',
+    host: inside(Prop.SIGN, 'Placa da entrada'),
     isTakeable: true,
     when: SECOND_DAY,
-    caption: 'Um papel colorido parou no capim da entrada.',
-    text: 'Um cartão-postal parado no capim, fino como uma folha. O endereço é da vila, então ele passou do ponto. Um cantinho está amassado: chegou rolando, de cambalhota em cambalhota.',
+    caption: 'Um papel colorido está preso atrás da placa.',
+    text: 'Um cartão-postal, fino como uma folha. O endereço é da vila, então ele passou do ponto. Um cantinho está amassado: chegou rolando, de cambalhota em cambalhota.',
     context: 'Entrada da fazenda',
     sketches: [SketchId.CARD],
     relatedIds: [EvidenceId.CANTINA_CLOTH, EvidenceId.TICO_CARD],
@@ -40,7 +43,8 @@ export const WIND_EVIDENCE = Object.freeze({
     sketches: [SketchId.LID, SketchId.FOOTPRINT, SketchId.SHELL],
     relatedIds: [EvidenceId.BENTO_LID, EvidenceId.PINGO_SECRET],
   }),
-  [EvidenceId.TREE_RIBBON]: seen(WIND, RegionId.ROAD, [26, 16], {
+  [EvidenceId.TREE_RIBBON]: seen(WIND, RegionId.ROAD, [28, 10], {
+    lift: 20,
     title: 'Fita no galho',
     when: { ...SECOND_DAY, periods: [DayPeriod.AFTERNOON, DayPeriod.DUSK] },
     caption: 'Uma fita se estica no vento da tarde.',
@@ -79,7 +83,7 @@ export const WIND_EVIDENCE = Object.freeze({
   }),
   [EvidenceId.WIND_CHAPTER]: readInBook(WIND, LessonId.WIND_SIGNS, {
     title: 'O que o vento carrega',
-    text: 'O livro conta que o chão quente empurra o ar para cima, e às vezes ele sobe girando. Um vento assim carrega folha, papel e pano. Coisa pesada, ele só cutuca.',
+    text: 'O livro conta que o chão quente empurra o ar para cima, e às vezes ele sobe girando. Um vento assim carrega folha, papel e pano. Coisa pesada, ele não consegue levantar.',
     context: 'Livro “Sinais do caminho”',
   }),
   [EvidenceId.SACI_CHAPTER]: readInBook(WIND, LessonId.SACI_TALES, {

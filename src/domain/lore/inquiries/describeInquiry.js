@@ -14,9 +14,14 @@ const evidence = ({ when = {}, sketches = NONE, relatedIds = NONE, isStack = fal
     isTakeable,
   });
 
+export const inside = (prop, label, width = 1) => Object.freeze({ prop, label, width });
+
 const found = (origin) => (caseId, regionId, [column, row], details) =>
   evidence({
     caption: null,
+    host: null,
+    isOpening: false,
+    lift: 0,
     ...details,
     origin,
     caseId,

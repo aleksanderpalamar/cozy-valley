@@ -44,6 +44,7 @@ class PublishTest(unittest.TestCase):
         publish(TAG, self.files, github)
         self.assertEqual(github.actions(), ["create", "upload", "edit"])
         self.assertIn("--draft", github.calls[0])
+        self.assertIn("docs/versoes/0.59.0.md", github.calls[0])
         self.assertIn("--draft=false", github.calls[-1])
 
     def test_interrupted_draft_resumes_without_sending_equal_files(self):

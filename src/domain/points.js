@@ -7,6 +7,7 @@ import { LIGHTHOUSE_POINTS } from './lore/lighthousePoints.js';
 import { RESTING_PLACES } from './lore/restingPlaces.js';
 import { VILLAGE_POINTS } from './lore/villagePoints.js';
 import { WILDS_POINTS } from './lore/wildsPoints.js';
+import { SEA_POINTS } from './lore/sea/seaPoints.js';
 import { TILE_SIZE } from './terrain.js';
 
 export { resolvePage } from './conditions.js';
@@ -22,6 +23,7 @@ export const POINTS = Object.freeze({
   ...LIGHTHOUSE_POINTS,
   ...FOREST_POINTS,
   ...FOREST_SEATS,
+  ...SEA_POINTS,
 });
 
 const FRONT_ROW = 1.5;

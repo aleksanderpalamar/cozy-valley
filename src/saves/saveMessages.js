@@ -63,6 +63,8 @@ const STATUS_TEXTS = Object.freeze({
     'Algo nesta partida ficou inconsistente, então não gravei por cima do seu último save bom. Volte ao menu inicial e continue dele.',
 });
 
+export const explainStatus = (status) => STATUS_TEXTS[status] ?? '';
+
 const describeStatus = ({ status, savedAt }) =>
   STATUS_TEXTS[status] ?? `Último save: ${formatDate(savedAt)}.`;
 

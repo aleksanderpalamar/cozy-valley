@@ -4,6 +4,7 @@ export const JournalSection = Object.freeze({
   CLUES: 'clues',
   ACCOUNTS: 'accounts',
   KNOWLEDGE: 'knowledge',
+  SEA_LIFE: 'sea-life',
   NOTES: 'notes',
 });
 
@@ -13,6 +14,7 @@ export const SECTION_NAMES = Object.freeze({
   [JournalSection.CLUES]: 'Pistas descobertas',
   [JournalSection.ACCOUNTS]: 'Relatos dos moradores',
   [JournalSection.KNOWLEDGE]: 'Conhecimentos da biblioteca',
+  [JournalSection.SEA_LIFE]: 'Vida no mar',
   [JournalSection.NOTES]: 'Anotações pessoais',
 });
 

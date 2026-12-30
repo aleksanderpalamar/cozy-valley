@@ -9,6 +9,7 @@ const KEPT = Object.freeze([
   'src/saves/saveMigrations.js',
   'src/domain/lore/scenes/breu.js',
   'src/people/wardrobe.js',
+  'src/sea/speciesCatalog.js',
 ]);
 
 const listSources = (folder) =>

@@ -4,7 +4,7 @@ import { describeTouchActions } from '../input/touchActions.js';
 import { describeInteraction } from '../world/describeInteraction.js';
 
 export const createRegionHud = (scene, { hud, store, gameplay, interactions }) => {
-  const { fishing, editor, farming, dialogs } = gameplay;
+  const { fishing, editor, farming, dialogs, sea } = gameplay;
 
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
     hud.prompt.render(null);
@@ -26,7 +26,7 @@ export const createRegionHud = (scene, { hud, store, gameplay, interactions }) =
         fishingPhase: line?.phase ?? null,
         isEditing: editor.isOpen(),
         interaction,
-        itemId: selectedItemOf(store.state),
+        itemId: sea.canUseHands() ? selectedItemOf(store.state) : null,
         isRipe: farming.isFacingRipe(),
         isOvergrown: farming.isFacingWeed(),
       }),

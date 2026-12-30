@@ -21,6 +21,7 @@ const HABITATS = Object.freeze({
   [RegionId.ROAD]: Habitat.RIVER,
   [RegionId.FOREST]: Habitat.RIVER,
   [RegionId.BEACH]: Habitat.SEA,
+  [RegionId.OPEN_SEA]: Habitat.SEA,
   [RegionId.CAVE]: Habitat.GROTTO,
   ...inDeepLevels(Habitat.GROTTO),
 });
@@ -77,8 +78,12 @@ export const FISH = Object.freeze({
   }),
 });
 
+const isShoreWater = ({ solid }, { column, row }) => solid[row][column];
+const isOpenWater = (map, tile) => !isShoreWater(map, tile);
+
 export const findHabitat = (regionId, map, { column, row }) => {
-  const isWater = WATERS.includes(map.terrain[row]?.[column]) && map.solid[row][column];
+  const isFishable = regionId === RegionId.OPEN_SEA ? isOpenWater : isShoreWater;
+  const isWater = WATERS.includes(map.terrain[row]?.[column]) && isFishable(map, { column, row });
   return isWater ? (HABITATS[regionId] ?? null) : null;
 };
 

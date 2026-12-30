@@ -60,7 +60,7 @@ test('um depósito desconhecido se descreve pela forma e diz onde estudar', () =
   assert.equal(findDepositAt(map, { column: 28, row: 34 }), null);
   const unknown = describeCaveSign(everywhere, RegionId.CAVE_GALLERIES, vein).ahead;
   assert.match(unknown.name, /Não sei o nome.*ferrugem/);
-  assert.match(unknown.hint, /O que a pedra conta/);
+  assert.match(unknown.hint, /Rochas, cristais e metais/);
   const known = describeCaveSign(learn(everywhere, LessonId.MINERALS), RegionId.CAVE_GALLERIES, vein).ahead;
   assert.deepEqual(known, { name: 'Veio de ferro', hint: null });
 });

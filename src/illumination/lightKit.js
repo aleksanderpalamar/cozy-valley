@@ -1,6 +1,6 @@
 import { createPainter } from './gl/painter.js';
 import { createProgram } from './gl/programs.js';
-import { FAN, GROUND, MIRROR, SILHOUETTE, STANDING, VEIL, WATER } from './gl/shaders.js';
+import { CAUSTICS, COPY, FAN, GROUND, MIRROR, RIM, SILHOUETTE, STANDING, VEIL, WATER } from './gl/shaders.js';
 import { createDataTexture, createSurface } from './gl/surfaces.js';
 
 const SOURCES = Object.freeze({
@@ -8,8 +8,11 @@ const SOURCES = Object.freeze({
   fan: FAN,
   ground: GROUND,
   standing: STANDING,
+  rim: RIM,
+  copy: COPY,
   veil: VEIL,
 });
+const UNDERWATER_SOURCES = Object.freeze({ caustics: CAUSTICS });
 const WATER_SOURCES = Object.freeze({ mirror: MIRROR, water: WATER });
 const WHITE = 255;
 
@@ -19,7 +22,7 @@ const createWhite = (gl) => {
   return blank;
 };
 
-export const createLightKit = (gl, { bufferScale, occlusion, water }) => {
+export const createLightKit = (gl, { bufferScale, occlusion, water, isUnderwater = false }) => {
   const owned = [];
   const own = (resource) => {
     owned.push(resource);
@@ -36,6 +39,7 @@ export const createLightKit = (gl, { bufferScale, occlusion, water }) => {
     surfaces = { shade: createSurface(gl, reduced, isSmooth) };
     surfaces.glow = createSurface(gl, reduced, isSmooth);
     surfaces.light = createSurface(gl, next);
+    surfaces.rim = createSurface(gl, next);
     if (water !== null) surfaces.mirror = createSurface(gl, reduced);
   };
   const dropSurfaces = () => {
@@ -45,7 +49,11 @@ export const createLightKit = (gl, { bufferScale, occlusion, water }) => {
 
   const build = () => {
     const painter = own(createPainter(gl));
-    const wanted = water === null ? SOURCES : { ...SOURCES, ...WATER_SOURCES };
+    const wanted = {
+      ...SOURCES,
+      ...(water === null ? {} : WATER_SOURCES),
+      ...(isUnderwater ? UNDERWATER_SOURCES : {}),
+    };
     const programs = {};
     Object.entries(wanted).forEach(([name, source]) => {
       programs[name] = own(createProgram(gl, source));

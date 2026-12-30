@@ -13,6 +13,7 @@ Node.js 22.12 ou superior.
 | `npm install` | Instala as dependências |
 | `npm run dev` | Inicia o servidor de desenvolvimento |
 | `npm test` | Executa os testes do domínio e do armazenamento |
+| `npm run test:e2e` | Testa a atualização e as notificações no Chrome instalado |
 | `npm run build` | Gera os arquivos estáticos em `dist/` |
 | `npm run preview` | Serve o build localmente |
 
@@ -25,6 +26,8 @@ Node.js 22.12 ou superior.
 | Espaço ou E | Usa, come ou bebe o item da mão, conversa com quem está perto, bebe ou coleta água, examina, coleta ou usa a porta |
 | I ou B (ou o botão Mochila) | Abre a mochila, a fabricação e a construção |
 | Q | Troca de página na mochila |
+| Arrastar um item para fora da mochila | Solta uma unidade no chão |
+| Ctrl + clique nos itens, depois arrastar | Marca vários espaços e solta tudo de uma vez |
 | J (ou o botão Diário) | Abre e fecha o diário de descobertas |
 | C | Come ou bebe o item escolhido na mochila |
 | Clique no mapa | Usa a ferramenta ou o item da mão no tile ao lado, ou age na porta, no animal ou no objeto que estiver ao alcance. Na pesca, puxa a linha. No modo de edição, pega a peça e a coloca |
@@ -42,6 +45,7 @@ Tudo pode ser jogado só com toque, em pé ou deitado.
 | Botão pequeno | Usa a ferramenta quando há algo para interagir por perto, ou desiste da pesca |
 | Toque no mapa | Age no que está ao alcance, como uma porta, um morador, um animal ou o tile ao lado |
 | Barra rápida | Escolhe o item |
+| Segurar um item da mochila e arrastar para fora | Solta uma unidade no chão |
 | Mochila, Diário e Configurações | Abrem cada tela; listas longas rolam com o dedo |
 
 No modo de edição, toque ou arraste para mudar o lugar da peça e toque na prévia para confirmar. O direcional e os botões da barra também servem.
@@ -146,9 +150,9 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 
 ## Som
 
-Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na estrada, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você passa de um desses lugares a outro ou abre um menu. No Alto da Saudade toca uma peça original, só dele, em qualquer hora e estação. Nas ruínas, na mata e na gruta ficam só os sons do lugar. Durante a dança da festa de inverno toca uma peça própria, e a da estação volta em seguida. Nas conversas e no descanso, a música fica mais baixa.
+Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na estrada, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você passa de um desses lugares a outro ou abre um menu. No Alto da Saudade toca uma peça original, só dele, em qualquer hora e estação. Nas ruínas, na mata, na gruta e no mar ficam só os sons do lugar. Durante a dança da festa de inverno toca uma peça própria, e a da estação volta em seguida. Nas conversas e no descanso, a música fica mais baixa.
 
-- **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento, folhas e fogueira nas ruínas, vento leve, galhos e a sineta do portão no Alto da Saudade, copa, troncos e córrego na mata, gotas, nascente e cristais na gruta. Água, árvores, fogo e animais soam de onde estão.
+- **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento, folhas e fogueira nas ruínas, vento leve, galhos e a sineta do portão no Alto da Saudade, copa, troncos e córrego na mata, gotas, nascente e cristais na gruta, casco e ondas no barco, bolhas e correnteza no fundo do mar. Água, árvores, fogo e animais soam de onde estão.
 - **Estações e horas**: o amanhecer desperta os pássaros, a noite traz grilos, sapos e coruja, o verão tem cigarras, o outono, folhas caindo, e o inverno é quase silêncio.
 - **Tempo**: chuva leve, chuva forte e vento são diferentes, e a tempestade de verão troveja ao longe. Dentro de casa, tudo chega abafado, e a chuva bate no telhado. A chuva acalma a percussão, e a tempestade a anima.
 - **Passos e ações**: cada chão tem o seu passo, e cada ferramenta, o seu som. Uma ação que não deu certo não soa como sucesso.
@@ -178,11 +182,13 @@ A barra com o rosto da personagem, acima dos itens, mostra a **energia**, de 0 a
 - **Recuperar**: descanse na cama ou coma verduras, ovos, cogumelos e peixes, com o item na mão ou pelo botão **Comer** da mochila.
 - **Peso**: cada item tem o seu, e a mochila aguenta 60 kg. A partir da metade, ela anda aos poucos mais devagar e se cansa mais. No limite, o que não couber fica onde está.
 - **Baús**: o da casa e os que você fabrica têm 20 espaços e guardam até 200 kg cada; o de cada galpão, 24 espaços e 400 kg. Quando a mochila começa a pesar, o jogo avisa e lembra do baú.
+- **Soltar no chão**: arraste o item para fora da mochila. Ele cai perto de você e some depois de 3 minutos de jogo; antes disso, chegue perto e use **Pegar** para levar de volta, com o mesmo desgaste, frescor e conteúdo. O badalo de bronze é o único item que não pode ser solto.
 
 ### Ajustar energia e carga
 
 - `src/domain/itemWeights.js`: peso de cada item, em gramas.
 - `src/domain/loadConfig.js`: limite da mochila por nível (`BAG_CAPACITIES`), baú da casa, velocidade e esforço conforme a carga. O limite do galpão fica em `src/domain/structures.js`.
+- `src/domain/drops.js`: quanto tempo o item fica no chão (`DROP_LASTS`) e o que não pode ser solto. O formato 32 do save guarda `drops`: região, lugar, tempo que falta e o item inteiro. Partidas antigas começam com o chão vazio.
 - `src/domain/staminaConfig.js`: consumo por hora e por atividade, energia mínima de cada esforço e recuperação no descanso.
 - `src/domain/rest.js`: opções de descanso (`REST_CHOICES`).
 
@@ -250,7 +256,7 @@ A loja e a mochila mostram a época, a duração e a colheita prevista de cada s
 
 Primeiro leia “O primeiro arremesso”, na estante de pesca da [biblioteca](#biblioteca). Depois, com a **vara de pesca** na mão, use **E** de frente para a água.
 
-1. Espere a boia afundar.
+1. Espere a boia afundar. Uma sombra chega perto e belisca antes de fisgar.
 2. Quando aparecer o `!`, use **E** para fisgar.
 3. Use **E** cada vez que o marcador passar pelo verde. Três erros soltam o peixe.
 
@@ -324,6 +330,7 @@ Regras, catálogo e custos: [docs/casa.md](docs/casa.md).
 6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda. O farol tem três andares e pode ser consertado e aceso: [docs/farol.md](docs/farol.md).
 7. **Alto da Saudade**: ao norte da vila, o antigo cemitério, com as pedras das primeiras famílias, o mural, um ipê e bancos para ficar um pouco. Histórias e mapa: [docs/cemiterio.md](docs/cemiterio.md).
 8. **Mata dos Pousos**: a oeste das ruínas, uma mata de araucária com clareiras, córrego, uma imbuia muito velha e os restos de um caminho antigo. História, plantas e mapa: [docs/floresta.md](docs/floresta.md).
+9. **Mar da Maré Mansa**: do píer da praia dá para pescar, nadar ou sair de barco, e da água ou do barco, mergulhar. Embaixo há cinco lugares, do **Raso do Píer** ao **Vale do Lume Fundo**, com vida marinha para observar e vestígios antigos: [docs/mar.md](docs/mar.md).
 
 A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta ou escada, use **E** para passar.
 
@@ -335,7 +342,7 @@ As regiões se ligam pelas saídas nas bordas do mapa, sempre nos dois sentidos,
 
 Quanto mais fundo na gruta, mais raros os minerais: ferro e quartzo, depois ametista e quartzo-rosa, prata e turmalina, ouro e topázio-imperial.
 
-- Pedra e cobre não pedem estudo. Os outros se aprendem em “O que a pedra conta”, na biblioteca. Antes disso, a placa embaixo do relógio descreve a pedra que está à sua frente e diz o que ler.
+- Pedra e cobre não pedem estudo. Os outros se aprendem em “Rochas, cristais e metais”, na biblioteca. Antes disso, a placa embaixo do relógio descreve a pedra que está à sua frente e diz o que ler.
 - Cada veio pede de 4 a 9 golpes e volta depois de alguns dias.
 - Os minerais viram pregos, peças de ourivesaria, um lampião de ferro, um canteiro de cristais e um relógio de sol, ou podem ser vendidos.
 - Subir nunca depende de picareta, energia ou moedas.
@@ -395,14 +402,16 @@ Preços, efeitos e como acrescentar um prato: [docs/cantina.md](docs/cantina.md)
 
 Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichário do acervo ou na mesa de leitura. O fichário mostra todos os livros, e a mesa, os que você já começou.
 
-- São vinte e dois livros curtos e ilustrados: pesca, construção, rochas e minerais, agricultura, animais, natureza, mata de araucária, recursos, matemática, filosofia, convivência, história do vale, caminhos antigos, memória e costumes, Vivaldi, folclore brasileiro, tradições orais e causos do vale.
+- São vinte e três livros curtos e ilustrados: pesca, mergulho, construção, rochas e minerais, agricultura, animais, natureza, mata de araucária, recursos, matemática, filosofia, convivência, história do vale, caminhos antigos, memória e costumes, Vivaldi, folclore brasileiro, tradições orais e causos do vale.
 - Ler não gasta nada, e o relógio do vale espera. Dá para fechar quando quiser e voltar à mesma página.
 - **Concluir o capítulo**, na última página, registra o conhecimento, que não se perde. Reler é livre.
-- Só pesca, construção, móveis e os minerais dos níveis de baixo da gruta pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
+- Só pesca, mergulho, construção, móveis e os minerais dos níveis de baixo da gruta pedem leitura antes. Plantar, regar, colher, comer, beber e fabricar continuam livres.
 
 | Capítulo | Libera |
 |---|---|
 | A linha e a água, 1 | Pescar |
+| Descer e voltar, 1 | Mergulhar |
+| Descer e voltar, 1 e 2 | Usar o cilindro de ar |
 | Manual de quem constrói, 1 e 2 | Cerca e portão |
 | Manual de quem constrói, 1 e 3 | Baú |
 | Manual de quem constrói, 1, 2 e 4 | Galpão e galinheiro |
@@ -410,9 +419,9 @@ Na vila, a biblioteca abre das 9h às 18h30. Use **E** em uma estante, no fichá
 | Manual de quem constrói, 1, 6 e 7 | Todos os móveis |
 | Manual de quem constrói, 1, 6 e 8 | Ampliar a casa |
 | Manual de quem constrói, “Pedra, luz e enfeite” | Lampião de ferro, canteiro de cristais e relógio de sol |
-| O que a pedra conta, 1 | Ferro e quartzo |
-| O que a pedra conta, 1 e 2 | Quartzo-rosa, ametista, turmalina e topázio-imperial |
-| O que a pedra conta, 1 e 3 | Prata e ouro |
+| Rochas, cristais e metais, 1 | Ferro e quartzo |
+| Rochas, cristais e metais, 1 e 2 | Quartzo-rosa, ametista, turmalina e topázio-imperial |
+| Rochas, cristais e metais, 1 e 3 | Prata e ouro |
 
 O que você aprendeu fica no **Caderno de conhecimentos**, na biblioteca e em **Mochila → Almanaque**. As perguntas dos livros são opcionais: não dão nota e aceitam quantas tentativas você quiser.
 
@@ -468,10 +477,11 @@ Fontes, conteúdo dos encontros e como acrescentar uma lenda: [docs/lendas.md](d
 
 ## Investigações e diário
 
-O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte, um sinal riscado numa pedra ou uma fila de cadeirinhas de graveto bastam para começar. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
+O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte, um sinal riscado numa pedra ou uma fila de cadeirinhas de graveto bastam para começar. Cada mistério abre com uma pista só; o resto aparece quando existe uma pergunta. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
 
-- **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido. O papel do avô, o cartão e o pano você pega: eles saem do chão e ficam guardados no diário.
-- **Diário (J)**: seis partes: missões, investigações, pistas, relatos, conhecimentos e as suas anotações. As quatro últimas têm busca e filtros. Ler e escrever nele pausa o relógio, a fome e a sede.
+- **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido. Toda pista encontrada sai do cenário e fica guardada no diário, para reler quando precisar.
+- **Procurar**: papéis e cadernos ficam dentro de estantes, gavetas, caixas e outros objetos. O diário dá a direção, e um brilho discreto aparece no lugar certo.
+- **Diário (J)**: sete partes: missões, investigações, pistas, relatos, conhecimentos, vida no mar e as suas anotações. As cinco últimas têm busca e filtros. Ler e escrever nele pausa o relógio, a fome e a sede.
 - **Anotações**: escreva o que quiser, marque como observação ou hipótese e junte símbolos, pistas, lugares, horas e páginas. O diário não diz se uma hipótese está certa. São até 80 anotações, de 1.200 caracteres cada, guardadas no save.
 - **Perguntas**: errar não custa nada, e dá para mudar de ideia quantas vezes quiser. Há até três dicas por pergunta, só quando você pede.
 - **Finais**: quando tudo está respondido, conte a quem se importa. O que contar, e como, muda o que as pessoas dizem depois.
@@ -548,7 +558,8 @@ O manifest fica em `public/manifest.webmanifest` e os ícones, em `public/icons`
 
 Depois da primeira visita com conexão, quando o menu inicial mostrar **Pronto para jogar sem internet**, o jogo inteiro abre e funciona offline. O navegador só permite isso em `localhost` ou em um endereço **HTTPS**; em HTTP comum, o jogo funciona, mas precisa do servidor e avisa isso no menu inicial. Publique sempre com HTTPS.
 
-- **Atualizações**: a versão nova é baixada em segundo plano e só fica disponível completa. O botão **Atualizar agora** aparece no menu inicial, nunca durante a partida, e exige que as outras abas do jogo estejam fechadas. Fechar todas as abas também aplica a atualização na próxima visita.
+- **Atualizações**: a versão nova é baixada em segundo plano e só fica disponível completa. O jogo mostra as novidades e pergunta se você quer **Atualizar agora** ou **Mais tarde**; durante a partida, só avisa no canto. Antes de atualizar, a partida é salva e conferida. As outras abas do jogo precisam estar fechadas. Fechar todas as abas também aplica a atualização na próxima visita.
+- **Notificações**: opcionais, só para versões novas. Ligue e desligue em **Configurações → Atualizações**. Ver [Avisos e atualização](docs/atualizacoes.md).
 - **Falhas**: se a atualização não baixar inteira, o jogo segue na versão atual.
 - **Saves**: ficam no IndexedDB, separados do cache do jogo. Atualizar ou apagar o cache não mexe neles.
 
@@ -583,6 +594,10 @@ Esses arquivos ficam fora do cache offline: o jogo não precisa deles, e a hospe
 - `src/world`: passagem entre regiões e interações.
 - `src/exploration`: pontos de interesse, coletas e caderno.
 - `src/bag`: mochila, baú, fabricação e escolha da construção.
+- `src/update`, `src/push`: painel de atualização e notificações de versão nova.
+- `server`: serviço que guarda as inscrições e envia as notificações.
+- `e2e`: testes no Chrome, entre duas versões do jogo.
+- `src/water`: ondas e anéis de água.
 - `src/fishing`, `src/harvesting`, `src/building`, `src/homestead`: pesca, coleta com ferramentas, posicionamento de construções e animais.
 - `src/tools`: textos de conservação, desgaste e quebra das ferramentas.
 - `src/domain/climate`: sorteio do tempo por estação, previsão, abrigo e efeito na terra e no corpo.
@@ -596,6 +611,8 @@ Esses arquivos ficam fora do cache offline: o jogo não precisa deles, e a hospe
 - `src/domain/legends` e `src/domain/lore/legends`: catálogo das lendas, ambientes, sinais, relatos, pistas e encontros.
 - `src/domain/forest` e `src/domain/lore/forest`: mapa, copa, áreas, dados de habitat, visitas, lugares e falas da mata.
 - `src/forest`: desenho das plantas e pedras, sombra e transparência da copa.
+- `src/domain/sea` e `src/domain/lore/sea`: mapas, ar, profundidade, travessias, fauna e vestígios do mar.
+- `src/sea`: barco, mergulho, bichos, desenho e luz clássica do fundo do mar.
 - `src/domain/festival` e `src/domain/lore/festivals`: catálogo das festas, calendário, disposição, convidados, registro por edição e falas.
 - `src/domain/minigames` e `src/minigames`: regras puras dos minijogos e suas telas.
 - `src/festival`: atividades, dança, avisos e desenho dos objetos das festas.

@@ -1,6 +1,7 @@
 import { advanceClimate, timeUntilChange } from '../climate/climate.js';
 import { fieldOf } from '../climate/fieldWeather.js';
 import { tollOf } from '../climate/weatherToll.js';
+import { advanceDrops, ageDrops } from '../drops.js';
 import { advanceGathered } from '../exploration.js';
 import { toSpotId } from '../gathering.js';
 import { advanceAnimals } from '../husbandry.js';
@@ -12,6 +13,7 @@ import { advancePlots } from '../plots.js';
 import { PROPERTY_ID } from '../property.js';
 import { regionMapOf } from '../regionMaps.js';
 import { settleGround } from '../ground.js';
+import { breathe } from '../sea/air.js';
 import { drainStamina } from '../stamina.js';
 import { advanceWilds } from '../wilds.js';
 import { advanceClock, timeUntil } from './clock.js';
@@ -35,7 +37,8 @@ const settleEachHour = (state, previous) => {
   const hours = hourOf(state.clock) - hourOf(previous.clock);
   if (hours === 0) return state;
   const inventory = ageFood(state.inventory, hours);
-  return settleGround({ ...state, inventory }, regionMapOf(PROPERTY_ID));
+  const drops = ageDrops(state.drops, hours);
+  return settleGround({ ...state, inventory, drops }, regionMapOf(PROPERTY_ID));
 };
 
 const passStretch = (state, gameTime) =>
@@ -49,6 +52,8 @@ const passStretch = (state, gameTime) =>
     homestead: advanceAnimals(state.homestead, gameTime),
     stamina: drainStamina(state.stamina, gameTime),
     needs: drainNeeds(state.needs, gameTime, tollOf(state)),
+    sea: breathe(state, gameTime),
+    drops: advanceDrops(state.drops, gameTime),
   });
 
 export const passTime = (state, gameTime) => {

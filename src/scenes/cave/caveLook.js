@@ -1,4 +1,5 @@
 import { RegionId } from '../../domain/regionIds.js';
+import { SEABED_LOOKS } from '../../sea/seabedLooks.js';
 
 const look = ({ tint = null, color, alpha, motes }) =>
   Object.freeze({ tint, shade: Object.freeze({ color, alpha }), motes: Object.freeze(motes) });
@@ -13,6 +14,6 @@ const CAVE_LOOKS = Object.freeze({
 
 const EVERYDAY_LOOK = CAVE_LOOKS[RegionId.CAVE];
 
-export const caveLookOf = (regionId) => CAVE_LOOKS[regionId] ?? null;
+export const caveLookOf = (regionId) => CAVE_LOOKS[regionId] ?? SEABED_LOOKS[regionId] ?? null;
 
 export const shadeOf = (regionId) => (caveLookOf(regionId) ?? EVERYDAY_LOOK).shade;

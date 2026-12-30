@@ -5,6 +5,8 @@ import { limitsOf } from '../domain/illumination/quality.js';
 import { canUseAdvancedLight, createAdvancedLight } from '../illumination/advancedLight.js';
 import { describeIssue } from '../illumination/appearanceMenu.js';
 import { createLightSwitch } from '../illumination/lightSwitch.js';
+import { createSeaDaylight } from '../sea/light/seaDaylight.js';
+import { createSunPlay } from '../sea/light/sunPlay.js';
 import { shadeOf } from './cave/caveLook.js';
 import { createDaylight } from './daylight.js';
 import { createLightsView } from './lightsView.js';
@@ -15,13 +17,28 @@ const FULL = 255;
 const toShade = ({ color, alpha }) =>
   [16, 8, 0].map((shift) => 1 - alpha + (((color >> shift) & FULL) / FULL) * alpha);
 
-const describePlace = ({ regionId, map, isDark, interior }) => ({
+const shelterOf = ({ isDark, interior, depth }) => {
+  if (isDark) return Shelter.CAVE;
+  if (interior) return Shelter.ROOM;
+  return depth === null ? Shelter.OPEN : Shelter.UNDERWATER;
+};
+
+const describePlace = ({ regionId, map, isDark, interior, depth }) => ({
   regionId,
   map,
   isDark,
-  shelter: isDark ? Shelter.CAVE : interior ? Shelter.ROOM : Shelter.OPEN,
+  depth,
+  shelter: shelterOf({ isDark, interior, depth }),
   shade: isDark ? toShade(shadeOf(regionId)) : null,
 });
+
+const listClassicViews = (scene, context) => {
+  const lights = createLightsView(scene, context);
+  const isSunlit = context.depth !== null && !context.isDark;
+  return isSunlit
+    ? [lights, createSeaDaylight(scene, context), createSunPlay(scene, context)]
+    : [lights, createDaylight(scene, context)];
+};
 
 const createPeopleList = (player, { village, homestead }) => () => [
   player.position,
@@ -31,7 +48,7 @@ const createPeopleList = (player, { village, homestead }) => () => [
 
 export const createRegionLight = (scene, context) => {
   const { lighting, gameplay, player, announcer } = context;
-  const classic = [createLightsView(scene, context), createDaylight(scene, context)];
+  const classic = listClassicViews(scene, context);
   const place = describePlace(context);
   const listPeople = createPeopleList(player, gameplay);
   const { renderer } = scene;

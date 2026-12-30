@@ -21,6 +21,8 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.QUEST_NOT_AVAILABLE]: 'Esta missão não está disponível.',
   [FailureReason.ALREADY_GATHERED]: 'Você já colheu aqui. Daqui a pouco nasce mais.',
   [FailureReason.NO_WATER]: 'Fique de frente para a água para pescar.',
+  [FailureReason.NO_FISHING_ROD]:
+    'Você precisa levar uma vara de pesca na mochila. Dá para fabricar uma ou comprar do Bento.',
   [FailureReason.AWAY_FROM_HOME]: 'Só dá para construir no terreno da sua fazenda.',
   [FailureReason.NEEDS_HOE]:
     'O mato voltou devagarinho. A enxada abre espaço de novo, quando você quiser.',
@@ -71,6 +73,7 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.ANSWER_INCOMPLETE]: 'Ainda há um espaço vazio. Complete e confira de novo.',
   [FailureReason.NOTE_EMPTY]: 'A anotação está em branco. Escreva alguma coisa ou junte uma referência.',
   [FailureReason.JOURNAL_FULL]: 'O diário está cheio. Apague uma anotação antiga para abrir espaço.',
+  [FailureReason.ONE_OF_A_KIND]: 'O badalo de bronze não pode ser solto: só existe um, e você ainda vai precisar dele.',
   [FailureReason.NOTHING_HERE]: 'Não há nada para mudar de lugar aqui.',
   [FailureReason.OUTSIDE_ROOM]: 'Aqui não há chão livre da casa.',
   [FailureReason.NEEDS_WALL]: 'Isso se pendura na parede do fundo de um cômodo.',
@@ -84,5 +87,9 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.LAND_TAKEN]: 'O terreno da ampliação precisa estar livre.',
   [FailureReason.FURNITURE_IN_THE_WAY]: 'Há móveis onde vai ficar a passagem. Mude-os de lugar primeiro.',
   [FailureReason.HOUSE_COMPLETE]: 'A casa já tem todos os cômodos.',
+  [FailureReason.NEEDS_DIVING_GEAR]: 'Lá embaixo pede equipamento de mergulho. Dá para fabricar na mochila, em Mergulho.',
+  [FailureReason.TANK_EMPTY]: 'O cilindro está vazio. Ele se enche quando você sobe no barco ou no píer.',
+  [FailureReason.NO_SEABED]: 'Neste ponto não dá para mergulhar. Procure outro lugar, como perto do píer.',
+  [FailureReason.HANDS_IN_WATER]: 'No mar, isso fica guardado na mochila.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',
 });

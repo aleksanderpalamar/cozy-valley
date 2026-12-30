@@ -28,7 +28,7 @@ const inSeasons = (spring, summer, autumn, winter) =>
     [Season.WINTER]: winter,
   });
 
-const { FARM, ROAD, VILLAGE, RUINS, BEACH, CEMETERY, FOREST } = RegionId;
+const { FARM, ROAD, VILLAGE, RUINS, BEACH, CEMETERY, FOREST, OPEN_SEA } = RegionId;
 
 const DAYTIME = curve([4.5, 0], [5.5, 0.7], [8, 1], [11, 0.7], [14, 0.5], [17, 0.8], [19, 0]);
 const DAWN = curve([4.3, 0], [5.3, 1], [6.8, 1], [8, 0]);
@@ -71,7 +71,7 @@ export const HABITS = Object.freeze([
     every: 13,
     hours: DAYTIME,
     seasons: inSeasons(0.9, 1, 0.7, 0.45),
-    places: { [BEACH]: 1 },
+    places: { [BEACH]: 1, [OPEN_SEA]: 0.7 },
     spot: Spot.SEA,
     range: 36,
     rain: 0.2,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { OfflineStatus } from '../src/offline/offlineClient.js';
+import { OfflineStatus } from '../src/offline/offlineStates.js';
 import { watchForUpdates } from '../src/offline/watchForUpdates.js';
 import { OFFLINE_TEXTS } from '../src/offline/offlineMessages.js';
 import { OfflineSupport, resolveOfflineSupport } from '../src/offline/offlineSupport.js';

@@ -13,7 +13,7 @@ export const WHISTLES_BOOK = bookText({
         { scene: SceneId.STORY_CIRCLE },
       ),
       page(
-        'Por isso não existe versão certa. Existe a de Bragança, a de Londrina, a da sua avó. Quando duas não combinam, ninguém errou: são dois lugares falando.',
+        'Por isso não existe versão certa. Existe a de Bragança, a de Londrina, a da sua avó. Quando duas não combinam, ninguém errou: cada lugar conta do seu jeito.',
         { scene: SceneId.STORY_CIRCLE },
       ),
       page(
@@ -24,7 +24,7 @@ export const WHISTLES_BOOK = bookText({
     matinta: chapterText(
       'O assobio da Matinta',
       page(
-        'Em cidades do Pará, um assobio fino corta a noite. Alguém abre a janela e promete: “venha buscar café amanhã!”.\n\nDe manhã, uma pessoa bate à porta. Só pede o café.',
+        'Em cidades do Pará, contam que se ouve um assobio fino à noite. Alguém abre a janela e promete: “venha buscar café amanhã!”.\n\nDe manhã, uma pessoa bate à porta. Só pede o café.',
         { scene: SceneId.MATINTA },
       ),
       page(
@@ -32,7 +32,7 @@ export const WHISTLES_BOOK = bookText({
         { scene: SceneId.MATINTA },
       ),
       page(
-        'Existe um passarinho pardo que canta duas notas, escondido no mato. Conforme o lugar, ele se chama saci ou matinta-pereira. Um canto só, e duas lendas pousadas nele.',
+        'Existe um passarinho pardo que canta duas notas, escondido no mato. Conforme o lugar, ele se chama saci ou matinta-pereira. O mesmo canto está ligado às duas lendas.',
         { scene: SceneId.MATINTA, valley: 'O assobio na mata da estrada pode ser só o passarinho. O vale não decide por você.' },
       ),
     ),
@@ -47,8 +47,8 @@ export const WHISTLES_BOOK = bookText({
         { scene: SceneId.CUCA },
       ),
       page(
-        'O rosto mais conhecido da Cuca é recente: veio de livros e da televisão, no século 20. Antes disso, ela era só voz, embalo e sono.',
-        { scene: SceneId.CUCA, life: 'Ter medo do escuro é comum. Conte para alguém de confiança: medo dividido fica menor.' },
+        'O rosto mais conhecido da Cuca é recente: veio de livros e da televisão, no século 20. Antes disso, ela era conhecida quase só pelas cantigas.',
+        { scene: SceneId.CUCA, life: 'Ter medo do escuro é comum. Conte para alguém de confiança: falar sobre o medo ajuda.' },
       ),
     ),
   },

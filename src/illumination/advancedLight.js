@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
+import { TextureKey } from '../assets.js';
 import { airIn } from '../domain/climate/atmosphere.js';
+import { Shelter } from '../domain/illumination/moods.js';
 import { frameView, screenArea } from '../domain/illumination/viewArea.js';
 import { createWaterFinder } from '../domain/illumination/waterArea.js';
 import { UNDERGROUND, readWaterMood, stepTime } from '../domain/illumination/waterMood.js';
@@ -7,8 +9,10 @@ import { Depth } from '../scenes/depth.js';
 import { betweenPipelines } from './gl/betweenPipelines.js';
 import { createLightKit } from './lightKit.js';
 import { createLightModel } from './lightModel.js';
+import { drawCaustics } from './passes/causticsPass.js';
 import { drawGlows, drawHalos } from './passes/glowPass.js';
 import { drawLight, drawVeil } from './passes/lightPass.js';
+import { drawRimLight, drawRims } from './passes/rimPass.js';
 import { drawShadows } from './passes/shadowPass.js';
 import { drawReflections, drawWater } from './passes/waterPass.js';
 import { readWater } from './readWater.js';
@@ -16,21 +20,29 @@ import { createSilhouettes } from './silhouettes.js';
 import { listStanding } from './standing.js';
 
 const WATER_DEPTH = (Depth.TERRAIN + Depth.WATER_EFFECTS) / 2;
+const PEOPLE = Object.freeze([TextureKey.PLAYER, TextureKey.VILLAGERS, TextureKey.SWIMMER]);
 const CLEAR_BLUR = 0.4;
 const CLOUD_BLUR = 1.8;
 
+const isPerson = ({ texture }) => PEOPLE.includes(texture.key);
+const isImmersed = ({ texture }) => texture.key === TextureKey.SWIMMER;
+const floatsWith = (player) => (sprite) =>
+  sprite.texture.key === TextureKey.ROWBOAT || (player.isAfloat && sprite === player.sprite);
+
 export const createAdvancedLight = (scene, context) => {
-  const { regionId, map, world, landscape, store, attire, effects, limits, place, onError } = context;
+  const { regionId, map, world, landscape, store, attire, effects, limits, place, player, onError } = context;
   const { gl } = scene.renderer;
   const model = createLightModel({ ...context, place });
   const water = readWater(scene.textures, map, attire.terrain);
-  const settings = { bufferScale: limits.bufferScale, occlusion: model.occlusion, water };
+  const isUnderwater = place.shelter === Shelter.UNDERWATER;
+  const settings = { bufferScale: limits.bufferScale, occlusion: model.occlusion, water, isUnderwater };
   const kit = betweenPipelines(scene.renderer, () => createLightKit(gl, settings));
-  const measure = createSilhouettes();
+  const readers = { measure: createSilhouettes(), isPerson, isImmersed, isAfloat: floatsWith(player) };
   const isNearWater = createWaterFinder(map);
   const worldSize = [world.width, world.height];
   let shown = {};
   let frame = null;
+  let hasRims = false;
 
   const guard = (paint) => (_renderer, camera, matrix) => {
     try {
@@ -50,6 +62,12 @@ export const createAdvancedLight = (scene, context) => {
     return { ...mood, time: stepTime(scene.time.now, effects.isReduced) };
   };
 
+  const readCaustics = ({ caustics }) => {
+    if (!isUnderwater) return null;
+    const { glTexture } = scene.textures.get(TextureKey.CAUSTICS).source[0];
+    return { ...caustics, texture: glTexture.webGLTexture, time: stepTime(scene.time.now, effects.isReduced) };
+  };
+
   const compose = (camera) => {
     const view = frameView(camera.worldView);
     const { cover } = airIn(regionId, store.state);
@@ -57,7 +75,7 @@ export const createAdvancedLight = (scene, context) => {
     kit.fit(view.size);
     frame = {
       ...view,
-      figures: listStanding(scene, view.rectangle, measure),
+      figures: listStanding(scene, view.rectangle, readers),
       walls,
       beams,
       lights: model.lightsIn(view.rectangle),
@@ -67,12 +85,15 @@ export const createAdvancedLight = (scene, context) => {
       blur: CLEAR_BLUR + cover * CLOUD_BLUR,
       isNearWater,
       water: water === null ? null : readWaterState(view),
+      caustics: readCaustics(mood),
     };
     drawShadows(kit, frame);
     drawGlows(kit, frame);
     drawLight(kit, frame);
+    drawCaustics(kit, frame);
     drawHalos(kit, frame);
     if (water !== null) drawReflections(kit, frame);
+    hasRims = drawRims(kit, frame);
   };
 
   const onScreen = (matrix) => {
@@ -89,7 +110,10 @@ export const createAdvancedLight = (scene, context) => {
   });
   const above = scene.add.extern().setDepth(Depth.DARKNESS);
   above.render = guard((_camera, matrix) => {
-    if (frame !== null) drawVeil(kit, onScreen(matrix));
+    if (frame === null) return;
+    const view = onScreen(matrix);
+    drawVeil(kit, view);
+    if (hasRims) drawRimLight(kit, view);
   });
 
   return {

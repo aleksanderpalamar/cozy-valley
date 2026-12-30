@@ -7,10 +7,11 @@ const page = (details) => clue({ ...details, isPage: true });
 export const PAGES = Object.freeze({
   [ClueId.FIRST_PAGE]: page({
     label: 'Folha presa na cerca',
-    place: spot(RegionId.FARM, 28, 14),
+    place: spot(RegionId.FARM, 27, 14),
+    lift: 14,
     when: { fromDay: 2 },
     manifestation: Manifestation.PAPER,
-    caption: 'Uma folha de caderno bate as pontas na porteira da horta.',
+    caption: 'Uma folha de caderno bate as pontas na cerca da horta.',
     text: 'A letra é do seu avô. “Caderno número quinze. Neste não entra conta. Só causo: quem me contou, onde foi e o que eu não entendi. Cada folha fica no lugar da sua história. Causo guardado em gaveta não passeia.”',
   }),
   [ClueId.WIND_PAGE]: page({

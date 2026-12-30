@@ -3,10 +3,11 @@ import { NpcId } from '../../npcs.js';
 
 const said = (text, when) => Object.freeze({ text, when: Object.freeze(when) });
 const ended = (caseId, endingId) => ({ ended: { [caseId]: endingId } });
-const { WIND, RIVER, STONES, DEPTHS, CHAIR, BANKS, STEPS, PATH, STANDING } = CaseId;
+const { WIND, RIVER, STONES, DEPTHS, CHAIR, BANKS, STEPS, PATH, STANDING, FERRY } = CaseId;
 
 export const INQUIRY_LINES = Object.freeze({
   [NpcId.BENTO]: Object.freeze([
+    said('Então não teve onda? Nem umazinha? Vou contar do jeito certo, prometo. Só vou deixar um pouco de espuma.', { finished: [FERRY] }),
     said('O fiscal passou hoje. Achou uma meia e quis saber de quem era. Fez três perguntas para cada freguês. Vendi em dobro!', ended(WIND, 'together')),
     said('O amendoim do caixote some toda tarde. Eu não olho quem leva. Se eu olhar, perde a graça.', ended(WIND, 'wonder')),
     said('Li o quadro de novo, {nome}. “Pegou” é uma palavra curta para uma história comprida, não acha?', ended(WIND, 'board')),
@@ -37,6 +38,7 @@ export const INQUIRY_LINES = Object.freeze({
     said('Fiz uma ficha nova: “Costume sem autor”. A primeira entrada é uma cadeira. Já tenho outras três suspeitas.', { finished: [CHAIR] }),
   ]),
   [NpcId.JASMIM]: Object.freeze([
+    said('Me contaram do barco que virou casa. Fiquei pensando em que cor se pinta uma sombra com peixe dentro. Ainda estou pensando.', { finished: [FERRY] }),
     said('Pintei a ponte de novo. Desta vez pintei as taquaras também. E deixei um pedaço em branco, para a voz que só o Tico ouviu.', { finished: [RIVER] }),
   ]),
   [NpcId.NILO]: Object.freeze([
@@ -50,6 +52,9 @@ export const INQUIRY_LINES = Object.freeze({
     said('Passei na ponte ontem. O nó está firme. O meu lado, quero dizer. O seu até que ficou bom também.', ended(RIVER, 'renew')),
     said('A corda velha ainda está lá. Todo dia eu digo que é hoje que ela cai. Todo dia ela me desmente.', ended(RIVER, 'keep')),
     said('Meu lado do rio, seu lado do rio. Agora, quando marco encontro, eu digo o nome da árvore.', { finished: [BANKS] }),
+    said('Contei a história do barco ontem, na areia. Vieram onze pessoas e um cachorro. O cachorro ficou até o fim.', ended(FERRY, 'tell')),
+    said('A folha voltou para o diário. Agora ele fecha direito. Nunca tinha reparado que não fechava.', ended(FERRY, 'page')),
+    said('O pote está de volta no fundo, com o dono dentro. Na praça ficou a marca dele. Gosto mais assim.', { ...ended(FERRY, 'jar'), reconciled: [FERRY] }),
     said('Riram da minha avó na praça, ouvi dizer. Ela riria também. Depois ia querer saber quem começou.', ended(BANKS, 'blame')),
   ]),
   [NpcId.PINGO]: Object.freeze([

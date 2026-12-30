@@ -1,9 +1,7 @@
+import { APP_WINDOW_QUERY, isAppWindow } from './appWindow.js';
 import { resolveInstallGuide } from './installGuide.js';
 import { INSTALL_GUIDES } from './installMessages.js';
 import { InstallOption, createInstallState } from './installState.js';
-
-const APP_WINDOW_QUERY =
-  '(display-mode: standalone), (display-mode: fullscreen), (display-mode: window-controls-overlay)';
 
 const watchBrowser = (page, state, display) => {
   page.addEventListener('beforeinstallprompt', (event) => {
@@ -19,7 +17,7 @@ export const createInstall = ({ page, button, dialog, isEnabled }) => {
   const { navigator } = page;
   const display = page.matchMedia(APP_WINDOW_QUERY);
   const state = createInstallState({
-    isStandalone: display.matches || navigator.standalone === true,
+    isStandalone: isAppWindow(page),
     guide: resolveInstallGuide(navigator),
   });
 

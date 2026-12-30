@@ -1,5 +1,6 @@
 import { inDeepLevels } from '../cave/caveLevels.js';
 import { RegionId } from '../regionIds.js';
+import { SEABED_IDS } from '../sea/seaPlaces.js';
 import { biomeOf } from './ambientBeds.js';
 import { LIGHTHOUSE_FLOORS } from './lighthouseSounds.js';
 import { chooseSeasonalTrack } from './seasonalTrack.js';
@@ -22,6 +23,8 @@ const REGION_MUSIC = Object.freeze({
   [RegionId.FOREST]: silentMusic,
   [RegionId.CAVE]: silentMusic,
   ...inDeepLevels(silentMusic),
+  [RegionId.OPEN_SEA]: silentMusic,
+  ...Object.fromEntries(SEABED_IDS.map((regionId) => [regionId, silentMusic])),
   ...Object.fromEntries(LIGHTHOUSE_FLOORS.map((regionId) => [regionId, silentMusic])),
 });
 

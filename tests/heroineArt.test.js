@@ -12,6 +12,7 @@ import {
 import { PHYSIQUES, Physique } from '../src/domain/protagonist/physique.js';
 import { HEROINE_SHEETS, HeroineSheet, composeSheet } from '../src/people/heroineSheets.js';
 import { MOTIONS, framesOf } from '../src/people/motions.js';
+import { drawSwimmer } from '../src/sea/art/swimmerSheet.js';
 import { toPixels } from '../src/people/pixelGrid.js';
 import { WARDROBE, resolvePalette } from '../src/people/wardrobe.js';
 
@@ -147,7 +148,10 @@ test('as poses da esquerda espelham as da direita', () => {
 
 test('cada movimento mexe o corpo e usa quadros que existem', () => {
   Object.values(MOTIONS).forEach((motion) => {
-    const frames = drawn(motion.sheet, DEFAULT_LOOK);
+    const frames =
+      motion.sheet in HEROINE_SHEETS
+        ? drawn(motion.sheet, DEFAULT_LOOK)
+        : drawSwimmer({ physique: Physique.FEMININE, look: DEFAULT_LOOK }, []);
     ['down', 'left', 'right'].forEach((facing) => {
       const shown = [...new Set(framesOf(motion, facing))].map((index) => frames[index].cells.join());
       assert.ok(shown.length > 1, motion.activity);

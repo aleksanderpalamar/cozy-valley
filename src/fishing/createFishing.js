@@ -1,7 +1,11 @@
 import Phaser from 'phaser';
+import { findCastSpot, findWaterside } from '../domain/castSpot.js';
+import { FailureReason } from '../domain/failureReason.js';
+import { findHabitat } from '../domain/fish.js';
 import { FishingPhase } from '../domain/fishing.js';
+import { HOTBAR_SIZE } from '../domain/gameState.js';
+import { ItemId } from '../domain/items.js';
 import { LESSON_MESSAGE_MS, describeFailure } from '../library/lessonGuide.js';
-import { liftProduce } from '../farming/actionEffects.js';
 import { ITEM_CATALOG } from '../itemCatalog.js';
 import { Gesture } from '../player/gestures.js';
 import { notifyWear } from '../tools/notifyWear.js';
@@ -19,25 +23,28 @@ const PROMPTS = Object.freeze({
   [FishingPhase.REELING]: 'Puxe quando o marcador estiver no verde',
 });
 
-export const createFishing = (scene, { regionId, landscape, store, player, announcer }) => {
-  const view = createFishingView(scene, player);
+export const createFishing = (scene, { regionId, landscape, store, player, announcer, visualEffects }) => {
+  const view = createFishingView(scene, { player, visualEffects });
+  let spots = null;
   const announce = (text) => announcer.announce(text, MESSAGE_DURATION_MS);
+  const showFailure = (reason, lessonId = null) => {
+    const text = describeFailure(store.state, { reason, lessonId });
+    announcer.announce(text, lessonId === null ? MESSAGE_DURATION_MS : LESSON_MESSAGE_MS);
+  };
   const session = createFishingSession({
     regionId,
     landscape,
     store,
     presenter: {
-      showFailure(reason, lessonId = null) {
-        const text = describeFailure(store.state, { reason, lessonId });
-        announcer.announce(text, lessonId === null ? MESSAGE_DURATION_MS : LESSON_MESSAGE_MS);
-      },
+      showFailure,
       showCatch(itemId) {
-        const { x, y } = player.position;
-        liftProduce(scene, x, y - 14, itemId);
+        view.showCatch(itemId);
+        player.perform(Gesture.SHOW);
         announce(`Você pescou: ${ITEM_CATALOG[itemId].name}!`);
       },
       showEnd(phase, wear) {
-        view.hide();
+        if (phase === FishingPhase.ESCAPED) view.showEscape();
+        else view.hide();
         player.relax();
         if (END_MESSAGES[phase]) announce(END_MESSAGES[phase]);
         notifyWear(announcer, wear);
@@ -47,22 +54,47 @@ export const createFishing = (scene, { regionId, landscape, store, player, annou
 
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, session.close);
 
+  const isWater = (tile) => findHabitat(regionId, landscape.current, tile) !== null;
+  const aim = (near) => ({ near, far: findCastSpot(near, player.tile, isWater) });
+
+  const cast = (tile, slot) => {
+    const isHandled = session.cast(tile, slot);
+    if (session.isOpen()) {
+      announcer.clear();
+      spots = aim(session.target);
+      view.startCast();
+      player.perform(Gesture.FISH);
+    }
+    return isHandled;
+  };
+
   return {
     session,
     get prompt() {
       return PROMPTS[session.line?.phase] ?? null;
     },
-    use() {
-      const isHandled = session.cast(player.target);
-      if (session.isOpen()) {
-        announcer.clear();
-        player.perform(Gesture.FISH);
+    findWaterside: () => findWaterside(player.tile, player.facing, isWater),
+    use: () => cast(player.target),
+    fishHere() {
+      const slot = store.state.inventory.findIndex((held) => held?.itemId === ItemId.FISHING_ROD);
+      if (slot < 0) {
+        showFailure(FailureReason.NO_FISHING_ROD);
+        return;
       }
-      return isHandled;
+      const waterside = findWaterside(player.tile, player.facing, isWater);
+      if (waterside === null) {
+        showFailure(FailureReason.NO_WATER);
+        return;
+      }
+      player.face(waterside.direction);
+      if (slot < HOTBAR_SIZE) store.update({ selectedSlot: slot });
+      cast(waterside.tile, slot);
     },
     update(elapsedMs) {
       session.advance(elapsedMs);
-      if (session.line) view.render(session.line, session.target);
+      const seconds = Math.min(elapsedMs, 100) / 1000;
+      if (session.line) view.render(session.line, spots, seconds);
+      view.update(seconds);
     },
   };
 };

@@ -14,6 +14,7 @@ O mundo é desenhado como sempre. Depois, um mapa de luz do tamanho da tela, com
 | Traçado de raios | De cada luz saem raios em volta e mais três por canto de obstáculo. Cada raio para na primeira caixa que encontra. Os pontos formam a área iluminada | `rays.js`, `visibility.js`, `lightTracer.js` |
 | Penumbra | Nas qualidades média e alta, a mesma luz é traçada de pontos vizinhos e somada | `lightTracer.js` |
 | Sol e lua | A silhueta de cada figura em pé é projetada no chão conforme hora, estação e nuvens | `skyLight.js`, `shadowPass.js` |
+| Luz de contorno | Acende 1 pixel na borda da protagonista e dos moradores, do lado de onde vem a luz. Fica por dentro do contorno escuro, some com a distância e para nas paredes | `rimLight.js`, `rimPass.js` |
 | Oclusão ambiente | Uma grade de 4 px mede quanto há de obstáculo em volta de cada ponto. Escurece só a luz indireta | `ambientOcclusion.js` |
 | Janelas | De dia entra um facho de sol e, à noite, um de lua, que param nos móveis | `windowBeams.js` |
 | Água | Espelha figuras e luzes próximas dentro da máscara de água, com ondas, brilho do sol ou da lua e cor do céu | `waterArea.js`, `waterMood.js`, `waterPass.js` |
@@ -21,6 +22,10 @@ O mundo é desenhado como sempre. Depois, um mapa de luz do tamanho da tela, com
 **Oclusão direta** é o obstáculo que impede a luz de chegar: sombra do sol ou área que o raio não alcança. **Oclusão ambiente** é o canto que recebe menos luz indireta. As duas são calculadas à parte e não se somam na mesma parcela da luz.
 
 Objetos mais baixos que a lâmpada não seguram a luz dela. A lanterna do farol ilumina por cima de tudo. Personagens e animais fazem sombra quando passam perto de uma luz.
+
+### Embaixo da água
+
+`src/domain/illumination/underwaterLight.js` lê hora, tempo, estação e profundidade e devolve a cor, os feixes e a rede de luz. O resto do caminho é o mesmo: os feixes usam o traçado das janelas (`sunwells.js`), a rede é um passo a mais (`causticsPass.js`), e sombras, lanterna e brilhos são os de sempre. Sem a iluminação avançada, `src/sea/light` desenha a versão simples.
 
 ## O que é recalculado
 
@@ -52,6 +57,7 @@ Aparelhos de toque ou com até 4 núcleos começam na baixa. Se os quadros passa
 
 - É traçado de raios **em 2D**, para visibilidade e oclusão. Não usa RTX nem extensões da placa.
 - Os raios não ricocheteiam. A luz indireta é a cor ambiente do horário, com oclusão ambiente.
+- A luz de contorno vem de lampiões, janelas, fogo e cristais. Sol, lua e a luz que a protagonista leva na gruta não acendem bordas, e animais e objetos não a recebem.
 - As sombras do sol são silhuetas projetadas, não raios. Elas não sobem pelas paredes: a figura que recebe sombra escurece por inteiro.
 - Os reflexos são uma cópia espelhada em 2D. Só aparecem figuras que estão na tela ou bem perto dela.
 - O jogo não tem portas que abrem e fecham. Portões, arcos e vãos são sempre passagens, e a luz passa por eles. Paredes e fachadas seguram a luz.

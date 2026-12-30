@@ -2,6 +2,7 @@ import { BookCategory, BookId } from '../domain/library/libraryIds.js';
 import { BUILDING_BOOK } from './books/building.js';
 import { COIN_MATH_BOOK } from './books/coinMath.js';
 import { ANIMALS_BOOK, SOIL_BOOK } from './books/farming.js';
+import { DIVING_BOOK } from './books/diving.js';
 import { FISHING_BOOK } from './books/fishing.js';
 import { FOREST_LEGENDS_BOOK, WATER_LEGENDS_BOOK } from './books/folklore.js';
 import { FOREST_LIFE_BOOK } from './books/forestLife.js';
@@ -29,6 +30,7 @@ export const CATEGORY_NAMES = Object.freeze({
   [BookCategory.FOLKLORE]: 'Folclore brasileiro',
   [BookCategory.ORAL_TRADITION]: 'Tradições orais',
   [BookCategory.VALLEY_TALES]: 'Histórias do vale',
+  [BookCategory.SEA]: 'Mergulho e mar',
 });
 
 export const BOOK_TEXTS = Object.freeze({
@@ -54,6 +56,7 @@ export const BOOK_TEXTS = Object.freeze({
   [BookId.MEMORY]: MEMORY_BOOK,
   [BookId.FOREST_LIFE]: FOREST_LIFE_BOOK,
   [BookId.OLD_PATHS]: OLD_PATHS_BOOK,
+  [BookId.DIVING]: DIVING_BOOK,
 });
 
 export const chapterTextOf = (bookId, chapterId) => BOOK_TEXTS[bookId].chapters[chapterId];

@@ -1,0 +1,78 @@
+#air {
+  --fill: linear-gradient(#c4ecf4 0 3px, #55a9d6 3px 9px, #357ab0 9px);
+  position: absolute;
+  bottom: calc(100% + 13px);
+  left: 50%;
+  width: min(100%, 268px);
+  height: 20px;
+  border: 3px solid #4d6f8f;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 3px #24374f;
+  background: #2b3a5c;
+  transform: translateX(-50%);
+}
+
+#air[hidden] {
+  display: none;
+}
+
+#air[data-source='tank'] {
+  --fill:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgb(36 55 79 / 45%) 10px 12px),
+    linear-gradient(#a9dcec 0 3px, #3f8fc9 3px 9px, #2a639c 9px);
+}
+
+#air .need-fill {
+  transition: width 300ms linear;
+}
+
+#air .stamina-text {
+  padding-left: 12px;
+  white-space: nowrap;
+}
+
+.air-icon {
+  position: absolute;
+  bottom: -8px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+#air:is([data-level='low'], [data-level='last']) {
+  border-color: #f3bb5d;
+}
+
+#air:is([data-level='low'], [data-level='last']) .need-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgb(243 187 93 / 28%) 6px 10px);
+}
+
+#air[data-level='last'] .air-icon {
+  animation: need-nudge 1.6s steps(2) infinite;
+}
+
+[data-air='true'] .hotbar-caption {
+  visibility: hidden;
+}
+
+[data-air='true']:not([data-controls='touch']) :is(#prompt, #status) {
+  margin-bottom: 34px;
+}
+
+[data-air='true'][data-controls='touch'] {
+  --stamina-height: 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #air .need-fill {
+    transition: none;
+  }
+
+  #air[data-level='last'] .air-icon {
+    animation: none;
+  }
+}

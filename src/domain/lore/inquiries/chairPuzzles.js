@@ -2,8 +2,8 @@ import { EvidenceId, Mechanic, PuzzleFamily, PuzzleId } from '../../inquiry/inqu
 import { need, puzzle } from './describeInquiry.js';
 
 const { MIDWIFE_STONE, CHAIR_STONE, WOODWORKER_STONE, BIRTH_NOTEBOOK, FAREWELL_PAGE, BENTO_CHAIR, TICO_CHAIR, AMORA_CHAIR } = EvidenceId;
-const NOTEBOOK_LEAD = 'Quem trabalha de noite costuma anotar antes de dormir. A biblioteca guarda um caderno de capa mole.';
-const PAGE_LEAD = 'Uma pasta da biblioteca não fecha direito. Alguma folha saiu do lugar.';
+const NOTEBOOK_LEAD = 'Quem trabalha de noite costuma anotar antes de dormir. Na biblioteca, procure um caderno de capa mole perto dos livros da natureza.';
+const PAGE_LEAD = 'Uma pasta da biblioteca não fecha direito. Procure perto das histórias.';
 const MIDWIFE_LEAD = 'As cadeirinhas de graveto estão viradas para uma pedra. Leia a pedra.';
 
 export const CHAIR_PUZZLES = Object.freeze({

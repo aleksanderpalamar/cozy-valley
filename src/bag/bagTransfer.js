@@ -1,6 +1,6 @@
 import { findChest, updateChest } from '../domain/chests.js';
 import { FailureReason, failure } from '../domain/failureReason.js';
-import { capacityOf } from '../domain/load.js';
+import { capacityOf, describeLoad } from '../domain/load.js';
 import { moveStack } from '../domain/storage.js';
 
 export const TransferStep = Object.freeze({ NONE: 'none', STORE: 'store', TAKE: 'take' });
@@ -9,6 +9,17 @@ const CHEST_REASONS = Object.freeze({
   [FailureReason.INVENTORY_FULL]: FailureReason.CHEST_FULL,
   [FailureReason.TOO_HEAVY]: FailureReason.CHEST_TOO_HEAVY,
 });
+
+export const describeChest = (state, chestId) => {
+  const { inventory: slots } = state;
+  const chest = findChest(state, chestId);
+  if (chest === null) return { slots, storage: [] };
+  return {
+    slots,
+    storage: chest.slots,
+    chestLoad: describeLoad(chest.slots, chest.capacity),
+  };
+};
 
 const store = (state, chestId, chest, position) => {
   const result = moveStack(state.inventory, chest.slots, position, chest.capacity);

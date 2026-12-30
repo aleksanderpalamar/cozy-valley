@@ -54,6 +54,12 @@ export const SoundCue = Object.freeze({
   SELECT: 'select',
   CONFIRM: 'confirm',
   REFUSE: 'refuse',
+  SWIM_STROKE: 'swim-stroke',
+  OAR_STROKE: 'oar-stroke',
+  DIVE: 'dive',
+  SURFACE: 'surface',
+  LOW_AIR: 'low-air',
+  SIGHTING: 'sighting',
 });
 
 export const NatureCall = Object.freeze({
@@ -91,4 +97,9 @@ export const NatureCall = Object.freeze({
   FAR_SURF: 'far-surf',
   GLASS_WIND: 'glass-wind',
   GEAR_TICK: 'gear-tick',
+  BUBBLES: 'bubbles',
+  REEF_CRACKLE: 'reef-crackle',
+  FAR_SONG: 'far-song',
+  HULL_LAP: 'hull-lap',
+  DEEP_GROAN: 'deep-groan',
 });

@@ -62,6 +62,8 @@ jobs:
         run: npm ci
       - name: Testar
         run: npm run test
+      - name: Testar no navegador
+        run: npm run test:e2e
       - name: Compilar
         run: npm run build
 

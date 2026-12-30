@@ -85,4 +85,9 @@ export const ItemId = Object.freeze({
   BOILED_PINE_NUTS: 'boiled-pine-nuts',
   ROASTED_PUMPKIN: 'roasted-pumpkin',
   SPOILED_FOOD: 'spoiled-food',
+  DIVING_MASK: 'diving-mask',
+  DIVING_SUIT: 'diving-suit',
+  FINS: 'fins',
+  AIR_TANK: 'air-tank',
+  SEA_LANTERN: 'sea-lantern',
 });

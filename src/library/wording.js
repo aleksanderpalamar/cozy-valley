@@ -26,6 +26,8 @@ const FORMS = Object.freeze({
   [ItemId.RADISH]: ['rabanete', 'rabanetes'],
   [ItemId.FEED]: ['porção de ração', 'porções de ração'],
   [ItemId.PUMPKIN]: ['abóbora', 'abóboras'],
+  [ItemId.SHELL]: ['concha', 'conchas'],
+  [ItemId.GLOW_CAP]: ['cogumelo-lume', 'cogumelos-lume'],
 });
 
 export const nameItem = (itemId) => ITEM_CATALOG[itemId].name.toLowerCase();

@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from ci.release import tag_version
+from ci.release import notes_path, tag_version
 
 LIST_LIMIT = "1000"
 
@@ -54,7 +54,7 @@ def publish(tag, files, gh=run_gh):
     current = next((release for release in releases if release["tagName"] == tag), None)
     if current is None:
         gh("release", "create", tag, "--verify-tag", "--draft",
-           "--title", f"Cozy Valley {tag}", "--generate-notes")
+           "--title", f"Cozy Valley {tag}", "--notes-file", str(notes_path(Path(), tag_version(tag))))
     is_draft = current is None or current["isDraft"]
     assets = json.loads(gh("release", "view", tag, "--json", "assets"))["assets"]
     pending = pending_files(files, assets, is_draft)

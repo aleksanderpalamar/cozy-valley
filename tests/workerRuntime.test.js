@@ -13,6 +13,7 @@ const createScenario = ({ windows = 1, contents = CONTENTS } = {}) => {
   const calls = [];
   const runtime = createWorkerRuntime({
     precache: createPrecache({ caches, build: createBuild('1', contents), scope: SCOPE }),
+    release: { version: '1.0.0', summary: 'Resumo.', highlights: [] },
     scope: SCOPE,
     fetch: server.fetch,
     clients: {
@@ -116,4 +117,10 @@ test('mensagem desconhecida não faz nada', async () => {
   assert.equal(await runtime.receive(undefined), null);
   assert.equal(await runtime.receive({ type: 'x' }), null);
   assert.deepEqual(calls, []);
+});
+
+test('a versão que espera conta as próprias novidades', async () => {
+  const { runtime } = createScenario();
+  const release = await runtime.receive({ type: WorkerMessage.DESCRIBE });
+  assert.deepEqual(release, { version: '1.0.0', summary: 'Resumo.', highlights: [] });
 });

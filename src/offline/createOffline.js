@@ -1,13 +1,14 @@
 import { createOfflineNotice } from '../hud/offlineNotice.js';
 import { askWorker } from './askWorker.js';
-import { OfflineStatus, createOfflineClient } from './offlineClient.js';
+import { createOfflineClient } from './offlineClient.js';
+import { OfflineStatus } from './offlineStates.js';
 import { OfflineSupport, resolveOfflineSupport } from './offlineSupport.js';
 import { watchForUpdates } from './watchForUpdates.js';
 
 const WORKER_FILE = 'sw.js';
-const UNAVAILABLE = Object.freeze({ connect: async () => {} });
+const UNAVAILABLE = Object.freeze({ isAvailable: false, connect: async () => {} });
 
-export const createOffline = ({ page, baseUrl, isEnabled, isPlaying }) => {
+export const createOffline = ({ page, baseUrl, isEnabled, isPlaying, onOpenUpdate, onStatus }) => {
   const container = page.navigator.serviceWorker;
   const support = resolveOfflineSupport({
     isEnabled,
@@ -17,7 +18,7 @@ export const createOffline = ({ page, baseUrl, isEnabled, isPlaying }) => {
   if (support === OfflineSupport.OFF) return UNAVAILABLE;
 
   const notice = createOfflineNotice(page.document.querySelector('#offline'), {
-    onUpdate: () => client.applyUpdate(),
+    onUpdate: onOpenUpdate,
   });
   if (support === OfflineSupport.INSECURE) {
     notice.render(OfflineStatus.INSECURE);
@@ -29,8 +30,11 @@ export const createOffline = ({ page, baseUrl, isEnabled, isPlaying }) => {
     send: askWorker,
     isPlaying,
     reload: () => page.location.reload(),
-    onStatus: notice.render,
+    onStatus(status) {
+      notice.render(status);
+      onStatus(status);
+    },
   });
   watchForUpdates(page, client.connect);
-  return client;
+  return Object.assign(client, { isAvailable: true });
 };

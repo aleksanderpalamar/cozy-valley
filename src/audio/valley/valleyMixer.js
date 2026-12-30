@@ -21,6 +21,7 @@ const WALLS = Object.freeze({
   [Shelter.OPEN]: Object.freeze({ cutoff: 16000, gain: 1 }),
   [Shelter.INDOORS]: Object.freeze({ cutoff: 620, gain: 0.55 }),
   [Shelter.UNDERGROUND]: Object.freeze({ cutoff: 300, gain: 0.2 }),
+  [Shelter.UNDERWATER]: Object.freeze({ cutoff: 260, gain: 0.16 }),
 });
 
 const createLimiter = (context) => {

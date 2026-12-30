@@ -1,8 +1,9 @@
 import { CaseId, EvidenceId, SketchId } from '../../inquiry/inquiryIds.js';
 import { LessonId } from '../../library/libraryIds.js';
 import { NpcId } from '../../npcs.js';
+import { Prop } from '../../props.js';
 import { RegionId } from '../../regionIds.js';
-import { heardFrom, readInBook, recorded, seen } from './describeInquiry.js';
+import { heardFrom, inside, readInBook, recorded, seen } from './describeInquiry.js';
 
 const { STONES } = CaseId;
 const { HOOD, BEADS, RINGS, ARCH, FORK } = SketchId;
@@ -12,6 +13,7 @@ export const HOME_STONE_TILE = Object.freeze([36, 4]);
 
 export const STONE_EVIDENCE = Object.freeze({
   [EvidenceId.LAKE_STONE]: seen(STONES, RegionId.RUINS, [46, 32], {
+    isOpening: true,
     title: 'Pedra na beira do lago',
     caption: 'Uma pedra riscada fica em pé, rente à água.',
     text: 'Uma pedra em pé, rente à água, com três sinais. De cima para baixo: um telhadinho, três gomos, dois anéis. O de baixo é o mais gasto, como se muita gente começasse por ele.',
@@ -38,9 +40,10 @@ export const STONE_EVIDENCE = Object.freeze({
     isStack: true,
     relatedIds: [EvidenceId.BREU_LAMP],
   }),
-  [EvidenceId.TRACING_SHEET]: recorded(STONES, RegionId.LIBRARY, [21, 17], {
+  [EvidenceId.TRACING_SHEET]: recorded(STONES, RegionId.LIBRARY, [21, 14], {
     title: 'Folha de decalques',
-    caption: 'Uma pasta de decalques ficou aberta.',
+    host: inside(Prop.TABLE, 'Mesa de leitura', 2),
+    caption: 'Entre os papéis da mesa há uma pasta de decalques.',
     text: 'Decalques antigos e uma nota: “Perguntei aos mais velhos como se lê. De baixo para cima, como quem sobe o morro. A pedra do lago fala de três coisas, água, luz e caminho, e começa pelo que está mais perto dela.”',
     context: 'Biblioteca, pasta de decalques',
     relatedIds: [EvidenceId.LAKE_STONE],
@@ -73,12 +76,13 @@ export const STONE_EVIDENCE = Object.freeze({
     context: 'Breu, na gruta',
     relatedIds: [EvidenceId.SEAT_STONE],
   }),
-  [EvidenceId.FOLDED_NOTE]: seen(STONES, RegionId.FARM, [25, 10], {
+  [EvidenceId.FOLDED_NOTE]: seen(STONES, RegionId.FARM, [34, 9], {
     title: 'Papel dobrado',
+    host: inside(Prop.SCARECROW, 'Bolso do espantalho'),
     isTakeable: true,
-    caption: 'Um papel dobrado aparece no meio da terra.',
+    caption: 'No bolso do espantalho há um papel dobrado.',
     text: 'A letra é do seu avô: “A beira do lago tem 24 passos, em linha reta. Havia uma lanterna a cada 6 passos, e uma em cada ponta. Deixei meu recado na pedra desse número, na fila do pasto de cima. Conte a partir do lado da casa.”',
-    context: 'Fazenda, na terra da horta',
+    context: 'Fazenda, bolso do espantalho',
     relatedIds: [EvidenceId.LAKE_STONE, EvidenceId.HOME_STONE],
   }),
   [EvidenceId.HOME_STONE]: seen(STONES, RegionId.FARM, HOME_STONE_TILE, {
@@ -92,7 +96,7 @@ export const STONE_EVIDENCE = Object.freeze({
     relatedIds: [EvidenceId.FOLDED_NOTE, EvidenceId.TRACING_SHEET],
   }),
   [EvidenceId.DRAWN_CHAPTER]: readInBook(STONES, LessonId.DRAWN_WORDS, {
-    title: 'Desenho que é palavra',
+    title: 'Sinais desenhados',
     text: 'O livro diz que um sinal pode mostrar a coisa, lembrar uma ideia ou ser só um acordo entre quem lê. Por isso se compara um sinal com outro, em vez de adivinhar pelo desenho.',
     context: 'Livro “Sinais do caminho”',
   }),

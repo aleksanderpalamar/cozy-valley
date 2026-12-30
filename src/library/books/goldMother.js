@@ -4,7 +4,7 @@ import { chapterText, page } from '../page.js';
 export const GOLD_MOTHER_CHAPTER = chapterText(
   'A Mãe do Ouro',
   page(
-    'Do Sul ao Norte do Brasil, contam de uma luz que risca o céu à noite e se deita atrás de um morro. É a Mãe do Ouro, mudando de casa.\n\nDizem que ela guarda o que está debaixo da terra.',
+    'Do Sul ao Norte do Brasil, contam de uma luz que cruza o céu à noite e some atrás de um morro. Dizem que é a Mãe do Ouro, indo de um lugar para outro.\n\nDizem que ela guarda o que está debaixo da terra.',
     { scene: SceneId.MAE_DO_OURO },
   ),
   page(
@@ -13,7 +13,7 @@ export const GOLD_MOTHER_CHAPTER = chapterText(
   ),
   page(
     'Em Mato Grosso, contam de uma mulher com cabelos de fogo que ajudou um homem escravizado, já velho, a quem exigiam ouro todo dia. Ela pediu fitas coloridas e um espelho. Pediu também segredo.\n\nO tempo era injusto. Na história, alguém finalmente ficou do lado dele.',
-    { scene: SceneId.MAE_DO_OURO, life: 'A escravidão aconteceu, e muita gente foi obrigada a minerar. A lenda guarda essa lembrança.' },
+    { scene: SceneId.MAE_DO_OURO, life: 'A escravidão aconteceu, e muita gente foi obrigada a minerar. A lenda fala desse tempo.' },
   ),
   page(
     'Ela mostra ou esconde? Depende de quem conta. Quase todos concordam em um ponto: quem cava demais ouve um aviso.',

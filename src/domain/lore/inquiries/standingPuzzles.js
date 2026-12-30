@@ -5,8 +5,8 @@ const { LONE_STONE, HILL_NOTCHES, FOREST_NOTCHES, EMPTY_SOCKET, REUSED_STEP, OLD
 const HILL_LEAD = 'No Alto da Saudade, olhe a pedra em pé de lado.';
 const FOREST_LEAD = 'Na mata, perto da pedra mais alta, alguém deixou uma cópia dos talhos.';
 const STEP_LEAD = 'Nas ruínas, um degrau não combina com os vizinhos.';
-const CAVE_LEAD = 'Na gruta, perto da parede dos nomes, há um sinal mais velho que as letras.';
-const CARD_LEAD = 'A biblioteca guarda fichas da época em que o jardim foi aberto.';
+const CAVE_LEAD = 'Na gruta, embaixo dos nomes da parede, há um sinal mais velho que as letras.';
+const CARD_LEAD = 'O fichário da biblioteca guarda fichas da época em que o jardim foi aberto.';
 
 export const STANDING_PUZZLES = Object.freeze({
   [PuzzleId.NOTCH_ROAD]: puzzle({

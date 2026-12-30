@@ -4,17 +4,20 @@ Guia das investigações, dos puzzles e do diário de descobertas. **Contém tod
 
 ## Ideia central
 
-Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diário mostra a pergunta geral, nunca a resposta nem o lugar exato do que falta. A ordem das descobertas é livre.
+Uma investigação começa sozinha, com a primeira pista vista ou ouvida. O diário mostra a pergunta geral, nunca a resposta nem o lugar exato do que falta.
 
-| Investigação | Nível | Pode começar por | Quem ouve a conclusão |
+Cada mistério tem uma única **pista de abertura** no mapa, e cada lugar mostra uma abertura por vez. As outras pistas só aparecem quando a pergunta já existe, e a partir daí a ordem é livre. Conversas também abrem uma investigação.
+
+| Investigação | Nível | Abre com | Quem ouve a conclusão |
 |---|---|---|---|
-| O que o vento emprestou | Para começar | Pano, cartão, tampa, fita ou a queixa do Bento | Bento |
-| A voz da ponte | Com várias fontes | Três notas, taquaras, livro da balsa ou a tela da Jasmim | Cora |
-| A escrita das pedras | Para ir aos poucos | Qualquer pedra riscada, os decalques ou o papel do avô | Celina |
-| A galeria que descansa | Para ir aos poucos | Qualquer sinal nos níveis da gruta, o caderno sem data ou uma conversa | Breu |
-| O rastro que só entra | Para começar | Qualquer rastro ou a cuia na Mata dos Pousos | Breu |
-| O caminho debaixo das raízes | Para ir aos poucos | A calçada, as cinzas, os riscos da roda ou a laje do córrego | Nilo |
-| Já estava | Com várias fontes | Os talhos do Alto da Saudade, o papel do Nilo, o degrau das ruínas, o sinal da gruta ou a ficha do Ano 19 | Celina |
+| O que o vento emprestou | Para começar | O pano no capim da estrada ou a queixa do Bento | Bento |
+| A voz da ponte | Com várias fontes | As três notas ao anoitecer ou a tela da Jasmim | Cora |
+| A escrita das pedras | Para ir aos poucos | A pedra na beira do lago das ruínas | Celina |
+| A galeria que descansa | Para ir aos poucos | As ferramentas em fila, na gruta, ou uma conversa | Breu |
+| O rastro que só entra | Para começar | As botas na entrada da Mata dos Pousos | Breu |
+| O caminho debaixo das raízes | Para ir aos poucos | A calçada embaixo do musgo | Nilo |
+| Já estava | Com várias fontes | Os talhos da pedra em pé, no Alto da Saudade | Celina |
+| O barco da cheia | Com várias fontes | O furo no casco do barco afundado | Cora |
 
 ## Origem das informações
 
@@ -111,10 +114,23 @@ A laje aparece molhando com a mão, então ninguém precisa esperar chuva.
 | O que cada lugar fez? | Lógica | Gruta: desviou. Ruínas: usou e deixou à vista. Alto: pediu licença | A curva das letras, os talhos para cima e a ficha do Ano 19 |
 | O que as pistas sustentam? | Interpretação | Havia um caminho, e era de antes de Alto-Lume | Nenhuma pista traz um nome nem um motivo |
 
+### O barco da cheia
+
+No fundo do mar ([mar.md](mar.md)). É opcional, e nenhuma pista depende do livro.
+
+| Pergunta | Família | Resposta | Por quê |
+|---|---|---|---|
+| O que não combina com um naufrágio? | Observação | Furo redondo e pedras em fileiras | São os únicos sinais que pedem mão de gente |
+| Em que ordem o serviço foi feito? | Lógica | Limpar, remar, abrir o furo, descer as pedras, enrolar a corda | A folha diz o que veio antes de sair; as pedras estão ao lado do barco; a corda está sobre lascas delas |
+| Para quem serve cada canto? | Ambiente | Potes: polvo. Vãos: camarão e siri. Casco: garoupa | O tamanho de cada abrigo e quem aparece nele |
+| De onde vem cada versão? | Interpretação | Folha: quem estava lá. Cora: metade da frase. Bento: história que cresceu | “Tomou” e “tomou conta” |
+
+Damiana levou para o fundo, no Ano 36, o barco que atravessou a vila enquanto não havia ponte. O final apressado leva um pote para a praça e desaloja o polvo; dá para reparar, sem prazo.
+
 ## Regras de escrita
 
 1. **Toda resposta sai do jogo.** Cada pergunta só abre quando as pistas que a justificam já estão no diário.
-2. **Nada se perde.** Observações continuam no lugar até a investigação terminar. O que a pessoa pega (`isTakeable`, como o papel do avô, o cartão e o pano) sai do mapa e fica inteiro no diário. As que dependem da hora voltam todos os dias ou têm outra fonte.
+2. **Nada se perde.** A pista encontrada sai do cenário e fica inteira no diário, para reler quando quiser. A que ainda não foi encontrada espera no mesmo lugar até a investigação terminar. As que dependem da hora voltam todos os dias ou têm outra fonte.
 3. **Erro não é falta.** Não gasta item, laço nem tempo. O texto do erro fala da incoerência, não de quem errou.
 4. **Dica em três passos.** Primeiro o jeito de olhar, depois o que comparar, por fim o detalhe que decide.
 5. **Ninguém mente.** Um relato pode ser incompleto, exagerado ou cheio de medo.
@@ -122,6 +138,8 @@ A laje aparece molhando com a mão, então ninguém precisa esperar chuva.
 7. **Som e cor nunca bastam.** Toda nota tem um tamanho desenhado e um nome, e todo símbolo tem forma e nome próprios.
 8. **Final é escolha humana.** Cada um muda um objeto do cenário e as falas. O apressado (contar no quadro quem pegou a tampa) magoa o Pingo e pode ser reparado, sem prazo.
 9. **O avô deixou lembranças, não o paradeiro.** Nenhum texto adianta segredos da história.
+
+10. **Papel não fica no chão.** Papel, caderno e livro moram dentro de um móvel ou objeto do cenário. Dentro de casa, nenhuma pista fica solta. O móvel ganha um brilho e o convite **Procurar** só enquanto guarda uma pista da investigação aberta. Depois volta ao uso normal.
 
 O recado do avô, a escrita de Alto-Lume e os sinais dos barqueiros são invenções deste jogo. O Saci e a Iara vêm da tradição, com as fontes em [lendas.md](lendas.md).
 
@@ -143,7 +161,7 @@ O texto das anotações entra na tela só como texto, nunca como HTML, e não sa
 ## Acrescentar uma investigação
 
 1. Crie os identificadores em `inquiryIds.js`. Eles vão para os saves e não mudam mais.
-2. Escreva as pistas com `seen`, `recorded`, `heardFrom`, `readInBook`, `readOnStone` ou `alreadySeen`, só em regiões que existem.
+2. Escreva as pistas com `seen`, `recorded`, `heardFrom`, `readInBook`, `readOnStone` ou `alreadySeen`, só em regiões que existem. Marque uma com `isOpening`. Para esconder num móvel, use `host: inside(Prop.X, 'Nome do móvel', largura)` e o lugar do próprio móvel; a `caption` vira a frase do achado.
 3. Descreva as perguntas em `needs`, com uma frase que oriente sem dizer o lugar, e ligue as que dependem de outras com `after`.
 4. Dê três dicas, um texto de erro, três finais e uma fala para cada final em `inquiryLines.js`.
 5. Desenhe os objetos em `src/inquiry/art` e os símbolos em `src/library/art/signSketches.js`.

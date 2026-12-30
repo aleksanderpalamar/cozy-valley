@@ -8,6 +8,7 @@ import { BIRD, CANDLE, CAP, FIRE, PINK_DOLPHIN } from './legendSprites.js';
 import { CHAIR } from './memorySprites.js';
 import { FOOTPRINTS } from './signSketches.js';
 import { FISH, HEN, LEAF, RADISH_PLANT } from './natureSprites.js';
+import { MASK } from './seaSprites.js';
 import { AMETHYST_CLUSTER } from './stoneSprites.js';
 import { COIN, CUP, HAMMER, HOURGLASS, NOTE } from './thingSprites.js';
 
@@ -27,6 +28,7 @@ const CLOTHS = Object.freeze({
   [BookCategory.FOLKLORE]: cloth('t', 'm'),
   [BookCategory.ORAL_TRADITION]: cloth('i', 'r'),
   [BookCategory.VALLEY_TALES]: cloth('u', 'n'),
+  [BookCategory.SEA]: cloth('n', 'm'),
 });
 
 const PLOTS = Object.freeze(['eee.eee.eee', 'eee.eee.eee', '...........', 'eee.eee.eee', 'eee.eee.eee', '...........', 'eee.eee.eee', 'eee.eee.eee']);
@@ -54,6 +56,7 @@ const EMBLEMS = Object.freeze({
   [BookId.MEMORY]: CHAIR,
   [BookId.FOREST_LIFE]: ARAUCARIA,
   [BookId.OLD_PATHS]: REST_STONE,
+  [BookId.DIVING]: MASK,
 });
 
 const SPINE_WIDTH = 4;

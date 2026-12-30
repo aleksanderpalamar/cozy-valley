@@ -8,6 +8,7 @@ export const LightColor = Object.freeze({
   DEW: 0x8fdcff,
   FIRE: 0xffb45e,
   LILAC: 0xc9a5ff,
+  TIDE: 0x7ff0d8,
 });
 
 const MOONLIT_HALO = 0x9cc4ff;
@@ -31,6 +32,8 @@ const LIGHTS = Object.freeze({
   [Prop.CAVE_LAMP]: light(76, LightColor.FIRE, { lift: 22, when: afterTunnel }),
   [Prop.GIANT_CRYSTAL]: light(72, LightColor.DEW, { lift: 18 }),
   [Prop.GEODE]: light(40, LightColor.LILAC),
+  [Prop.GLOW_WEED]: light(30, LightColor.TIDE, { lift: 12 }),
+  [Prop.SEA_PEN]: light(26, LightColor.LILAC, { lift: 12 }),
   [Prop.BRAZIER]: light(44, LightColor.DEW, { lift: 28, when: afterBell }),
 });
 
