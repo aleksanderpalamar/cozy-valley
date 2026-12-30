@@ -148,7 +148,7 @@ O ano do vale tem quatro estações de 28 dias: primavera, verão, outono e inve
 
 Cada estação tem a sua música, em 8 bits, a partir de *As Quatro Estações*, de Antonio Vivaldi: uma versão animada de dia e outra, tranquila, quando as lâmpadas do vale acendem. Ela toca na fazenda, na estrada, na vila e na praia, segue o relógio da partida, passa de uma faixa a outra aos poucos e não recomeça quando você passa de um desses lugares a outro ou abre um menu. No Alto da Saudade toca uma peça original, só dele, em qualquer hora e estação. Nas ruínas, na mata, na gruta e no mar ficam só os sons do lugar. Durante a dança da festa de inverno toca uma peça própria, e a da estação volta em seguida. Nas conversas e no descanso, a música fica mais baixa.
 
-- **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento, folhas e fogueira nas ruínas, vento leve, galhos e a sineta do portão no Alto da Saudade, copa, troncos e córrego na mata, gotas, nascente e cristais na gruta, casco e ondas no bote, bolhas e correnteza no fundo do mar. Água, árvores, fogo e animais soam de onde estão.
+- **Lugares**: folhas e pássaros na fazenda, rio e mata na estrada, fonte e gente passando na vila, ondas e gaivotas na praia, vento, folhas e fogueira nas ruínas, vento leve, galhos e a sineta do portão no Alto da Saudade, copa, troncos e córrego na mata, gotas, nascente e cristais na gruta, casco e ondas no barco, bolhas e correnteza no fundo do mar. Água, árvores, fogo e animais soam de onde estão.
 - **Estações e horas**: o amanhecer desperta os pássaros, a noite traz grilos, sapos e coruja, o verão tem cigarras, o outono, folhas caindo, e o inverno é quase silêncio.
 - **Tempo**: chuva leve, chuva forte e vento são diferentes, e a tempestade de verão troveja ao longe. Dentro de casa, tudo chega abafado, e a chuva bate no telhado. A chuva acalma a percussão, e a tempestade a anima.
 - **Passos e ações**: cada chão tem o seu passo, e cada ferramenta, o seu som. Uma ação que não deu certo não soa como sucesso.
@@ -324,7 +324,7 @@ Regras, catálogo e custos: [docs/casa.md](docs/casa.md).
 6. **Praia da Maré Mansa**: a leste da vila e na outra ponta da gruta, com o farol, conchas e lavanda. O farol tem três andares e pode ser consertado e aceso: [docs/farol.md](docs/farol.md).
 7. **Alto da Saudade**: ao norte da vila, o antigo cemitério, com as pedras das primeiras famílias, o mural, um ipê e bancos para ficar um pouco. Histórias e mapa: [docs/cemiterio.md](docs/cemiterio.md).
 8. **Mata dos Pousos**: a oeste das ruínas, uma mata de araucária com clareiras, córrego, uma imbuia muito velha e os restos de um caminho antigo. História, plantas e mapa: [docs/floresta.md](docs/floresta.md).
-9. **Mar da Maré Mansa**: do píer da praia dá para pescar, nadar ou sair de bote, e da água ou do bote, mergulhar. Embaixo há cinco lugares, do **Raso do Píer** ao **Vale do Lume Fundo**, com vida marinha para observar e vestígios antigos: [docs/mar.md](docs/mar.md).
+9. **Mar da Maré Mansa**: do píer da praia dá para pescar, nadar ou sair de barco, e da água ou do barco, mergulhar. Embaixo há cinco lugares, do **Raso do Píer** ao **Vale do Lume Fundo**, com vida marinha para observar e vestígios antigos: [docs/mar.md](docs/mar.md).
 
 A casa da fazenda e as cinco casas da vila têm interior: cantina, empório, correio, biblioteca e ateliê. Perto de uma porta ou escada, use **E** para passar.
 
@@ -602,7 +602,7 @@ Esses arquivos ficam fora do cache offline: o jogo não precisa deles, e a hospe
 - `src/domain/forest` e `src/domain/lore/forest`: mapa, copa, áreas, dados de habitat, visitas, lugares e falas da mata.
 - `src/forest`: desenho das plantas e pedras, sombra e transparência da copa.
 - `src/domain/sea` e `src/domain/lore/sea`: mapas, ar, profundidade, travessias, fauna e vestígios do mar.
-- `src/sea`: bote, mergulho, bichos, desenho e luz clássica do fundo do mar.
+- `src/sea`: barco, mergulho, bichos, desenho e luz clássica do fundo do mar.
 - `src/domain/festival` e `src/domain/lore/festivals`: catálogo das festas, calendário, disposição, convidados, registro por edição e falas.
 - `src/domain/minigames` e `src/minigames`: regras puras dos minijogos e suas telas.
 - `src/festival`: atividades, dança, avisos e desenho dos objetos das festas.

@@ -31,7 +31,7 @@ O mar de longe, o vento no vidro da sala da lanterna e a madeira que range, em `
 
 ## Mar da Maré Mansa
 
-No bote, ondas e água batendo no casco. No fundo, as ondas ficam abafadas conforme a profundidade, e entram água, correnteza, bolhas, estalos do recife e um canto grave ao longe. O eco cresce com a profundidade. Nenhuma região do mar tem música. Remada, braçada, mergulho, subida, ar baixo e descoberta têm som próprio, e cada aviso de ar toca uma vez por degrau. Tudo segue os volumes de efeitos e ambiente.
+No barco, ondas e água batendo no casco. No fundo, as ondas ficam abafadas conforme a profundidade, e entram água, correnteza, bolhas, estalos do recife e um canto grave ao longe. O eco cresce com a profundidade. Nenhuma região do mar tem música. Remada, braçada, mergulho, subida, ar baixo e descoberta têm som próprio, e cada aviso de ar toca uma vez por degrau. Tudo segue os volumes de efeitos e ambiente.
 
 ## Quartos e tendas
 

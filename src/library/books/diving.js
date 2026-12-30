@@ -26,12 +26,12 @@ export const DIVING_BOOK = bookText({
         { scene: SceneId.ONE_BREATH, valley: 'O fôlego dura cerca de um minuto do seu relógio de verdade. Um aviso aparece bem antes do fim.' },
       ),
       page(
-        'Para voltar, nade até um trecho livre: o botão de ação vira Subir.\n\nVocê sai na superfície bem em cima do ponto onde estava. Olhe em volta, ache o píer ou o bote e só então descanse.',
-        { scene: SceneId.SURFACING, valley: 'Se o fôlego acabar, você volta ao último apoio: o píer ou o bote. Nada se perde pelo caminho.' },
+        'Para voltar, nade até um trecho livre: o botão de ação vira Subir.\n\nVocê sai na superfície bem em cima do ponto onde estava. Olhe em volta, ache o píer ou o barco e só então descanse.',
+        { scene: SceneId.SURFACING, valley: 'Se o fôlego acabar, você volta ao último apoio: o píer ou o barco. Nada se perde pelo caminho.' },
       ),
       page(
-        'A Cora empresta o bote Volta-Já, amarrado na ponta do píer. Ele desliza um pouco depois que você para de remar. Solte o remo antes de chegar, não em cima da hora.\n\nDo bote também se mergulha, nos pontos em que o fundo não é fundo demais.',
-        { scene: SceneId.LITTLE_BOAT, valley: 'O bote espera parado enquanto você mergulha. A plaquinha do mar mostra a direção dele e a distância.' },
+        'A Cora empresta o barco a remo, amarrado na ponta do píer. Ele desliza um pouco depois que você para de remar. Solte o remo antes de chegar, não em cima da hora.\n\nDo barco também se mergulha, nos pontos em que o fundo não é fundo demais.',
+        { scene: SceneId.LITTLE_BOAT, valley: 'O barco espera parado enquanto você mergulha. O quadro no canto da tela mostra a direção dele e a distância.' },
       ),
       page(
         'Movimento brusco levanta areia e espanta tudo em volta. Nade devagar e não encoste nos corais.\n\nSe um peixe se esconder, fique parado. Em pouco tempo a areia baixa e ele sai de novo.',
@@ -49,7 +49,7 @@ export const DIVING_BOOK = bookText({
         { scene: SceneId.AIR_TANK, valley: `${nameOf(ItemId.DIVING_SUIT)}: ${ingredientsOf(RecipeId.DIVING_SUIT)}. ${nameOf(ItemId.AIR_TANK)}: ${ingredientsOf(RecipeId.AIR_TANK)}.` },
       ),
       page(
-        'Com o cilindro, a barra azul muda de nome e de desenho: Ar do cilindro. Ela dura umas cinco vezes mais que o fôlego.\n\nO cilindro se enche quando você sobe no bote ou no píer. Dentro d’água, não.',
+        'Com o cilindro, a barra azul muda de nome e de desenho: Ar do cilindro. Ela dura umas cinco vezes mais que o fôlego.\n\nO cilindro se enche quando você sobe no barco ou no píer. Dentro d’água, não.',
         { scene: SceneId.LITTLE_BOAT, valley: 'Não é preciso vestir nada: basta levar o equipamento na mochila. O cilindro só funciona depois deste capítulo.' },
       ),
       page(
@@ -72,8 +72,8 @@ export const DIVING_BOOK = bookText({
         { scene: SceneId.REEF_NEIGHBORS, valley: `${placeOf(SEA_REEF)}: a leste do raso. Ao norte dele fica o ${placeOf(SEA_WRECK)}.` },
       ),
       page(
-        'Depois do recife fica a planície: um fundo plano, com areia, capim e poucas pedras. Por ela passam a raia, a tartaruga e os cardumes de xaréu.\n\nÉ fácil perder o rumo. Repare para que lado o capim se inclina e confira a direção do bote.',
-        { scene: SceneId.OPEN_WATER, valley: `${placeOf(SEA_BLUE)}: melhor chegar de bote.` },
+        'Depois do recife fica a planície: um fundo plano, com areia, capim e poucas pedras. Por ela passam a raia, a tartaruga e os cardumes de xaréu.\n\nÉ fácil perder o rumo. Repare para que lado o capim se inclina e confira a direção do barco.',
+        { scene: SceneId.OPEN_WATER, valley: `${placeOf(SEA_BLUE)}: melhor chegar de barco.` },
       ),
       page(
         'Ao sul da planície, o fundo desce até um vale. Quase não chega luz do sol, e dá para ver bichos e algas que produzem luz própria.\n\nFoi por elas que o lugar ganhou o nome de Vale do Lume Fundo.',

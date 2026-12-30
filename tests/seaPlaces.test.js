@@ -72,7 +72,7 @@ test('passagens entre os fundos são de ida e volta, e chegam em chão livre', (
   });
 });
 
-test('píer e bote ficam em lugares livres', () => {
+test('píer e barco ficam em lugares livres', () => {
   assert.ok(isStandable(regionMapOf(BEACH), PIER));
   assert.ok(isStandable(regionMapOf(OPEN_SEA), MOORING));
 });

@@ -1,6 +1,6 @@
 # Mar da Maré Mansa
 
-Guia do mar: lugares, mergulho, bote, vida marinha, luz, som e vestígios. **Contém revelações.** As soluções da investigação estão em [investigacoes.md](investigacoes.md).
+Guia do mar: lugares, mergulho, barco, vida marinha, luz, som e vestígios. **Contém revelações.** As soluções da investigação estão em [investigacoes.md](investigacoes.md).
 
 ## Ideia central
 
@@ -12,7 +12,7 @@ O ar, a profundidade e o equipamento são regras deste jogo. **Não servem como 
 
 | Lugar | Fundo | Pede | O que há |
 | --- | --- | --- | --- |
-| Mar da Maré Mansa | Superfície | Nada para remar | O bote, golfinhos, uma tartaruga e a sombra do que está embaixo |
+| Mar da Maré Mansa | Superfície | Nada para remar | O barco, golfinhos, uma tartaruga e a sombra do que está embaixo |
 | Raso do Píer | 4 m | A leitura | Pernas do píer, capim-marinho, cardumes pequenos, siris |
 | Recife das Sete Cores | 9 m | Máscara | Corais, canais de areia, polvo, budiões |
 | Jardim das Âncoras | 14 m | Máscara, traje e cilindro | O barco da cheia, potes, lajes, garoupa |
@@ -27,12 +27,12 @@ A praia, o píer e o farol não mudaram.
 
 | Onde | O que **E** oferece |
 | --- | --- |
-| No píer | Pescar, nadar ou embarcar no Volta-Já |
-| Nadando | Mergulhar. Perto do píer ou do bote, também subir nele |
-| No bote | Pescar ou mergulhar. Perto do píer, também desembarcar |
+| No píer | Pescar, nadar ou entrar no barco |
+| Nadando | Mergulhar. Perto do píer ou do barco, também subir nele |
+| No barco | Pescar ou mergulhar. Perto do píer, também sair do barco |
 | No fundo | Subir |
 
-Nadar não pede leitura. Quem escolhe **Nadar** pula para o lado em que há água mais perto. **Pescar** usa a vara que estiver na mochila, sem precisar escolhê-la antes, e do bote saem os peixes de mar. Conversar com quem está no píer passa na frente do menu.
+Nadar não pede leitura. Quem escolhe **Nadar** pula para o lado em que há água mais perto. **Pescar** usa a vara que estiver na mochila, sem precisar escolhê-la antes, e do barco saem os peixes de mar. Conversar com quem está no píer passa na frente do menu.
 
 As regras ficam em `src/domain/sea/crossings.js`, o menu em `src/sea/seaMenu.js`, e o pulo e o mergulho em `src/sea/plunge.js`. Com o movimento reduzido, a troca de lugar acontece sem o pulo.
 
@@ -66,14 +66,14 @@ Tudo se faz na bancada, com o que o vale já tinha. Basta levar na mochila: o qu
 - O fôlego dura 55 minutos do jogo, e o cilindro, 300.
 - Os avisos vêm em três degraus: metade, pouco e no fim. Cada um tem texto, som curto e desenho listrado na barra, e só toca uma vez por degrau.
 - Com pouco ar, **E** vira **Subir**, na frente de qualquer outra ação.
-- O fôlego volta na superfície. O cilindro só enche no bote ou no píer, nunca no fundo nem boiando longe do bote.
-- Se o ar acaba, você sobe devagar até o bote ou, sem bote na água, até o píer. Nada se perde: item, moeda, energia ou descoberta.
+- O fôlego volta na superfície. O cilindro só enche no barco ou no píer, nunca no fundo nem boiando longe do barco.
+- Se o ar acaba, você sobe devagar até o barco ou, sem barco na água, até o píer. Nada se perde: item, moeda, energia ou descoberta.
 
-## O bote
+## O barco
 
-O **Volta-Já** é da Cora e fica ao lado do píer. Ele desliza um pouco depois da última remada, para nas pedras e fica exatamente onde você mergulhou. O quadro do canto mostra a direção e a distância dele, na superfície e no fundo, e a sombra do casco aparece na areia. Desembarcar no píer amarra o bote de volta. No mar, as ferramentas ficam na mochila; pescar, comer e beber a bordo continua possível.
+O barco é da Cora e fica ao lado do píer. Ele desliza um pouco depois da última remada, para nas pedras e fica exatamente onde você mergulhou. O quadro do canto mostra a direção e a distância dele, na superfície e no fundo, e a sombra do casco aparece na areia. Sair no píer amarra o barco de volta. No mar, as ferramentas ficam na mochila; pescar, comer e beber a bordo continua possível.
 
-O casco tem duas camadas, e quem rema fica entre elas (`src/sea/boatLayers.js`). A remada tem quatro tempos. O bote andando deixa uma esteira que se abre e some; parado, solta anéis de água. As ondas (`src/water`) aparecem em alto-mar e no mar da praia, e aumentam com nuvem e chuva. Com o movimento reduzido, as ondas ficam paradas e não há esteira.
+O casco tem duas camadas, e quem rema fica entre elas (`src/sea/boatLayers.js`). A remada tem quatro tempos. O barco andando deixa uma esteira que se abre e some; parado, solta anéis de água. As ondas (`src/water`) aparecem em alto-mar e no mar da praia, e aumentam com nuvem e chuva. Com o movimento reduzido, as ondas ficam paradas e não há esteira.
 
 ## Vida no mar
 
@@ -105,7 +105,7 @@ Com a iluminação avançada desligada, a rede e os feixes viram imagens simples
 
 ## Som
 
-Nenhuma região do mar tem música. No bote há ondas e casco. Ao descer, as ondas ficam abafadas, e entram água, bolhas, estalos do recife e, longe, um canto grave. Quanto mais fundo, mais corrente e mais eco. Ver [sons.md](sons.md).
+Nenhuma região do mar tem música. No barco há ondas e casco. Ao descer, as ondas ficam abafadas, e entram água, bolhas, estalos do recife e, longe, um canto grave. Quanto mais fundo, mais corrente e mais eco. Ver [sons.md](sons.md).
 
 ## Vestígios e história
 
@@ -118,7 +118,7 @@ O livro lembra a festa de **Iemanjá** como fé viva, de matriz africana. Ela n�
 
 ## Save
 
-O formato 31 guarda, em cada slot, `sea`: se você está no bote, onde ele ficou, a fonte de ar, o fôlego, o cilindro e as espécies vistas. Partidas antigas recebem o mar vazio e não perdem nada. Uma partida salva no fundo abre no bote, com o cilindro cheio, ou no píer, se o bote não estiver na água. Exportar e importar seguem a mesma regra.
+O formato 31 guarda, em cada slot, `sea`: se você está no barco, onde ele ficou, a fonte de ar, o fôlego, o cilindro e as espécies vistas. Partidas antigas recebem o mar vazio e não perdem nada. Uma partida salva no fundo abre no barco, com o cilindro cheio, ou no píer, se o barco não estiver na água. Exportar e importar seguem a mesma regra.
 
 ## Desempenho
 

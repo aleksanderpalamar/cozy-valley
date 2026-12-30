@@ -15,7 +15,7 @@ const describeBoat = (sea, place) => {
   if (sea.isAboard) return [];
   const boat = boatPlaceOf(sea);
   const distance = distanceInTiles(place, boat);
-  return [distance <= HERE ? 'Bote: bem aqui em cima' : `Bote: ${arrowTo(place, boat)} ${Math.round(distance)} m`];
+  return [distance <= HERE ? 'Barco: bem aqui em cima' : `Barco: ${arrowTo(place, boat)} ${Math.round(distance)} m`];
 };
 
 const describeBottom = (place) => {

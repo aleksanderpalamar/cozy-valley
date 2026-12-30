@@ -29,7 +29,7 @@ export const LESSON_CATALOG = Object.freeze({
   [LessonId.CARPENTRY]: entry('Marcenaria', 'Você aprendeu a marcenaria de quintal.', furnishings(LessonId.CARPENTRY)),
   [LessonId.FURNITURE_MAKING]: entry('Móveis da casa', 'Você aprendeu a fazer móveis maiores.', furnishings(LessonId.FURNITURE_MAKING)),
   [LessonId.HOME_PLANNING]: entry('Planejamento de espaços', 'Você aprendeu a planejar os espaços da casa.', 'Agora dá para ampliar a casa em Mochila → Construir → Ampliar casa.'),
-  [LessonId.DIVING_BASICS]: entry('Mergulho livre', 'Você aprendeu a mergulhar com um fôlego só.', 'Agora dá para mergulhar: entre na água pelo píer da praia ou use o bote.'),
+  [LessonId.DIVING_BASICS]: entry('Mergulho livre', 'Você aprendeu a mergulhar com um fôlego só.', 'Agora dá para mergulhar: entre na água pelo píer da praia ou use o barco.'),
   [LessonId.DIVING_GEAR]: entry('Equipamento de mergulho', 'Você aprendeu a usar o cilindro de ar.', 'Agora dá para ir mais fundo, com máscara, traje e cilindro na mochila.'),
   [LessonId.SEA_FLOORS]: entry('Do raso ao vale fundo', 'Você aprendeu como o mar muda com a profundidade.', 'Ajuda a escolher onde mergulhar e o que levar.'),
   [LessonId.SEA_CARE]: entry('Deixar como estava', 'Você aprendeu a mergulhar sem estragar o fundo.', 'Ajuda a ver mais bichos. O que você observa entra no diário.'),

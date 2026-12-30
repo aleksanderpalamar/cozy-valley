@@ -47,7 +47,7 @@ test('a luz ocupa os mesmos pixels em que a figura é desenhada', () => {
   });
 });
 
-test('o bote não faz sombra em quem está dentro dele', () => {
+test('o barco não faz sombra em quem está dentro dele', () => {
   assert.equal(readOne(spriteAt(100, 104, { texture: { key: 'rowboat' } })).isThin, true);
   assert.equal(readOne(spriteAt(100, 104)).isThin, false);
 });

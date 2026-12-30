@@ -31,12 +31,12 @@ const crossingAt = (state) => {
 };
 const labelsOf = (crossing) => describeSeaMenu(crossing).options.map(({ label }) => label);
 
-test('em qualquer ponto do píer a escolha é pescar, nadar ou embarcar', () => {
+test('em qualquer ponto do píer a escolha é pescar, nadar ou entrar no barco', () => {
   [52, 55, 59].forEach((column) => {
     const state = placedAt(createGameState(), PIER_REGION, column, 29.8);
     assert.deepEqual(crossingAt(state).choices, [FISH, SWIM, EMBARK], String(column));
   });
-  assert.deepEqual(labelsOf(crossingAt(onPier(createGameState()))), ['Pescar', 'Nadar', 'Embarcar no Volta-Já', 'Fechar']);
+  assert.deepEqual(labelsOf(crossingAt(onPier(createGameState()))), ['Pescar', 'Nadar', 'Entrar no barco', 'Fechar']);
   assert.equal(resolveInteraction({ x: 45 * 16, y: 31 * 16 }, { crossings: listCrossings(createGameState(), BEACH) }), null);
 });
 
@@ -47,7 +47,7 @@ test('conversar com quem está no píer passa na frente do menu', () => {
   assert.equal(found.kind, InteractionKind.TALK);
 });
 
-test('nadar não pede leitura: a pessoa cai na água, do lado para onde olha, sem o bote', () => {
+test('nadar não pede leitura: a pessoa cai na água, do lado para onde olha, sem o barco', () => {
   [Direction.RIGHT, Direction.UP, Direction.DOWN].forEach((facing) => {
     const { state } = act({ ...onPier(createGameState(), facing), location: { ...onPier(createGameState(), facing).location, column: 59 } }, SWIM);
     assert.equal(state.location.regionId, OPEN_SEA, facing);
@@ -81,7 +81,7 @@ test('de qualquer ponto do píer, quem nada consegue mergulhar logo em seguida',
   );
 });
 
-test('no bote a escolha é pescar ou mergulhar, e perto do píer também desembarcar', () => {
+test('no barco a escolha é pescar ou mergulhar, e perto do píer também desentrar no barco', () => {
   const moored = act(onPier(fullDiver()), EMBARK).state;
   assert.deepEqual(crossingAt(moored).choices, [FISH, DIVE, LAND]);
   const away = { ...moored, location: { ...moored.location, column: 60, row: 50 } };
@@ -89,7 +89,7 @@ test('no bote a escolha é pescar ou mergulhar, e perto do píer também desemba
   assert.deepEqual(labelsOf(crossingAt(away)), ['Pescar', 'Mergulhar', 'Fechar']);
 });
 
-test('nadando ao lado do bote dá para subir nele', () => {
+test('nadando ao lado do barco dá para subir nele', () => {
   const { state } = act(onPier(fullDiver()), SWIM);
   const beside = { ...state, sea: { ...state.sea, boat: { ...MOORING, column: 60, row: 50 } }, location: { ...state.location, column: 61, row: 50 } };
   assert.deepEqual(crossingAt(beside).choices, [DIVE, EMBARK]);
@@ -106,7 +106,7 @@ test('quem fecha o jogo nadando volta no píer', () => {
   assert.equal(returnSafely(state).location.regionId, PIER_REGION);
 });
 
-test('do bote se pesca peixe de mar', () => {
+test('do barco se pesca peixe de mar', () => {
   const map = regionMapOf(OPEN_SEA);
   assert.equal(findHabitat(OPEN_SEA, map, { column: 60, row: 50 }), Habitat.SEA);
   assert.equal(findHabitat(OPEN_SEA, map, { column: 12, row: 46 }), null);

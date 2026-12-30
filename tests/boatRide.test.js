@@ -10,7 +10,7 @@ import { EMPTY_TRAIL, listFoam, stepTrail } from '../src/sea/wakeTrail.js';
 
 const rider = { y: 200, height: PERSON_FRAME.height };
 
-test('quem rema fica entre o fundo e a frente do bote', () => {
+test('quem rema fica entre o fundo e a frente do barco', () => {
   const waterline = rider.y + FEET_CENTER_OFFSET_Y + RIDER_DROP;
   const depth = standingDepth(rider, RIDER_WATERLINE);
   assert.ok(depth > waterline + LAYER_ORDER[BoatLayer.BACK]);
@@ -35,14 +35,14 @@ const sail = (steps) => {
   return trail;
 };
 
-test('a esteira abre para os dois lados e some depois que o bote para', () => {
+test('a esteira abre para os dois lados e some depois que o barco para', () => {
   const trail = sail(30);
   const rows = listFoam(trail).map(({ y }) => y);
   assert.ok(Math.min(...rows) < 42 && Math.max(...rows) > 58);
   assert.equal(stepTrail(trail, null, 5).marks.length, 0);
 });
 
-test('a esteira não cresce sem fim e só marca quando o bote anda', () => {
+test('a esteira não cresce sem fim e só marca quando o barco anda', () => {
   assert.ok(sail(2000).marks.length < 80);
   const still = { x: 10, y: 10, across: 1, down: 0 };
   assert.equal(stepTrail(stepTrail(EMPTY_TRAIL, still, 0.01), still, 0.01).marks.length, 1);

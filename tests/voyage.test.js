@@ -19,11 +19,11 @@ const sailTo = (state, column, row) => ({ ...state, location: { ...state.locatio
 const actsAt = (state) => listCrossings(state, state.location.regionId).flatMap(({ choices }) => choices);
 const belowPier = () => act(act(onPier(freeDiver()), SWIM).state, DIVE).state;
 
-test('no píer dá para pescar, nadar ou embarcar', () => {
+test('no píer dá para pescar, nadar ou entrar no barco', () => {
   assert.deepEqual(actsAt(onPier(freeDiver())), [FISH, SWIM, EMBARK]);
 });
 
-test('qualquer pessoa pode remar, e o bote sai de perto do píer', () => {
+test('qualquer pessoa pode remar, e o barco sai de perto do píer', () => {
   const { state } = act(onPier(createGameState()), EMBARK);
   assert.equal(state.location.regionId, OPEN_SEA);
   assert.equal(state.location.column, MOORING.column);
@@ -31,19 +31,19 @@ test('qualquer pessoa pode remar, e o bote sai de perto do píer', () => {
   assert.equal(act(state, DIVE).reason, FailureReason.NEEDS_LESSON);
 });
 
-test('o bote espera no lugar do mergulho, e subir ao lado dele é subir nele', () => {
+test('o barco espera no lugar do mergulho, e subir ao lado dele é subir nele', () => {
   const aboard = sailTo(act(onPier(fullDiver()), EMBARK).state, 135, 45);
   const below = act(aboard, DIVE).state;
   assert.equal(below.location.regionId, SEA_BLUE);
   assert.deepEqual([below.sea.boat.column, below.sea.boat.row], [135, 45]);
   assert.equal(below.sea.source, AirSource.TANK);
-  assert.match(fallbackCrossing(below, SEA_BLUE, below.location).label, /bote/);
+  assert.match(fallbackCrossing(below, SEA_BLUE, below.location).label, /barco/);
   const back = act({ ...below, sea: { ...below.sea, tank: 0.3 } }, SURFACE).state;
   assert.equal(back.sea.isAboard, true);
   assert.equal(back.sea.tank, 1);
 });
 
-test('longe do bote, quem sobe fica boiando e o cilindro não enche', () => {
+test('longe do barco, quem sobe fica boiando e o cilindro não enche', () => {
   const aboard = sailTo(act(onPier(fullDiver()), EMBARK).state, 135, 45);
   const below = act(aboard, DIVE).state;
   const far = { ...below, sea: { ...below.sea, tank: 0.4 }, location: { ...below.location, column: 36, row: 14 } };
@@ -52,10 +52,10 @@ test('longe do bote, quem sobe fica boiando e o cilindro não enche', () => {
   assert.deepEqual([up.sea.isAboard, up.sea.tank], [false, 0.4]);
   assert.deepEqual([up.location.column, up.location.row], [36 + SEABEDS[SEA_BLUE].column, 14 + SEABEDS[SEA_BLUE].row]);
   assert.ok(actsAt(up).includes(EMBARK));
-  assert.match(describeSeaSign(up, OPEN_SEA, up.location).ways.join(' '), /Bote: \S \d+ m/);
+  assert.match(describeSeaSign(up, OPEN_SEA, up.location).ways.join(' '), /Barco: \S \d+ m/);
 });
 
-test('desembarcar devolve ao píer com tudo na mochila', () => {
+test('desentrar no barco devolve ao píer com tudo na mochila', () => {
   const start = onPier(fullDiver());
   const home = act(act(start, EMBARK).state, LAND).state;
   assert.equal(home.location.regionId, PIER_REGION);
@@ -63,7 +63,7 @@ test('desembarcar devolve ao píer com tudo na mochila', () => {
   assert.equal(home.sea.boat, null);
 });
 
-test('sem ar, a volta é para o bote ou para o píer, sem perder nada', () => {
+test('sem ar, a volta é para o barco ou para o píer, sem perder nada', () => {
   const fromPier = belowPier();
   assert.equal(fromPier.location.regionId, SEA_SHALLOWS);
   const ashore = arrive(returnToSupport({ ...fromPier, sea: { ...fromPier.sea, breath: 0 } }));

@@ -87,7 +87,7 @@ export const FAILURE_MESSAGES = Object.freeze({
   [FailureReason.FURNITURE_IN_THE_WAY]: 'Há móveis onde vai ficar a passagem. Mude-os de lugar primeiro.',
   [FailureReason.HOUSE_COMPLETE]: 'A casa já tem todos os cômodos.',
   [FailureReason.NEEDS_DIVING_GEAR]: 'Lá embaixo pede equipamento de mergulho. Dá para fabricar na mochila, em Mergulho.',
-  [FailureReason.TANK_EMPTY]: 'O cilindro está vazio. Ele se enche quando você sobe no bote ou no píer.',
+  [FailureReason.TANK_EMPTY]: 'O cilindro está vazio. Ele se enche quando você sobe no barco ou no píer.',
   [FailureReason.NO_SEABED]: 'Neste ponto não dá para mergulhar. Procure outro lugar, como perto do píer.',
   [FailureReason.HANDS_IN_WATER]: 'No mar, isso fica guardado na mochila.',
   [FailureReason.QUEST_NOT_ACTIVE]: 'Esta missão não está em andamento.',

@@ -16,7 +16,7 @@ const state = createGameState();
 const aboard = { ...state, sea: { ...state.sea, isAboard: true } };
 const WATER = Object.freeze({ grip: 4, drag: 2 });
 
-test('em terra se anda, no bote se rema, na superfície se boia e no fundo se nada', () => {
+test('em terra se anda, no barco se rema, na superfície se boia e no fundo se nada', () => {
   assert.equal(gaitOf(state, RegionId.BEACH), Gait.WALK);
   assert.equal(gaitOf(aboard, RegionId.OPEN_SEA), Gait.ROW);
   assert.equal(gaitOf(state, RegionId.OPEN_SEA), Gait.FLOAT);

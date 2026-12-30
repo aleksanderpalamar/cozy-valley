@@ -22,13 +22,13 @@ const AIR_WARNINGS = Object.freeze({
 });
 
 const SAFE_RETURNS = Object.freeze({
-  [RegionId.OPEN_SEA]: 'O ar acabou, e você subiu devagar até o bote. Está tudo com você. Respire à vontade.',
+  [RegionId.OPEN_SEA]: 'O ar acabou, e você subiu devagar até o barco. Está tudo com você. Respire à vontade.',
   [RegionId.BEACH]: 'O ar acabou, e você subiu devagar até o píer. Está tudo com você. Respire à vontade.',
 });
 
 const ARRIVALS = Object.freeze({
-  [SeaAct.EMBARK]: 'Você está no Volta-Já. O cilindro se enche sozinho quando você embarca.',
-  [SeaAct.LAND]: 'De volta ao píer. O Volta-Já ficou bem amarrado.',
+  [SeaAct.EMBARK]: 'Você está no barco. O cilindro se enche sozinho quando você entra nele.',
+  [SeaAct.LAND]: 'Você voltou ao píer. O barco ficou amarrado.',
 });
 
 export const describeAirWarning = ({ source, level }) => AIR_WARNINGS[source][level] ?? null;

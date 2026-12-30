@@ -56,7 +56,7 @@ export const SEA_POINTS = Object.freeze({
     { text: 'A pedra mais longe da praia. Um galho aberto, e marcas de concha até a metade: quando a gravaram, o mar talvez fosse mais baixo. Ou quem gravou tinha muito fôlego.' },
   ], SIGNS),
   [PointId.SEA_BLUE_ANCHOR]: point('Âncora pequena', at(SEA_BLUE, Prop.OLD_ANCHOR, 13, 26), [
-    { text: 'Uma âncora de bote, pequena. Na haste está gravado “Volta-Já”. É o nome do bote da Cora. Pelo visto, da outra vez, ele voltou sem ela.' },
+    { text: 'Uma âncora pequena, de barco a remo. Na haste está gravado o nome da Cora. É do barco que ela empresta no píer.' },
   ]),
   [PointId.SEA_DEEP_MARK]: point(MARK, at(SEA_DEEP, Prop.SEA_MARK, 39, 14), [
     { text: 'Dois telhadinhos. Nos riscos cresceram algas-lume, bem finas, e o sinal aparece sozinho no escuro. Você não sabe se a pedra foi posta onde havia luz, ou se a luz veio morar na pedra.' },
