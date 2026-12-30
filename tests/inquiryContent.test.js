@@ -75,9 +75,9 @@ test('condições de pistas e falas usam nomes que existem', () => {
   );
 });
 
-test('toda pista no mapa fica em chão livre, alcançável e longe de outros objetos', () => {
+test('toda pista à mostra fica em chão livre, alcançável e longe de outros objetos', () => {
   const traces = cases.map(([id, { tracePlace }]) => [`${id}-trace`, { place: tracePlace }]);
-  const mine = [...evidence.filter(([, { place }]) => place), ...Object.entries(SCENERY)];
+  const mine = [...evidence.filter(([, { place, host }]) => place && !host), ...Object.entries(SCENERY)];
   const others = [...Object.values(CLUES), ...Object.values(ENCOUNTERS)].filter(({ place }) => place);
   [...mine, ...traces].forEach(([id, { place }]) => {
     assert.ok(reachableTiles(regionMapOf(place.regionId)).has(tileKey(place)), `${id} ${tileKey(place)}`);

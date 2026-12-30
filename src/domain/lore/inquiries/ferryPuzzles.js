@@ -5,7 +5,7 @@ const { ROUND_HOLE, STACKED_BALLAST, COILED_ROPE, LYING_JARS, FERRY_PAGE, ROPE_N
 const HULL_LEAD = 'No Jardim das Âncoras, dê a volta no barco e olhe o casco.';
 const STONE_LEAD = 'A leste do barco há pedras que não parecem ter caído.';
 const ROPE_LEAD = 'Ao sul do barco alguém deixou uma corda.';
-const PAGE_LEAD = 'Na praia, perto do píer, um vidro guarda uma folha.';
+const PAGE_LEAD = 'Na praia, o mar deixou um vidro com uma folha embaixo de um tronco.';
 
 export const FERRY_PUZZLES = Object.freeze({
   [PuzzleId.NO_WRECK]: puzzle({

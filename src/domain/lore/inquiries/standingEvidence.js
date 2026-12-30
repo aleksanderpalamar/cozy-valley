@@ -1,8 +1,9 @@
 import { CaseId, EvidenceId, SketchId } from '../../inquiry/inquiryIds.js';
 import { NpcId } from '../../npcs.js';
+import { Prop } from '../../props.js';
 import { RegionId } from '../../regionIds.js';
 import { FactId } from '../factIds.js';
-import { heardFrom, readOnStone, recorded, seen } from './describeInquiry.js';
+import { heardFrom, inside, readOnStone, recorded, seen } from './describeInquiry.js';
 
 const { STANDING } = CaseId;
 const DURING = Object.freeze({ investigating: [STANDING] });
@@ -14,9 +15,11 @@ export const STANDING_EVIDENCE = Object.freeze({
     context: 'Alto da Saudade, lado oeste',
     relatedIds: [EvidenceId.HILL_NOTCHES, EvidenceId.FIRST_CARD],
   }),
-  [EvidenceId.HILL_NOTCHES]: seen(STANDING, RegionId.CEMETERY, [5, 10], {
+  [EvidenceId.HILL_NOTCHES]: seen(STANDING, RegionId.CEMETERY, [8, 8], {
+    isOpening: true,
     title: 'Cinco talhos na quina',
-    caption: 'De lado, a pedra em pé mostra uns cortes pequenos.',
+    host: inside(Prop.STANDING_STONE, 'Pedra em pé, de lado'),
+    caption: 'De lado, a quina mostra uns cortes pequenos.',
     text: 'Vista de lado, a pedra em pé tem cinco talhos curtos na quina esquerda, um embaixo do outro. Em volta do pé dela há pedrinhas de rio, socadas. Rio, aqui em cima, não tem: alguém as trouxe.',
     context: 'Alto da Saudade, lado oeste',
     relatedIds: [EvidenceId.LONE_STONE, EvidenceId.FOREST_NOTCHES, EvidenceId.EMPTY_SOCKET],
@@ -44,17 +47,19 @@ export const STANDING_EVIDENCE = Object.freeze({
     sketches: [SketchId.NOTCHES],
     relatedIds: [EvidenceId.FOREST_NOTCHES, EvidenceId.NILO_EDGES],
   }),
-  [EvidenceId.OLDER_MARK]: seen(STANDING, RegionId.CAVE, [13, 19], {
+  [EvidenceId.OLDER_MARK]: seen(STANDING, RegionId.CAVE, [9, 17], {
     title: 'Sinal embaixo dos nomes',
-    caption: 'Um pedaço de parede tem um sinal mais fundo que os outros.',
+    host: inside(Prop.NAME_WALL, 'Parede dos nomes', 3),
+    caption: 'Embaixo dos nomes há um sinal mais fundo que os outros.',
     text: 'Na parede da gruta há um galho aberto, muito mais gasto que os nomes de Alto-Lume. As letras fazem uma curva para não passar por cima dele. Quem escreveu depois viu, não sabia de quem era e desviou.',
     context: 'Gruta dos Ecos, parede dos nomes',
     sketches: [SketchId.FORK],
     relatedIds: [EvidenceId.REUSED_STEP],
   }),
-  [EvidenceId.FIRST_CARD]: recorded(STANDING, RegionId.LIBRARY, [12, 16], {
+  [EvidenceId.FIRST_CARD]: recorded(STANDING, RegionId.LIBRARY, [13, 14], {
     title: 'Ficha do Ano 19',
-    caption: 'Uma ficha antiga caiu atrás de um banquinho.',
+    host: inside(Prop.TABLE, 'Fichário do acervo', 2),
+    caption: 'No fundo da última gaveta há uma ficha antiga.',
     text: 'Letra pequena, sem ponto final: “Ano 19, subimos a ladeira para abrir o jardim. A pedra já estava. Quiseram tirar. A Quitéria colocou um prato de comida na frente dela e perguntou quem ia pedir licença. Ninguém tirou”',
     context: 'Biblioteca, fichas antigas',
     relatedIds: [EvidenceId.LONE_STONE],

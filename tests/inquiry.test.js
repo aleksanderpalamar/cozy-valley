@@ -19,6 +19,7 @@ import { learn } from '../src/domain/library/learning.js';
 import { LessonId } from '../src/domain/library/libraryIds.js';
 import { CASES } from '../src/domain/lore/inquiries/cases.js';
 import { EVIDENCE } from '../src/domain/lore/inquiries/evidence.js';
+import { listEntries } from '../src/journal/entries.js';
 import { NpcId } from '../src/domain/npcs.js';
 import { PointId } from '../src/domain/pointIds.js';
 import { RegionId } from '../src/domain/regionIds.js';
@@ -77,28 +78,31 @@ test('pela observação e pela conversa, tudo é alcançável em poucos dias', (
   });
 });
 
-test('uma pista perdida continua lá no dia seguinte, e as vistas podem ser revistas', () => {
-  const night = { ...everyone(), clock: { day: 20, minutes: 60 } };
+test('uma pista perdida continua lá no dia seguinte', () => {
+  const night = { ...noteEvidence(everyone(), EvidenceId.CANTINA_CLOTH), clock: { day: 20, minutes: 60 } };
   assert.ok(signIds(night, RegionId.ROAD).includes(EvidenceId.POT_LID));
   assert.ok(!signIds(night, RegionId.ROAD).includes(EvidenceId.TREE_RIBBON));
-  const seen = noteEvidence(night, EvidenceId.TREE_RIBBON);
-  const ribbon = findInquirySigns(seen, RegionId.ROAD).find(({ signId }) => signId === EvidenceId.TREE_RIBBON);
-  assert.deepEqual([ribbon.caption, ribbon.isQuiet], [null, true]);
 });
 
-test('o papel do avô sai do chão quando é pego e continua valendo como pista', () => {
-  const before = findInquirySigns(everyone(), RegionId.FARM).find(({ signId }) => signId === EvidenceId.FOLDED_NOTE);
-  assert.equal(before.isTakeable, true);
-  const taken = noteEvidence(everyone(), EvidenceId.FOLDED_NOTE);
-  assert.ok(!signIds(taken, RegionId.FARM).includes(EvidenceId.FOLDED_NOTE));
-  assert.ok(hasEvidence(taken, EvidenceId.FOLDED_NOTE));
-  assert.ok(signIds(taken, RegionId.FARM).includes(EvidenceId.HOME_STONE));
+test('toda pista encontrada sai do cenário e continua inteira no diário', () => {
+  Object.entries(EVIDENCE)
+    .filter(([, { place }]) => place)
+    .forEach(([evidenceId, { regionId, title, text }]) => {
+      const state = noteEvidence(everyone(), evidenceId);
+      assert.ok(!signIds(state, regionId).includes(evidenceId), evidenceId);
+      assert.ok(hasEvidence(state, evidenceId), evidenceId);
+      const page = listEntries(state).find((entry) => entry.title === title);
+      assert.equal(page?.text, text, evidenceId);
+    });
 });
 
-test('a pedra do recado não se destaca das outras da fila', () => {
-  const row = findInquirySigns(everyone(), RegionId.FARM).filter(({ label }) => label === 'Pedra da fila');
+test('a pedra do recado não se destaca das outras da fila, e a fila some com o recado', () => {
+  const reading = noteEvidence(everyone(), EvidenceId.LAKE_STONE);
+  const row = findInquirySigns(reading, RegionId.FARM).filter(({ label }) => label === 'Pedra da fila');
   assert.equal(row.length, 7);
   row.forEach(({ isQuiet, caption }) => assert.deepEqual([isQuiet, caption], [true, null]));
+  const found = noteEvidence(reading, EvidenceId.HOME_STONE);
+  assert.ok(!findInquirySigns(found, RegionId.FARM).some(({ label }) => label === 'Pedra da fila'));
 });
 
 test('a pergunta só abre com as pistas que a explicam, e qualquer fonte equivalente serve', () => {

@@ -6,7 +6,7 @@ import { ending, inquiry, need, puzzle } from './describeInquiry.js';
 const { CANTINA_CLOTH, LOST_CARD, POT_LID, TREE_RIBBON, NILO_WIND } = EvidenceId;
 const LOOK_BY_THE_ROAD = 'Coisas fora do lugar costumam ficar na beira do caminho. Vale andar devagar entre a vila e a fazenda.';
 const CLOTH_LEAD = need(LOOK_BY_THE_ROAD, CANTINA_CLOTH);
-const CARD_LEAD = need('Quem trabalha com papel sabe quando um papel some. E papel leve vai longe.', LOST_CARD);
+const CARD_LEAD = need('Quem trabalha com papel sabe quando um papel some. E papel leve vai longe, até alguma coisa em pé segurar.', LOST_CARD);
 const LID_LEAD = need('Falta olhar de perto uma coisa pesada, do outro lado do rio.', POT_LID);
 const WIND_LEAD = need('Alguém no vale anota o tempo todos os dias. E o vento também deixa sinais nos galhos, à tarde.', TREE_RIBBON, NILO_WIND);
 

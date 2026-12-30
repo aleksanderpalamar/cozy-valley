@@ -34,7 +34,7 @@ O avô tinha um **caderno número quinze**, só de causos, sem nenhuma conta. As
 
 1. **Conversa.** Em **Conversar**, a seção “Causos e lendas” traz os relatos de cada morador. Os mais íntimos pedem amizade.
 2. **Livro.** Cinco livros da biblioteca contam origem, variações e ambientes.
-3. **Pista.** Sinais no mapa levam à lenda. Nenhum exige conversa ou leitura antes.
+3. **Pista.** Sinais no mapa levam à lenda. Nenhum exige conversa ou leitura antes. Cada lugar mostra uma pista por vez; achada, ela vai para o diário e abre espaço para a próxima.
 4. **Encontro.** Quem já conhece a lenda, por qualquer um dos três caminhos, pode encontrá-la no lugar e na hora certos.
 5. **Rastro.** No dia seguinte, o lugar guarda uma marca do que foi feito, e um morador comenta.
 

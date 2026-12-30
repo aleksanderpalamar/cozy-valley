@@ -9,6 +9,7 @@ const DURING = Object.freeze({ investigating: [PATH] });
 
 export const PATH_EVIDENCE = Object.freeze({
   [EvidenceId.FITTED_PAVING]: seen(PATH, RegionId.FOREST, [13, 15], {
+    isOpening: true,
     title: 'Calçada encaixada',
     caption: 'Embaixo do musgo há pedras encaixadas uma na outra.',
     text: 'Pedras encaixadas sem barro, as maiores nas beiradas e as menores no meio, um pouco mais alto para a chuva escorrer. Não são restos caídos: é uma calçada. Embaixo dela só há areia limpa, sem cinza e sem casca.',

@@ -2,9 +2,10 @@ import { CaseId, EvidenceId, SketchId } from '../../inquiry/inquiryIds.js';
 import { ClueId } from '../../legends/legendIds.js';
 import { LessonId } from '../../library/libraryIds.js';
 import { NpcId } from '../../npcs.js';
+import { Prop } from '../../props.js';
 import { RegionId } from '../../regionIds.js';
 import { DayPeriod } from '../../time/dayPeriod.js';
-import { alreadySeen, heardFrom, readInBook, recorded, seen } from './describeInquiry.js';
+import { alreadySeen, heardFrom, inside, readInBook, recorded, seen } from './describeInquiry.js';
 
 const { RIVER } = CaseId;
 const SONG = Object.freeze([SketchId.LOW_NOTE, SketchId.HIGH_NOTE, SketchId.MIDDLE_NOTE]);
@@ -12,6 +13,7 @@ const DURING = Object.freeze({ investigating: [RIVER] });
 
 export const RIVER_EVIDENCE = Object.freeze({
   [EvidenceId.THREE_NOTES]: seen(RIVER, RegionId.ROAD, [41, 12], {
+    isOpening: true,
     title: 'Três notas na água',
     when: { fromDay: 2, periods: [DayPeriod.DUSK, DayPeriod.NIGHT] },
     caption: 'Três notas vêm da ponte, e a água faz três rodas.',
@@ -29,9 +31,10 @@ export const RIVER_EVIDENCE = Object.freeze({
     sketches: [SketchId.LONG_REED, SketchId.MIDDLE_REED, SketchId.SHORT_REED],
     relatedIds: [EvidenceId.THREE_NOTES, EvidenceId.CORA_SIGNALS],
   }),
-  [EvidenceId.FERRY_LOG]: recorded(RIVER, RegionId.POST_OFFICE, [19, 15], {
+  [EvidenceId.FERRY_LOG]: recorded(RIVER, RegionId.POST_OFFICE, [24, 14], {
     title: 'Livro da balsa',
-    caption: 'Um livro inchado de chuva descansa numa caixa.',
+    host: inside(Prop.PARCELS, 'Caixas do arquivo'),
+    caption: 'No fundo de uma caixa há um livro inchado de chuva.',
     text: 'De antes da ponte: “À noite, três sinais de taquara. Um diz margem firme, pode encostar. Um diz água calma, pode sair. Um diz água cheia, espere.” Os três estão desenhados, mas a chuva apagou qual é qual.',
     context: 'Correio, caixa de papéis antigos',
     relatedIds: [EvidenceId.CORA_SIGNALS],

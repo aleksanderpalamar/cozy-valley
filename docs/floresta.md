@@ -87,7 +87,7 @@ Em dias secos, Nilo mede a roda, Jasmim pinta a clareira e Breu passa pela imbui
 
 1. Lugar de observar: `src/domain/lore/forest/forestPoints.js`. Lugar de sentar: `forestSeats.js`.
 2. Fato sobre a história: `factIds.js`, `facts.js` e pelo menos dois moradores com opiniões diferentes em `forestKnowledge.js`.
-3. Pista: `src/domain/lore/inquiries`, em chão livre e longe dos outros objetos.
+3. Pista: `src/domain/lore/inquiries`, em chão livre e longe dos outros objetos, ou dentro de um deles com `host`.
 4. Identificador publicado não muda de nome: ele está nos saves.
 
 ## Save

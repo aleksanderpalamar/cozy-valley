@@ -9,6 +9,7 @@ const DURING = Object.freeze({ investigating: [STEPS] });
 
 export const STEPS_EVIDENCE = Object.freeze({
   [EvidenceId.INWARD_BOOTS]: seen(STEPS, RegionId.FOREST, [58, 27], {
+    isOpening: true,
     title: 'Botas que só entram',
     caption: 'Há marcas de bota na trilha. Todas apontam para dentro da mata.',
     text: 'Dez marcas de bota, e todas apontam para dentro da mata. Nenhuma para fora. A terra está amontoada na frente da ponta, como se o pé tivesse empurrado o chão para lá. O calcanhar mal encostou.',

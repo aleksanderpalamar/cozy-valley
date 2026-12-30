@@ -88,7 +88,7 @@ export const DEPTH_PUZZLES = Object.freeze({
     prompt: 'Quais duas razões as pistas sustentam?',
     needs: [
       need('No salão claro, alguém guardou uma conversa em forma de pedrinhas.', PEBBLE_NICHE),
-      need('Um caderno sem data e sem etiqueta está fora da estante, na biblioteca.', UNDATED_NOTEBOOK),
+      need('Na biblioteca, um caderno sem data e sem etiqueta se esconde entre os livros de quem constrói.', UNDATED_NOTEBOOK),
       need('Quem já trabalhou em mina sabe como se manda parar.', BREU_SHIFT),
       need('Quem estuda as ruínas também anota as histórias que não consegue provar.', NILO_LIGHT),
     ],

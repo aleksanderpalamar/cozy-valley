@@ -1,4 +1,4 @@
-export const clue = ({ label, text, place = null, when = {}, legendIds = [], isPage = false, caption = null, manifestation = null }) =>
+export const clue = ({ label, text, place = null, when = {}, legendIds = [], isPage = false, caption = null, manifestation = null, lift = 0 }) =>
   Object.freeze({
     label,
     text,
@@ -8,6 +8,7 @@ export const clue = ({ label, text, place = null, when = {}, legendIds = [], isP
     isPage,
     caption,
     manifestation,
+    lift,
   });
 
 export const spot = (regionId, column, row) => ({ regionId, column, row });

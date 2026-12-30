@@ -81,6 +81,15 @@ test('todo sinal fica em chão livre, alcançável e longe de outros objetos', (
   assert.equal(new Set(placed.map(({ place }) => `${place.regionId}:${tileKey(place)}`)).size, placed.length);
 });
 
+test('cada lugar mostra uma pista de lenda por vez', () => {
+  Object.values(RegionId).forEach((regionId) =>
+    [8, 14, 18, 23].forEach((hour) => {
+      const clues = findSigns(at(createGameState(), 9, hour), regionId).filter(({ signKind }) => signKind === SignKind.CLUE);
+      assert.ok(clues.length <= 1, `${regionId} ${hour}`);
+    }),
+  );
+});
+
 test('dá para conhecer uma lenda conversando, lendo ou observando', () => {
   const state = fresh();
   assert.equal(knowsLegend(state, LegendId.SACI), false);

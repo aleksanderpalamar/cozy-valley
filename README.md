@@ -471,9 +471,10 @@ Fontes, conteúdo dos encontros e como acrescentar uma lenda: [docs/lendas.md](d
 
 ## Investigações e diário
 
-O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte, um sinal riscado numa pedra ou uma fila de cadeirinhas de graveto bastam para começar. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
+O vale tem perguntas que ninguém passa como tarefa. Um pano no capim, três notas na ponte, um sinal riscado numa pedra ou uma fila de cadeirinhas de graveto bastam para começar. Cada mistério abre com uma pista só; o resto aparece quando existe uma pergunta. Investigar é opcional, não tem prazo e cabe entre uma colheita e outra.
 
-- **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido. O papel do avô, o cartão e o pano você pega: eles saem do chão e ficam guardados no diário.
+- **Pistas**: vêm do que você vê, do que contam em **Conversar**, de registros antigos e dos livros. O diário guarda tudo o que você encontrou, com a origem de cada coisa, e nada se perde se você passar batido. Toda pista encontrada sai do cenário e fica guardada no diário, para reler quando precisar.
+- **Procurar**: papéis e cadernos ficam dentro de estantes, gavetas, caixas e outros objetos. O diário dá a direção, e um brilho discreto aparece no lugar certo.
 - **Diário (J)**: sete partes: missões, investigações, pistas, relatos, conhecimentos, vida no mar e as suas anotações. As cinco últimas têm busca e filtros. Ler e escrever nele pausa o relógio, a fome e a sede.
 - **Anotações**: escreva o que quiser, marque como observação ou hipótese e junte símbolos, pistas, lugares, horas e páginas. O diário não diz se uma hipótese está certa. São até 80 anotações, de 1.200 caracteres cada, guardadas no save.
 - **Perguntas**: errar não custa nada, e dá para mudar de ideia quantas vezes quiser. Há até três dicas por pergunta, só quando você pede.

@@ -1,15 +1,17 @@
 import { CaseId, EvidenceId, SketchId } from '../../inquiry/inquiryIds.js';
 import { LessonId } from '../../library/libraryIds.js';
 import { NpcId } from '../../npcs.js';
+import { Prop } from '../../props.js';
 import { RegionId } from '../../regionIds.js';
 import { FactId } from '../factIds.js';
-import { heardFrom, readInBook, readOnStone, recorded, seen } from './describeInquiry.js';
+import { heardFrom, inside, readInBook, readOnStone, recorded, seen } from './describeInquiry.js';
 
 const { BANKS } = CaseId;
 const DURING = Object.freeze({ investigating: [BANKS] });
 
 export const BANK_EVIDENCE = Object.freeze({
   [EvidenceId.PEBBLE_PATH]: seen(BANKS, RegionId.CEMETERY, [31, 18], {
+    isOpening: true,
     title: 'Trilha de pedrinhas',
     caption: 'Pedrinhas brancas ligam duas pedras vizinhas.',
     text: 'Uma fileira de pedrinhas brancas sai da pedra do feirante, outra sai da pedra da barqueira. As duas se encontram bem no meio. Uma fileira é de seixo de rio. A outra é de brita da feira.',
@@ -36,23 +38,26 @@ export const BANK_EVIDENCE = Object.freeze({
     context: 'Alto da Saudade, lado leste',
     relatedIds: [EvidenceId.MARKET_STONE, EvidenceId.BOAT_STONE],
   }),
-  [EvidenceId.COPIED_MESSAGE]: recorded(BANKS, RegionId.POST_OFFICE, [12, 16], {
+  [EvidenceId.COPIED_MESSAGE]: recorded(BANKS, RegionId.POST_OFFICE, [13, 11], {
     title: 'Cópia de um recado',
-    caption: 'Um livro de cópias está aberto no chão do arquivo.',
+    host: inside(Prop.MAIL_SHELF, 'Livros de recados', 2),
+    caption: 'Um dos livros de cópias abre sempre na mesma página.',
     text: 'Livro de recados do Honorato, Ano 33: “Da casa do remo, margem da fazenda, para Zeferino, na vila: Passo ao nascer do sol, na outra margem. Damiana.” Ao lado, a lápis: “Entregue. Ele sorriu.”',
     context: 'Posto de cartas, livro de cópias',
     relatedIds: [EvidenceId.CROSSING_LOG, EvidenceId.FLOOD_PAGE],
   }),
-  [EvidenceId.CROSSING_LOG]: recorded(BANKS, RegionId.BEACH, [45, 20], {
+  [EvidenceId.CROSSING_LOG]: recorded(BANKS, RegionId.BEACH, [41, 20], {
     title: 'Diário de travessias',
-    caption: 'Um diário de barco ficou dentro de uma caixa de peixe.',
+    host: inside(Prop.NET_RACK, 'Atrás das redes', 2),
+    caption: 'Atrás das redes há uma caixa de peixe com um diário de barco.',
     text: 'Ano 33: “Saí de casa no escuro e encostei na margem da vila. Névoa de não ver o remo. Esperei com sopa na garrafa até o meio-dia. Ninguém desceu com os sacos. Voltei remando com raiva, que é o jeito mais cansativo.”',
     context: 'Praia, diário da Damiana',
     relatedIds: [EvidenceId.COPIED_MESSAGE, EvidenceId.CORA_VERSION],
   }),
-  [EvidenceId.FLOOD_PAGE]: recorded(BANKS, RegionId.LIBRARY, [11, 13], {
+  [EvidenceId.FLOOD_PAGE]: recorded(BANKS, RegionId.LIBRARY, [10, 11], {
     title: 'Página da cheia',
-    caption: 'Uma página manchada de água secou em cima de uma pilha.',
+    host: inside(Prop.BOOKSHELF, 'Estante de pesca e mar', 2),
+    caption: 'Uma página manchada de água serve de marcador.',
     text: 'Registro do Ano 33: “O rio levou a ponte. A colheita da vila só sai de barco ou pelo vau de cima, a três horas de caminhada.” Mais abaixo: “Firmino, da casa da corda, está na serra buscando sementes. Volta em doze dias.”',
     context: 'Biblioteca, registro da cheia',
     relatedIds: [EvidenceId.BENTO_VERSION, EvidenceId.COPIED_MESSAGE],

@@ -1,3 +1,4 @@
+import { EvidenceId } from '../../inquiry/inquiryIds.js';
 import { RegionId } from '../../regionIds.js';
 import { HOME_STONE_TILE } from './stoneEvidence.js';
 
@@ -18,6 +19,7 @@ export const SCENERY = Object.freeze(
     ROW_OF_STONES.map((column, index) => [
       `row-stone-${column}`,
       Object.freeze({
+        evidenceId: EvidenceId.HOME_STONE,
         label: ROW_LABEL,
         text: UNDER_STONES[index],
         place: Object.freeze({ regionId: RegionId.FARM, column, row: HOME_STONE_TILE[1] }),

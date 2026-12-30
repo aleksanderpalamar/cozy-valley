@@ -1,15 +1,17 @@
 import { CaseId, EvidenceId, SketchId } from '../../inquiry/inquiryIds.js';
 import { LessonId } from '../../library/libraryIds.js';
 import { NpcId } from '../../npcs.js';
+import { Prop } from '../../props.js';
 import { RegionId } from '../../regionIds.js';
 import { FactId } from '../factIds.js';
-import { heardFrom, readInBook, readOnStone, recorded, seen } from './describeInquiry.js';
+import { heardFrom, inside, readInBook, readOnStone, recorded, seen } from './describeInquiry.js';
 
 const { CHAIR } = CaseId;
 const DURING = Object.freeze({ investigating: [CHAIR] });
 
 export const CHAIR_EVIDENCE = Object.freeze({
   [EvidenceId.TWIG_CHAIRS]: seen(CHAIR, RegionId.CEMETERY, [12, 14], {
+    isOpening: true,
     title: 'Cadeirinhas de graveto',
     caption: 'Alguém enfileirou cadeirinhas de graveto na grama.',
     text: 'Onze cadeirinhas de graveto, amarradas com linha. As mais velhas estão cinzentas, e a última ainda tem casca verde. Não foi uma pessoa só: cada nó é de um jeito. Todas estão viradas para a mesma pedra.',
@@ -37,16 +39,18 @@ export const CHAIR_EVIDENCE = Object.freeze({
     context: 'Alto da Saudade, lado oeste',
     relatedIds: [EvidenceId.CHAIR_STONE],
   }),
-  [EvidenceId.BIRTH_NOTEBOOK]: recorded(CHAIR, RegionId.LIBRARY, [17, 13], {
+  [EvidenceId.BIRTH_NOTEBOOK]: recorded(CHAIR, RegionId.LIBRARY, [22, 11], {
     title: 'Caderno de nascimentos',
-    caption: 'Um caderno de capa mole ficou em cima de um banquinho.',
+    host: inside(Prop.BOOKSHELF, 'Estante da natureza', 2),
+    caption: 'Entre dois livros grossos há um caderno de capa mole.',
     text: 'Letra apressada: “Ano 40, menina na casa da panela. Forte.” Mais adiante: “Ano 41, três na mesma noite, em três pontas da vila. Na última porta minhas pernas pararam. O Anacleto viu. No outro dia havia uma cadeira do lado de fora.”',
     context: 'Biblioteca, caderno da parteira',
     relatedIds: [EvidenceId.MIDWIFE_STONE, EvidenceId.WOODWORKER_STONE],
   }),
-  [EvidenceId.FAREWELL_PAGE]: recorded(CHAIR, RegionId.LIBRARY, [24, 13], {
+  [EvidenceId.FAREWELL_PAGE]: recorded(CHAIR, RegionId.LIBRARY, [10, 16], {
     title: 'Folha de uma despedida',
-    caption: 'Uma folha solta escapou de uma pasta.',
+    host: inside(Prop.BOOKSHELF, 'Estante de histórias e ideias', 2),
+    caption: 'Uma folha solta escorrega de dentro de uma pasta.',
     text: 'Anotação do Ano 44: “Hoje a vila se despediu da Rosalina. Na volta, já escurecendo, havia uma cadeira vazia em cada porta. Perguntei quem tinha combinado. Ninguém. Cada casa achou que a ideia era só dela.”',
     context: 'Biblioteca, folha solta',
     relatedIds: [EvidenceId.CHAIR_STONE, EvidenceId.AMORA_CHAIR],

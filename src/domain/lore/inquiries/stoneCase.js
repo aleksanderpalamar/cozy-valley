@@ -50,7 +50,7 @@ export const STONE_CASE = inquiry({
       family: PuzzleFamily.MATH,
       mechanic: Mechanic.COUNT,
       prompt: 'Quantas lanternas cabiam na beira do lago, pelas contas do seu avô?',
-      needs: [need('Seu avô guardava papéis em lugares estranhos. A fazenda tem mais telhas do que telhado.', FOLDED_NOTE)],
+      needs: [need('Seu avô guardava papéis em lugares estranhos. Na fazenda, alguém de chapéu de palha vive de braços abertos e nunca esvazia os bolsos.', FOLDED_NOTE)],
       lowest: 1,
       highest: 12,
       accepts: [5],
